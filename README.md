@@ -178,6 +178,7 @@ Nothing degrades silently: each says which numbers it could not see.
 | [improve-until-done](#improve-until-done) | Rounds of try, verify, judge, with five stop rules and a record per round | "keep going until it passes", "one more round?", "fix until the review is clean" |
 | [deploy-agents](#deploy-agents) | Model per job, limits, the agent brief, with an optional Workflow script for the feature playbook's build-to-fix steps | "spawn a builder and a reviewer", "write the agent brief", "which model for this agent" |
 | [busy-office-mode](#how-it-fits-together) | Routes a multi-step task to one of twelve playbooks and opens its steps as todos | any task with more than one step; `/busy-office:busy-office-mode` |
+| [in-your-own-words](#how-it-fits-together) | Says back your goal, the problem, what it is assuming and what it will not do, before building on it | "in your own words", "did you understand me", `/busy-office:in-your-own-words` |
 | [how](#how-it-fits-together) | How part of a codebase works: overview, key parts, flow, where things live, gotchas | "how does X work", "walk me through X before I change it" |
 | [why](#how-it-fits-together) | Why it is that way, cited, with the sources that came up empty | "why does X work this way", "why did we pick Y" |
 | [review](#how-it-fits-together) | Fresh reviewers on another model; findings Act on · Consider · Noted · Dismissed | "review this", "is this batch ready" |

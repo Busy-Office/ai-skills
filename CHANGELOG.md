@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.20.0 — 2026-11-29
+
+`in-your-own-words` says the user's goal and problem back before work is built on them.
+
+### Added
+
+- **`in-your-own-words`**: goal, problem, assumptions and what is out of scope, in the agent's words, then wait.
+
+### Changed
+
+- The `grill` playbook opens with that restatement, above the first round's questions.
+
 ## 0.19.0 — 2026-11-25
 
 `automate-me` drafts a "Don't stop" part in every "How I work" section.
