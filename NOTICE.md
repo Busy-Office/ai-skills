@@ -28,4 +28,4 @@ playbooks `feature`, `bug-fix`, `investigation`, `session-pickup`, `pause-safely
 `figure-it-out`, and the principles `prove-it-works`, `encode-lessons-in-structure`,
 `subtract-before-you-add` and `guard-the-context-window`. The text, the steps and the other
 playbooks and principles were written for this plugin; `pause-safely` follows pstack's steps most
-closely.
+closely. The mode's rule that a skipped step stays listed as `skip: <reason>` follows `poteto-mode` too.

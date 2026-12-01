@@ -18,7 +18,8 @@ directly.
    `.agents/playbooks/` (for example `.agents/playbooks/feature.md`); when that file exists, read it
    instead of the one here.
 3. **Open todos** whose first items are the playbook's steps, in order, each naming the skill it
-   calls. No todo tool → write the steps as a numbered list in the reply.
+   calls. No todo tool → write the steps as a numbered list in the reply. A step you choose not to do
+   stays in the list as `skip: <reason>`; it is never dropped.
 4. **Say which playbook** you picked, in one line, then work it. The triggers below fire inside any
    playbook.
 

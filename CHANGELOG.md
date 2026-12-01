@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.21.0 — 2026-12-02
+
+`busy-office-mode` keeps a skipped step visible.
+
+### Changed
+
+- A playbook step the agent chooses not to do stays in its list as `skip: <reason>` (after pstack's mode rule).
+
 ## 0.20.0 — 2026-11-29
 
 `in-your-own-words` says the user's goal and problem back before work is built on them.
