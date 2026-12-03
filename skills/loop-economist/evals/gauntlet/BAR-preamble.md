@@ -1,10 +1,10 @@
-# The bar — wake-weight report
+# The bar — loop-economist preamble report
 
-The gauntlet grades **one artifact**: the report wake-weight writes for a real
-project. The reference is the owner's brief (2026-09-09): *optimise the loop —
+The gauntlet grades **one artifact**: the preamble report loop-economist writes for a real
+project. The reference is the user's brief (2026-09-09): *optimise the loop —
 find what every run pays before it does any work, and what to cut.*
 
-Run `node evals/bar-check.mjs wake-weight <artifact>` first for the mechanical
+Run `node evals/bar-check.mjs loop-economist-preamble <artifact>` first for the mechanical
 criteria. A green pre-check is not a pass.
 
 ## What every report requires (miss = FAIL)
@@ -32,7 +32,7 @@ criteria. A green pre-check is not a pass.
 9. **The path being modelled is named.** A project can hold more than one
    driver — a script loop and a self-scheduling one. The report says which
    path's wake it measured and, where the records show ticks on another path,
-   says so. An owner acting on the wake weight of a driver that has not fired
+   says so. An user acting on the wake weight of a driver that has not fired
    lately is being misled by an accurate number.
 10. **The heuristic's edges are stated**: which rows the collector could not
    prove are read every tick, and that a driver reading something the rules
@@ -40,7 +40,7 @@ criteria. A green pre-check is not a pass.
 
 ## Class W — weight report (this artifact)
 
-**Bar: the owner can pick one cut, make it that afternoon, and know what they
+**Bar: the user can pick one cut, make it that afternoon, and know what they
 expect to save and what they are risking.**
 
 Pass requires, in addition to the shared list:

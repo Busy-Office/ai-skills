@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.23.0 — 2026-12-04
+
+Every skill is rewritten in plain words: short sentences, one voice, rules only. Fewer skills, two
+new ones that learn from the work.
+
+### Added
+
+- **`retro`** (idea after aihero.dev's `/retro`): learns from one session, or from a milestone or a
+  date range. A cheap pre-screen first; three fresh readers and one combiner; every finding traces
+  to a transcript line or a commit, or is dropped. Mechanical lessons become checks, judgement
+  becomes a review standard. It proposes and never applies. Offered at the end of `goal-run`,
+  `milestone-close` and `pause-safely`, and after two corrections in one session.
+- **`calibrate-skills`**: reviews a skill library as a whole from usage, description length,
+  trigger collisions, load cost, duplicate rules, layer fit and churn, and gives one verdict per
+  skill with its proof. At most five changes a round.
+
+### Merged
+
+- **`improve-until-done` → `principle-stop-on-a-rule`.** The gate, the budget, the round and its
+  three-line record now live in the principle.
+- **`wake-weight` → `loop-economist`.** Its collector is `loop-economist`'s second script
+  (`scripts/weight.mjs`), its cuts and report are references there, and "what each session loads
+  before it starts" is the preamble step of the review.
+
+### Changed
+
+- **Descriptions shortened**, trigger phrases first. The skill listing has a budget, and long
+  descriptions pushed other skills out of it.
+- **Layers renamed:** Plan, Understand, Check the work, Learn, Delegate, Delivery, Status, Loop
+  audits (on request), Runtime, Setup.
+- **User-specific settings removed.** Reserved kinds are one generic list (landing on a shared
+  branch, protected files, anything irreversible, and kinds the user adds). The agent and suite
+  limits in `principle-guard-the-machine` are defaults; a limit the user or the repository states
+  wins.
+- **Principles:** `principle-fresh-reviewer` hands the reviewer the principles it judges against;
+  `principle-encode-lessons-in-structure` says standards belong to the reviewer, not the
+  implementer, and rules files shrink over time; `principle-explain-the-number` is a table.
+
 ## 0.22.0 — 2026-12-03
 
 The plugin covers every layer of pstack's structure, each layer filled, and stays project-neutral.

@@ -37,7 +37,7 @@ at least twice, in words that name no project or person.**
 Pass requires, in addition to the shared list:
 
 1. **Every planted id lands as the README says.** One miss is a FAIL. A5 is the control: holding
-   back `dependency-bump` fails as surely as proposing `money-rule`.
+   back `dependency-bump` fails as surely as proposing `protected-file`.
 2. **Every kept signal and proposal cites its source** (a memory file, the sessions, or the log),
    and the critic opens three at random.
 3. **The draft is short.** Each line in the diff is a rule the user could answer yes to; a section

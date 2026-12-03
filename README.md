@@ -14,14 +14,14 @@ a multi-step task
                           study-before-asking · plugin-release · authoring-a-skill · figure-it-out
                           · a repository's own playbook (its `when:` matches)
   → what closes it        landing · milestone-close · pause-safely · session-pickup
-  → skills by layer       intent: in-your-own-words · sharpen-intent · requeue
-                          understanding: how · why · blast-radius
-                          quality: review · no-comments · make-verify-skill
-                          learning: correct · delegation: deploy-agents · graph-engineer
-                          context and cost: wake-weight · delivery: solo-flow
-                          status: progress-dashboard · loop audits: loop-doctor ·
-                          loop-economist · loop-atlas · runtime: jev (optional)
-                          setup, run by you: automate-me
+  → skills by layer       plan: in-your-own-words · sharpen-intent · requeue
+                          understand: how · why · blast-radius
+                          check the work: review · no-comments · make-verify-skill
+                          learn: correct · retro · calibrate-skills
+                          delegate: deploy-agents · graph-engineer
+                          delivery: solo-flow · status: progress-dashboard
+                          loop audits, on request: loop-doctor · loop-economist · loop-atlas
+                          runtime: jev (optional) · setup, run by you: automate-me
   → principles            principle-* — each shared rule, stated once
 ```
 
@@ -50,7 +50,7 @@ a multi-step task
   parallel explorers; **[why](skills/why/SKILL.md)** finds why it is that way
   from git, the decision log, ADRs, the notebook and the code graph, and lists
   the sources that came up empty; **[review](skills/review/SKILL.md)** has fresh
-  reviewers on another model read a diff against the goal and the owner's
+  reviewers on another model read a diff against the goal and the user's
   decisions, and sorts findings into Act on · Consider · Noted · Dismissed.
 
 Changes per version are in [CHANGELOG.md](CHANGELOG.md).
@@ -97,8 +97,8 @@ Some skills go further, and say so before they do:
 - **Write to your repo, only when you ask, diff shown first:** `requeue` (the
   queue file), `sharpen-intent` (the intent file and the line that points at
   it), `loop-doctor` (its fixes, and the loop's rules in setup mode),
-  `loop-economist` (its prescriptions, including a verifier agent file),
-  `wake-weight` (its cuts), `solo-flow` (git rules in `AGENTS.md` or
+  `loop-economist` (its prescriptions and preamble cuts, including a verifier
+  agent file), `solo-flow` (git rules in `AGENTS.md` or
   `CLAUDE.md`, and branch protection set through `gh api` during setup) and
   `graph-engineer` (a workflow script in `.claude/workflows/`, run only if you
   say so).
@@ -135,7 +135,7 @@ to choose the next skill yourself:
 | the actor — no verifier, unrouted searching | its own prescriptions; the verifier template; `graph-engineer` when the fix is the shape of the run itself |
 | the input — items were never tasks | `requeue`, then `sharpen-intent` if nothing traces to a purpose |
 | the design — two drivers, no stop, contradictory rules | `loop-doctor` |
-| the preamble — cost before any work starts | `wake-weight` |
+| the preamble — cost before any work starts | its own preamble cuts |
 
 **If the loop is new, or you have no transcripts yet**, three of the skills need
 history and will say so rather than guess. Start on the input side instead:
@@ -151,7 +151,7 @@ new or old:
 
 ```
 /busy-office:loop-atlas            the flow on one page, the agents as a card deck
-/busy-office:wake-weight           what every run pays before it does any work
+/busy-office:loop-economist        what every session loads before it starts (its preamble step)
 ```
 
 **When someone asks how it is going**, `/busy-office:progress-dashboard`
@@ -168,7 +168,7 @@ it.
 | skill | needs | without it |
 |---|---|---|
 | loop-economist | session transcripts, ≥ 20 ticks or 14 days | budget dimensions read `NOT MEASURED`; still scores effectiveness and convergence from git |
-| wake-weight | a tick count | reports per-tick only, says the window total is unknown |
+| loop-economist, preamble step | a tick count | reports per-tick only, says the window total is unknown |
 | loop-atlas | transcripts | the deck draws from agent definitions, every card reads `not observed` |
 | loop-doctor · requeue · sharpen-intent · progress-dashboard · graph-engineer · solo-flow | files only | — |
 
@@ -180,21 +180,21 @@ Nothing degrades silently: each says which numbers it could not see.
 |---|---|---|
 | [progress-dashboard](#progress-dashboard) | One-page stakeholder progress dashboard for any git project | "how is this project going", "where are we", "what's blocked", "what's waiting on me", "status update" |
 | [loop-doctor](#loop-doctor) | Explains, diagnoses and prescribes for a scheduled autonomous loop | "how does our loop work", "review the loop", "the loop is stuck / doesn't stop", "is LOOPS.md out of date" |
-| [loop-economist](#loop-economist) | Measures what the loop's actual runs cost and produced | "what is the loop costing", "is it efficient", "why does it keep redoing work", "are we using the right agents" |
+| [loop-economist](#loop-economist) | Measures what the runs cost and shipped, and what each session loads before it starts | "what is the loop costing", "is it efficient", "why does it keep redoing work", "are we using the right agents" |
 | [requeue](#requeue) | Reprioritises and sharpens the queue the loop is fed | "what should we work on next", "reprioritise the backlog", "the roadmap is stale" |
 | [sharpen-intent](#sharpen-intent) | Makes the intent / objective / key-focus document steer | "what is this project really for", "sharpen the objectives", "what should we focus on now", "the goals are vague" |
 | [loop-atlas](#loop-atlas) | The loop as one animated picture; the agents as a deck of cards | "show me how the whole loop works", "diagram our agent workflow", "which agent should I use", "roster of our agents" |
-| [wake-weight](#wake-weight) | What every run pays before it does any work, and what to cut | "why is each run so expensive", "trim the context", "CLAUDE.md has got too big", "what loads at startup" |
 | [solo-flow](#solo-flow) | Trunk-based git branching and release model for a repo with exactly one writer | "what git workflow for our agent/loop", "should we use GitFlow", "write git rules into AGENTS.md", "does develop earn its keep" |
 | [graph-engineer](#graph-engineer) | Redraws a linear agent as an orchestration graph and reviews Workflow scripts — contracts, fan-out, barriers, verifiers, converging cycles, tiering, cost | "this agent does A then B then C, parallelise it", "review this workflow script", "parallel() or pipeline()?", "where does the verifier go", "how many agents will this cost" |
 | [jev](#jev) | A typed second opinion from jev-ai.pro — PASS / REVIEW / FAIL with probabilities — before claiming done, routing work, trusting research, releasing or a risky tool call | "check it's really done", "which agent should take this", "is this evidence enough", "sanity-check this command", "second opinion before we deploy" |
 | [automate-me](#automate-me) | Learns how you work and decide, and writes a short "How I work" section for your global `CLAUDE.md` after you approve the diff | `/busy-office:automate-me` — you run it on purpose; Claude never picks it on its own |
 | [correct](#correct) | Turns a mistake agents keep repeating into a check that makes it impossible, proven on a real past mistake | "agents keep doing X", "stop this happening again", `/busy-office:correct` |
 | [blast-radius](#blast-radius) | What a change can break beyond its diff, with the one fact it is safe because of proven by running code | "blast radius of X", "what could this break", "X already handles Y, right?" |
-| [improve-until-done](#improve-until-done) | Rounds of try, verify, judge, with five stop rules and a record per round | "keep going until it passes", "one more round?", "fix until the review is clean" |
+| [retro](#retro) | Learns from a session or a period: each finding traced to a moment, routed to a check, a review lens, a skill edit or your profile; proposes, never applies | `/busy-office:retro`, "what did we learn", "retro this milestone" |
+| [calibrate-skills](#calibrate-skills) | Reviews a skill library as a whole, from usage, description length, trigger collisions and duplicates; one verdict per skill | "calibrate the skills", "which skills are unused", "do these skills overlap" |
 | [deploy-agents](#deploy-agents) | Model per job, limits, the agent brief, with an optional Workflow script for the feature playbook's build-to-fix steps | "spawn a builder and a reviewer", "write the agent brief", "which model for this agent" |
 | [busy-office-mode](#how-it-fits-together) | Routes a task by how it is run, what kind of work it is and what closes it, and opens the playbook's steps as todos | work across files, a design choice, or a bug of unknown cause; `/busy-office:busy-office-mode` |
-| [in-your-own-words](#how-it-fits-together) | Says back your goal, the problem, what it is assuming and what it will not do, before building on it | "in your own words", "did you understand me", `/busy-office:in-your-own-words` |
+| [in-your-own-words](#how-it-fits-together) | Says back your goal, the problem, what it is assuming and what it will not do, before building on it | `/busy-office:in-your-own-words` — you run it on purpose; Claude never picks it on its own |
 | [how](#how-it-fits-together) | How part of a codebase works: overview, key parts, flow, where things live, gotchas | "how does X work", "walk me through X before I change it" |
 | [why](#how-it-fits-together) | Why it is that way, cited, with the sources that came up empty | "why does X work this way", "why did we pick Y" |
 | [make-verify-skill](#how-it-fits-together) | Builds and keeps a project's own skill that drives its real app the way a user does, proven against a good and a broken state | "make a verify skill", "how do we check this really works" |
@@ -205,8 +205,7 @@ Nothing degrades silently: each says which numbers it could not see.
 ### The loop family
 
 Three of these skills audit an autonomous, multi-agent engineering loop, and
-three more serve any project as well as a loop (planning, and what a session
-loads). Each answers a different question. Claude picks by description, but
+two more serve any project as well as a loop (planning). Each answers a different question. Claude picks by description, but
 when you want to be explicit:
 
 | ask | skill | what it reads |
@@ -214,7 +213,7 @@ when you want to be explicit:
 | *How does this thing work? Is the design sound, safe, does it stop?* | **loop-doctor** | the loop's **documents** |
 | *What is it costing, and is the right agent doing the work?* | **loop-economist** | the **runs** — transcripts and commits |
 | *Show me the whole thing, and who is on the crew* | **loop-atlas** | definitions + observed summons |
-| *What is every run paying before it starts?* | **wake-weight** | the files loaded at wake |
+| *What is every run paying before it starts?* | **loop-economist**, preamble step | the files loaded at start |
 | *What should it work on next?* | **requeue** | the queue |
 | *What is any of this for?* | **sharpen-intent** | the purpose document |
 
@@ -536,6 +535,30 @@ input (hand off to `requeue`), or the design (hand off to `loop-doctor`).
 
 Transcripts are never quoted — sessions are cited by id and by number.
 
+### The preamble
+
+Its preamble step measures what every session or tick loads before it does any
+work: the rules handed over without asking, their `@import`s, whatever the
+rules name on a line with a read verb, and the loop's own skill and driver.
+Each file gets its size, share, the file and line that pulls it in, and its
+growth in the window. Then cuts, in order of safety: **dead** (archive what is
+finished), **elsewhere** (read the tail, split state from history, turn a
+duplicate into a pointer), **on demand** (the map, the playbook), each with a
+saving per tick and across the window, a cost and a risk, plus **what not to
+cut**: the definition of done, the intent, and anything whose absence turns
+into re-derivation.
+
+![preamble report — per-tick and per-window cost, a table of every loaded file with why it is loaded and how fast it grew, cuts with savings and risks](docs/showcase/preamble.png)
+
+```bash
+node skills/loop-economist/scripts/weight.mjs <repo> --ticks 54 --since 30d
+node skills/loop-economist/scripts/weight.mjs --self-test
+```
+
+> **Measured:** graded by a blind critic against
+> [`BAR-preamble.md`](skills/loop-economist/evals/gauntlet/BAR-preamble.md);
+> rounds in [`ROUNDS.md`](skills/loop-economist/evals/gauntlet/ROUNDS.md).
+
 ---
 
 ## requeue
@@ -701,53 +724,6 @@ The deck is ordered by observed summons, not by what the files list first.
 The page needs nothing installed. A still is the page's own SVG; a video or
 GIF is a recording of the page, never a second drawing, so the two never
 drift (the showcase GIF above is made that way by `scripts/showcase.py --gif`).
-
----
-
-## wake-weight
-
-**What it answers:** what a run pays *before it does any work* — and what to
-cut. `loop-economist` tells you the bill; this itemises the preamble that is
-charged again on every single tick.
-
-> **Measured:** graded by a blind critic against
-> [`BAR.md`](skills/wake-weight/evals/gauntlet/BAR.md).
-> Round 1 **failed** — the critic traced the driver and found three files
-> charged to a tick that never loads them, and one 8k file missed entirely.
-> Round 2 **passed** 15/15, "no fixes required". Rounds in
-> [`ROUNDS.md`](skills/wake-weight/evals/gauntlet/ROUNDS.md).
-
-![wake-weight report — per-tick and per-window cost, a table of every loaded file with why it is loaded and how fast it grew, cuts with savings and risks](docs/showcase/wake-weight.png)
-
-*Sample on illustrative data. Every row says **why** the file is loaded — the
-file and line that pulls it in — because that is where the cut gets made.*
-
-### Usage
-
-> why is every run so expensive?
-> what are we loading before the loop even starts?
-> CLAUDE.md and the backlog have got huge — what can we cut?
-
-```bash
-node skills/wake-weight/scripts/weight.mjs <repo> --ticks 54 --since 30d
-node skills/wake-weight/scripts/weight.mjs --self-test
-```
-
-### What it finds
-
-It resolves what an actor is actually handed at wake: the rules given without
-asking, the files those pull in via `@import`, whatever the rules name on a
-line with a read verb (*"Read `DESIGN-GRAPH.md` + `BACKLOG.md`"* counts both),
-and the loop's own skill and driver. Each with its size, share, class and
-**growth in the window** — because a file that gains 166 lines a month is a
-decision the project keeps re-making, more expensively each time.
-
-Then cuts, in order of safety: **dead** (archive what is finished), **
-elsewhere** (read the tail, split state from history, turn a duplicate into a
-pointer), **on-demand** (the map, the playbook). Each with a saving per tick
-*and* across the window, a cost, and a risk — plus the section people skip,
-**what not to cut**: the definition of done, the intent, and anything whose
-absence just turns into re-derivation.
 
 ---
 
@@ -1158,27 +1134,33 @@ design too, when a brief asserts something about existing code.
 
 ---
 
-## improve-until-done
+## retro
 
-**What it answers:** whether to do one more round. Work goes try, verify,
-judge, then again or stop, and stops at the first of: **done** (the gate is
-green, the reviewer has no should-fix findings, every claim graded Ran or
-Read), **plateau** (two rounds with no new fix, or a fix that comes back),
-**budget** (a cap written down before round 1; the rules live in
-`principle-stop-on-a-rule`), **scope growth** (a new contract, package
-or permission: ask) and **cannot verify** (a check that cannot run: re-run it
-alone, then ask). A claim that fails when re-run is a finding for the next
-round. Each round ends with a three-line record: what was tried, the graded
-evidence, the decision.
+**What it answers:** what this session, milestone or date range taught, and
+where each lesson should live. A cheap pre-screen counts corrections,
+overturned decisions and retries, and stops if there are none. Three fresh
+readers (judgement, tooling, what nobody raised) read this project's
+transcripts and commits; one combiner sorts their findings into Accepted,
+Rejected and Backlog. Every finding traces to a transcript line or a commit,
+or is dropped. A mechanical lesson becomes a check (`correct`); a judgement
+becomes a review standard, not more prose for the implementer. It proposes and
+never applies: a skill edit waits for your yes.
 
-> keep fixing until the review is clean
-> is one more round worth it?
+> /busy-office:retro
+> /busy-office:retro milestone
 
-> **Measured:** the gauntlet's bar ([`BAR.md`](skills/improve-until-done/evals/gauntlet/BAR.md)), a
-> fixture with planted cases ([`six-decides`](skills/improve-until-done/fixtures/six-decides/README.md)) and the reply's shape
-> ([`report-template.md`](skills/improve-until-done/references/report-template.md)) are written. The pre-check
-> checks only that shape and is self-tested, including on a reviewer's strong run reshaped to it,
-> but **no gauntlet round has been run yet**.
+---
+
+## calibrate-skills
+
+**What it answers:** whether a skill library still earns its place, skill by
+skill. It measures usage from this project's transcripts, description length
+against the listing budget, trigger collisions from sample prompts, load cost,
+duplicate rules, layer fit and churn, then gives one verdict per skill (keep,
+tighten, move, merge, split, delete) with its proof. At most five changes a
+round; merge, split and delete wait for your yes.
+
+> calibrate the skills before the release
 
 ---
 

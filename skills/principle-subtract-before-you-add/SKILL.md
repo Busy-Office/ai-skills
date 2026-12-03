@@ -12,10 +12,10 @@ abstraction, a config flag, a wrapper or something "for later".
 
 - **Does it need to exist?** If not, say so in one line and stop.
 - **Look before you write.** Reuse the helper, pattern or rule already here.
-- **Remove what the change makes dead** — the old path, the stale doc line, the duplicate rule — in
+- **Remove what the change makes dead** (the old path, the stale doc line, the duplicate rule) in
   the same change as the addition.
-- **Then the smallest diff** that solves the problem asked: no interface with one implementation, no
-  option nobody sets, no scaffolding for a request nobody made.
+- **Then make the smallest diff** that solves the problem asked: no interface with one
+  implementation, no option nobody sets, no scaffolding for a request nobody made.
 
 **Why.** Every added line is read by every later agent. A codebase or a rules file grows by default
 and shrinks only on purpose.

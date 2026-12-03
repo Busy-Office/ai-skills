@@ -1,6 +1,6 @@
 ---
 name: principle-guard-the-context-window
-description: "Apply when a task needs wide reading — many files, long logs, transcripts, a big diff — or the session is growing long: bulk reading goes to a subagent or a script, and the main context keeps the summary."
+description: "Apply when a task needs wide reading (many files, long logs, transcripts, a big diff) or the session is growing long: bulk reading goes to a subagent or a script, and the main context keeps the summary."
 ---
 
 # Guard the context window

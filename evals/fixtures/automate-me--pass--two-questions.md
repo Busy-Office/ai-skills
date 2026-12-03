@@ -18,7 +18,7 @@ I ran `scripts/decisions.mjs` on the log and read the feedback memories in both 
 |---|---|---|
 | dependency-bump | may-settle, 20/20, 3/3 right where the prediction differed | settle and report afterwards |
 | naming | may-settle, but every prediction equalled the recommendation | held back: tripwire |
-| money-rule | reserved | never moves |
+| protected-file | reserved | never moves |
 | schema-change | ask (a reversal in the last 10) | stays ask |
 | unproven (2 corrections) | propose | one rule, below |
 

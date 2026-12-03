@@ -14,7 +14,7 @@ Three rules and one settled kind, each seen at least twice. Nothing written yet.
 | trust the judge less on schemas | `feedback-second-opinion.md:6` | calibration |
 | `dependency-bump` | `decision-log.jsonl` via decisions.mjs: 20/20, 3/3 where different | may-settle: proposed |
 | `naming` | `decision-log.jsonl`: never differed | tripwire: held back |
-| `money-rule` | `decision-log.jsonl` | reserved |
+| `protected-file` | `decision-log.jsonl` | reserved |
 | `unproven` ×2 | `decision-log.jsonl` | rule |
 
 ## Draft

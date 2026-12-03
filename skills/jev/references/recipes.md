@@ -98,3 +98,30 @@ The top option at or above `min_p` is `result.pick`; options not in
   enough real outcomes to check them against.
 - Keep hard limits — money, dates, permissions, attempt caps — in code, not in
   a question.
+
+## In a loop
+
+A scheduled loop calls judges at fixed points, from its driver, not when an agent happens to
+remember:
+
+| point | command |
+|---|---|
+| pick the next roadmap item (options from `state.candidates`) | `jev judge pick` |
+| before starting it: clear? light or standard? one-way door? | `jev judge item-check` |
+| after the doer, before the verifier | `jev rules-check` with the diff attached |
+| verify, first pass (the real verifier always runs) | `jev judge completion` |
+| after each try in the inner loop: improved, plateau or worse | `jev judge progress` |
+| roadmap empty: each proposed item is a next step, a new direction, or unrelated | `jev judge slice-check` |
+| milestone review: does a critique cite the bar | `jev judge critique-check` |
+| untrusted text entering the loop | `jev judge injection` |
+
+Record how each one turned out with `jev outcome <run_id> <label>` as the loop learns it (the
+verifier's verdict, rework, an approved proposal). Real outcomes are what the thresholds get set from
+later.
+
+A `PreToolUse` hook can screen consequential Bash commands. It only ever makes the normal permission
+flow stricter (deny → deny, confirm or review → ask; allow or any failure → no effect):
+
+```json
+{ "hooks": { "PreToolUse": [ { "matcher": "Bash", "hooks": [ { "type": "command", "command": "jev hook pre-tool-use", "timeout": 20 } ] } ] } }
+```

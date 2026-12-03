@@ -1,46 +1,32 @@
 # The two-branch variant
 
-Use this instead of the single-`main` model in SKILL.md only after
-confirming something outside the loop genuinely reads integration state
-before a release tag exists — another agent, another repo, a staging
-deploy. If nothing does, don't use this file; the single-branch model is
-simpler and has one less thing to keep in sync.
+Use this instead of the single-`main` model only after you have named what, outside the agent, reads
+integration state before a release tag exists: another agent, another repository, a staging deploy.
+If nothing does, the single-branch model is simpler and has one less thing to keep in sync.
 
-This is GitLab Flow's shape, not classic GitFlow's: no long-lived
-`feature/*` branches, no `hotfix/*` branch, no PRs. The only addition
-versus the single-branch model is one integration branch sitting between
-local work and the tagged, consumer-facing branch.
+This is GitLab Flow's shape, not GitFlow's: no long-lived `feature/*` branches, no `hotfix/*`
+branch, no pull requests. It adds one integration branch between local work and the tagged branch.
 
 ## The model
 
-| Branch | Where it lives | Purpose | Who merges |
+| branch | where it lives | purpose | who merges |
 |---|---|---|---|
-| `main` | remote | the tagged, consumer-facing branch — only ever advances when a release is cut | the owner approves each release |
-| `develop` | remote, default branch | where the agent's merges land continuously; the thing that consumer actually reads ahead of a release | the agent, after the owner's yes to the tip it showed and the checks passing on it — it is a shared branch; the repo's own instructions may authorise landing without the yes |
+| `main` | remote | the tagged, consumer-facing branch; it advances only when a release is cut | the agent, after the user approves the release |
+| `develop` | remote, default branch | where the agent's work lands; what the consumer reads ahead of a release | the agent, after the checks pass and the user's yes to the tip it showed, unless the repository's instructions authorise landing without it |
 | `feat/*`, `fix/*`, `chore/*` | local only | one unit of work | never pushed |
-| `release/x.y.z` | local, short-lived | holds the version bump and notes | merged into `main`, then back into `develop` |
+| `release/x.y.z` | local, short-lived | the version bump and notes | merged into `main`, then back into `develop` |
 
 ## What changes from the single-branch flow
 
-- Day-to-day work still lands on `develop`, exactly as it would on `main`
-  in the single-branch model — same fast-checks-while-building,
-  full-suite-plus-review-before-merge discipline.
-- CI runs on push to **both** `develop` and `main` — the same check suite,
-  not a lighter one for `develop`. A failing run on `develop` blocks
-  everything the same way a failing run on the single branch would.
-- Releasing now genuinely means merging: cut `release/x.y.z` from
-  `develop`, bump + notes, owner approves, merge into `main`, tag `main`,
-  **then merge `main` back into `develop`** so the version bump and any
-  release-only fixes aren't lost from the branch work continues on.
-- The back-merge step is the one piece of bookkeeping this variant carries
-  that the single-branch model doesn't. It's cheap when done every
-  release; it's a real bug source if a release is ever cut without it —
-  a fix made directly against `main` during a release and never carried
-  back to `develop` will look "fixed" to consumers and reappear in the
-  next release cut from `develop`. Make the back-merge part of the release
-  steps in `LOOP.md`, not a separate manual step someone might skip.
+- Work lands on `develop` exactly as it would land on `main`: fast checks while building, the full
+  suite and one review before landing.
+- CI runs on push to both `develop` and `main`, with the same suite. A failing run on `develop`
+  blocks everything after it.
+- A release is a merge: cut `release/x.y.z` from `develop`, bump and write notes, get the user's
+  yes, merge into `main`, tag `main`, **then merge `main` back into `develop`**.
+- The back-merge is the one extra step. Skip it once and a fix made on `main` during a release looks
+  fixed to consumers, then comes back in the next release cut from `develop`. Write it into the
+  release steps the agent follows, not as a separate manual step.
 
-Everything else — the permission tiers, the local-branch discipline, the
-release-trigger rules, the setup checklist's `git merge-base
---is-ancestor` / `git patch-id` cleanup steps — carries over unchanged
-from SKILL.md.
+Everything else carries over from the single-branch model unchanged: the permissions, the local
+branches and worktrees, the release triggers, and the set-up steps in `setup.md`.

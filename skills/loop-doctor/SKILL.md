@@ -1,6 +1,6 @@
 ---
 name: loop-doctor
-description: Reviews — and, when asked, sets up — a project's autonomous, scheduled loop — the routine that wakes on a cadence (cron, launchd, a /loop interval, a cloud routine, a CI schedule, a driver script in a sleep loop, a tick counter), does work unattended, and re-arms. Draws how one tick works from the project's real files, scores the loop on ten dimensions (correctness, safety, reliability, cost, maintainability, understandability, observability, purpose, improvement, proportionality), finds redundant and contradictory rules across the governing files, finds invalid detail (dead references, tripped stop sentinels, competing drivers, unbounded state files, gates the actor can approve itself), and compares the loop against a complete loop concept — works through the roadmap, re-plans from intent when it runs dry, tries-verifies-adjusts until the work is right, challenges finished work against a cited bar, spends in proportion, and uses Jev (if present) for cheap decisions at fixed points. Prescribes what closes each finding; in setup mode writes the loop's rules and config after approval. Use whenever someone asks how their loop / tick / wake / orchestrator / routine works, wants it reviewed, scored, benchmarked, audited, simplified or made safer, says the loop is stuck, drifting, doing busywork or "doesn't stop", asks what a scheduled agent actually does each run, or wants to design a periodic autonomous loop and check it before turning it on.
+description: "Reviews or sets up a scheduled autonomous loop (cron, /loop, routine, driver script): draws one tick, scores it, finds stale, contradictory or unsafe rules. Use when someone asks how their loop works, wants it reviewed or made safer, or says it is stuck, drifting, doing busywork or doesn't stop."
 ---
 
 # Loop Doctor
@@ -44,10 +44,9 @@ command either). What is particular to this skill:
   lines of governing text opened in all** — the rules files, the sections a
   tick uses, the scripts the rules run, and the intent and config sections;
   the skill's own files don't count. The receipt reports the number.
-  Cost is context × turns: ten batched reads beat fifty single ones. State
-  files by header, first screen and last screen — the inventory gives their line counts, and
-  the count *is* the finding. Never read a queue or log end to end,
-  unless it is under about 40 lines; say so in the receipt.
+  The inventory gives each state file's line count, and the count *is* the
+  finding. A queue or log under about 40 lines may be read whole; say so in
+  the receipt.
 - **Stay blind to earlier reviews.** Don't open the files the inventory
   lists under `priorReviews`; a previous score anchors the new one. The
   footer says they were skipped.
@@ -102,8 +101,7 @@ running. `tick-model.md` has the lists.
 
 State **built vs declared** in one sentence: what runs today, what the
 documents describe in the present tense that is only planned, simulated
-or dormant. In every real loop reviewed so far this was the sentence the
-reader needed most.
+or dormant. It is often the sentence the reader needs most.
 
 ### 3. Audit
 
@@ -132,8 +130,8 @@ rows; a reader must be able to go from a score line to the rows behind it.
 Score last, and score from the reason: write the one-line reason first —
 a file:line or a number from the project, then the finding ids —
 count the Invalid ids in it, and apply the ceiling (one → ≤ 2, two or more
-→ ≤ 1) before writing the number. Both gauntlet rounds so far drifted one
-point high on exactly the dimensions whose reasons cited two Invalids.
+→ ≤ 1) before writing the number. Scores drift high on exactly the dimensions
+whose reasons cite two Invalids.
 
 ### 5. Prescribe
 
@@ -202,10 +200,6 @@ context. Keep that one; turn the others into a one-line pointer.
 `STATUS: COMPLETE` works once. If the log continued past it, the stop
 rule is broken *now*. Rank it above almost everything.
 
-**Growth is a cost paid every tick.** A file read at wake charges its full
-length to every run. Report lines and growth; if there's no archive rule,
-propose one with a threshold.
-
 **Two drivers is zero drivers.** Don't pick the winner; report that
 precedence is undefined and propose the person choose.
 
@@ -229,12 +223,12 @@ line to pass will, eventually. Rank it with self-approval.
 wish; one that replaces the verifier is a hole. Look for it in the driver
 or a hook, with a fallback, and with its outcomes recorded.
 
-**The owner's decisions stand.** A slot the owner deliberately left out
-(Jev at two points only, a rule they refused) is *not applicable — owner
+**The user's decisions stand.** A slot the user deliberately left out
+(Jev at two points only, a rule they refused) is *not applicable — user
 decision* with the file:line, not a gap to argue with. Before pasting or
 prescribing anything, look for a recorded "refused", "do not re-raise" or
 "decided" on the same subject; if there is one, don't paste against it —
-one row saying the concept differs and the owner decided, nothing more.
+one row saying the concept differs and the user decided, nothing more.
 
 **Continuous means never stalled, not never stopped.** A loop that reaches
 steady state and stops is healthy; one that always has a next item because
@@ -245,12 +239,6 @@ anchored to it and knows when it's met.
 **No driver script is not no loop.** When the Claude session following the
 rules is the driver, the scripts the rules tell it to run
 (`instructedScripts`) are its code — guards, recorders, locks.
-
-**Say which scale.** The score block names the scale (ten dimensions,
-loop-doctor 0.3). If the inventory's `concept.scoreGates` shows the
-project gates on a loop-doctor score, give the mean of the first eight
-dimensions too, and say the gate's threshold was set on the eight-dimension
-scale — a silent scale change moves someone's gate.
 
 **Explain before you judge.** If the diagram was hard to draw from the
 files, say so once — that difficulty is itself a finding.

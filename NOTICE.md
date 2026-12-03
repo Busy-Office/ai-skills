@@ -38,3 +38,9 @@ test and startup context, after `poteto-mode`'s session-start hook; the `review`
 after `interrogate`; and the `deploy-agents` fan-out rules, after `swarm`. The text, the steps and the other
 playbooks and principles were written for this plugin; `pause-safely` follows pstack's steps most
 closely. The mode's rule that a skipped step stays listed as `skip: <reason>` follows `poteto-mode` too.
+
+## Ideas credited, no text copied (0.23.0)
+
+`skills/retro/` takes its idea, a `/retro` command that learns from the work just done, from
+aihero.dev's `/retro`. No text, steps or code were copied; the skill was written for
+this plugin.

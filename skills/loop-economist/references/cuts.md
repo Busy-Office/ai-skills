@@ -113,7 +113,7 @@ with a regeneration trigger.
   dry.
 - **Anything whose absence turns into re-derivation.** A cut that saves 20k at
   wake and costs 40k in searching is a loss; `toolCallsPerEdit` from
-  `loop-economist` is how you check.
+  `runs.json` is how you check.
 
 ## Stating a saving
 

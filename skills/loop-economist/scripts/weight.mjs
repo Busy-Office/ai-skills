@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// wake-weight: what a run pays before it does any work.
+// loop-economist preamble collector: what a run pays before it does any work.
 //
 // Finds the files an actor loads at wake — the rules it is given, the imports
 // those pull in, the records the rules tell it to read, the playbooks it opens
@@ -275,7 +275,8 @@ function selfTest() {
   for (const name of readdirSync(root).sort()) {
     const dir = join(root, name);
     if (!statSync(dir).isDirectory()) continue;
-    const exp = JSON.parse(readFileSync(join(dir, "expect.json"), "utf8"));
+    if (!existsSync(join(dir, "expect.weight.json"))) continue;
+    const exp = JSON.parse(readFileSync(join(dir, "expect.weight.json"), "utf8"));
     const got = weight(dir, { git: false, ticks: 10 });
     let bad = 0;
     for (const [p, want] of Object.entries(exp)) {

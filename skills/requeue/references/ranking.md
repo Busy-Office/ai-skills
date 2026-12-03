@@ -32,8 +32,8 @@ Every ranked item carries an actor and a lane:
 | lane | meaning | effect on order |
 |---|---|---|
 | **loop** | the autonomous loop can finish it unattended | goes in the queue in rank order |
-| **loop, subloop** | needs try · verify · adjust rounds — the approach is uncertain | keep, but budget it as several attempts |
-| **loop, gauntlet** | more than one plausible approach and a costly wrong choice | keep, and write the bar before it runs |
+| **loop, subloop** | needs try · verify · adjust rounds — the approach is uncertain | keep, but budget it as several attempts (`principle-stop-on-a-rule`) |
+| **loop, gauntlet** | more than one plausible approach and a costly wrong choice | keep, and write the bar before the attempts run |
 | **human** | needs a credential, an account, a decision, a signature | leave the queue; goes to a gate list with the exact ask |
 | **blocked** | waiting on something named | leave the queue with the blocker named; if the blocker is unnamed, that is the item |
 

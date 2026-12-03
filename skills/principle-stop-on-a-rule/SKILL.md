@@ -1,6 +1,6 @@
 ---
 name: principle-stop-on-a-rule
-description: "Apply when work goes in rounds or retries — fix and review, a subloop, a goal run: write the budget first, then stop at done, plateau, budget, scope growth or a check that cannot run."
+description: "Apply when work goes in rounds or retries (fix and review, a subloop, a goal run, \"keep going until it passes\"): write the gate and budget first, record each round in three lines, and stop at done, plateau, budget, scope growth or a check that cannot run."
 ---
 
 # Stop on a rule
@@ -8,24 +8,39 @@ description: "Apply when work goes in rounds or retries — fix and review, a su
 **Apply when** work repeats: review-and-fix rounds, retries of a failing item, a goal run, a loop's
 try-verify-adjust.
 
-**The rule.** Write the budget down before round 1, where the user can see it: rounds (3 per batch
-when nobody set one), and for the whole run a cap in agents spawned and wall-clock minutes from a
-start time printed by `date`. After each round, count the agents you spawned, run `date` again, and
-stop at the **first** of:
+**The rule.** Before round 1, write down where the user can see it:
+
+- the **gate:** the exact commands that make the work green, and who reviews it;
+- the **budget:** rounds (3 per batch when nobody set one), and for the whole run a cap in agents
+  spawned and wall-clock minutes from a start time printed by `date`.
+
+Each round is try → verify (run the gate; grade each claim, `principle-prove-it-works`) → judge (a
+`principle-fresh-reviewer` lists should-fix and nice-to-have findings) → decide. Count the agents
+spawned, run `date` again, and stop at the **first** of:
 
 | stop | when | then |
 |---|---|---|
-| **done** | the gate is green, the reviewer has no should-fix findings, every claim is Ran or Read | report done, with the evidence. A clean review with a claim still Inferred is not done: run or read what would show it, or report it as unproven |
-| **plateau** | two rounds in a row fixed nothing new, or a fixed finding came back | stop; report what is stuck and the approaches spent |
-| **budget** | a cap stated up front is reached | stop; report what is open and what one more round would cost |
-| **scope growth** | the work needs a new contract, package or permission | ask the user before building it |
-| **cannot verify** | a check cannot run at all (a missing tool, a service down, a crashed or starved run) | re-run it alone; still cannot run → ask the user |
+| **done** | the gate is green, no should-fix findings, every claim Ran or Read | report done, with the evidence |
+| **plateau** | two rounds in a row fixed nothing new, or a fixed finding came back | report what is stuck and the approaches spent |
+| **budget** | a cap written before round 1 is reached | report what is open and what one more round would cost |
+| **scope growth** | the work needs more than the task asked for: a new part, a new dependency, wider access | ask the user before building it |
+| **cannot verify** | a check cannot run at all: a missing tool, a service down, a crashed run (`principle-guard-the-machine`) | ask the user |
 
-A round that hits none goes again, and changes the approach, not only the wording: repeating a failed
-try is how a plateau starts.
+A round that hits none goes again and changes the approach, not only the wording. A cheap second
+opinion before **done** (`jev`, if installed) advises; the stop rules decide.
+
+**The round record.** Three lines per round, kept with the work (the commit body, the batch notes
+or the reply). The last record is the report. Several batches: one row each (decision, first rule
+that holds, budget used of cap, evidence), then each batch's record.
+
+```
+Round 2 — tried: <the change, one line>
+Evidence: gate green (Ran: <command>), 1 should-fix left (Read: <note>), <claim> Inferred
+Decision: go again — fix <finding> | stop: done | stop: plateau | stop: budget | ask: scope growth (<what>) | cannot verify: <what>
+```
 
 **Why.** Without a written stop, one more round always looks cheap, and the bill shows only
 afterwards.
 
 **The sign you skipped it.** Round five of the same fix; a budget stated after it was spent; "almost
-there" twice.
+there" twice; no record of what each round tried.

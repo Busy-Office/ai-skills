@@ -2,7 +2,7 @@
 
 The gauntlet grades **one artifact**: the graph review graph-engineer writes
 for a linear agent, an existing Workflow script, or a job of unknown size.
-The reference is the owner's brief (2026-09-14): *assist an engineer to do
+The reference is the user's brief: *assist an engineer to do
 graph engineering — cut the arrows that carry no data, fan out what is
 independent, merge only where the whole set is needed, verify on the edge,
 make cycles converge, tier the models, and say what it costs. Produce the

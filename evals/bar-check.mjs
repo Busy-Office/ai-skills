@@ -71,7 +71,7 @@ export const SPECS = {
     requireCaps: /\bcap(s|ped|ping)?\b/i,
     figures: { "open items": "traceability.openItems", "traced": "traceability.traced" },
   },
-  "wake-weight": {
+  "loop-economist-preamble": {
     proseMax: 300, leadMax: 40, doNextMax: 3,
     opensWith: "table",
     sections: [/^#+\s*what is loaded/im, /^#+\s*the cuts/im, /^#+\s*what not to cut/im],
@@ -85,18 +85,6 @@ export const SPECS = {
     sections: [/^#+\s*the flow/im, /^#+\s*the crew/im],
     citedTables: [],
     locatedSection: /the flow/,
-  },
-  "improve-until-done": {
-    // 400: six round records written as plain lines still fit
-    proseMax: 400, leadMax: 40, doNextMax: 0,
-    opensWith: "table",
-    sections: [/^#+\s*decisions/im, /^#+\s*round records?/im],
-    citedTables: [],
-    locatedSection: /decisions/,
-    vocab: [/go again|stop: (done|plateau|budget)|ask: scope growth|cannot verify/i],
-    requireLine: [["M15", "a three-line round record", /tried:[^\n]*\nEvidence:[^\n]*\nDecision:/]],
-    receipt: /\bread\s+\d+\s+files?\b/i,
-    receiptLabel: "footer receipt names the files read",
   },
   "deploy-agents": {
     proseMax: 300, leadMax: 50, doNextMax: 5,

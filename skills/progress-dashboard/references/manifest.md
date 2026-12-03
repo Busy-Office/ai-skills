@@ -19,7 +19,6 @@ is optional. Paths are relative to the repo root and may be globs.
   "manualActions": ["MANUAL-ACTIONS.md"],
   "capabilities": true,
   "github": "your-org/your-repo",
-  "notion": "https://www.notion.so/<workspace>/<page-id>",
   "staleness": { "quietDays": 7, "stalledDays": 14 },
   "vocabulary": { "parked": "deferred", "shipped": "accepted" }
 }
@@ -38,15 +37,14 @@ is optional. Paths are relative to the repo root and may be globs.
 | `sessions` | session/loop notes for the momentum section | shape-detect `SESSIONS.md`, `**/session-*/**/*.md`, `**/*-session.md`, `LOOPS.md` |
 | `manualActions` | human to-do files that surface under "waiting on humans" | `MANUAL-ACTIONS.md` |
 | `capabilities` | include agents/skills/AGENTS.md inventory | `false` |
-| `github` | `owner/repo` for issues/PRs | the `origin` remote |
-| `notion` | Notion page URL to mirror the first screen into after each publish | no mirror |
+| `github` | `org/repo` for issues/PRs | the `origin` remote |
 | `staleness` | day thresholds for the headline verdict | quiet 7, stalled 14 |
 | `vocabulary` | extra status → canonical mappings | built-in map only |
 | `audience` | `"engineer"` or `"stakeholder"`: which page to build (see below) | `"engineer"`: the page and output above, unchanged |
 | `title` | page title, e.g. `"Harbour Bookings — Project Status"` | the project name |
 | `exitCriteria` | stakeholder mode: repo-relative path to the phase exit-criteria JSON (format B below). Not `gates`, which means human sign-off logs | no exit checks on the page |
 | `activity` | stakeholder mode: `{ "quietDays": 14, "stalledDays": 30 }`, days since the latest milestone | quiet 14, stalled 30 |
-| `plain` | stakeholder mode: the owner's plain wording, used verbatim (see below) | every item listed as wording pending |
+| `plain` | stakeholder mode: the user's plain wording, used verbatim (see below) | every item listed as wording pending |
 
 `exitCriteria`, `activity` and `plain` are read only when `audience` is
 `"stakeholder"`; set in engineer mode, they earn a config note and nothing

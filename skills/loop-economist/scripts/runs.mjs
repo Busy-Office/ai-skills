@@ -361,6 +361,7 @@ function selfTest() {
   for (const name of readdirSync(root).sort()) {
     const dir = join(root, name);
     if (!statSync(dir).isDirectory()) continue;
+    if (!existsSync(join(dir, "expect.json"))) continue;
     const exp = JSON.parse(readFileSync(join(dir, "expect.json"), "utf8"));
     const got = runs(dir, { git: false, since: "3650d", transcripts: join(dir, "transcripts") });
     let bad = 0;

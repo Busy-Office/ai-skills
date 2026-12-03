@@ -5,10 +5,9 @@ description: "Apply when a loop-family skill reviews or audits someone's project
 
 # Write nothing unasked
 
-**Apply when** you review or audit someone's project or loop with a loop-family skill:
-`loop-doctor`, `loop-economist`, `loop-atlas`, `wake-weight`, `requeue`, `sharpen-intent`, or
-`graph-engineer` in review mode. `busy-office:how`, `busy-office:why`, `busy-office:review` and
-`busy-office:blast-radius` follow their own rules.
+**Apply when** you review or audit someone's project or loop with `loop-doctor`, `loop-economist`,
+`loop-atlas`, `requeue`, `sharpen-intent`, or `graph-engineer` in review mode. `busy-office:how`,
+`busy-office:why`, `busy-office:review` and `busy-office:blast-radius` follow their own rules.
 
 **The rule.** The person asking for the review is not adopting a tool, so the answer costs their
 project nothing.
@@ -18,9 +17,9 @@ project nothing.
   only when asked, with the diff shown first.
 - **Run nothing of the project's:** no install, build, tests or project scripts. Read-only git
   (`git log`, `git show`, `git status`) and the skill's own collector only.
-- **Read bounded.** The collector's digest first; open a file to confirm a citation; state and log
-  files by header and first and last screen, never end to end.
-- **One context, one pass.** The collector did the bulk reading; no subagents unless the skill says.
+- **Read bounded.** The collector's digest first. Open a file to confirm a citation. Read state and
+  log files by header and first and last screen, never end to end.
+- **One context, one pass.** The collector did the bulk reading. No subagents unless the skill says.
 - **Leave a receipt** in the footer: what was read, what was skipped, and that the repo is untouched.
 
 **Why.** A review that changes what it reviews, or costs a build to produce, stops being asked for.

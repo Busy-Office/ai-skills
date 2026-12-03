@@ -1,6 +1,6 @@
 ---
 name: principle-model-the-domain
-description: "Apply when writing stateful logic, or when code branches a lot or repeats an assumption about a value's shape across files: name the data shape first, then encode the domain in one structure — a state machine, a typed model, a table or registry, the right collection — instead of scattered conditionals."
+description: "Apply when writing stateful logic, or when code branches a lot or repeats an assumption about a value's shape: name the data shape first, then encode it in one structure (a state machine, a typed model, a table, the right collection) instead of scattered conditionals."
 ---
 
 # Model the domain
@@ -27,4 +27,4 @@ agree with another, or check a value's shape in more than one place.
 Choosing it while writing is cheap; recovering it later is a refactor that keeps being deferred.
 
 **The sign you skipped it.** A feature that grows an if/else chain by one case; two booleans kept in
-sync by hand; the same field check copied into three files; modules named after phases.
+sync by hand; the same field check in three files; modules named after phases.

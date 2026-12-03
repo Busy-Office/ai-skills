@@ -4,7 +4,7 @@ Numbers first, then where they go, then the cuts. Prose outside tables and
 code: **≤ 300 words**.
 
 ```markdown
-# Wake weight — <project>
+# Preamble — <project>
 
 <≤ 40 words: what a run pays before it starts, across how many ticks, and the
 one file responsible.>
@@ -14,7 +14,7 @@ one file responsible.>
 | files loaded at wake | N |
 | **per tick** | **~Xk tokens** (estimated from characters) |
 | across the window | ~X.XM over N ticks |
-| share of measured spend | 0.XX — *only when loop-economist has run the same window* |
+| share of measured spend | 0.XX — *only when runs.mjs covered the same window* |
 | projected in 90 days | ~Xk per tick at current growth |
 
 ## What is loaded

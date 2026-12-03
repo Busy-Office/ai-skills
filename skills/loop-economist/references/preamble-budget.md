@@ -10,7 +10,7 @@
 
 Say all three, and say the estimate is an estimate: token figures come from
 character counts (~4 chars/token for markdown), not from a bill. Where
-`loop-economist` has run on the same window, quote the preamble as a share of
+`runs.mjs` has run on the same window, quote the preamble as a share of
 measured billable spend instead — that is a real number and far more persuasive.
 
 ## Bands

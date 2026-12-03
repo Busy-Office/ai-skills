@@ -85,9 +85,7 @@ list catches them:
 | kind | the decision |
 |---|---|
 | `land-shared-branch` | landing or pushing on a branch other people or the release build from |
-| `money-rule` | how money is computed, rounded, posted or reported |
-| `contract-wording` | the wording of an interface, an API or a legal text others rely on |
-| `protected-file` | a governed or protected file: rules, constitution, CI, permissions |
+| `protected-file` | a file the repository protects: its rules, CI, permissions |
 | `irreversible` | anything that cannot be undone: deleting data, publishing, sending |
 
 `--reserve kindA,kindB` (or `--reserve=kindA,kindB`) adds kinds the user also keeps. Nothing takes a

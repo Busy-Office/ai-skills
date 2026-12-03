@@ -1,24 +1,19 @@
 ---
 name: blast-radius
-description: "Finds what a change can break beyond its diff (consumers grep will not show, wire formats, lifecycle, pinned library versions) and proves the one fact it is safe because of by running real code, not by writing it up. Use for \"blast radius of X\", \"what could this break\", a small diff you do not trust, or a brief that asserts something about existing code before you design against it. Not for the shape of a multi-agent run (that is graph-engineer)."
+description: "Use for \"blast radius of X\", \"what could this break\", a diff you do not trust, or a brief asserting something about existing code. Finds what a change breaks beyond its diff and proves the one fact it is safe because of by running real code. Not for run shapes (graph-engineer)."
 ---
 
 # Blast radius
 
-Find what a change breaks somewhere else, before it ships. Run it before design too, not only before
-shipping, when a brief asserts something about existing code ("make endpoint X public", "X already
-handles Y"): the assertion is a hypothesis, and the census of who consumes X is what decides the
-design.
+Use it to find what a change breaks somewhere else, before it ships. Use it before design too, when
+a brief asserts something about existing code ("make endpoint X public", "X already handles Y"):
+the assertion is a hypothesis, and the census of who consumes X decides the design.
 
 Listing the callers is not the job; grep does that in a second. The job is the breakage grep will
-not show you.
+not show you. Do not trust your own writeup: find the one or two facts the whole thing depends on
+and prove them by running code (`principle-prove-it-works`).
 
-## Don't trust your own writeup
-
-Find the one or two facts the whole thing depends on and prove them by running code
-(`principle-prove-it-works`).
-
-### How sure are you
+## How sure are you
 
 For each fact the change's safety depends on, get it as far down this list as is cheap, and say
 where it stopped.
@@ -38,7 +33,7 @@ the exact function you are worried about.
 
 1. **Read the change.** The diff; the symbols it adds, changes and deletes; what it now does
    differently, including what the diff does not spell out. `git log -p` and `git blame` on the
-   touched lines give the history and the reason they were shaped that way.
+   touched lines give the history and why they were shaped that way.
 2. **Find the one fact it is safe because of.** Most changes that look risky are safe because of a
    single fact, such as "this call only drops cache entries that are already dead and does nothing
    else". Find that fact. If it holds, most risky cases clear at once. Spend your time here, not on
@@ -49,21 +44,21 @@ the exact function you are worried about.
    format, another language reading the same bytes, a feature flag, a config key, a consumer three
    hops downstream or in another repository.
 4. **Be honest about each risk.** Give it a real chance of happening and a real cost if it does.
-   Keep the risks you confirmed. List the ones you checked and cleared separately. Cite a real
-   `file:line`; a search that finds nothing is still an answer, and say which search. Never make up
+   Keep the risks you confirmed; list the ones you checked and cleared separately. Cite a real
+   `file:line`; a search that finds nothing is still an answer, so say which search. Never make up
    a caller or an API. A test the change leaves green is a risk of its own (blind to the change)
    unless it would fail on the risk.
-5. **Prove the one fact.** Write a script or test that runs the real code, run it, and paste what it
-   printed. Write it in the scratchpad unless the user wants it kept as a test.
-6. **For a big or wide change, get independent reads** per `principle-fresh-reviewer`, and merge
-   what they find. The `jev` skill can add a quick second opinion on a narrow question if
-   it is installed and the repository is allowed.
+5. **Prove the one fact.** Write a script or test that runs the real code, run it, and paste what
+   it printed. Write it in the scratchpad unless the user wants it kept as a test.
+6. **A big or wide change → independent reads** per `principle-fresh-reviewer`; merge what they
+   find. `jev`, if installed and allowed for the repository, adds a quick second opinion on a
+   narrow question.
 
 ## What to hand back
 
 - **What it does.** What changed, including the part that is not obvious.
-- **The one fact it is safe because of.** State it, the level you got it to, and the proof. If you
-  could not prove it, write **unproven**.
+- **The one fact it is safe because of.** State it, the level you got it to, and the proof. Could
+  not prove it → write **unproven**.
 - **Risks.** Each names how it breaks, the `file:line`, how likely and how bad, and how to check.
   Paste the proof for the ones that matter.
 - **Cleared.** What you checked and why it is fine.

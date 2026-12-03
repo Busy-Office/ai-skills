@@ -31,7 +31,7 @@ const WINDOW = 10;           // no reversal among a kind's last N scored or sett
 const RULE_AFTER = 2;        // a correction kind seen this often becomes a proposed rule
 const CORRECTION_KINDS = ["noise", "unproven", "obsolete", "false-alarm", "incomplete", "inaction"];
 // Kinds that never graduate. --reserve adds to this list; nothing takes a kind off it.
-export const DEFAULT_RESERVE = ["land-shared-branch", "money-rule", "contract-wording", "protected-file", "irreversible"];
+export const DEFAULT_RESERVE = ["land-shared-branch", "protected-file", "irreversible"];
 
 const norm = (k) => String(k).trim().toLowerCase().replace(/\s+/g, " ");
 const label = (a) => norm(String(a).replace(/\(recommended\)\s*$/i, ""));
@@ -179,7 +179,7 @@ function selfTest() {
     ["tripwire: says so when the prediction never differed", /nothing beyond the recommendation/.test(kind("naming").tripwire ?? "") === false && /nothing beyond the recommendation/.test(status(rep(20, () => ({}))).tripwire ?? "")],
     // reserve
     ["--reserve adds a kind", kind("release").status === "reserved"],
-    ["default reserve matches money-rule written in another case", kind("money-rule").status === "reserved"],
+    ["default reserve matches protected-file written in another case", kind("protected-file").status === "reserved"],
     // input
     ["noise twice → proposed rule", corr("noise") === true],
     ["unproven once → not yet", corr("unproven") === false],
@@ -188,7 +188,7 @@ function selfTest() {
     ["unknown correction kind counted", got.unknownCorrections === 1],
     // the command line
     ["--reserve=x form accepted", JSON.parse(cli(fixture, "--reserve=dependency-bump").stdout).kinds.find((x) => x.kind === "dependency-bump").status === "reserved"],
-    ["unknown flag → exit 2", cli(fixture, "--unreserve", "money-rule").status === 2],
+    ["unknown flag → exit 2", cli(fixture, "--unreserve", "protected-file").status === 2],
     ["--reserve with no value → exit 2", cli(fixture, "--reserve").status === 2 && cli(fixture, "--reserve=").status === 2],
   ];
   for (const [name, ok] of checks) console.log(`${ok ? "✓" : "✗"} ${name}`);

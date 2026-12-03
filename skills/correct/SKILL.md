@@ -1,82 +1,63 @@
 ---
 name: correct
-description: "Turns a mistake agents keep repeating in a repository into one they cannot make: architecture first, then types, then a check whose error names the fix, then a test, prose last. Each check is proven to fail on a real past mistake; exceptions carry a reason and an expiry. Use for /correct, \"agents keep doing X\", or when the user corrects the same thing twice. Not for a scheduled loop's design (that is loop-doctor) or the user's personal preferences (automate-me)."
+description: "Use for /correct, \"agents keep doing X\", a correction given twice, or a repeated repository mistake handed over by retro. Makes the mistake one agents cannot make, at the highest level that works, each check proven to fail on a real past mistake. Not for loop design (loop-doctor) or personal preferences (automate-me)."
 ---
 
 # Correct
 
-The user keeps correcting agents in this repository for the same mistakes. Change the repository so
-the next agent cannot make them.
+**Use it** when the user keeps correcting agents in a repository for the same mistake, on "/correct"
+or "agents keep doing X", or when `retro` hands over a mistake that repeats in this repository.
+Change the repository so the next agent cannot make the mistake.
 
-Assume every contributor is an agent that sees only the files it opened, copies the nearest example,
+Assume every contributor is an agent that sees only the files it opened, copies the nearest example
 and takes the shortest path that compiles. Design the repository so a change that looks right from
 one file is right for the whole repository.
 
-## Find the mistake classes
+## Steps
 
-Read, in this order:
+1. **Find the mistake classes.** Read, in this order:
+   - the corrections on record: the user's feedback memories for this workspace, the mistakes
+     `retro` handed over, and, if the user keeps one, their decision log's corrections, wherever
+     their rules name it (`grep` by topic; `automate-me`'s `references/decision-log.md` gives its
+     usual format);
+   - recent commits, reverts and fix-ups (`git log`, `git log --grep=revert -i`), and the diffs that
+     undid an agent's change;
+   - the agent instruction files (`CLAUDE.md`, `AGENTS.md`, skills) and code comments that explain a
+     workaround.
 
-- the corrections already on record: the user's feedback memories for this workspace, and, if the
-  user keeps one, their decision log's corrections, wherever their rules name it (read it directly,
-  `grep` by topic; `busy-office:automate-me`'s `references/decision-log.md` gives its usual format);
-- recent commits, reverts and fix-ups (`git log`, `git log --grep=revert -i`), and the diffs that
-  undid an agent's change;
-- the agent instruction files (`CLAUDE.md`, `AGENTS.md`, skills) and code comments that explain a
-  workaround.
+   Group the mistakes into classes. A class counts once it has happened **twice**. Name each with its
+   evidence: the commits or `file:line` where it happened.
+2. **Pick the level for each class.** Use the highest level of the ladder in
+   `principle-encode-lessons-in-structure` that works: architecture, then a type, then a check, then
+   a test, prose last. Say why each higher level did not work before you settle on a lower one.
+   Particular to this skill:
+   - architecture includes hiding internals so the wrong import fails, and replacing a hand-synced
+     list with one source of truth;
+   - a check's error names the file, type or function to use instead;
+   - when the bad pattern is already common, the check fails only when a change adds more;
+   - fix or delete any test that still passes when its behaviour breaks, or fails when only the
+     internals change.
+3. **Test the existing check first.** When the repository already has a check for the class, run it
+   at a commit where the mistake happened and paste its output. A rule is enforced only if that check
+   fails there. One that passes is a repeat that nothing enforces.
+4. **Fix the most frequent classes first**, one commit each.
+5. **Prove each new check fails on a real past mistake.** Take a commit where the mistake happened
+   (or re-apply it in a scratch worktree), run the check there and paste its failing output. A check
+   never seen to fail is a guess. Then run it on the fixed tree and paste it passing. Run the same
+   command the repository's gate runs: a check that runs only locally, or only in CI, is half a
+   check.
+6. **Exceptions** go on the offending line, each with a reason, an expiry date and the user's
+   approval. The check itself fails on an expired exception.
+7. **Keep the rule table.** The repository's agent instruction file pairs each rule with what
+   enforces it (the architecture, type, check or test). When the user corrects you, fix the mistake
+   and add the rule. A rule already there with nothing enforcing it is a repeat: fix it at the
+   highest level in the same change. Drop a rule once its mistake can no longer happen.
+8. **Land it** through the repository's own landing flow, as its instructions describe it. Do not
+   push, open a pull request or tag unless the repository's rules and the user say so.
 
-Group the mistakes into classes. A class counts once it has happened **twice**. Name each with its
-evidence: the commits or `file:line` where it happened.
-
-## Fix each class at the highest level that works
-
-1. **Eliminate it with architecture.** One owner for each piece of state, one supported way to do
-   each task. Hide internals so the wrong import fails. Replace hand-synced lists with one source of
-   truth. Delete the old way and the dead code an agent would copy.
-2. **Make it unwritable with types.** The bad state does not compile.
-3. **A check whose error names the fix.** If bad code still compiles, add a lint rule or a script in
-   the repository's gate whose message names the file, type or function to use instead. If the
-   pattern is already common, fail only when a change adds more.
-4. **Test the behaviour.** Fix or delete any test that still passes when the behaviour it checks
-   breaks, or that fails when only the internals change.
-5. **Prose last, and only for judgement calls.**
-
-The ladder and why prose comes last are `principle-encode-lessons-in-structure`. Say why each higher
-level did not work before settling on a lower one.
-
-## Fix and prove
-
-Fix the most frequent classes first, one commit each.
-
-**Test the existing check first.** When the repository already has a check for the class, run it
-at a commit where the mistake happened and paste its output. A rule is enforced only if that check
-fails there; one that passes is a repeat that nothing enforces.
-
-**Prove each check fails on a real past mistake.** Take a commit where the mistake happened (or
-re-apply it in a scratch worktree), run the new check there, and paste its failing output. A check
-that has never been seen to fail is a guess. Then run it on the fixed tree and paste it passing.
-
-Run the same command the repository's gate runs: a check that only runs locally, or only in CI, is
-half a check.
-
-**Exceptions** go on the offending line, each with a reason, an expiry date and the user's approval.
-The check itself fails on an expired exception.
-
-## Land it
-
-Use the repository's own landing flow, as its instructions describe it: typically a work branch in
-its own worktree, the gate run, the work squashed and fast-forwarded onto the main branch. Do not
-push, open a pull request or tag unless the repository's rules and the user say so.
-
-For a second opinion before calling a class closed, the `jev` skill can judge it (for example
+For a second opinion before you call a class closed, `jev` can judge it (for example
 `jev judge completion` with the failing and passing check output attached), if it is installed and
 the repository is allowed. It is optional and advisory.
-
-## Keep the rule table
-
-Keep a table in the repository's agent instruction file that pairs each rule with what enforces it
-(the architecture, type, check or test). When the user corrects you, fix the mistake and add the
-rule. If the rule was already there and nothing enforces it, that is a repeat: fix it at the highest
-level in the same change. Drop a rule once its mistake can no longer happen.
 
 **Reply:** `references/report-template.md`, exactly: each class with its evidence, the level picked
 and why a higher one did not work, the proof that the check fails on the past mistake, and the

@@ -1,7 +1,7 @@
 export const meta = {
   name: 'standard-batch',
   description: 'Build one batch in an existing worktree, verify its claims, review it fresh and fix in bounded rounds; the coordinator runs the full suite afterwards',
-  whenToUse: 'The Build, Verify claims, Review and Fix rounds steps of the busy-office-mode feature playbook for one batch, after the user opted in to a workflow. Trial on one batch first; compare tokens with the manual way.',
+  whenToUse: 'The Build, Verify claims, Review and Fix rounds steps of the busy-office-mode feature playbook for one batch, after the user opted in to a workflow.',
   phases: [
     { title: 'Build', detail: 'one builder in the worktree' },
     { title: 'Verify', detail: 'a cheap agent re-runs every claim' },
@@ -19,14 +19,14 @@ export const meta = {
 //   finalCheck: '...',               // the full suite, named so no agent runs it; the coordinator
 //                                    // runs it once, alone, after the workflow
 //   buildModel, reviewModel,         // optional; every agent is a fresh context either way
-//   maxRounds: 3,                    // review rounds (improve-until-done budget), never above 3
+//   maxRounds: 3,                    // review rounds (principle-stop-on-a-rule budget), never above 3
 //   roundTokens: 100000,             // with a "+Nk" budget: stop when less than this remains
 // }
 // Sequential by design: one agent touches the worktree at a time, so no
 // isolation option. Agents run targeted checks only; no agent runs the full
 // suite (principle-guard-the-machine).
 //
-// Returns { status, why, rounds }. status, the improve-until-done stop
+// Returns { status, why, rounds }. status, the principle-stop-on-a-rule stop
 // rules plus two of this script's own:
 //   done           clean review, every claim Ran or Read; the coordinator's
 //                  full suite comes next
@@ -165,7 +165,7 @@ for (let round = 1; round <= maxRounds && !result; round++) {
   stale = round > 1 && newlyFixed.length === 0 ? stale + 1 : 0
   open = shouldFix
 
-  // improve-until-done stop rules, in order
+  // principle-stop-on-a-rule stop rules, in order
   const decision = shouldFix.length === 0 && work.claims.length === 0 ? ['unproven', 'no claims returned, so nothing was checked']
     : shouldFix.length === 0 && unproven.length === 0 ? ['done', 'no should-fix findings; every claim Ran or Read']
     : shouldFix.length === 0 ? ['unproven', `still Inferred: ${unproven.map((r) => r.claim).join('; ')}`]
