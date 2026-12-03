@@ -101,7 +101,7 @@ second drawing: two drawings of one loop drift, and a gap stays a
 labelled gap in every derivative. When the loop changes, re-run the atlas
 first.
 
-## Judgement calls
+## Judgment calls
 
 **The picture is a claim, and claims cite.** Every stage carries a
 `file:line`. A diagram with no file names is a drawing of what someone

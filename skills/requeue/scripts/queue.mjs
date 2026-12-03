@@ -116,7 +116,7 @@ export function queue(repoPath, opts = {}) {
   const items = parsed.flatMap((p) => p.items);
   const open = items.filter((i) => i.status === "open" || i.status === "wip");
 
-  // duplicates: same normalised text in more than one place
+  // duplicates: same normalized text in more than one place
   const byNorm = new Map();
   for (const it of items) {
     if (it.norm.length < 12) continue;

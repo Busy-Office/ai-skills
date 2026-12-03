@@ -3,7 +3,7 @@
 //
 // Reads a project's records — decisions, questions, gates, roadmap, backlog,
 // changelog, sessions, manual actions, git, GitHub — and emits one JSON blob.
-// Deterministic: no judgement here. Discovery is manifest-first
+// Deterministic: no judgment here. Discovery is manifest-first
 // (.claude/progress.json), shape-detection second. Never runs a command the
 // manifest did not declare.
 //
@@ -64,7 +64,7 @@ const stripMd = (s) => (s ?? "").replace(/\*\*|`|~~/g, "").trim();
 const daysBetween = (a, b) => Math.round((b - a) / 864e5);
 const toDate = (s) => { const d = s ? new Date(s) : null; return d && !isNaN(d) ? d : null; };
 const globToRe = (g) => {
-  // tokenise first so later substitutions can't rewrite earlier ones
+  // tokenize first so later substitutions can't rewrite earlier ones
   const src = g.replace(/[.+^${}()|[\]\\]/g, "\\$&")
     .replace(/\*\*\//g, "").replace(/\*\*/g, "").replace(/\*/g, "").replace(/\?/g, "")
     .replace(//g, "(?:.*/)?").replace(//g, ".*").replace(//g, "[^/]*").replace(//g, "[^/]");

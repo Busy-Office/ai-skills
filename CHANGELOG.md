@@ -9,7 +9,7 @@ new ones that learn from the work.
 
 - **`retro`** (idea after aihero.dev's `/retro`): learns from one session, or from a milestone or a
   date range. A cheap pre-screen first; three fresh readers and one combiner; every finding traces
-  to a transcript line or a commit, or is dropped. Mechanical lessons become checks, judgement
+  to a transcript line or a commit, or is dropped. Mechanical lessons become checks, judgment
   becomes a review standard. It proposes and never applies. Offered at the end of `goal-run`,
   `milestone-close` and `pause-safely`, and after two corrections in one session.
 - **`calibrate-skills`**: reviews a skill library as a whole from usage, description length,
@@ -26,6 +26,8 @@ new ones that learn from the work.
 
 ### Changed
 
+- **American spelling throughout.** The principle once spelled `principle-test-behaviour-…` is now
+  `principle-test-behavior-not-implementation`.
 - **Descriptions shortened**, trigger phrases first. The skill listing has a budget, and long
   descriptions pushed other skills out of it.
 - **Layers renamed:** Plan, Understand, Check the work, Learn, Delegate, Delivery, Status, Loop
@@ -62,7 +64,7 @@ The plugin covers every layer of pstack's structure, each layer filled, and stay
   `study-before-asking` (open the authorities, test every scenario, ask only what stays open) and
   `milestone-close` (find, prove and fix waste, untested code, open doors and slowness, in rounds).
 - **Principles:** `principle-fix-root-causes`, `principle-attack-the-premise`,
-  `principle-standard-first`, `principle-test-behaviour-not-implementation` and
+  `principle-standard-first`, `principle-test-behavior-not-implementation` and
   `principle-make-operations-idempotent`.
 - **Project playbooks extend instead of replace:** `extends: <name>` in a repository playbook's
   frontmatter, with `**After**`/`**Before**`/`**Replace**`/`**In**` "quoted step" changes, checked

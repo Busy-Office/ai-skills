@@ -47,7 +47,7 @@ because the loop will obey it.
    rules file that points at it, so an actor loads it: one commit. Then offer `requeue`: the queue's order was
    decided against the old intent.
 
-## Judgement calls
+## Judgment calls
 
 - **An intent nothing loads is not an intent.** Canonicity outranks prose quality every time.
 - **Outputs cannot rank.** If every statement is a thing to build, every backlog item matches

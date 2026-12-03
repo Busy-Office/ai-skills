@@ -1,11 +1,11 @@
 ---
 name: graph-engineer
-description: "Use to design, parallelise, speed up, cheapen or review a multi-agent workflow, a Workflow script or \"an agent that does A then B then C\"; for parallel() or pipeline(), where a verifier goes, stopping a discovery loop, or agent cost. Redraws the chain as a graph and lints scripts. Not for scheduled loops (loop-doctor)."
+description: "Use to design, parallelize, speed up, cheapen or review a multi-agent workflow, a Workflow script or \"an agent that does A then B then C\"; for parallel() or pipeline(), where a verifier goes, stopping a discovery loop, or agent cost. Redraws the chain as a graph and lints scripts. Not for scheduled loops (loop-doctor)."
 ---
 
 # Graph engineer
 
-**Use it** when someone wants to design, draw, restructure, parallelise, speed up, cheapen or make
+**Use it** when someone wants to design, draw, restructure, parallelize, speed up, cheapen or make
 more reliable a multi-agent workflow, a Workflow tool script, a subagent pipeline or "this agent that
 does A then B then C". Also for: how to split a task across agents, where a verifier goes,
 `parallel()` or `pipeline()`, how to make a discovery loop stop, which node can run on a cheaper
@@ -77,11 +77,11 @@ hides a design problem, offer the full review in one line.
 
    It returns the shape (agent, parallel, pipeline, loop and phase counts, the static fan-out widths)
    and one row per mechanical finding, with `G` ids from `references/anti-patterns.md`. Rows are
-   evidence; the review adds the judgement the lint cannot make.
+   evidence; the review adds the judgment the lint cannot make.
 2. **Give every node and edge a contract** (`references/contracts.md`). A node is one agent with one
    bounded job: explicit input in, validated output out, through a JSON schema on the `agent()` call,
    so the next node consumes a shape instead of parsing prose. An edge is the shape that crosses it,
-   named by its data, not its order. **Agents for judgement, code for plumbing.** Flatten, dedupe,
+   named by its data, not its order. **Agents for judgment, code for plumbing.** Flatten, dedupe,
    filter, group and count are the edge, written in plain JavaScript at zero tokens. An `agent()`
    whose prompt begins "combine these" is paying for its own wiring.
 3. **Choose the topology** (`references/topologies.md`: the six shapes, when each is right, what each
@@ -89,8 +89,8 @@ hides a design problem, offer the full review in one line.
    A barrier (`parallel()`, or awaiting a whole set before the next stage) costs the slowest node's
    time at every stage. It is earned only when a stage needs **every** prior result at once: a
    cross-set dedupe, an early exit on the total, a prompt that compares one finding against the
-   others. "The stages feel separate" is not a reason; separate is not synchronised. Routing is a
-   schema-validated classification followed by an `if` in code: the judgement is the agent's, the
+   others. "The stages feel separate" is not a reason; separate is not synchronized. Routing is a
+   schema-validated classification followed by an `if` in code: the judgment is the agent's, the
    branch is the script's. `phase()` is a display label and changes nothing about execution; inside
    a stage callback use `opts.phase`, or the labels race.
 4. **Buy confidence where a wrong answer costs** (`references/verification.md`). A verifier is a
@@ -112,7 +112,7 @@ hides a design problem, offer the full review in one line.
 5. **Tier the nodes and estimate the bill** (`references/cost-model.md`). Every subagent inherits the
    session model and effort unless the call overrides it. Bounded, repetitive nodes (extract,
    classify, one-file review) can run a tier down at `effort: 'low'`. The merge, the adjudication and
-   the synthesis stay up. Tier by the judgement a node carries, not by where it sits. Then give three
+   the synthesis stay up. Tier by the judgment a node carries, not by where it sits. Then give three
    numbers with their formulas:
    - **agents:** static count × fan-out widths, plus the cycle's expected rounds;
    - **critical path:** for a pipeline, the slowest single-item chain; for barriers, the slowest node
@@ -149,7 +149,7 @@ hides a design problem, offer the full review in one line.
 - `references/cycles.md`: loop-until-dry, dedupe-against-seen, budget loops, convergence guards.
 - `references/cost-model.md`: model and effort inheritance, tiering, the caps, agent-count and
   critical-path formulas.
-- `references/anti-patterns.md`: the smell catalogue; the lint's `G` ids with the why and the fix.
+- `references/anti-patterns.md`: the smell catalog; the lint's `G` ids with the why and the fix.
 - `references/report-template.md`: the review, exactly.
 - `evals/`: the prompts, and `gauntlet/BAR.md`, the bar a blind critic grades this skill's reviews
   against.

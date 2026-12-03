@@ -10,7 +10,7 @@ the wrong actor, or one actor doing every part.
 | locate code / sweep many files for a convention | wide read, narrow answer | a search subagent (`Explore`-class), fresh context | the file dumps stay out of the caller's context; only the conclusion returns |
 | mechanical edit with a stated rule (rename, format, codemod, port a pattern) | deterministic | a small fast model, or a script | reasoning tokens here buy nothing |
 | feature work against a written acceptance test | build + verify | the main actor, one context | it needs the thread of what it just changed |
-| design / trade-off / a plan whose shape is unknown | judgement | the strongest model, once, with a written output | pay for reasoning where the output is the reasoning |
+| design / trade-off / a plan whose shape is unknown | judgment | the strongest model, once, with a written output | pay for reasoning where the output is the reasoning |
 | review of code the loop just wrote | adversarial | a **separate** context or a reviewer agent | a context cannot independently check itself; it will confirm its own choices |
 | research an external API or unfamiliar library | wide read, cite-heavy | a research subagent writing to a file | keeps the citations, drops the pages |
 | anything with no acceptance criterion | not yet work | `requeue` | no actor can converge on an unstated target |

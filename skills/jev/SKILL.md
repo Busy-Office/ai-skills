@@ -12,7 +12,7 @@ failed attempt, before a release, or before a consequential tool call. It needs 
 
 `jev` asks jev-ai.pro, a fast model that answers typed questions with probabilities, for a verdict on
 one decision. It turns the answers into **PASS / REVIEW / FAIL** plus an action. It recommends; you
-act. A PASS never authorises anything by itself, and any approval the user or platform requires
+act. A PASS never authorizes anything by itself, and any approval the user or platform requires
 still applies.
 
 Form your own view first. Then ask Jev and compare.
@@ -149,7 +149,7 @@ JSON
 - Each repo that may send is allowed once with `jev allow` in a Terminal window there (`--web` for
   `jev web`, `--cap n` for the daily cap, `--keep-cases` to keep sent states locally for
   calibration), or every repo at once with `jev allow --all`. `jev deny` blocks one repo either way.
-- `jev doctor` checks all of it. `jev report` summarises calls per project and judge, joined to
+- `jev doctor` checks all of it. `jev report` summarizes calls per project and judge, joined to
   recorded outcomes.
 - Every call is logged to `~/.local/state/jev/audit/<project>/`, never the state itself, never the
   key.

@@ -42,14 +42,14 @@ choice. *Solves:* busywork and cherry-picking. *Cost:* an ordered
 scenario list kept current.
 
 **Counter-based multiplexing with explicit tie-break.** One queue, one
-tick; loop type chosen by counter ("every 3rd standardise, every 12th
+tick; loop type chosen by counter ("every 3rd standardize, every 12th
 roadmap review"), with "later rows win" stated. *Solves:* many loop
 kinds without many triggers. *Cost:* the counter must live in the state
 file.
 
 **Roadmap loop as dispatcher.** The first thing every wake does is
 triage new input into the roadmap; only then is one loop dispatched.
-*Solves:* new asks bypassing prioritisation. *Cost:* a triage step per
+*Solves:* new asks bypassing prioritization. *Cost:* a triage step per
 wake.
 
 **Explore only when the queue is empty; steady state is a valid
@@ -73,7 +73,7 @@ loop re-reads intent against the roadmap regardless of queue state and
 emits proposals/questions — retire items that serve nothing, surface
 gaps. Observed as an "Objective" loop type. *Solves:* purpose drift on
 long-running loops. *Cost:* one counter rule; the review must produce
-gated proposals, not silent re-prioritisation.
+gated proposals, not silent re-prioritization.
 
 ## State and records
 

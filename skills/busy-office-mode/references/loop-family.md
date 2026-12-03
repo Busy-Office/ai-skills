@@ -6,7 +6,7 @@ their hand-offs are written.
 
 | question | skill | reads | hands off |
 |---|---|---|---|
-| Is the design sound, safe, and does it stop? | `loop-doctor` | the loop's documents | what the runs cost → `loop-economist`; unclear queue items → `requeue`; vague intent → `sharpen-intent`; the shape inside a tick → `graph-engineer`; cheap judgements → `jev`, if installed |
+| Is the design sound, safe, and does it stop? | `loop-doctor` | the loop's documents | what the runs cost → `loop-economist`; unclear queue items → `requeue`; vague intent → `sharpen-intent`; the shape inside a tick → `graph-engineer`; cheap judgments → `jev`, if installed |
 | What do the runs cost, and is the right agent doing the work? | `loop-economist` | transcripts, commits, and the files every run loads at start | names the binding constraint: the design → `loop-doctor`; the actor → its own prescriptions, or `graph-engineer` when the fix is the run's shape; the input → `requeue`; the preamble → its own cuts, a rule duplicated across loaded files → `loop-doctor`, a queue too heavy to read each tick → `requeue`; cheap work pointed at nothing → `sharpen-intent` |
 | What does it look like, and who is on the crew? | `loop-atlas` | definitions and observed summons | only draws; its gaps and vacancies are input to `loop-doctor` and `loop-economist` |
 

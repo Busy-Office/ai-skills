@@ -20,9 +20,9 @@ commands in a playbook that `extends` this one.
    | security | open door | a working call that gets in, tried as `busy-office:review`'s security lens says |
    | efficiency | slow | measured at a stated data size, against a stated limit; the figure explained (`principle-explain-the-number`) |
 
-2. **Fix.** Fix without asking when behaviour is unchanged: dead code removed, duplicates merged,
+2. **Fix.** Fix without asking when behavior is unchanged: dead code removed, duplicates merged,
    tests added, speed fixed with before and after figures. Ask first before removing a feature, an
-   operation or part of a contract, or changing behaviour or who has access.
+   operation or part of a contract, or changing behavior or who has access.
 3. **Verify.** A verifier who neither built nor fixed re-runs each proof and the targeted tests. It
    also runs the project's verify skill, if it has one (`principle-prove-it-works`).
 4. **Adjust** what the verifier rejects, then start a new round from step 1.

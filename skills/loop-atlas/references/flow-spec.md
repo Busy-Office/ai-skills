@@ -41,7 +41,7 @@ moves. One pass, 8–14 seconds, then it holds on the finished picture.
 Rules:
 
 - **The static frame must be complete.** The animation adds sequence, not
-  information. A reader with motion disabled loses nothing — honour
+  information. A reader with motion disabled loses nothing — honor
   `prefers-reduced-motion` by jumping to the final frame.
 - **One moving thing at a time.** Two pulses on two edges cannot be read.
 - **Time is not to scale**, so do not imply it is. If stage durations are
@@ -65,7 +65,7 @@ fetched:
   path, or a CSS `offset-path` on the same `d`.
 - Stage entrances: staggered `opacity`/`transform` with per-stage
   `animation-delay`.
-- Theme: define colours as CSS custom properties on `:root`, redefine
+- Theme: define colors as CSS custom properties on `:root`, redefine
   under `@media (prefers-color-scheme: dark)` and `:root[data-theme=…]`.
   Stroke and text must both flip; a diagram that vanishes in dark mode is
   the most common artifact defect.

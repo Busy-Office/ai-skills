@@ -157,7 +157,7 @@ commit. For the verifier seam, write `references/personas/verifier.md` into the 
 calls it before the commit step. If the check command cannot be established, do not install it and
 say why: an unwired verifier returns green without running anything.
 
-## Judgement calls
+## Judgment calls
 
 **Tokens per commit is a ratio, and both halves lie alone.** Always report the pair.
 

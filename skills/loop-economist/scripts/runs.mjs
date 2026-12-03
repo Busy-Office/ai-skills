@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // loop-economist run evidence: what the loop actually did and what it cost.
 // Reads Claude Code session transcripts + git history. Evidence only —
-// no judgement, no scores.
+// no judgment, no scores.
 //
 // Usage: node runs.mjs [repoPath] [--since 14d] [--transcripts DIR] [--json-only]
 //        node runs.mjs --self-test

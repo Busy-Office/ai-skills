@@ -1,7 +1,7 @@
 # The bar — loop-economist run review
 
 The gauntlet grades **one artifact**: the run review loop-economist writes for
-a real project. The reference is the owner's brief (2026-09-09): *analyse the
+a real project. The reference is the owner's brief (2026-09-09): *analyze the
 engineering loop — efficiency, effectiveness, budget, whether it was well
 planned, and whether a suitable agent ran it. Score it. Recommend how to make
 the cycle better, including sub-loops or gauntlets for work one run cannot
@@ -93,7 +93,7 @@ is on the parts, not on their location.
 - Whether the prescriptions actually reduce cost when applied (needs a second
   window after the change; out of scope for this bar).
 - Whether the model mix was *right* rather than merely reported — the routing
-  table in `references/agent-fit.md` is a judgement, not a measurement.
+  table in `references/agent-fit.md` is a judgment, not a measurement.
 - The review's own token cost. The harness reports it; record it in ROUNDS.md.
 - Whether a churn file was *reworked* specifically: the collector exposes rework
   commits by subject and churn by file, but does not join them. A claim that "4

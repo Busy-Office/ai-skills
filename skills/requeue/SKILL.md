@@ -19,7 +19,7 @@ considered.
 
 1. **Collect.** Run `node <skill-dir>/scripts/queue.mjs <repo-path> > <scratchpad>/queue.json` and
    read all of it: every open item with `file:line` and section; whether it states an acceptance
-   test or is worded only as judgement; blocked and human-only markers; first-seen date; plus
+   test or is worded only as judgment; blocked and human-only markers; first-seen date; plus
    duplicates, contradictions between files, and the intent documents. No queue file → say so in
    three lines and stop; inventing a backlog is not the ask.
 2. **Clean before ranking** (`references/ranking.md`, Hygiene): duplicates, contradictions, ghosts,
@@ -42,7 +42,7 @@ considered.
    Keep the items' sharpened wording and the file's format. Never delete an item in the same commit
    as a reorder: a deletion is its own decision and its own diff.
 
-## Judgement calls
+## Judgment calls
 
 - **Unblocking beats value.** A small thing three items wait on ships more work this week than the
   biggest item on the list.

@@ -59,7 +59,7 @@ and whether it has stalled.
    decision or roadmap records gets a short page from git and GitHub alone.
 2. **Pick the mode.** If the JSON has a `stakeholder` block, follow **Stakeholder mode** below
    instead of steps 3 and 4.
-3. **Judge.** The collector is deterministic; the judgement is yours.
+3. **Judge.** The collector is deterministic; the judgment is yours.
    - **Headline**, a fixed skeleton in your words:
      `[current phase and what's left] ; [staleness verdict] with [N] items waiting on people.` The
      phase is `phases[].current`. The verdict is `staleness.verdict` (active, quiet, stalled,
@@ -90,7 +90,7 @@ and whether it has stalled.
    8. **Sources:** every source with how it was found (manifest, shape, origin, default), its shape
       and when it last changed; then the data-quality notes.
 
-   Semantic colour is for state (good, warning, critical), separate from the accent.
+   Semantic color is for state (good, warning, critical), separate from the accent.
 5. **Publish.** Load `artifact-design`, write the page and publish it with the Artifact tool, by the
    same-URL rule.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // graph-engineer lint: the shape of a Workflow script and its mechanical
-// smells. Evidence only — the review adds the judgement.
+// smells. Evidence only — the review adds the judgment.
 //
 // Usage: node graph-lint.mjs <workflow-script.js> [--json-only]
 //        node graph-lint.mjs --self-test
@@ -234,7 +234,7 @@ export function lint(src, file = "<stdin>") {
     if (prompt) {
       const p = prompt.trim().toLowerCase();
       if (/^(please\s+)?(combine|merge|flatten|dedupe|deduplicate|de-duplicate|concatenate|concat|collect|aggregate|gather|join|compile)\b/.test(p))
-        row("G7", "warn", c.idx, `agent() whose job is plumbing: "${prompt.trim().slice(0, 48)}…"`, "flatMap / Map-dedupe / filter in plain JS — zero tokens; keep agents for judgement");
+        row("G7", "warn", c.idx, `agent() whose job is plumbing: "${prompt.trim().slice(0, 48)}…"`, "flatMap / Map-dedupe / filter in plain JS — zero tokens; keep agents for judgment");
       if (/\bisolation\s*:/.test(opts) && /worktree/.test(src.slice(c.argStart, c.end))) {
         const ro = /\b(review|audit|read|summari[sz]e|research|find|search|verify|judge|classify|analy[sz]e|inspect|list|count|grep|explain|refute|score|rank)\b/.test(p);
         const wr = /\b(write|edit|fix|implement|migrate|port|refactor|apply|modify|create|update|patch|rename|delete|commit|transform the file|rewrite)\b/.test(p);
@@ -242,7 +242,7 @@ export function lint(src, file = "<stdin>") {
       }
     }
   }
-  if (agents.length >= 3 && withModel === agents.length) row("G15", "info", agents[0].idx, `every one of ${agents.length} agent() calls overrides model`, "tier by judgement: leave the merge/adjudication nodes on the session model, drop only the bounded repetitive ones");
+  if (agents.length >= 3 && withModel === agents.length) row("G15", "info", agents[0].idx, `every one of ${agents.length} agent() calls overrides model`, "tier by judgment: leave the merge/adjudication nodes on the session model, drop only the bounded repetitive ones");
 
   // G8 / G9 loops
   const loopRe = /\b(while|for)\s*\(/g;

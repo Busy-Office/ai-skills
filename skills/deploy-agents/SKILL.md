@@ -32,7 +32,7 @@ and carry the result to the user. You cite only what you checked yourself.
    Goal: <one sentence: what is true when it is done>
    Where: worktree <path>, branch <name>. Work only there.
    Do not touch: <paths, files, services; and: never push, merge or land>
-   Decisions (verbatim): <the user's words, quoted, not summarised>
+   Decisions (verbatim): <the user's words, quoted, not summarized>
    Test: <exact commands for targeted checks>; never the full suite — the coordinator runs it
    Report: what changed (files, commits), then each claim graded Ran, Read or Inferred
            (principle-prove-it-works), with the command or line that shows it

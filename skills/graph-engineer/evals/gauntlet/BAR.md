@@ -132,6 +132,6 @@ Pass requires, in addition to the shared list:
   scope for this bar — the artifact is not launched).
 - Whether the token estimate is within a factor of two of the bill.
 - Whether the chosen verifier lenses are the *right* lenses for the domain —
-  `references/verification.md` is a judgement, not a measurement.
+  `references/verification.md` is a judgment, not a measurement.
 - The review's own token cost. The harness reports it; record it in
   ROUNDS.md.

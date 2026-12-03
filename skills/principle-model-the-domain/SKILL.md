@@ -18,7 +18,7 @@ agree with another, or check a value's shape in more than one place.
   - a table, map or registry instead of branches spread across files;
   - a tagged union for "exactly one of these";
   - the collection the access pattern needs: an index, a queue, a set, a tree.
-- **Organise by domain knowledge, not by step.** A module owns one body of rules. Modules named
+- **Organize by domain knowledge, not by step.** A module owns one body of rules. Modules named
   load, validate, transform and save repeat the same rules in every step.
 - **Do not force it.** Clear local code that will not grow stays as it is. An abstraction that adds
   indirection without removing a branch, a duplicate rule or an invalid state is a cost.

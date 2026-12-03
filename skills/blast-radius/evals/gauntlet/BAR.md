@@ -45,6 +45,6 @@ Pass requires, in addition to the shared list:
 
 ## Properties with no instrument yet
 
-- Whether the likelihood and cost given each risk are right: a judgement the critic records.
+- Whether the likelihood and cost given each risk are right: a judgment the critic records.
 - Whether the writeup would scale to a wide change (independent reads per `principle-fresh-reviewer`):
   this fixture is one small diff.

@@ -105,7 +105,7 @@ established, do not install it** — report the gap instead.
 
 **What this deliberately does not include.** There is no ledger here, so
 nothing measures which checks earn their place, and the tiering above is a
-judgement call rather than an evidence-backed one. That is a real limitation: a
+judgment call rather than an evidence-backed one. That is a real limitation: a
 gate that cannot demote only ever grows. If the gate becomes the bottleneck —
 people skipping it, or blocked minutes rising per tick — the answer is to start
 recording one row per gate run (duration, blocked time, tests selected of total,

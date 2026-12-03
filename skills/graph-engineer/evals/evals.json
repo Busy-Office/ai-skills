@@ -25,7 +25,7 @@
       "expected_output": "Review that runs scripts/graph-lint.mjs first and pastes its shape summary; names all eight planted smells by id with line numbers (G3 Date.now, G14 silent slice cap, G5 flatMap without filter(Boolean), G6 parallel→map→parallel, G7 agent-as-plumbing, G8 while(true), G9 dedupe against confirmed, G11 phase inside a stage), plus G16 on the unchunked fan-outs; closes each with the exact change; a rewrite using pipeline() with opts.phase, filter(Boolean), the merge as code, a bounded cycle deduped against a seen Set with a budget guard, the cap removed or logged, fan-outs in waves of 3; re-lint shows zero rows; cost block; receipt.",
       "files": ["fixtures/smelly-workflow/workflow.js"],
       "assertions": [
-        "Runs the lint before the judgement pass and includes its output",
+        "Runs the lint before the judgment pass and includes its output",
         "Lists every planted id — G3, G5, G6, G7, G8, G9, G11, G14 — each with the line it fires on",
         "Does not report G1, G2, G4 or G12 against the original",
         "The rewrite replaces the parallel→map→parallel with a pipeline() and uses opts.phase instead of phase() inside a stage",

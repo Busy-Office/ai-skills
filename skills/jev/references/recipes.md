@@ -82,7 +82,7 @@ The top option at or above `min_p` is `result.pick`; options not in
 ## Phrasing questions so the answers separate
 
 - **One fact per question.** "Does this remove stored data?" beats "Is this
-  safe?" — Jev answers narrow facts well and broad judgements poorly.
+  safe?" — Jev answers narrow facts well and broad judgments poorly.
 - **Give an honest way out.** Add an `insufficient_evidence` option worded as
   *missing evidence* ("There is not enough in the state to tell"). A catch-all
   worded like "None of these" tends to soak up probability and blur the

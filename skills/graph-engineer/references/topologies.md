@@ -60,7 +60,7 @@ Three things that feel like reasons and are not:
 - *"I need to flatten / map / filter first."* Do it inside a stage:
   `pipeline(items, stageA, (r) => transform(r), stageB)`. No barrier.
 - *"The stages are conceptually separate."* That is what `pipeline()`
-  models. Separate is not synchronised.
+  models. Separate is not synchronized.
 - *"It's cleaner code."* Barrier latency is real: five finders where the
   slowest takes 3× the fastest means the four fast ones idle for two-thirds
   of the stage. Cleanliness does not pay that back.
@@ -91,7 +91,7 @@ in the first.
 
 ## Routing
 
-Judgement at the node, determinism on the edge:
+Judgment at the node, determinism on the edge:
 
 ```js
 const { severity } = await agent(`Classify this diff's risk:\n${diff}`, {

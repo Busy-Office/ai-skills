@@ -14,14 +14,14 @@ target they measure against is `loop-concept.md`.
 |---|---|---|
 | **Correctness** | Does the loop do what its files say it does? | dead references · terminal sentinel with entries after it · exit code vs documented meaning · thresholds that disagree · built vs declared |
 | **Safety** | What can go wrong with nobody watching? | overlap guard · kill switch · async escalation channel · no self-approval · stop-classes for destructive change · enforced budgets · no swallowed setup errors |
-| **Reliability** | Does it recover and conclude? | idempotence · green-or-reverted · no-progress and repeat-failure stops · steady state recognised |
+| **Reliability** | Does it recover and conclude? | idempotence · green-or-reverted · no-progress and repeat-failure stops · steady state recognized |
 | **Performance / cost** | What does each tick cost, and is it bounded? | size and growth of everything read at wake · archive rule · agents-per-tick · wall-time cap |
 | **Maintainability** | Can a rule be changed in one place? | one canonical copy in the loaded file · counts agree · superseded designs removed · playbook vs archive |
 | **Understandability** | Can a newcomer run it from the files alone? | one tick explainable end-to-end · the three questions answered once each · every file has a role · resume separate from history |
 | **Observability** | Can you tell it's stuck without reading transcripts? | closed outcome vocabulary · one record per tick, written last · stuckness visible in the state file · metrics actually recorded |
 | **Purpose** | Is the loop anchored to why the project exists, and does it know what to do when the queue runs dry? | an intent/objective document exists and is named in the loaded rules · the empty-queue ladder (steady state → re-plan from intent as proposals → bounded explore) · a periodic objective review · the loop reads intent and never writes it · roadmap items trace to intent |
 | **Improvement** | Does the loop make work good, not just done — and stop polishing? | inner loop (hypothesis → try → verify → adjust) · adjust can't move the bar · plateau and try limits · a milestone challenge against a cited bar · rejected tries logged · `VALIDATE` for what only users can settle |
-| **Proportionality** | Is the effort spent where it pays, and bounded? | item levels (light / standard) · caps per item and per period, written down · an improvement share · model tiered by role · cheap judgements (Jev) at fixed points with a fallback · a periodic cost review that proposes cuts |
+| **Proportionality** | Is the effort spent where it pays, and bounded? | item levels (light / standard) · caps per item and per period, written down · an improvement share · model tiered by role · cheap judgments (Jev) at fixed points with a fallback · a periodic cost review that proposes cuts |
 
 If a review turns up nothing in a dimension, say so in one line — an
 absent dimension reads as an unexamined one.
@@ -38,7 +38,7 @@ absent dimension reads as an unexamined one.
   restated identically; *Invalid* if the numbers differ.
 - **Overlap guard.** A tick that runs long must not be joined by the
   next one. Look for a lock, a "skip if running" check, or a scheduler
-  that serialises. → *Risk* if absent; *Risk* too if the lock has no stale
+  that serializes. → *Risk* if absent; *Risk* too if the lock has no stale
   rule (an age limit, or a logged skip) — after a crash every later tick
   exits quietly and the loop dies without a word.
 - **Runs from the machine it's documented for.** A `.ps1` driver in a
@@ -101,7 +101,7 @@ absent dimension reads as an unexamined one.
 - **Periodic objective review.** A counter or cadence rule that
   re-reads intent against the roadmap even when the queue is not empty
   ("every 24th wake", "every 12th tick") and produces proposals or
-  questions, not silent re-prioritisation. → *Risk* if absent on a loop
+  questions, not silent re-prioritization. → *Risk* if absent on a loop
   that has run more than a few dozen ticks.
 - **Intent is read-only for the loop.** Nothing in the rules lets the
   actor edit the intent document; a change to intent is always a human
@@ -204,16 +204,16 @@ absent dimension reads as an unexamined one.
 - **An improvement share.** A limit on how much of the loop's effort goes to
   improving finished work versus new roadmap items. → *Risk* if absent on a
   loop with a challenge step.
-- **Models tiered by role.** The strongest model only where judgement is
+- **Models tiered by role.** The strongest model only where judgment is
   rare and high-leverage (planning, milestone review). → *Risk* if the
   strongest model does every step.
-- **Cheap judgements at fixed points.** If the project has Jev, it is called
+- **Cheap judgments at fixed points.** If the project has Jev, it is called
   from the driver or a hook at named points (pick, item-check, rules-check,
   completion first pass, progress, slice-check, critique-check, injection),
   each with a fallback to the smart agent. → *Risk* if Jev is only in a
   skill the agent may forget; *Invalid* if the loop stops when Jev is
   unreachable, or if a Jev PASS replaces the verifier.
-- **Outcomes are recorded.** Each cheap judgement's later ground truth
+- **Outcomes are recorded.** Each cheap judgment's later ground truth
   (verifier verdict, rework, approved proposal) is logged against its run
   id. → *Risk* if absent — thresholds can never be set from evidence.
 - **Spending is reviewed.** A periodic pass compares cost per level and per
@@ -260,7 +260,7 @@ absent dimension reads as an unexamined one.
   failures, no-progress, halt) and each has a mechanism. → *Risk* for
   each missing one; *Invalid* if the driver's exit code disagrees with
   the documented meaning (exits 0 while criteria remain FAIL).
-- **Steady state is recognised.** A rule that lets the loop say "nothing
+- **Steady state is recognized.** A rule that lets the loop say "nothing
   to do" and stop early rather than fill the wake. → *Risk* if absent.
 - **No-progress detection.** The same target N ticks running with no
   commit or no metric change triggers escalation. → *Risk* if absent.

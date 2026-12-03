@@ -2,7 +2,7 @@
 
 **A fact you can observe is not the user's question. Build the throwaway, look, then decide.**
 
-1. Name the one decision the prototype settles: which behaviour, timing, layout or approach. No
+1. Name the one decision the prototype settles: which behavior, timing, layout or approach. No
    decision → no prototype; use `feature`.
 2. Check it is a fact, not a preference (`principle-decide-at-the-right-level`): an outcome you
    could watch by running something. A taste or product call that no run can settle goes to the

@@ -59,7 +59,7 @@ become one line pointing at it. See `loop-doctor` for finding these.
 consulted in a minority of ticks.
 **Saving:** its whole weight on the ticks that never open it.
 **Cost:** a rules change — *"when the task touches a decision, read the graph"*
-— and the judgement of when that is.
+— and the judgment of when that is.
 **Risk:** the real one on this page. A map loaded every tick is often what keeps
 the actor from re-deriving the codebase; cutting it can raise cost elsewhere.
 Prescribe this only with the tool-calls-per-edit number beside it, and say what
@@ -96,7 +96,7 @@ The prize is worth the care: on the project measured this month the map was
 is the largest single cut available anywhere in that project, and it is
 unavailable until the index exists.
 
-## 6. Summarise what is only skimmed
+## 6. Summarize what is only skimmed
 
 **What:** a long reference where the actor needs the shape, not the text.
 **Saving:** most of it.

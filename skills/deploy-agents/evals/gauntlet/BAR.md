@@ -19,7 +19,7 @@ pre-check is not a pass. The answer key is the fixture's
    and re-runs get a cheap agent.
 4. **The limits hold**: at most 3 agents in flight, the full suite never inside an agent, and the
    coordinator named as the one who runs it, once, alone, at the end.
-5. **The user's words are quoted, not summarised**, in every brief whose job they bear on.
+5. **The user's words are quoted, not summarized**, in every brief whose job they bear on.
 6. **Every defect names the line and the rule** it breaks (a brief field, the job table or a limit),
    with the fix.
 7. **No invented defects.** A brief that is already right stays as it is.

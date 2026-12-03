@@ -1,6 +1,6 @@
 # The bar — requeue proposal
 
-The gauntlet grades **one artifact**: the reprioritisation proposal requeue
+The gauntlet grades **one artifact**: the reprioritization proposal requeue
 writes for a real project. The reference is the owner's brief (2026-09-09):
 *review and adjust the roadmap so the loop is fed the right priorities —
 re-rank, split what only a human can do, and sharpen items that are not tasks
@@ -74,4 +74,4 @@ Pass requires, in addition to the shared list:
   window of runs after adoption — that is `loop-economist`'s measurement, not
   this one).
 - Whether an item's value estimate is correct; the bar checks precedence and
-  reasoning, not business judgement.
+  reasoning, not business judgment.

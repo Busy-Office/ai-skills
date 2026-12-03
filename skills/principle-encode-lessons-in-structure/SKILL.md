@@ -1,6 +1,6 @@
 ---
 name: principle-encode-lessons-in-structure
-description: "Apply when a mistake or correction happens a second time, or you are about to write an instruction that already exists: make it architecture, a type, a check or a test; judgement goes to a review lens, not more prose."
+description: "Apply when a mistake or correction happens a second time, or you are about to write an instruction that already exists: make it architecture, a type, a check or a test; judgment goes to a review lens, not more prose."
 ---
 
 # Encode lessons in structure
@@ -14,14 +14,14 @@ writing an instruction a second time.
    would copy;
 2. **a type** that makes the bad state unwritable;
 3. **a check** in the gate whose error names the fix;
-4. **a test** of the behaviour;
-5. **prose**, last, only for a judgement call no machine can make.
+4. **a test** of the behavior;
+5. **prose**, last, only for a judgment call no machine can make.
 
 - **Standards belong to the reviewer, not the implementer.** A learned rule goes into a check or a
   review lens, not into prose an implementer must read before working.
 - **The rules files shrink.** `AGENTS.md` and `CLAUDE.md` get shorter over time: each lesson that
   becomes structure takes its line out.
-- **A new check must bite** on the real past mistake (`principle-test-behaviour-not-implementation`).
+- **A new check must bite** on the real past mistake (`principle-test-behavior-not-implementation`).
 
 `busy-office:correct` is the full procedure.
 

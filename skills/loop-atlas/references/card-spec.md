@@ -59,7 +59,7 @@ file does not grant is not on the card.
 |---|---|---|
 | **reach** | how much ground one summon covers | tool grant (Glob/Grep/WebFetch = wide), whether it gets its own context |
 | **precision** | how narrow and checkable its output is | whether the agent file states an output shape; observed avg brief length |
-| **cost** | what a summon spends (**5 = expensive**, label it so) | `observed.avgTokensPerRun` when the runs show it — a measured number, not a guess. Falling back to model and re-reading behaviour is for agents never summoned |
+| **cost** | what a summon spends (**5 = expensive**, label it so) | `observed.avgTokensPerRun` when the runs show it — a measured number, not a guess. Falling back to model and re-reading behavior is for agents never summoned |
 | **autonomy** | how far it goes without a human | tool grant (write access, Bash), whether its instructions end in a gate |
 
 Where a stat cannot be derived, print `—`, not a guess. A deck of

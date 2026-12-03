@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // sharpen-intent: find every place a project states why it exists, and the
 // attributes that decide whether that statement can steer anything.
-// Evidence only — no rewriting, no judgement.
+// Evidence only — no rewriting, no judgment.
 //
 // Usage: node intent.mjs [repoPath] [--json-only]
 //        node intent.mjs --self-test

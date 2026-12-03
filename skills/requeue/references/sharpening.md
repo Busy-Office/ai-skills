@@ -17,7 +17,7 @@ start it and know when to stop. Three parts, all required:
 | review error handling | Every route in `api/` returns a typed error body on 4xx/5xx; add tests for the two that currently return HTML |
 | make it faster | Cut p95 on `GET /search` from 640 ms to under 200 ms, measured by the existing bench; no schema change |
 
-The pattern: replace the judgement verb with the observable that would
+The pattern: replace the judgment verb with the observable that would
 have made you use it.
 
 ## When you cannot write the test

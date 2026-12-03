@@ -20,14 +20,14 @@ session tier. Two options change that per node:
 Check `/model` before a large run; the estimate below is wrong by the whole
 tier if the session is not where you think.
 
-## Tier by judgement, not by position
+## Tier by judgment, not by position
 
 | node does | model | effort | why |
 |---|---|---|---|
 | extract a field, classify into an enum, check one file against one rule | a tier down | `'low'` | bounded, repetitive, the schema does the discipline |
 | find (open search over a scoped unit) | inherit | inherit | breadth needs the session's competence; the fan-out is where volume lives, so this is where a tier down pays most *if* the finder stays reliable — test on three items before tiering forty |
-| refute, judge, adjudicate | inherit | `'high'` | the judgement the graph exists for; a wrong verdict costs more than the effort |
-| merge / synthesise the answer | inherit | inherit or `'high'` | one node, read by a person, sees everything |
+| refute, judge, adjudicate | inherit | `'high'` | the judgment the graph exists for; a wrong verdict costs more than the effort |
+| merge / synthesize the answer | inherit | inherit or `'high'` | one node, read by a person, sees everything |
 
 A model override on every node (**G15**) is not tiering; it is moving the
 whole graph to another tier and losing the choice.
@@ -97,7 +97,7 @@ Session: default cap 3 (no opt-in). Per-agent time ~40 s. Prompt ~2k, return ~30
 | research | fan-out | 9 sources | 9 | `ceil(9/3) = 3` waves × 40 s = 120 s |
 | curate | barrier node (cross-set dedupe + rank — earned) | 1 | 1 | 40 s |
 | verify | fan-out over ~12 curated × 3 refuters | 36 | 36 | `ceil(36/3) = 12` waves × 40 s = 480 s |
-| synthesise | 1 | 1 | 1 | 40 s |
+| synthesize | 1 | 1 | 1 | 40 s |
 | **total** | | | **47** | **~680 s** |
 
 Tokens ≈ 47 × (2k + 0.3k) ≈ **108k** (estimate). The verify stage is 77 %
@@ -108,6 +108,6 @@ the sentence the review writes under the cost block: which stage dominates,
 and the one change that moves it.
 
 Rewriting research → verify as a `pipeline()` would not help here — curate
-is a genuine cross-set barrier — but verify → synthesise would, if the
+is a genuine cross-set barrier — but verify → synthesize would, if the
 synthesis did not need every verdict at once. It does. Say so; a barrier the
 review can defend is a barrier the reader stops questioning.

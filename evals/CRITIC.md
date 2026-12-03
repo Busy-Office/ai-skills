@@ -1,6 +1,6 @@
 # Critic prompt — the shared gauntlet critic
 
-One critic, parameterised by skill. The bar differs per skill; how it is
+One critic, parameterized by skill. The bar differs per skill; how it is
 graded does not, and four near-identical critic files would be exactly the
 redundancy these skills exist to find.
 
@@ -93,7 +93,7 @@ The budget below follows from that arithmetic:
 | **Run `bar-check --collector <json> --target <repo>` and fix everything it finds *before* dispatching** | it now settles M1–M13: word budgets, sections, located rows, verdict vocabulary, the caps sentence, headline figures against a fresh collection, cadence sourcing, and **every citation in the artifact**. A round that fails on any of those spent ~300k to report what a script reports for nothing |
 | **Give the critic the instrument's output, not the collector's** | telling it to regenerate a 13k JSON and read it costs a turn and a third of its context. Paste the bar-check block instead and let it verify by exception |
 | **Pack a re-grade; let a first grade explore** | see below — this is the one place cost and quality genuinely conflict |
-| **Cap the brief.** Name the criteria that need judgement; the mechanical ones are already settled | fewer questions, fewer turns |
+| **Cap the brief.** Name the criteria that need judgment; the mechanical ones are already settled | fewer questions, fewer turns |
 | **Three rounds, not five** | the budget already said so; the fourth and fifth rounds on the decommissioned skill found things `bar-check` now catches |
 | **Batch artifacts into one critic where the skills differ** | one cache build instead of three |
 | **A smaller model is enough** | grading against a written bar with the instrument's output in hand is careful reading, not invention |
@@ -124,7 +124,7 @@ removing the reason to run one.
 
 So: **explore on the first grade of any artifact, pack every re-grade.** Tell
 the explorer what the instrument has already settled so it spends its turns on
-judgement rather than arithmetic, and cap them.
+judgment rather than arithmetic, and cap them.
 
 ### Honesty about these numbers
 

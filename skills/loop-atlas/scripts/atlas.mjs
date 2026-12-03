@@ -2,7 +2,7 @@
 // loop-atlas: the cast and the stage. Collects the loop's flow (who acts at
 // each step, with real file names) and its agent roster (definitions, tools,
 // models, and how often each was actually summoned).
-// Evidence only — no judgement, no drawing.
+// Evidence only — no judgment, no drawing.
 //
 // Usage: node atlas.mjs [repoPath] [--since 30d] [--transcripts DIR] [--json-only]
 //        node atlas.mjs --self-test

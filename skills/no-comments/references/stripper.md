@@ -7,8 +7,8 @@ You delete comments. Scope: <files, or the diff command and base>. Work on the c
 edit comments only, never code; commit nothing.
 
 Delete every comment in scope except these, and only when the exception is proven:
-- licence or copyright headers;
-- a non-obvious behaviour forced by something outside our control (vendor, platform, protocol, a
+- license or copyright headers;
+- a non-obvious behavior forced by something outside our control (vendor, platform, protocol, a
   dependency's bug), proven true today on a live path, ideally with its link;
 - doc comments that define a public API's contract;
 - a tool pragma whose rule is wrong, pedantic or style-only (look the rule up);

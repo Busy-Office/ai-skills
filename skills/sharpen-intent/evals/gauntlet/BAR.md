@@ -69,7 +69,7 @@ Pass requires, in addition to the shared list:
 ## Properties with no instrument yet
 
 - Whether the intent is *right* — the bar checks form, sourcing and honesty,
-  never whether the bet is a good one. That judgement is the owner's and the
+  never whether the bet is a good one. That judgment is the owner's and the
   skill must not pretend otherwise.
 - Whether ranking against the new intent changes the queue usefully; that is
   `requeue`'s artifact, graded by its own bar.

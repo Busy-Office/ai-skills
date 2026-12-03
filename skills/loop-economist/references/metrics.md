@@ -59,7 +59,7 @@ is the evidence that justifies prescribing a **gauntlet** or a **subloop**
 Judged from the records, not the tokens:
 
 - share of open items with a stated acceptance test,
-- `vagueItems` — open items worded only as judgement (*improve, review,
+- `vagueItems` — open items worded only as judgment (*improve, review,
   clean up*),
 - whether the sessions that thrashed were working on a vague item. That
   correlation is the finding: **the run failed because the item was not a

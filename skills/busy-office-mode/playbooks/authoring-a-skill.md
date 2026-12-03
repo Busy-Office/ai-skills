@@ -17,7 +17,7 @@
    should not. Run them in a fresh session with the working copy loaded, or ask a fresh agent which
    skill it would load from the descriptions alone (`principle-fresh-reviewer`). Fix the
    description until both sets go the right way.
-5. **Test the behaviour.** Where the repository has evals or fixtures, run the skill's eval or a
+5. **Test the behavior.** Where the repository has evals or fixtures, run the skill's eval or a
    fixture task with and without the change: the prompt reads like a real request, and the judge
    is blind to which side is which. Otherwise run it once on a real task and read the whole output
    (`principle-prove-it-works`). A score from that run → `principle-explain-the-number`.
@@ -27,4 +27,4 @@
 8. **Ship.** For a plugin, release through `plugin-release`; otherwise land through `landing`.
 
 **Reply:** what the skill does and its trigger, its layer, the trigger tests (should fire / should
-not fire, Ran), the behaviour check (Ran), the checks run, and how it ships.
+not fire, Ran), the behavior check (Ran), the checks run, and how it ships.

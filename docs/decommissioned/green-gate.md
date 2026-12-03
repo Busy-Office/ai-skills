@@ -43,7 +43,7 @@ Two things would have to be true first:
 
 1. **The collector emits the draft.** Tier table, placement with its sum, ledger
    table, and rebalance rows with owner and expiry as required slots that fail
-   loudly when blank. The writer contributes judgement and prose, never
+   loudly when blank. The writer contributes judgment and prose, never
    arithmetic. Every round-5 finding was mechanically preventable.
 2. **`bar-check` gains two rules the round-5 critic specified:** compare any
    "asynchronous / nothing waits" claim against the ledger's `blockedMs`, and

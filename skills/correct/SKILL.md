@@ -35,7 +35,7 @@ one file is right for the whole repository.
      list with one source of truth;
    - a check's error names the file, type or function to use instead;
    - when the bad pattern is already common, the check fails only when a change adds more;
-   - fix or delete any test that still passes when its behaviour breaks, or fails when only the
+   - fix or delete any test that still passes when its behavior breaks, or fails when only the
      internals change.
 3. **Test the existing check first.** When the repository already has a check for the class, run it
    at a commit where the mistake happened and paste its output. A rule is enforced only if that check

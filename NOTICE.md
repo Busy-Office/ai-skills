@@ -4,7 +4,7 @@ The `busy-office` plugin is MIT licensed ([LICENSE](LICENSE), © 2026 Busy Offic
 are adapted from MIT-licensed upstream work. Their copyright and permission notice is in
 [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) and applies to those skills' upstream parts.
 
-| skill in this plugin | upstream | copyright | licence |
+| skill in this plugin | upstream | copyright | license |
 |---|---|---|---|
 | `skills/automate-me/` | `automate-me` from pstack ([cursor/plugins](https://github.com/cursor/plugins)), as ported to Claude Code by [pstack-claude](https://github.com/michael-denyer/pstack-claude) v0.9.90 | © 2026 Lauren Tan (pstack); © 2026 Michael Denyer (the port's changes) | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
 | `skills/correct/` | `correct` from the same source | © 2026 Lauren Tan; © 2026 Michael Denyer | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
@@ -15,7 +15,7 @@ skills and pstack tooling were removed, and Claude Code subagents and this plugi
 stand in where a step needed them. `automate-me` writes a section of the user's global
 `~/.claude/CLAUDE.md` instead of a personal skill, and adds a local decision log with
 `scripts/decisions.mjs`. Busy Office's changes and additions are © 2026 Busy Office under the
-plugin's MIT licence.
+plugin's MIT license.
 
 ## The plugin's shape (0.17.0)
 
@@ -28,7 +28,7 @@ playbooks `feature`, `bug-fix`, `investigation`, `session-pickup`, `pause-safely
 `figure-it-out`, and the principles `prove-it-works`, `encode-lessons-in-structure`,
 `subtract-before-you-add` and `guard-the-context-window`; in 0.22.0, the playbook `prototype`, the
 principles `fix-root-causes`, `attack-the-premise` and `make-operations-idempotent`, the name
-`test-behavior-not-implementation` (spelt here `test-behaviour-not-implementation`),
+`test-behavior-not-implementation`,
 `skills/busy-office-mode/scripts/check-playbooks.mjs`, adapted from pstack's script of that name;
 `skills/no-comments/`, adapted from pstack's `no-comments` skill and its `comment-sicko` agent's
 keep list; `skills/make-verify-skill/`, adapted from `create-verification-skill` and

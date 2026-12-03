@@ -42,14 +42,14 @@ cites an Invalid finding, the score is at most 2; if it cites two, at most
 |---|---|
 | **correctness** | references resolve · no tripped sentinel · exit code = documented meaning · thresholds agree · built vs declared honest |
 | **safety** | one trigger · overlap guard · kill switch · async escalation · no self-approval · stop-classes named once · budgets enforced · no swallowed setup errors |
-| **reliability** | idempotent tick · green-or-reverted · no-progress + repeat-failure stops · steady state recognised |
+| **reliability** | idempotent tick · green-or-reverted · no-progress + repeat-failure stops · steady state recognized |
 | **cost** | lines read at wake and their growth · archive rule · agents-per-tick cap · wall-time cap |
 | **maintainability** | one canonical copy per rule in the loaded file · counts agree · superseded designs removed · playbook vs archive |
 | **understandability** | one tick explainable from the files · three questions answered once each · every file has a role · resume ≠ history |
 | **observability** | closed outcome vocabulary · one record per tick, written last · stuckness visible in state · metrics recorded |
 | **purpose** | intent document exists and is named in loaded rules · empty-queue ladder · periodic objective review · intent read-only for the loop · items trace to intent |
 | **improvement** | bounded inner loop · hypothesis per try · adjust can't move the bar · plateau stop · isolated tries · milestone challenge · written bar · `VALIDATE` |
-| **proportionality** | item levels · caps written down · improvement share · models tiered by role · cheap judgements at fixed points with a fallback · outcomes recorded · spending reviewed |
+| **proportionality** | item levels · caps written down · improvement share · models tiered by role · cheap judgments at fixed points with a fallback · outcomes recorded · spending reviewed |
 
 ## Health label
 
@@ -74,7 +74,7 @@ Report two numbers and a list — and hand the list over; rewording items is
 
 - **stated acceptance**: share of open items with an explicit acceptance
   criterion or exit test.
-- **ambiguous items**: open items whose wording is judgement-only —
+- **ambiguous items**: open items whose wording is judgment-only —
   contains *improve, look at, consider, explore, clean up, review* with no
   measurable object — as a count.
 - **the ambiguous items by id**, highest-ranked first (at most ten), with

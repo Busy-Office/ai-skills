@@ -12,7 +12,7 @@ branch, no pull requests. It adds one integration branch between local work and 
 | branch | where it lives | purpose | who merges |
 |---|---|---|---|
 | `main` | remote | the tagged, consumer-facing branch; it advances only when a release is cut | the agent, after the user approves the release |
-| `develop` | remote, default branch | where the agent's work lands; what the consumer reads ahead of a release | the agent, after the checks pass and the user's yes to the tip it showed, unless the repository's instructions authorise landing without it |
+| `develop` | remote, default branch | where the agent's work lands; what the consumer reads ahead of a release | the agent, after the checks pass and the user's yes to the tip it showed, unless the repository's instructions authorize landing without it |
 | `feat/*`, `fix/*`, `chore/*` | local only | one unit of work | never pushed |
 | `release/x.y.z` | local, short-lived | the version bump and notes | merged into `main`, then back into `develop` |
 

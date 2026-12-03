@@ -36,7 +36,7 @@ Review mode follows `principle-write-nothing-unasked` (no `refresh`
 command either). What is particular to this skill:
 
 - **Read from the digest, not the files.** The inventory's `rulesDigest`
-  (the lines that govern behaviour, with file:line, the sections a tick
+  (the lines that govern behavior, with file:line, the sections a tick
   uses first) and `sections` (every heading's line range, `used` where the
   loaded rules point) are the reading. Open a file only to confirm a
   finding's citation or to read a `used` section the digest can't settle —
@@ -117,14 +117,14 @@ One row per finding: id · what · where (file:line) · exact fix.
 "Consider consolidating" is not a row.
 
 If the loop has a queue, list the **ambiguous items** — acceptance
-unstated, or judgement-worded (*improve, look at, consider, clean up*) — by
+unstated, or judgment-worded (*improve, look at, consider, clean up*) — by
 id and file:line, and hand them to `requeue`. Rewording them is its job.
 
 ### 4. Score
 
 `references/scorecard.md`. Ten dimensions, 0–5 by the anchors, one-line
 reason each citing a file or a number; mean → health label (`fit · watch
-· treat · stop`; a 0 in safety caps at *treat*). The score summarises the
+· treat · stop`; a 0 in safety caps at *treat*). The score summarizes the
 rows; a reader must be able to go from a score line to the rows behind it.
 
 Score last, and score from the reason: write the one-line reason first —
@@ -165,7 +165,7 @@ mean, findings by class, the first fix.
 
 Invalid and Redundant fixes you proposed, one commit per class, diff
 shown first. Risk items and pattern adoption stay separate decisions:
-they change how the loop behaves, and a loop's behaviour should never
+they change how the loop behaves, and a loop's behavior should never
 change as a side effect of being looked at.
 
 ## Setup mode — only when asked
@@ -190,7 +190,7 @@ it), after steps 1–2:
 4. Then run review mode on the result, so the new loop gets the same score
    as any other.
 
-## Judgement calls
+## Judgment calls
 
 **The copy that's loaded is the real one.** A rule in `CLAUDE.md`, a
 `SKILL.md` and a `docs/*.md` is obeyed in whichever the driver puts in
@@ -250,7 +250,7 @@ files, say so once — that difficulty is itself a finding.
   three questions.
 - `references/checklist.md` — dimensions → checks, with the why.
 - `references/scorecard.md` — anchors, health label, sharpness.
-- `references/patterns.md` — prescriptions catalogue.
+- `references/patterns.md` — prescriptions catalog.
 - `references/loop-concept.md` — the target: the complete loop, its roles,
   Jev points, inner loop, challenge, proportion, doors and stops, config,
   and paste-ready rules.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // loop-doctor inventory: find the files that govern a scheduled autonomous
-// loop and run the cheap, mechanical checks. Evidence only — no judgement.
+// loop and run the cheap, mechanical checks. Evidence only — no judgment.
 //
 // Usage: node inventory.mjs [repoPath] [--json-only]
 //        node inventory.mjs --self-test
@@ -230,7 +230,7 @@ export function inventory(repoPath, opts = {}) {
   // ------------------------------------------------------------ section map + rules digest
   // What the reviewer reads instead of whole playbooks. The section map gives
   // every heading's line range and whether the loaded rules point at it; the
-  // digest is the lines that govern behaviour, with file:line. A review works
+  // digest is the lines that govern behavior, with file:line. A review works
   // from these and opens a file only to confirm a finding's citation.
   const NORMATIVE = /\b(must|never|always|only|do not|don't|stop|halt|max(?:imum)?|at most|every \d+|cap(?:ped|s)?|budget|gate[sd]?|owner|refuse[sd]?|forbid\w*|require[sd]?|exactly one|one-way|verif\w+|escalat\w+)\b/i;
   const loadedText = [...new Set(out.checks.loadedFiles)].map((f) => read(f) ?? "").join("\n");
@@ -293,7 +293,7 @@ export function inventory(repoPath, opts = {}) {
   for (const [key, hits] of numByKey) { const vals = new Set(hits.map((h) => h.value)); if (vals.size > 1 && new Set(hits.map((h) => h.file)).size > 1) out.checks.numberDisagreements.push({ phrase: key, values: [...vals], hits: hits.slice(0, 8) }); }
 
   // ------------------------------------------------------------ queue sharpness
-  // Open items in backlog/roadmap/queue files: how many state an acceptance test, how many are judgement-worded.
+  // Open items in backlog/roadmap/queue files: how many state an acceptance test, how many are judgment-worded.
   out.sharpness = null;
   const queueFiles = (manifest.queue?.length ? manifest.queue.filter((q) => files.includes(q)) : files.filter((f) => /(^|\/)(BACKLOG|LOOP-QUEUE|ROADMAP|TODO|TASKS)[\w-]*\.md$/i.test(f) && !/archive/i.test(f))).slice(0, 4);
   if (queueFiles.length) {

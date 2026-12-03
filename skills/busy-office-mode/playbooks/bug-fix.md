@@ -11,7 +11,7 @@
    a fact, not another symptom. Find every caller of the function you will touch. A second fix on
    the same belief failed → `principle-attack-the-premise`.
 5. Write a test that fails on the bug, and run it to see it fail (Ran)
-   (`principle-test-behaviour-not-implementation`).
+   (`principle-test-behavior-not-implementation`).
 6. Fix it once, where every caller routes through.
 7. The fix touches something shared (callers, a wire format, stored data) →
    `busy-office:blast-radius`.

@@ -61,7 +61,7 @@ Load one when its "apply when" fires. Name it in the reply where it changed a de
 
 - **Verifying.** `principle-prove-it-works` before saying done or citing a claim.
   `principle-fresh-reviewer` when work is about to be judged.
-  `principle-test-behaviour-not-implementation` when writing or keeping a test.
+  `principle-test-behavior-not-implementation` when writing or keeping a test.
   `principle-fix-root-causes` when fixing a defect. `principle-attack-the-premise` when two fixes on
   one premise failed the same check. `principle-explain-the-number` before trusting a measured
   number.

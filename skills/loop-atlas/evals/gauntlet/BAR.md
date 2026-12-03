@@ -2,7 +2,7 @@
 
 The gauntlet grades **one artifact**: the page loop-atlas publishes for a real
 project — the flow and the crew deck. The reference is the owner's brief
-(2026-09-09): *visualise the complete loop flow, and introduce each agent like
+(2026-09-09): *visualize the complete loop flow, and introduce each agent like
 a collectible card — key abilities, what they are good at.*
 
 The artifact is normally an HTML page. Grade the page; where the critic needs
@@ -63,12 +63,12 @@ Pass requires, in addition to the shared list:
 4. **Counts reconcile.** The summons on the cards sum to the summons in the
    window table; subagent tokens do not exceed the total.
 5. **Accessible and theme-honest.** The diagram has a text alternative that
-   conveys the same six answers; colours are not the only carrier of the
+   conveys the same six answers; colors are not the only carrier of the
    "vacant" state (dashes and a word, too); the page renders in both light and
    dark without a vanished stroke.
 6. **The bullets under the page each name something visible** in the diagram
    or the deck. A bullet that asserts something the picture does not show is
-   a FAIL — that is a judgement, and judgements belong to `loop-doctor` and
+   a FAIL — that is a judgment, and judgments belong to `loop-doctor` and
    `loop-economist`.
 
 ## Properties with no instrument yet

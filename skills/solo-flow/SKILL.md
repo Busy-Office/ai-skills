@@ -34,7 +34,7 @@ Name the consumer. "It felt safer" or "we might want it later" is not one.
 | `release/x.y.z` | local, own worktree, minutes | the bump and notes, only when they take more than one commit or the user wants to read the notes first | fast-forward, then discarded |
 
 - **Automatic:** local branches and commits, running checks, deleting merged local branches.
-- **Needs the user's yes to the tip you showed**, unless the repository's instructions authorise it:
+- **Needs the user's yes to the tip you showed**, unless the repository's instructions authorize it:
   landing on or pushing `main`, tags and releases, CI configuration, repository settings.
 - **Never:** force-push or delete `main`, or commit to it without the suite having run on that
   commit.
@@ -83,7 +83,7 @@ git push origin v1.4.0
 ```
 
 - **When:** the agent recommends, the user approves. Recommend one when a consumer needs a version
-  to pin, a public behaviour changed, three or more roadmap items closed, or two weeks of work are
+  to pin, a public behavior changed, three or more roadmap items closed, or two weeks of work are
   unreleased.
 - **Version:** patch for fixes, minor for anything a consumer can observe. A major is the user's
   call; never recommend one.

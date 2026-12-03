@@ -28,13 +28,13 @@ whose id this session reports. Bulk reading goes to subagents (`principle-guard-
    say so in one line and stop.
 2. **Read in parallel**, three fresh readers (`principle-fresh-reviewer`), each handed the
    transcript paths, the commit range and these rules, not your view:
-   - **judgement:** where a decision went wrong or the user had to step in;
+   - **judgment:** where a decision went wrong or the user had to step in;
    - **tooling:** slow, failing, repeated or expensive tool use, missing access, missing guardrails;
    - **what nobody raised:** the work that went quietly worse than it looks.
 3. **Trace or drop.** Every finding names its moment: a transcript file and line, or a commit sha.
    No moment → drop it.
 4. **Classify.** **Mechanical** (a machine can catch it) → a check, via `busy-office:correct`.
-   **Judgement** → prose, in a review lens, not prose an implementer must read
+   **Judgment** → prose, in a review lens, not prose an implementer must read
    (`principle-encode-lessons-in-structure`).
 5. **Route and place**, by what the lesson is about:
    - the work in general → a proposed edit to a busy-office skill;
@@ -57,10 +57,10 @@ whose id this session reports. Bulk reading goes to subagents (`principle-guard-
 |---|---|
 | to be seen when it matters | a one-line pointer in a file the agent already reads at that step |
 | to be enforced | a check in the gate (`busy-office:correct`) |
-| a reviewer's judgement | a standard in a review lens (`busy-office:review`) |
+| a reviewer's judgment | a standard in a review lens (`busy-office:review`) |
 | less noise at start | steering moved out of a long `AGENTS.md` or `CLAUDE.md` into the skill or check it belongs to |
 | less cost | a streamlined expensive tool or command, or a preamble cut (`loop-economist`) |
-| nothing | delete the no-op line that did not change behaviour |
+| nothing | delete the no-op line that did not change behavior |
 | more reach | wider access, e.g. a log written to a file the agent can read |
 
 A repository with no guardrails (no pre-commit hook, and no CI that runs lint, typecheck and tests)

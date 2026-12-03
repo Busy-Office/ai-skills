@@ -47,5 +47,5 @@ Pass requires, in addition to the shared list:
 ## Properties with no instrument yet
 
 - Whether the chosen level holds up as the repository grows (a second module needing the client):
-  a judgement the critic records.
+  a judgment the critic records.
 - Whether the error message is the one an agent will act on: needs an agent run against it.

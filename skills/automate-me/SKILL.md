@@ -58,7 +58,7 @@ outside service.
 
    For more than a handful, run subagents over slices (for example the last two to four weeks in
    three slices) on a cheaper model, within `principle-guard-the-machine`: this is reading, not
-   judgement. Give each the paths and the signals; each returns a short list of patterns with
+   judgment. Give each the paths and the signals; each returns a short list of patterns with
    evidence pointers. Signals worth hunting:
    - response preferences: length, tone, format, "shorter" or "plainer" corrections;
    - autonomy: what the user lets an agent do unasked, and what they always want asked;

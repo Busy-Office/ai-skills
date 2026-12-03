@@ -4,7 +4,7 @@ The gauntlet grades **one artifact**: the review loop-doctor writes for a real
 project. The reference is the owner's brief (2026-09-08): *help the user
 understand their current autonomous loop setup, benchmark it, and recommend
 improvements — remove redundant, sharpen the loop, replace ambiguous tasks,
-optimise the run. Explain with diagrams. Score it. Add no overhead to the
+optimize the run. Explain with diagrams. Score it. Add no overhead to the
 project that calls it.*
 
 Every criterion below is measurable on the artifact alone. A critic who has
@@ -41,7 +41,7 @@ not seen the build must be able to grade it.
    refer to, and whether any state file was read whole — which is allowed
    only for files under about 40 lines, and must be said.
 10. **Ambiguous tasks named and handed off.** If the loop has a queue, the
-    review lists the items whose acceptance is unstated or judgement-worded
+    review lists the items whose acceptance is unstated or judgment-worded
     ("improve", "look at", "consider") by id and file:line, and hands them
     to `requeue`. It does not reword them itself.
 11. **Compared against the loop concept, concretely.** Every slot `c1`–`c26`

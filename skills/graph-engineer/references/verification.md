@@ -55,7 +55,7 @@ share a blind spot; three lenses do not. Use it for code review, where
 "compiles" and "safe" and "actually happens at runtime" are different
 questions.
 
-### Judge panel — N attempts, parallel judges, synthesise from the winner
+### Judge panel — N attempts, parallel judges, synthesize from the winner
 
 ```js
 const ANGLES = ['MVP-first', 'risk-first', 'user-first']
@@ -101,8 +101,8 @@ findings were going somewhere that matters.
 ## Effort on the verify stage
 
 Finders can run at the session's effort. Verify and judge stages carry the
-judgement, so they are the one place to spend *up*: `effort: 'high'` on a
+judgment, so they are the one place to spend *up*: `effort: 'high'` on a
 refuter is cheaper than a wrong finding in the report. The reverse holds
 too — a verifier on a bounded, mechanical check ("does this file import
 X?") runs at `effort: 'low'` and a tier down, because it is a check, not a
-judgement. `cost-model.md` for the tiering rule.
+judgment. `cost-model.md` for the tiering rule.

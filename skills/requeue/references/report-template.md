@@ -1,4 +1,4 @@
-# Reprioritisation — structure
+# Reprioritization — structure
 
 The order first, the reasons beside it, the hygiene beneath. Prose outside
 tables and code: **≤ 350 words**. A reader who stops after the first table

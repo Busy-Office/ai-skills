@@ -497,7 +497,7 @@ ${cited.length ? cited.map((c) => "- `" + c + "`").join("\n") : "(none with line
 
 ## Your job
 
-Grade only what the mechanical results above do **not** settle: the judgement
+Grade only what the mechanical results above do **not** settle: the judgment
 criteria in the bar's class section, the truth of the claims, and whether the
 evidence supports the verdict. Return the shape the critic prompt specifies.
 `;

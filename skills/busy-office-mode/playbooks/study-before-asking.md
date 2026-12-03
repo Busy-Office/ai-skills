@@ -17,7 +17,7 @@ repository adds its own source order and scenario columns with a playbook that `
    come from the source, never from the code under test.
 3. **Execute** every named test against the real system, not a mock of it
    (`principle-prove-it-works`). Reading code is not execution. Commit each test in the batch.
-4. **Justify.** Every change of behaviour or wording in the diff maps to a row of the table. An
+4. **Justify.** Every change of behavior or wording in the diff maps to a row of the table. An
    unmapped change is open.
 5. **Review.** A fresh reviewer who built nothing (`busy-office:review`) opens every cited source,
    compares each quote, re-labels each row, judges each gap and "not applicable", and lists every

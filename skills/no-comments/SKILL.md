@@ -16,8 +16,8 @@ belongs where an agent loads it; the reason belongs in the commit that made it.
 
 **Keep list.** Only these comments stay:
 
-- licence or copyright headers;
-- a non-obvious behaviour forced by something outside our control (a vendor, a platform, a
+- license or copyright headers;
+- a non-obvious behavior forced by something outside our control (a vendor, a platform, a
   protocol, a dependency's bug), with the link that proves it;
 - doc comments that define a public API's contract;
 - a tool pragma (`// prettier-ignore`, a lint suppression) whose rule is wrong, pedantic or

@@ -18,7 +18,7 @@ Reviewers judge the work against the goal, the user's decisions and these princi
 - `principle-boundary-discipline`
 - `principle-model-the-domain`
 - `principle-make-operations-idempotent`
-- `principle-test-behaviour-not-implementation`
+- `principle-test-behavior-not-implementation`
 - `principle-subtract-before-you-add`
 - `principle-prove-it-works`
 
@@ -56,7 +56,7 @@ Reviewers judge the work against the goal, the user's decisions and these princi
    Decisions (verbatim): <the user's words>
    Standards: <the principles listed above, by name>
    Read: <the diff command or the artifact path>; open any file it touches
-   Check: does it reach the goal, honour every decision and standard, and break nothing beyond the diff?
+   Check: does it reach the goal, honor every decision and standard, and break nothing beyond the diff?
    Report: each finding with file:line, why it matters, should-fix or nice-to-have,
            graded Ran, Read or Inferred (principle-prove-it-works). Fix nothing.
    ```
@@ -72,7 +72,7 @@ Reviewers judge the work against the goal, the user's decisions and these princi
    | group | what goes there | then |
    |---|---|---|
    | **Act on** | a real defect, a broken decision, a failing check, confirmed (Ran or Read) | the next fix round; these are the should-fix findings of `principle-stop-on-a-rule` |
-   | **Consider** | plausible and worth a judgement, not proven | listed with the cost of acting; an unconfirmed should-fix stays here until you verify it into Act on or Dismissed, and never counts as done |
+   | **Consider** | plausible and worth a judgment, not proven | listed with the cost of acting; an unconfirmed should-fix stays here until you verify it into Act on or Dismissed, and never counts as done |
    | **Noted** | true but out of scope, or a follow-up | the queue, or a line in the reply |
    | **Dismissed** | wrong, already handled, or noise | one-line reason each |
 

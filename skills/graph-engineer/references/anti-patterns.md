@@ -1,4 +1,4 @@
-# Anti-patterns — the lint catalogue, and what the lint cannot see
+# Anti-patterns — the lint catalog, and what the lint cannot see
 
 `scripts/graph-lint.mjs` emits one row per mechanical finding, keyed by the
 ids below. Severity: **error** stops the script from running or resuming;
@@ -67,4 +67,4 @@ critical path of one agent-time; the run will take fourteen.
 
 **The merge that judges nothing.** One `agent()` at the diamond's point
 whose prompt is "write the report from these" — fine, if the report needs
-judgement. If it needs a table, the table is code.
+judgment. If it needs a table, the table is code.

@@ -46,7 +46,7 @@
         "States built vs declared in one sentence in the score block",
         "Opens with a mermaid tick diagram, ≤60 words before it",
         "Scorecard with eight dimensions including purpose, and a health label",
-        "Finds at least one place where runner behaviour diverges from the contract, with file:line",
+        "Finds at least one place where runner behavior diverges from the contract, with file:line",
         "Checks whether the actor can approve or answer its own gate",
         "Purpose: says whether intent.md is referenced by loaded rules and whether an empty-queue rung exists",
         "Findings are one-line rows with file:line and an exact fix",

@@ -41,7 +41,7 @@ a multi-step task
   `principle-subtract-before-you-add`, `principle-guard-the-context-window`,
   `principle-encode-lessons-in-structure`, `principle-write-nothing-unasked`,
   `principle-fix-root-causes`, `principle-attack-the-premise`,
-  `principle-standard-first`, `principle-test-behaviour-not-implementation`,
+  `principle-standard-first`, `principle-test-behavior-not-implementation`,
   `principle-make-operations-idempotent`, `principle-explain-the-number`,
   `principle-model-the-domain`, `principle-boundary-discipline`)
   are short skills — "Apply when…", the rule, why, the sign you skipped it.
@@ -181,11 +181,11 @@ Nothing degrades silently: each says which numbers it could not see.
 | [progress-dashboard](#progress-dashboard) | One-page stakeholder progress dashboard for any git project | "how is this project going", "where are we", "what's blocked", "what's waiting on me", "status update" |
 | [loop-doctor](#loop-doctor) | Explains, diagnoses and prescribes for a scheduled autonomous loop | "how does our loop work", "review the loop", "the loop is stuck / doesn't stop", "is LOOPS.md out of date" |
 | [loop-economist](#loop-economist) | Measures what the runs cost and shipped, and what each session loads before it starts | "what is the loop costing", "is it efficient", "why does it keep redoing work", "are we using the right agents" |
-| [requeue](#requeue) | Reprioritises and sharpens the queue the loop is fed | "what should we work on next", "reprioritise the backlog", "the roadmap is stale" |
+| [requeue](#requeue) | Reprioritizes and sharpens the queue the loop is fed | "what should we work on next", "reprioritize the backlog", "the roadmap is stale" |
 | [sharpen-intent](#sharpen-intent) | Makes the intent / objective / key-focus document steer | "what is this project really for", "sharpen the objectives", "what should we focus on now", "the goals are vague" |
 | [loop-atlas](#loop-atlas) | The loop as one animated picture; the agents as a deck of cards | "show me how the whole loop works", "diagram our agent workflow", "which agent should I use", "roster of our agents" |
 | [solo-flow](#solo-flow) | Trunk-based git branching and release model for a repo with exactly one writer | "what git workflow for our agent/loop", "should we use GitFlow", "write git rules into AGENTS.md", "does develop earn its keep" |
-| [graph-engineer](#graph-engineer) | Redraws a linear agent as an orchestration graph and reviews Workflow scripts — contracts, fan-out, barriers, verifiers, converging cycles, tiering, cost | "this agent does A then B then C, parallelise it", "review this workflow script", "parallel() or pipeline()?", "where does the verifier go", "how many agents will this cost" |
+| [graph-engineer](#graph-engineer) | Redraws a linear agent as an orchestration graph and reviews Workflow scripts — contracts, fan-out, barriers, verifiers, converging cycles, tiering, cost | "this agent does A then B then C, parallelize it", "review this workflow script", "parallel() or pipeline()?", "where does the verifier go", "how many agents will this cost" |
 | [jev](#jev) | A typed second opinion from jev-ai.pro — PASS / REVIEW / FAIL with probabilities — before claiming done, routing work, trusting research, releasing or a risky tool call | "check it's really done", "which agent should take this", "is this evidence enough", "sanity-check this command", "second opinion before we deploy" |
 | [automate-me](#automate-me) | Learns how you work and decide, and writes a short "How I work" section for your global `CLAUDE.md` after you approve the diff | `/busy-office:automate-me` — you run it on purpose; Claude never picks it on its own |
 | [correct](#correct) | Turns a mistake agents keep repeating into a check that makes it impossible, proven on a real past mistake | "agents keep doing X", "stop this happening again", `/busy-office:correct` |
@@ -261,7 +261,7 @@ Ask in any session inside the project:
 > what's waiting on me?
 > refresh the progress dashboard
 
-Claude runs the collector, forms a judgement, and publishes an Artifact
+Claude runs the collector, forms a judgment, and publishes an Artifact
 (a private web page you can share). Re-running redeploys to the same URL.
 
 Direct use of the collector:
@@ -278,7 +278,7 @@ node skills/progress-dashboard/scripts/collect.mjs --self-test       # run the f
 No configuration needed. It detects the *shape* of what a project keeps,
 not the filenames:
 
-| axis | recognised shapes |
+| axis | recognized shapes |
 |---|---|
 | decisions | prose ADRs with `## Status`; YAML-frontmatter decision notes; line-per-node design graphs (`ID TYPE \| title \| status`); typed markdown tables; decision-session YAML; a register table (`README.md`) that fills gaps |
 | questions / gates | `OQ-` nodes; `## GATE-XX — title` + `Status: OPEN \| Owner:` blocks; gate tables; unchecked `MANUAL-ACTIONS.md` items; `BLOCKED ON OWNER` lines in generated status files |
@@ -286,7 +286,7 @@ not the filenames:
 | momentum | git log; Keep-a-Changelog releases; per-file session notes; loop status lines |
 | capabilities | `.claude/agents`, `.claude/skills`, `AGENTS.md` — only when a project opts in |
 
-Statuses are normalised to a small canonical vocabulary
+Statuses are normalized to a small canonical vocabulary
 (`proposed · accepted · superseded · rejected · deferred`, `open · closed`,
 `closed · current · next · planned`); anything unmapped is shown raw and
 flagged on the page rather than guessed.
@@ -437,7 +437,7 @@ place: **who owns "done"**, **where does state live between ticks**,
 |---|---|---|
 | Correctness | Does the loop do what its files say? | dead references, a stop sentinel with entries appended after it, thresholds that disagree between files, contracts "normative" but only simulated |
 | Safety | What can go wrong unattended? | no overlap guard, no kill switch, actor can approve its own gate, budgets that aren't enforced, drivers that swallow setup errors |
-| Reliability | Does it recover and conclude? | idempotence after a crash, green-or-reverted, no-progress / repeat-failure stops, steady state recognised |
+| Reliability | Does it recover and conclude? | idempotence after a crash, green-or-reverted, no-progress / repeat-failure stops, steady state recognized |
 | Performance / cost | What does each tick cost? | lines read at every wake and their growth, archive rule, agents-per-tick cap |
 | Maintainability | Can a rule change in one place? | the same rule in three files, counts that disagree, retired designs still described |
 | Understandability | Can a newcomer run it from the files? | one tick explainable end-to-end, every file has a role, resume separate from history |
@@ -574,7 +574,7 @@ items leave the loop's lane entirely.*
 ### Usage
 
 > what should we work on next?
-> reprioritise the backlog
+> reprioritize the backlog
 > which of these can the loop actually finish?
 
 ```bash
@@ -771,7 +771,7 @@ step waits for the last, one context holds everything, and one stall kills the
 run. graph-engineer redraws it: cuts the arrows that carry no data, fans out
 what is independent, merges only where the whole set is needed, puts a
 verifier on the edge a wrong answer would cross, makes cycles converge, tiers
-the models by judgement, and says what the run will cost before it is
+the models by judgment, and says what the run will cost before it is
 launched. It also reviews an existing Workflow script for the same things.
 
 ### Usage
@@ -1139,10 +1139,10 @@ design too, when a brief asserts something about existing code.
 **What it answers:** what this session, milestone or date range taught, and
 where each lesson should live. A cheap pre-screen counts corrections,
 overturned decisions and retries, and stops if there are none. Three fresh
-readers (judgement, tooling, what nobody raised) read this project's
+readers (judgment, tooling, what nobody raised) read this project's
 transcripts and commits; one combiner sorts their findings into Accepted,
 Rejected and Backlog. Every finding traces to a transcript line or a commit,
-or is dropped. A mechanical lesson becomes a check (`correct`); a judgement
+or is dropped. A mechanical lesson becomes a check (`correct`); a judgment
 becomes a review standard, not more prose for the implementer. It proposes and
 never applies: a skill edit waits for your yes.
 
@@ -1280,5 +1280,5 @@ is not in the code, and a call site is not in a review.
 
 [MIT](LICENSE) © 2026 Busy Office. `automate-me`, `correct` and
 `blast-radius` are adapted from MIT-licensed pstack, and the mode, playbook and
-principle structure follows it; the credits and upstream licence are in
+principle structure follows it; the credits and upstream license are in
 [NOTICE.md](NOTICE.md).

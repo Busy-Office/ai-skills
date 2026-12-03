@@ -213,7 +213,7 @@ export function weight(repoPathIn, opts = {}) {
     .map((r) => ({ file: r.file, netLines: r.growth.net, commits: r.growth.commits }));
 
   // Archivable: a queue or record whose finished entries could leave. Counted
-  // as done-marked lines, which is the cut that needs no judgement.
+  // as done-marked lines, which is the cut that needs no judgment.
   const archivable = [];
   for (const r of rows) {
     if (!["queue", "record"].includes(r.class)) continue;

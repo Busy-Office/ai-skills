@@ -1,7 +1,7 @@
 # Contracts — what a node promises, what an edge carries
 
 A node you cannot describe in one line of input and one line of output is a
-node you cannot parallelise, verify, or swap. The contract is what makes the
+node you cannot parallelize, verify, or swap. The contract is what makes the
 graph a graph instead of a chain with hope in it.
 
 ---
@@ -67,7 +67,7 @@ consume it.** Name the edge by the data, and two things follow:
   there is no edge, only the order you typed. Cut it; A and B are
   independent and can run at once.
 - You can swap either end. As long as the shape holds, a different finder
-  or a different synthesiser plugs in without touching the rest.
+  or a different synthesizer plugs in without touching the rest.
 
 Write edges down as rows: `from · to · what crosses`. An edge whose *what
 crosses* cell reads "the context" or "everything so far" is not an edge; it
@@ -77,7 +77,7 @@ is a chain node that has not been contracted yet.
 
 ## Plumbing is code
 
-Most of what sits between two agents is not judgement. It is flatten,
+Most of what sits between two agents is not judgment. It is flatten,
 dedupe, filter, group, count. That is the edge, the edge is plain JavaScript,
 and plain JavaScript costs zero tokens and runs the same way every time.
 
@@ -100,7 +100,7 @@ const byFile = unique.reduce((g, i) => ((g[i.file] ??= []).push(i), g), {})
 *combine these*, *merge*, *flatten*, *dedupe*, *aggregate*, *collect*,
 *gather* is paying rent on wiring. Ask what the node is deciding. If the
 answer is "nothing, it is arranging", replace it with the three lines above.
-Keep an agent at the merge only when the merge is a judgement — *rank by
+Keep an agent at the merge only when the merge is a judgment — *rank by
 impact*, *resolve which of these two contradicts the source* — and give it
 the already-flattened, already-deduped list so it judges instead of
 arranges.

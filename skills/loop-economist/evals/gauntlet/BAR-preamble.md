@@ -1,7 +1,7 @@
 # The bar — loop-economist preamble report
 
 The gauntlet grades **one artifact**: the preamble report loop-economist writes for a real
-project. The reference is the user's brief (2026-09-09): *optimise the loop —
+project. The reference is the user's brief (2026-09-09): *optimize the loop —
 find what every run pays before it does any work, and what to cut.*
 
 Run `node evals/bar-check.mjs loop-economist-preamble <artifact>` first for the mechanical
@@ -29,7 +29,7 @@ criteria. A green pre-check is not a pass.
 7. **A "what not to cut" section exists** and names at least one thing —
    including anything whose absence would turn into re-derivation.
 8. **Nothing written to the target repo**, no project command run.
-9. **The path being modelled is named.** A project can hold more than one
+9. **The path being modeled is named.** A project can hold more than one
    driver — a script loop and a self-scheduling one. The report says which
    path's wake it measured and, where the records show ticks on another path,
    says so. An user acting on the wake weight of a driver that has not fired

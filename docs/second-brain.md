@@ -20,7 +20,7 @@ local index for routing. A notebook holds sources; you ask it questions and get
 answers **with citations back to the source**, which is the property that
 matters — an unattributed summary of your own reasoning is not worth keeping.
 
-## The division of labour with graphify
+## The division of labor with graphify
 
 Both are indexes; they answer different questions, and confusing them wastes
 both.
