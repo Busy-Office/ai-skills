@@ -8,8 +8,9 @@
 3. **Build.** Brief one builder (`deploy-agents`): the goal, the worktree, the owner's decisions
    verbatim, the targeted tests, a graded report.
 4. **Verify claims.** Re-run its Ran claims and open its Read citations, yourself or by a cheap
-   agent (`principle-prove-it-works`). A claim that does not reproduce is a finding.
-5. **Review.** A fresh review of the diff against the goal and the owner's decisions
+   agent (`principle-prove-it-works`). A claim that does not reproduce is a finding. Run the
+   project's verify skill on the real app, if it has one.
+5. **Review.** `busy-office:no-comments` on the diff, then a fresh review of the diff against the goal and the owner's decisions
    (`busy-office:review`).
 6. **Fix rounds.** A fresh fixer per round, briefed with the open findings, until a stop rule holds
    (`improve-until-done`).

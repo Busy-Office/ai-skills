@@ -7,7 +7,7 @@ is optional. Paths are relative to the repo root and may be globs.
 
 ```json
 {
-  "project": "Busy Office ERP",
+  "project": "Acme Shop",
   "decisions": ["docs/decisions/ADR-*.md", "docs/decisions/session-*/decisions.yaml"],
   "questions": ["docs/decisions/session-*/decisions.yaml"],
   "gates": ["docs/HUMAN-GATES-LOG.md"],

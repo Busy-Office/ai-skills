@@ -11,8 +11,8 @@
 4. Ask a round of at most five questions, each with options and your recommendation, plain words
    first (`principle-names-first`).
 5. Record each answer, numbered (Q1, Q2, …), in the owner's words, with what it settles. If the user
-   keeps a decision log (`~/.claude/decision-log.jsonl`), log each question the way their "How I
-   work" rules say. `busy-office:automate-me` is run by the user, not by you.
+   keeps a decision log (their rules name where), log each question the way those rules
+   say. `busy-office:automate-me` is run by the user, not by you.
 6. Plan the next round from what the answers opened. Stop when every branch is settled or parked
    with a reason.
 

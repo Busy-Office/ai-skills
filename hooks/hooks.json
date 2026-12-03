@@ -1,13 +1,18 @@
 {
-  "description": "jev: copy the API key entered at plugin install into ~/.config/jev/secrets.env, where the jev command reads it (Bash commands cannot see plugin config).",
+  "description": "jev: copy the API key entered at plugin install into ~/.config/jev/secrets.env, where the jev command reads it (Bash commands cannot see plugin config). busy-office: print when to enter busy-office-mode.",
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "startup|resume|clear",
+        "matcher": "startup|resume|clear|compact",
         "hooks": [
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/jev/scripts/sync-key.mjs\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start-context.md\"",
             "timeout": 5
           }
         ]

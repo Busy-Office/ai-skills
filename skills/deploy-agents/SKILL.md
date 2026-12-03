@@ -1,6 +1,6 @@
 ---
 name: deploy-agents
-description: "How to deploy subagents on a batch of work: which model and effort per job, the limits, the brief every agent gets, and an optional Workflow script for the build-to-fix steps. Use before spawning a builder, reviewer, fixer or search agent, when writing an agent brief, or before citing an agent's report. Designing or reviewing the graph of a multi-agent run is graph-engineer."
+description: "How to deploy subagents on a batch of work: which model and effort per job, the limits, the brief every agent gets, and an optional Workflow script for the build-to-fix steps. Use before spawning a builder, reviewer, fixer or search agent, when writing an agent brief, before citing an agent's report, or to fan out workers for parallel coverage or a race. Designing or reviewing the graph of a multi-agent run is graph-engineer."
 ---
 
 # Deploy agents
@@ -12,7 +12,7 @@ and carry the result to the user. You cite only what you checked yourself.
 
 | job | model and effort |
 |---|---|
-| hard-rule code: money, posting, concurrency, security, anything a test cannot fully pin | the strongest model, high effort |
+| hard-rule code: money, payments, concurrency, security, anything a test cannot fully pin | the strongest model, high effort |
 | an ordinary build or fix | a standard strong model, default effort |
 | review | per `principle-fresh-reviewer`: another model, or a fresh context |
 | a page, a doc or a report draft | a cheaper model |
@@ -44,6 +44,23 @@ headings, the launch in waves of at most 3, and a receipt that nothing was spawn
 ## The batch
 
 The steps from worktree to landing are the `feature` playbook in `busy-office-mode`.
+
+## Fan-out
+
+For parallel coverage or a race: many workers on one job, one report back.
+
+1. **Frame before spawning.** State the done predicate and what the fan-out returns. Pick the
+   shape: coverage (each worker one slice, the slices cover the whole) or a race (identical briefs).
+   For a race, declare the winner rule now: first pass, rank all, or best of.
+2. **Spawn.** Waves of at most 3 (Limits). Each worker writes only to its own output (a worktree,
+   a file, a directory). Every brief stands alone: goal, scope, its exact slice or race arm, how to
+   verify, what to report. A worker that measures or checks names the exact commit and the method.
+3. **Reports.** `PASS`, `ISSUES` or `BLOCKED`, each with evidence. `ISSUES` lists every defect the
+   worker can prove, not only the first.
+4. **Aggregate.** Every slice needs a result. A missing or malformed result is a gap, never a pass:
+   respawn that worker once, then record the gap. For a race, apply the declared rule.
+5. **Report once:** one table of slices or arms with their verdicts, the issues in one line each,
+   the gaps, the race rule. No raw worker output.
 
 ## Workflow option (trial on one batch first; compare tokens with the manual way)
 

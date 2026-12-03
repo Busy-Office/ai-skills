@@ -19,7 +19,7 @@
       "UI-13": "Improve forms",
       "API-4": "Add pagination to /invoices — acceptance: 50 per page, cursor tested"
     },
-    "intent": "Small-business ERP: fast bookkeeping for owners without accountants.",
+    "intent": "Recipe app: plan a week of meals in minutes.",
     "recent": [
       "UI-11 done: select component"
     ]

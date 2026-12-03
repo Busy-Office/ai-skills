@@ -120,7 +120,7 @@ const EXTERNAL_SKILLS = new Set([
   "artifact-design",         // Claude Code's own
 ]);
 // Backticked hyphenated words that are not skills at all.
-const NOT_SKILLS = new Set(["may-settle", "notion-fetch", "notion-update-page"]);
+const NOT_SKILLS = new Set(["extends", "may-settle", "notion-fetch", "notion-update-page"]);
 const BINARY = /\.(png|gif|jpe?g|webp|ico|pdf|woff2?)$/;
 
 const isFile = (f) => { try { return lstatSync(f).isFile(); } catch { return false; } };

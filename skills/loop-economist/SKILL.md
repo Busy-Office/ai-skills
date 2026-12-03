@@ -221,4 +221,4 @@ and prefer "in this window" to "always".
 
 ## Related
 
-Siblings and hand-offs: the loop-family map in `busy-office-mode`.
+Siblings and hand-offs: `busy-office-mode`'s `references/loop-family.md`.

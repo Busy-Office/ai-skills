@@ -9,8 +9,8 @@
    `deploy-agents`; at most 3 at once (`principle-guard-the-machine`).
 3. Settle questions on the decision ladder, with `jev` at decision points if it is installed. Log
    each decision taken on the owner's behalf in the goal file: what, why, the evidence grade.
-4. Close each milestone on its exit check, run (Ran), and update the goal file before starting the
-   next.
+4. Close each milestone on its exit check, run (Ran), and on a clean `milestone-close`; update the
+   goal file before starting the next.
 5. Batch the owner's approvals: one short list of yes/no questions, not one ask per item.
 6. Stop on a rule (`improve-until-done` for rounds inside a milestone). The context is nearly full →
    `pause-safely`.

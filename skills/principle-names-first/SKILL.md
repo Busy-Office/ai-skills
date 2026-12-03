@@ -5,8 +5,8 @@ description: "Apply when writing anything a person reads — a reply, a page, a 
 
 # Names first
 
-**Apply when** a reply, a page, a decision or a summary will be read by a person, above all one
-reading from a phone between other things.
+**Apply when** a reply, a page, a decision or a summary will be read by a person, often between
+other things.
 
 **The rule.** Say what a thing is in plain words, then give its code.
 

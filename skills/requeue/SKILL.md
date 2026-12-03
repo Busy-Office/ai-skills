@@ -134,4 +134,4 @@ items need sharpening" is a good outcome and a cheap one.
 
 ## Related
 
-Siblings and hand-offs: the loop-family map in `busy-office-mode`.
+Siblings and hand-offs: `busy-office-mode`'s `references/loop-family.md`.

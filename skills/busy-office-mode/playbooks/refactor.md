@@ -11,8 +11,9 @@
 5. Change in small steps, each ending green. Migrate the callers and delete the old path in the same
    batch.
 6. Parity: the same tests, unedited, green after. A test you had to edit marks a behaviour change;
-   name it.
-7. `busy-office:review` the diff against "no behaviour change".
+   name it. Run the project's verify skill before and after, if it has one
+   (`principle-prove-it-works`).
+7. `busy-office:no-comments`, then `busy-office:review` the diff against "no behaviour change".
 8. Land through the `feature` playbook's Final check, Explain and Land steps.
 
 **Reply:** the structure before and after in two lines, the parity evidence (Ran), the net line

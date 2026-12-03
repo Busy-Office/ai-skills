@@ -1,5 +1,68 @@
 # Changelog
 
+## 0.22.0 — 2026-12-03
+
+The plugin covers every layer of pstack's structure, each layer filled, and stays project-neutral.
+
+### Router
+
+- **`busy-office-mode` routes by three questions**: how the task is run (interactive, `goal-run`,
+  `loop-tick`), what kind of work it is (one work playbook, or a repository playbook whose `when:`
+  matches) and what closes it (`landing`, `milestone-close`, `pause-safely`, `session-pickup`, called
+  at fixed points). An entry test says when to use it; a specific intent enters its skill directly.
+- **A layer index and a grouped principles index** replace the flat lists; the loop-family map and
+  the project-playbook mechanics move to references loaded on demand.
+- **Startup hook:** prints the entry test as session context. It runs nothing else.
+- **Layers corrected:** `graph-engineer` (delegation), `sharpen-intent` and `requeue` (intent and
+  planning), `wake-weight` (context and cost, for any session, not only loops), `automate-me`
+  (setup, run by the user), `jev` (runtime, optional). The loop family is `loop-doctor`,
+  `loop-economist` and `loop-atlas`.
+
+### Added
+
+- **Playbooks:** `prototype` (settle a fork by running a throwaway build, not by asking),
+  `study-before-asking` (open the authorities, test every scenario, ask only what stays open) and
+  `milestone-close` (find, prove and fix waste, untested code, open doors and slowness, in rounds).
+- **Principles:** `principle-fix-root-causes`, `principle-attack-the-premise`,
+  `principle-standard-first`, `principle-test-behaviour-not-implementation` and
+  `principle-make-operations-idempotent`.
+- **Project playbooks extend instead of replace:** `extends: <name>` in a repository playbook's
+  frontmatter, with `**After**`/`**Before**`/`**Replace**`/`**In**` "quoted step" changes, checked
+  by `skills/busy-office-mode/scripts/check-playbooks.mjs` (after pstack's). A same-named file
+  without `extends` still replaces the playbook whole.
+- **`no-comments`** (after pstack's `no-comments`): code carries no comments outside a short keep
+  list, and no citations of decision records; a fresh agent strips them before review, the code a
+  comment excused is fixed at its cause, and constraint comments become checks. `feature`,
+  `bug-fix`, `refactor`, `review` and `milestone-close` run it.
+- **`busy-office-mode`:** Autonomy, Subagents and Writing the reply sections.
+- **`review`:** security and over-building lenses, and a challenge mode (after pstack's
+  `interrogate`): reviewers on different models attack a contested design independently.
+- **`make-verify-skill`** (after pstack's `create-verification-skill`): builds and maintains a
+  project's own skill that drives its real app; playbooks run it in their verify step.
+- **Principles:** `principle-explain-the-number` (with pstack's benchmark checklist),
+  `principle-model-the-domain` and `principle-boundary-discipline`.
+- **`perf-issue` playbook:** claim, baseline, profile to the limiter, fix cheapest first, measure
+  again the same way; a gain inside the noise is inconclusive.
+- **`authoring-a-skill` playbook:** check nothing covers it, name its layer and trigger, test
+  triggering and behaviour, review, release.
+- **`deploy-agents` fan-out** (after pstack's `swarm`): every slice needs a result; a missing one is
+  a gap, never a pass; a race declares its winner rule first.
+- **Project playbooks need a `when:` line**; the check reports one without it, and one that changes
+  bundled steps without `extends:`.
+- **`landing`:** a rebase conflict is resolved on the work branch and named in the explanation.
+- **Reserved kinds are generic:** landing on a shared branch, protected files and anything
+  irreversible, plus the kinds a user adds (money rules, contract wording, …).
+
+### Changed
+
+- `grill`, `correct` and `why` no longer name one user's decision-log or memory path; ERP sample
+  data in `jev` judges and `progress-dashboard` is replaced with neutral samples; "posting" becomes
+  "payments"; `jev` is marked optional wherever the mode
+  names it, and the plugin description says the key can be left empty.
+- `bug-fix`, `goal-run` and `principle-decide-at-the-right-level` name the new playbooks and
+  principles where they apply. A domain rule an opened standard settles with no choice left is no
+  longer asked as a reserved kind; irreversible and access-widening actions still are.
+
 ## 0.21.0 — 2026-12-02
 
 `busy-office-mode` keeps a skipped step visible.

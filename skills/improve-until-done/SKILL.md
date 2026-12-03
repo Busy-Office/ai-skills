@@ -5,17 +5,16 @@ description: "Runs work in rounds — try, verify, judge, then go again or stop 
 
 # Improve until done
 
-Work in **rounds**. Each round is: try → verify → judge → go again or stop. The stop rules are
-`principle-stop-on-a-rule`'s five, checked in order; a round that hits none goes again.
+Work in **rounds**. Each round is: try → verify → judge → go again or stop. The budget, the stop
+rules and when to go again are `principle-stop-on-a-rule`'s; this skill holds the round and its
+record.
 
 ## Before round 1
 
 Write down, where the user can see it:
 
 - the **gate**: the exact commands that make the work green, and who reviews it
-- the **budget**: at most **3 review rounds per batch**, plus a cap for the milestone in units you
-  can count: agents spawned, and wall-clock minutes from a start time printed by `date`. Check both
-  at every Decide: count the agents you spawned, run `date` again
+- the **budget**, per `principle-stop-on-a-rule`
 
 ## One round
 
@@ -26,10 +25,7 @@ Write down, where the user can see it:
 3. **Judge** — a reviewer per `principle-fresh-reviewer` lists findings as should-fix or
    nice-to-have. If `jev` is installed, `jev judge completion` is a cheap second opinion before the
    **done** stop; it advises, the stop rules decide.
-4. **Decide** — check the stop rules in order, then write the round record.
-
-A clean review with a claim still Inferred is not done: run or read what would show it, or report
-it as unproven.
+4. **Decide** — check the budget and the stop rules in order, then write the round record.
 
 ## The round record
 

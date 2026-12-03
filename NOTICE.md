@@ -26,6 +26,15 @@ Tan, MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt)), as seen in its Cl
 [ahmedbenaw/pstack](https://github.com/ahmedbenaw/pstack). Several names come from pstack: the
 playbooks `feature`, `bug-fix`, `investigation`, `session-pickup`, `pause-safely` and
 `figure-it-out`, and the principles `prove-it-works`, `encode-lessons-in-structure`,
-`subtract-before-you-add` and `guard-the-context-window`. The text, the steps and the other
+`subtract-before-you-add` and `guard-the-context-window`; in 0.22.0, the playbook `prototype`, the
+principles `fix-root-causes`, `attack-the-premise` and `make-operations-idempotent`, the name
+`test-behavior-not-implementation` (spelt here `test-behaviour-not-implementation`),
+`skills/busy-office-mode/scripts/check-playbooks.mjs`, adapted from pstack's script of that name;
+`skills/no-comments/`, adapted from pstack's `no-comments` skill and its `comment-sicko` agent's
+keep list; `skills/make-verify-skill/`, adapted from `create-verification-skill` and
+`maintain-verification-skill`; the principles `explain-the-number` (with `benchmark-checklist`),
+`model-the-domain` and `boundary-discipline`; the playbooks `authoring-a-skill` and `perf-issue` (with its order of cheaper fixes); the router's entry
+test and startup context, after `poteto-mode`'s session-start hook; the `review` challenge mode,
+after `interrogate`; and the `deploy-agents` fan-out rules, after `swarm`. The text, the steps and the other
 playbooks and principles were written for this plugin; `pause-safely` follows pstack's steps most
 closely. The mode's rule that a skipped step stays listed as `skip: <reason>` follows `poteto-mode` too.

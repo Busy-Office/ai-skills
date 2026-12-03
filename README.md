@@ -9,10 +9,19 @@ reference docs, and fixtures that double as regression tests. MIT licensed.
 ```
 a multi-step task
   → busy-office-mode      picks one playbook and writes its steps as todos
-  → a playbook            feature · bug-fix · investigation · refactor · goal-run · loop-tick
-                          grill · landing · plugin-release · session-pickup · pause-safely · figure-it-out
-  → tool skills           how · why · review · deploy-agents · improve-until-done · correct
-                          blast-radius · jev · solo-flow · progress-dashboard · the loop family
+  → how it is run         interactive · goal-run · loop-tick
+  → the kind of work      feature · bug-fix · perf-issue · refactor · investigation · prototype · grill
+                          study-before-asking · plugin-release · authoring-a-skill · figure-it-out
+                          · a repository's own playbook (its `when:` matches)
+  → what closes it        landing · milestone-close · pause-safely · session-pickup
+  → skills by layer       intent: in-your-own-words · sharpen-intent · requeue
+                          understanding: how · why · blast-radius
+                          quality: review · no-comments · make-verify-skill
+                          learning: correct · delegation: deploy-agents · graph-engineer
+                          context and cost: wake-weight · delivery: solo-flow
+                          status: progress-dashboard · loop audits: loop-doctor ·
+                          loop-economist · loop-atlas · runtime: jev (optional)
+                          setup, run by you: automate-me
   → principles            principle-* — each shared rule, stated once
 ```
 
@@ -22,12 +31,19 @@ a multi-step task
   stance line, numbered steps that name the skills they call, and a reply line.
   They are project-neutral; where a repository has its own step (an
   explain-landing page, a land script) the playbook says so. A repository
-  overrides a playbook with a same-named file in its own `.agents/playbooks/`.
+  extends a playbook with a file in its own `.agents/playbooks/` whose
+  frontmatter says `extends: <name>` and whose changes quote the step they
+  change; `scripts/check-playbooks.mjs` in the mode flags a quote a new
+  version no longer has.
 - **Principles** (`principle-prove-it-works`, `principle-fresh-reviewer`,
   `principle-stop-on-a-rule`, `principle-guard-the-machine`,
   `principle-decide-at-the-right-level`, `principle-names-first`,
   `principle-subtract-before-you-add`, `principle-guard-the-context-window`,
-  `principle-encode-lessons-in-structure`, `principle-write-nothing-unasked`)
+  `principle-encode-lessons-in-structure`, `principle-write-nothing-unasked`,
+  `principle-fix-root-causes`, `principle-attack-the-premise`,
+  `principle-standard-first`, `principle-test-behaviour-not-implementation`,
+  `principle-make-operations-idempotent`, `principle-explain-the-number`,
+  `principle-model-the-domain`, `principle-boundary-discipline`)
   are short skills — "Apply when…", the rule, why, the sign you skipped it.
   A skill that needs one names it instead of repeating it.
 - **[how](skills/how/SKILL.md)** explains how part of a codebase works from
@@ -177,17 +193,20 @@ Nothing degrades silently: each says which numbers it could not see.
 | [blast-radius](#blast-radius) | What a change can break beyond its diff, with the one fact it is safe because of proven by running code | "blast radius of X", "what could this break", "X already handles Y, right?" |
 | [improve-until-done](#improve-until-done) | Rounds of try, verify, judge, with five stop rules and a record per round | "keep going until it passes", "one more round?", "fix until the review is clean" |
 | [deploy-agents](#deploy-agents) | Model per job, limits, the agent brief, with an optional Workflow script for the feature playbook's build-to-fix steps | "spawn a builder and a reviewer", "write the agent brief", "which model for this agent" |
-| [busy-office-mode](#how-it-fits-together) | Routes a multi-step task to one of twelve playbooks and opens its steps as todos | any task with more than one step; `/busy-office:busy-office-mode` |
+| [busy-office-mode](#how-it-fits-together) | Routes a task by how it is run, what kind of work it is and what closes it, and opens the playbook's steps as todos | work across files, a design choice, or a bug of unknown cause; `/busy-office:busy-office-mode` |
 | [in-your-own-words](#how-it-fits-together) | Says back your goal, the problem, what it is assuming and what it will not do, before building on it | "in your own words", "did you understand me", `/busy-office:in-your-own-words` |
 | [how](#how-it-fits-together) | How part of a codebase works: overview, key parts, flow, where things live, gotchas | "how does X work", "walk me through X before I change it" |
 | [why](#how-it-fits-together) | Why it is that way, cited, with the sources that came up empty | "why does X work this way", "why did we pick Y" |
+| [make-verify-skill](#how-it-fits-together) | Builds and keeps a project's own skill that drives its real app the way a user does, proven against a good and a broken state | "make a verify skill", "how do we check this really works" |
+| [no-comments](#how-it-fits-together) | A fresh agent strips every comment outside a short keep list before review; the code a comment excused is fixed, constraint comments become checks | "no comments", "strip the comments", `/busy-office:no-comments` |
 | [review](#how-it-fits-together) | Fresh reviewers on another model; findings Act on · Consider · Noted · Dismissed | "review this", "is this batch ready" |
-| `principle-*` (10) | One shared rule each, loaded when its "Apply when" fires | — |
+| `principle-*` (18) | One shared rule each, loaded when its "Apply when" fires | — |
 
 ### The loop family
 
-Six of these skills share a subject — an autonomous, multi-agent engineering
-loop — and answer different questions about it. Claude picks by description, but
+Three of these skills audit an autonomous, multi-agent engineering loop, and
+three more serve any project as well as a loop (planning, and what a session
+loads). Each answers a different question. Claude picks by description, but
 when you want to be explicit:
 
 | ask | skill | what it reads |
@@ -304,7 +323,7 @@ Measured on real repos (Apple Silicon, warm cache):
 
 | repo | files scanned | `--fast` | local only (`--no-gh`) | full (with GitHub) |
 |---|---|---|---|---|
-| ERP monorepo (private) | 653 | 129 ms | 195 ms | 2.0 s |
+| Business-app monorepo (private) | 653 | 129 ms | 195 ms | 2.0 s |
 | LINE-native app (private) | 3 411 | 170 ms | 501 ms | 1.5 s |
 
 GitHub queries (`gh issue list`, `gh pr list`) are ~90% of full-mode time.
@@ -1075,8 +1094,8 @@ each kind on the prediction, not the recommendation, and says when a kind may
 be proposed as "settle and report afterwards" (the thresholds are in
 [`decision-log.md`](skills/automate-me/references/decision-log.md)). It also
 says plainly when a kind's prediction never differed from the recommendation.
-Reserved kinds never move: landing on a shared branch, money rules, contract
-wording, protected files and anything irreversible, plus any you add. A
+Reserved kinds never move: landing on a shared branch, protected files and
+anything irreversible, plus any you add (money rules, contract wording, …). A
 correction seen twice becomes a proposed rule. `scripts/backfill.mjs` reads
 one past session and prints proposed log lines from the questions you
 answered, verbatim and unscored, for you to review and append; it writes
@@ -1145,8 +1164,8 @@ design too, when a brief asserts something about existing code.
 judge, then again or stop, and stops at the first of: **done** (the gate is
 green, the reviewer has no should-fix findings, every claim graded Ran or
 Read), **plateau** (two rounds with no new fix, or a fix that comes back),
-**budget** (3 review rounds per batch, and a cap stated up front as agents
-spawned and minutes from `date`), **scope growth** (a new contract, package
+**budget** (a cap written down before round 1; the rules live in
+`principle-stop-on-a-rule`), **scope growth** (a new contract, package
 or permission: ask) and **cannot verify** (a check that cannot run: re-run it
 alone, then ask). A claim that fails when re-run is a finding for the next
 round. Each round ends with a three-line record: what was tried, the graded
@@ -1166,7 +1185,7 @@ evidence, the decision.
 ## deploy-agents
 
 **What it answers:** how to hand a batch to subagents and trust what comes
-back. A model per job (the strongest at high effort for money, posting,
+back. A model per job (the strongest at high effort for money, payments,
 concurrency and other hard-rule code; a standard one for builds; the reviewer
 always another model or a fresh context; a cheaper one for page drafts; a
 cheap one for searches and re-runs), at most 3 agents and one full test suite

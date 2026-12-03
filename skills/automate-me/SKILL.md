@@ -1,6 +1,6 @@
 ---
 name: automate-me
-description: "Learns how the user works and decides, from their feedback memories across projects, a local decision log, patterns seen in two or more recent sessions and one or two multiple-choice questions, and drafts a short \"How I work\" section for the global ~/.claude/CLAUDE.md, written only after the user approves the diff. Use for \"automate me\" or \"learn how I work\". Not for a project's purpose or objectives (that is sharpen-intent) or one repository's rules."
+description: "Run by the user, never called by a playbook. Learns how the user works and decides, from their feedback memories across projects, a local decision log, patterns seen in two or more recent sessions and one or two multiple-choice questions, and writes the user's \"How I work\" section in the global ~/.claude/CLAUDE.md, with the rules that keep their decision log, only after the user approves the diff. Use for \"automate me\" or \"learn how I work\". Not for a project's purpose or objectives (that is sharpen-intent) or one repository's rules."
 disable-model-invocation: true
 ---
 

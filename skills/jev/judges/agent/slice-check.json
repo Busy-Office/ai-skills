@@ -13,7 +13,7 @@
     ]
   },
   "example": {
-    "intent": "Small-business ERP: fast bookkeeping for owners without accountants. Objectives: invoicing, expenses, VAT.",
+    "intent": "Recipe app: plan a week of meals in minutes. Objectives: recipes, shopping list, sharing.",
     "roadmap_done": [
       "UI component library",
       "Invoicing screens"

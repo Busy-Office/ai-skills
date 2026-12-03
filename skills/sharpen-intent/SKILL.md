@@ -156,4 +156,4 @@ one of them is right" is a complete and cheap answer.
 
 ## Related
 
-Siblings and hand-offs: the loop-family map in `busy-office-mode`.
+Siblings and hand-offs: `busy-office-mode`'s `references/loop-family.md`.

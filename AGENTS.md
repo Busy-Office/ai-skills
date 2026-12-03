@@ -19,7 +19,7 @@ GitHub `Busy-Office/ai-skills`). A change here reaches every project that instal
 - A rule two skills need lives once, in a `principle-*` skill (about 25 lines: Apply when, the rule,
   why, the sign you skipped it). Other skills name it in one line and keep only what is particular
   to them.
-- The loop family's hand-offs live in one map, in `busy-office-mode`.
+- The loop family's hand-offs live in one map, `skills/busy-office-mode/references/loop-family.md`.
 - Frontmatter is `name` and `description` only (plus `disable-model-invocation` for a skill the user
   runs by hand).
 
@@ -36,6 +36,7 @@ single-skill symlink in the README is for people who do not install the plugin.)
 ## Checks
 
     node --test skills/jev/test/     # the jev suite; needs no key or network
+    node --test skills/busy-office-mode/scripts/   # the project-playbook check
     node evals/consistency.mjs       # the collectors agree; every named skill exists (its header says where it looks)
 
 Run them one at a time (`principle-guard-the-machine`).

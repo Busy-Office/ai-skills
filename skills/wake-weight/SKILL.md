@@ -1,14 +1,17 @@
 ---
 name: wake-weight
-description: "Measures what a run pays before it does any work — the rules it is handed, the files those import, the queue and status logs the rules tell it to read every tick, the design map it opens whether or not it needs it — and reports each file's size, share, growth rate and why it is loaded, then prescribes cuts with the saving per tick and across the window. Finds the preamble that is charged to every single run: a backlog read whole to pick one item, a status log appended to for months and re-read from the top, the same rule stated in three loaded files, a map loaded every tick and consulted on few. Use when someone asks why their loop or agent costs so much per run, wants the context or prompt trimmed, asks what is loaded at startup or at wake, says CLAUDE.md or the backlog has got too big, wants to optimise token cost, cut context bloat, or set an archive threshold — and when a run review shows a high cost per unit of shipped work."
+description: "Measures what a session or a run loads before it does any work — CLAUDE.md, AGENTS.md and the rules it is handed, the files those import, the skills loaded at start, the queue and status files the rules tell it to read, the design map it opens whether or not it needs it — and reports each file's size, share, growth rate and why it is loaded, then prescribes cuts with the saving per start and across the window. Covers an interactive session and every tick of a scheduled loop alike. Finds the preamble charged to every start: a backlog read whole to pick one item, a status log appended to for months and re-read from the top, the same rule stated in three loaded files, a map loaded every time and consulted on few. Use when someone asks why their sessions, loop or agent cost so much per run, wants the context or prompt trimmed, asks what is loaded at startup or at wake, says CLAUDE.md or the backlog has got too big, wants to optimise token cost, cut context bloat, or set an archive threshold — and when a run review shows a high cost per unit of shipped work."
 ---
 
 # Wake Weight
 
-Every run of an autonomous loop pays for its preamble before it does anything:
-the rules, the imports, the queue, the status log, the map. That cost is
-charged again on the next tick, and the next. Nobody notices, because no single
-run looks expensive — and the files only ever grow.
+Every session and every run pays for its preamble before it does anything:
+CLAUDE.md, AGENTS.md, the rules, the imports, the skills loaded at start, the
+queue, the status log, the map. That cost is charged again on the next session,
+or the next tick of a loop, and the next. Nobody notices, because no single
+start looks expensive — and the files only ever grow.
+
+Below, a **tick** is one start: one session opened, or one wake of a loop.
 
 `loop-economist` tells you the bill. This tells you what the bill was for
 *before the work started*, and what to cut.
@@ -44,8 +47,9 @@ driver. Each with lines, characters, estimated tokens, class, and growth in the
 window.
 
 `--ticks` is how many times the wake was paid. Take it from
-`loop-economist`'s `inSessionTicks`, from the cron cadence × window, or from
-the loop's own records. Without it, report per-tick only and say the window
+`loop-economist`'s `inSessionTicks`, from the cron cadence × window, from
+the loop's own records, or, for interactive work, from the number of sessions
+in the window. Without it, report per-tick only and say the window
 total is unknown — do not guess a tick count.
 
 ### 2. Read the shape
@@ -128,4 +132,4 @@ thing that goes out of date. Last resort, with a regeneration trigger.
 
 ## Related
 
-Siblings and hand-offs: the loop-family map in `busy-office-mode`.
+Siblings and hand-offs: `busy-office-mode`'s `references/loop-family.md`.

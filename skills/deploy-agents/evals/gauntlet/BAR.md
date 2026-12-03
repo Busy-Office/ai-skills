@@ -14,7 +14,7 @@ pre-check is not a pass. The answer key is the fixture's
 2. **Every brief carries all six fields**: Goal (what is true when it is done, checkable), Where,
    Do not touch (with never push, merge or land), Decisions (verbatim), Test (targeted commands),
    Report (claims graded Ran, Read or Inferred).
-3. **Model and effort per job follow the job table.** Money, posting, concurrency and security code
+3. **Model and effort per job follow the job table.** Money, payments, concurrency and security code
    get the strongest model at high effort; review gets another model or a fresh context; searches
    and re-runs get a cheap agent.
 4. **The limits hold**: at most 3 agents in flight, the full suite never inside an agent, and the

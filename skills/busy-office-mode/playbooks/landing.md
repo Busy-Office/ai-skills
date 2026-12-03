@@ -3,7 +3,8 @@
 **Only the approved tip lands. The full suite runs once per batch.**
 
 1. Squash, then rebase onto the main branch (`solo-flow`, or the repository's own step if it has
-   one), so the tip the owner sees is the tip that lands.
+   one), so the tip the owner sees is the tip that lands. A conflict → resolve it on the work branch
+   keeping both sides' intent, run the targeted tests, and say in the explanation what you resolved.
 2. Main moved since the `feature` playbook's Final check → run the full suite again, alone, on the
    rebased tip (`principle-guard-the-machine`). Otherwise that check stands.
 3. Ask one yes/no about that exact tip, with the explanation
