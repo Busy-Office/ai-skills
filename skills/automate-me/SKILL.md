@@ -52,7 +52,7 @@ outside service.
    How far to trust a source of confidence (a second-opinion verdict, a test suite) is calibration,
    not the user. It never becomes one of the user's rules.
 4. **Recent sessions, for repeated signals only.** Transcripts are in
-   `~/.claude/projects/<encoded-cwd>/*.jsonl`, the working directory with `/` turned into `-`. Read
+   `~/.claude/projects/<encoded-cwd>/*.jsonl`, the working directory with every character that is not a letter or digit turned into `-`. Read
    the current workspace's by default. Read other workspaces only if the user asks: they hold private
    conversations from unrelated work.
 

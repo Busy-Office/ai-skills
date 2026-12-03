@@ -87,6 +87,7 @@ list catches them:
 | `land-shared-branch` | landing or pushing on a branch other people or the release build from |
 | `protected-file` | a file the repository protects: its rules, CI, permissions |
 | `irreversible` | anything that cannot be undone: deleting data, publishing, sending |
+| `widen-access` | anything that widens access: a new role, grant, key or permission |
 
 `--reserve kindA,kindB` (or `--reserve=kindA,kindB`) adds kinds the user also keeps. Nothing takes a
 kind off the list. The script prints the list it used.

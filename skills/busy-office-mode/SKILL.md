@@ -36,7 +36,7 @@ todo tool → a numbered list in the reply. A step you choose not to do stays li
 - **Agents:** brief and tier each one with `deploy-agents`. A fresh agent for each round, fix or
   retry, given the whole brief again; stop an abandoned agent before you start its replacement.
   No independent reviewer could run → the review gate stays closed (`principle-fresh-reviewer`).
-- **The reply:** the answer first, in one line (`principle-names-first`). Grade every claim, and
+- **The reply:** the answer first, in one line (`principle-names-first`). Grade every claim in the same sentence, and
   never hand the user a check you could run (`principle-prove-it-works`). Link only what you made
   or read in this session.
 
@@ -44,7 +44,7 @@ todo tool → a numbered list in the reply. A step you choose not to do stays li
 
 | group | skills |
 |---|---|
-| Plan | `in-your-own-words`, `sharpen-intent`, `requeue` |
+| Plan | `in-your-own-words` (slash-only), `sharpen-intent`, `requeue` |
 | Understand | `busy-office:how`, `busy-office:why`, `busy-office:blast-radius` |
 | Check the work | `busy-office:review` (its comments lens runs `busy-office:no-comments`), `make-verify-skill` (no scripted way to prove a change in the running app) |
 | Learn | `busy-office:correct`, `retro`, `calibrate-skills` |

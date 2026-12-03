@@ -34,8 +34,9 @@ Reviewers judge the work against the goal, the user's decisions and these princi
      `jev judge completion`). Attach a summary of the diff and the files that matter, not the whole
      diff; the `jev` skill says how much of an attachment it keeps. An outside-model reviewer may
      also take the same brief, read-only.
-3. **Pick the lenses.** A reviewer may take one lens instead of the whole diff. Add the lens line to
-   its brief. The `milestone-close` playbook runs every lens.
+3. **Pick the lenses.** The **Comments** lens runs on every code diff. Any other lens is optional: a
+   reviewer may take one instead of the whole diff, with the lens line in its brief. The
+   `milestone-close` playbook runs every lens.
    - **Security:** try every entry point (API, MCP tool, job, webhook) with no key, a bad key,
      another user's or tenant's key, each wrong role, bad input and a replay. Say what an outside
      caller can change.

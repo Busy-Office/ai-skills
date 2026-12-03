@@ -31,7 +31,7 @@ const WINDOW = 10;           // no reversal among a kind's last N scored or sett
 const RULE_AFTER = 2;        // a correction kind seen this often becomes a proposed rule
 const CORRECTION_KINDS = ["noise", "unproven", "obsolete", "false-alarm", "incomplete", "inaction"];
 // Kinds that never graduate. --reserve adds to this list; nothing takes a kind off it.
-export const DEFAULT_RESERVE = ["land-shared-branch", "protected-file", "irreversible"];
+export const DEFAULT_RESERVE = ["land-shared-branch", "protected-file", "irreversible", "widen-access"];
 
 const norm = (k) => String(k).trim().toLowerCase().replace(/\s+/g, " ");
 const label = (a) => norm(String(a).replace(/\(recommended\)\s*$/i, ""));

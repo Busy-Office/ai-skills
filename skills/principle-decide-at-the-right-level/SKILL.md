@@ -27,7 +27,7 @@ be asked.
 - any kind the user adds in their own rules.
 
 A rule of a kind the user added that an opened standard settles, with no choice left, is not a
-question: apply it and report it (`principle-standard-first`). The first three kinds are always
+question: apply it and report it (`principle-standard-first`). The other four kinds are always
 asked.
 
 When you ask: one decision per question, your recommendation first with its confidence and the

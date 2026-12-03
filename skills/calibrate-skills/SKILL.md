@@ -14,7 +14,7 @@ Each input is a number or a shown example, graded (`principle-prove-it-works`).
 
 | input | how |
 |---|---|
-| **usage per skill** | this project's transcripts only (`~/.claude/projects/<project path with / and . replaced by ->/*.jsonl`). Count Skill-tool calls and slash commands (the command below). Report uses and the session count |
+| **usage per skill** | this project's transcripts only (`~/.claude/projects/<project path with every non-alphanumeric character replaced by ->/*.jsonl`). Count Skill-tool calls and slash commands (the command below). Report uses and the session count |
 | **description length** | words and characters per description, and the library's total. The skill listing has a budget: long descriptions push others out of it |
 | **trigger collisions** | per skill, a few should-fire and should-not-fire prompts, kept beside its evals. Run each in a fresh headless session and record which skill fires first. A prompt that fires two skills, or the wrong one, is a collision |
 | **load cost** | what the library adds to every session's start (`loop-economist`, its preamble step) |
@@ -24,8 +24,8 @@ Each input is a number or a shown example, graded (`principle-prove-it-works`).
 | **stale lessons** | checks and rules an earlier `retro` added that have not fired since; prune them |
 
 ```bash
-grep -ohE '"name":"Skill","input":\{"skill":"[^"]+"|<command-name>/[^<]+' <dir>/*.jsonl | sort | uniq -c | sort -rn
-find <dir> -name '*.jsonl' | wc -l   # the session count
+grep -rohE '"name":"Skill","input":\{"skill":"[^"]+"|<command-name>/[^<]+' <dir> | sort | uniq -c | sort -rn   # uses, subagents included
+find <dir> -maxdepth 1 -name '*.jsonl' | wc -l   # sessions: top-level transcripts only
 ```
 
 ## Verdicts
@@ -44,8 +44,11 @@ One per skill, each with its proof:
 ## Rules
 
 - **At most 5 changes per round** (`principle-stop-on-a-rule`). The rest wait in the reply.
-- **Tighten and move are settled** and reported after. **Merge, split and delete need the user's
-  yes** (`principle-decide-at-the-right-level`).
+- **It proposes; it never applies.** Every verdict waits for the user's yes, bundled into the next
+  release question, as `retro`'s proposals do. Merge, split and delete are named one by one
+  (`principle-decide-at-the-right-level`).
+- **Trigger prompts run from a scratch directory,** never the project, so they add no transcripts
+  to the usage count.
 - **Before and after every change,** run the library's checks (for this plugin, `AGENTS.md`'s Checks)
   and the trigger prompts. A trigger that moves is a finding: name the prompt and both skills.
 - A merge removes the old skill in the same change and repoints every mention of it

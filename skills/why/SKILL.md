@@ -23,15 +23,14 @@ you infer.
 
    A commit that names a PR or issue → read it (`gh pr view <n>`).
 3. **Search every source the project has.** More than two to read → subagents in parallel
-   (`principle-guard-the-context-window`), in waves of 3 (`principle-guard-the-machine`).
+   (`principle-guard-the-context-window`), within the agent limit (`principle-guard-the-machine`).
 
    | source | where |
    |---|---|
    | commit history | the messages and diffs from step 2 |
    | decision log | the project's decision notes; the user's decision log, if they keep one, wherever their rules name it (`grep` it by topic) |
    | decision records | wherever the repository keeps them (`docs/adr/`, `docs/decisions/`, …) |
-   | project notebook | the project's notebook or second brain, if one is set up ([guideline](../../docs/second-brain.md)) |
-   | code graph | a code graph of the repository, if one exists, for who depends on X |
+   | other notes | any knowledge base or dependency map the project keeps |
    | issues and PRs | the discussion linked from the commits |
 
 4. **Record the empty ones.** List each source you searched and found nothing in, with its query:

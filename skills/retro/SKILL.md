@@ -17,9 +17,12 @@ yes, bundled into the next release question.
 - **Period** (`/retro milestone`, or a date range): every session and commit in the period. Costs
   come from `loop-economist` (`runs.mjs --since`).
 
-Transcripts are read only from this project's directory, `~/.claude/projects/<project path with / and
-. replaced by ->/`, never another project's. The session is the newest `*.jsonl` there, or the one
+Transcripts are read only from this project's directory, `~/.claude/projects/<the project path with every
+character that is not a letter or digit replaced by ->/`, and the same for its worktrees' paths, never another project's. The session is the newest `*.jsonl` there, or the one
 whose id this session reports. Bulk reading goes to subagents (`principle-guard-the-context-window`).
+
+A lesson proposed for a shared skill is written in generic words: no project names, no quoted
+transcript text, "the user" for the person.
 
 ## Steps
 
@@ -33,7 +36,8 @@ whose id this session reports. Bulk reading goes to subagents (`principle-guard-
    - **what nobody raised:** the work that went quietly worse than it looks.
 3. **Trace or drop.** Every finding names its moment: a transcript file and line, or a commit sha.
    No moment → drop it.
-4. **Classify.** **Mechanical** (a machine can catch it) → a check, via `busy-office:correct`.
+4. **Classify.** **Mechanical** (a machine can catch it) → propose a check; once seen twice, via
+   `busy-office:correct`.
    **Judgment** → prose, in a review lens, not prose an implementer must read
    (`principle-encode-lessons-in-structure`).
 5. **Route and place**, by what the lesson is about:
