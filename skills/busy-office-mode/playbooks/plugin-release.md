@@ -13,7 +13,8 @@
    moved the tip → run the checks again on it.
 7. Ask the user one yes/no that names the version and the tip.
 8. On the yes, for that tip: fast-forward the main branch, tag it as the repository names its
-   tags, push both, update the installed copy, and restart the session.
+   tags, push both, update the installed copy, and restart the session. After the restart,
+   confirm the loaded skills come from the new version.
 
 **Reply:** the version, the tag, the checks (Ran), whether the release is asked for or done, and
 what people who installed it will notice.

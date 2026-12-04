@@ -1,6 +1,6 @@
 ---
 name: retro
-description: "Use for /retro, \"what did we learn\", \"retro this session\", or a milestone or date-range retro. Ties each finding in the transcripts and commits to a moment and proposes where each lesson goes: a check, review lens, skill edit or the user's profile. Not for one known mistake (correct)."
+description: "Use for /retro, \"what did we learn\", \"retro this session\", or a milestone or date-range retro. Ties each finding in the transcripts and commits to a moment and proposes where each lesson goes. Not for one known mistake (correct) or where the project stands (progress-dashboard)."
 ---
 
 # Retro
@@ -28,16 +28,16 @@ user" for the person.
 
 1. **Pre-screen.** Count the user's corrections, overturned decisions and retries (the same command
    or edit repeated after a failure). If all are zero and nothing in the period failed, say so in one
-   line and stop. Done when: the three counts are shown.
+   line and stop. **Done when:** the three counts are shown.
 2. **Read with three fresh readers** in parallel (`principle-fresh-reviewer`). Give each the
    transcript paths, the commit range and these rules, not your view.
    - **Judgment:** where a decision went wrong or the user had to step in.
    - **Tooling:** slow, failing, repeated or costly tool use; missing access or guardrails.
    - **Unraised:** work quietly worse than it looks.
 
-   Done when: all three have reported.
+   **Done when:** all three have reported.
 3. **Tie each finding to a moment**: a transcript file and line, or a commit sha. No moment → drop
-   it. Done when: every kept finding has one.
+   it. **Done when:** every kept finding has one.
 4. **Classify.** A machine could catch it → **mechanical**: propose a check (a second sighting
    goes to `busy-office:correct`). Otherwise → **judgment**: propose a standard in a review lens,
    not prose an implementer must read (`principle-encode-lessons-in-structure`).
@@ -48,13 +48,13 @@ user" for the person.
      it);
    - a mistake seen twice → `busy-office:correct`.
 
-   Then pick its form from the table below. Done when: each finding has a class, owner and form.
+   Then pick its form from the table below. **Done when:** each finding has a class, owner and form.
 6. **Combine.** One combiner merges the readers' findings, drops duplicates and sorts each into
    **Accepted** (tied, routed, placed), **Rejected** (with why) or **Backlog** (real, not
-   worth changing now). Done when: each finding sits in one list.
+   worth changing now). **Done when:** each finding sits in one list.
 7. **Propose.** Show each Accepted item with its exact edit, unasked. On a yes, a project change
    becomes a task, a skill edit joins that skill's next release, and a user lesson is appended to
-   `~/.claude/retro-lessons.md`. Done when: the list is shown.
+   `~/.claude/retro-lessons.md`. **Done when:** the list is shown.
 
 ## Forms
 

@@ -18,10 +18,9 @@ before it?
 Shapes compose: a diamond whose merge routes into one of two pipelines is
 three shapes in one graph. Draw it and name each barrier.
 
-## Waves of 3
+## Waves
 
-Keep at most 3 agents in flight (`principle-guard-the-machine`) unless the
-user opted into more. Run any wider fan-out in waves: chunk the items, then one
+Keep agents in flight within the cap of `principle-guard-the-machine`. Run any wider fan-out in waves: chunk the items, then one
 `parallel()` or `pipeline()` per chunk. The lint flags a wider fan-out with no
 visible chunking (**G16**). Nested fan-outs multiply: 3 findings each checked
 by 3 lenses at once is 9 in flight. Run the inner fan-out one item at a time,
@@ -114,6 +113,5 @@ scouting on the most expensive seat and makes every later width unknown.
 - A stage that throws turns that item into `null` and skips its remaining
   stages; the others continue. `parallel()` behaves the same and never
   rejects. Filter with `.filter(Boolean)`.
-- At most 4096 items per call. Concurrency is 3 by default, up to
-  `min(16, CPUs − 2)` per workflow when the user opted into that scale; the
-  rest queue (`cost-model.md`).
+- At most 4096 items per call. Concurrency follows the agent cap of
+  `principle-guard-the-machine`; the rest queue (`cost-model.md`).

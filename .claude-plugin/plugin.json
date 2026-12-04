@@ -1,6 +1,6 @@
 {
   "name": "busy-office",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "description": "Busy Office skills for Claude Code, for any project. busy-office-mode routes a task by how it is run (interactive, goal run, loop tick), what kind of work it is and what closes it, and opens its playbook as todos. Layers: Plan (in-your-own-words, sharpen-intent, requeue, functional-design); Understand (how, why, blast-radius); Check the work (review, no-comments, make-verify-skill); Learn (correct, retro, calibrate-skills); Delegate (deploy-agents, graph-engineer); Delivery (solo-flow); Status (progress-dashboard); Loop audits, on request (loop-doctor, loop-economist, loop-atlas); Runtime (jev, optional: a typed second opinion from jev-ai.pro, skipped while the API key is empty; containers); Setup, run by the user (automate-me). Eighteen principle skills each hold one shared rule.",
   "author": {
     "name": "Busy Office",

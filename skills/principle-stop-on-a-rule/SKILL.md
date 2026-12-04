@@ -1,6 +1,6 @@
 ---
 name: principle-stop-on-a-rule
-description: "Apply when work runs in rounds or retries (fix-and-review, a goal run, \"keep going until it passes\", \"try again?\"): write the gate and budget first, record each round in three lines, and stop at done, plateau, budget, scope growth or a check that cannot run. Not one-shot edits."
+description: "Apply when work runs in rounds or retries (fix-and-review, a goal run, \"keep going until it passes\"): write the gate and budget first, record each round in three lines, stop at done, plateau, budget, scope growth or an unrunnable check. Not for a finding that keeps returning (principle-attack-the-premise)."
 ---
 
 # Stop on a rule
@@ -21,7 +21,7 @@ run `date` again, and stop at the **first** of:
 | stop | when | then |
 |---|---|---|
 | **done** | gate green, no should-fix findings, every claim Ran or Read | report done, with the evidence |
-| **plateau** | two rounds in a row fixed nothing new, or a fixed finding came back | report what is stuck and the approaches tried |
+| **plateau** | two rounds in a row fixed nothing new, or a fixed finding came back after `principle-attack-the-premise` tested the belief behind it | report what is stuck and the approaches tried |
 | **budget** | a cap set before round 1 is reached | report what is open and what one more round would cost |
 | **scope growth** | the work needs more than was asked: a new part, a new dependency, wider access | ask the user before building it |
 | **cannot verify** | a check cannot run at all: a missing tool, a service down, a crashed run (`principle-guard-the-machine`) | ask the user |

@@ -1,6 +1,6 @@
 ---
 name: principle-explain-the-number
-description: "Apply before trusting, reporting or acting on a measured number (\"it's 30% faster\", a timing, cost, token count, throughput, eval score or test count): name what limits it, check the work ran, repeat it at real size, and rule out that it measures something else."
+description: "Apply before trusting, reporting or acting on a measured number (\"30% faster\", a timing, cost, token count, eval score or test count): name what limits it, check the work ran, repeat it at real size, rule out that it measures something else. Not for proving a change works (principle-prove-it-works)."
 ---
 
 # Explain the number

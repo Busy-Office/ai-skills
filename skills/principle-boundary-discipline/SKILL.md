@@ -1,6 +1,6 @@
 ---
 name: principle-boundary-discipline
-description: "Apply when writing validation, parsing, error handling or a framework adapter, or adding a null check or catch: validate once where data enters, trust internal types, keep business logic pure, and handle errors where something can act on them."
+description: "Apply when writing validation, parsing, error handling or a framework adapter, or adding a null check or catch: validate once where data enters, trust internal types, keep business logic pure, handle errors where something can act. Not for designing the types themselves (principle-model-the-domain)."
 ---
 
 # Boundary discipline

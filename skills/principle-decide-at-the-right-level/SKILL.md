@@ -1,6 +1,6 @@
 ---
 name: principle-decide-at-the-right-level
-description: "Apply before asking the user anything (\"should I…?\", \"which do you prefer?\") or acting without asking (\"can I just push / delete it?\"): settle what evidence can settle; ask on low confidence or a reserved kind (shared-branch push, irreversible, access), yes/no with a recommendation."
+description: "Apply before asking the user anything (\"should I…?\") or acting without asking (\"can I just push?\"): settle what evidence can settle; ask on low confidence or a reserved kind (shared-branch push, irreversible, access, protected file), yes/no with a recommendation. Not for learning the user's answers (automate-me)."
 ---
 
 # Decide at the right level

@@ -1,6 +1,6 @@
 ---
 name: make-verify-skill
-description: "Use for \"make a verify skill\" or \"check this for real\", when nothing proves a change in the running app, or a verify skill failed for a cause other than an app bug. Writes and maintains a project skill that starts the real app, drives it and reads the result."
+description: "Use for \"make a verify skill\", \"check this for real\", when nothing proves a change in the app, or a verify skill broke without an app bug. Writes a project skill that runs the real app and reads the result. Not for diff review (review) or the proof rule (principle-prove-it-works)."
 ---
 
 # Make a verify skill
@@ -8,8 +8,7 @@ description: "Use for \"make a verify skill\" or \"check this for real\", when n
 **A test shows the code does what the test says; a verify skill shows the app does what a user
 sees.** It starts the real app, drives the changed surface the way a user would and reads the real
 result. It lives inside the project and is written for an agent that has never seen the app and
-opens it cold, mid-task. It is how a project meets `principle-prove-it-works` on the running app,
-and playbooks run it in their verify step when one exists.
+opens it cold, mid-task. It is how a project meets `principle-prove-it-works` on the running app.
 
 Writing it changes the project: start a work branch or worktree (`solo-flow`) and land it the way
 the project lands.
@@ -32,7 +31,7 @@ the project lands.
 
    If the app does not build or start as it is, fix that or report it exactly. Steps written
    against a broken base are wrong steps.
-   Done when: each of the five has a real answer from a file or a run.
+   **Done when:** each of the five has a real answer from a file or a run.
 2. **Write the skill** in the project's skills folder, following its convention (for example
    `.claude/skills/verify/SKILL.md` or `.agents/skills/verify/SKILL.md`); in a monorepo, inside the
    package it drives. The description names the app, the surface and when to use it. Every section
@@ -54,16 +53,16 @@ the project lands.
      data cannot reach fails and says why; never soften it to pass.
 
    Any helper script it ships is executable, and the skill shows how to call it.
-   Done when: no section holds a placeholder.
+   **Done when:** no section holds a placeholder.
 3. **Prove the skill.** Run it end to end on a known-good state: start, check, drive one feature,
    observe, stop, then confirm the evidence is still there. Run it again on a known-broken state
    (the fix reverted, a line broken on purpose on the work branch, a dependency stopped); it must
    report fail. A skill that passes both checks nothing. Clean up after every failed try. If you
    proved it in a stand-in (a container instead of the real host), list each step the stand-in did
    that the real target will not; those stay unproven.
-   Done when: the good run passed and the broken run failed (Ran).
+   **Done when:** the good run passed and the broken run failed (Ran).
 4. **Hand it over** through the project's own review and landing.
-   Done when: it is on the branch, under review.
+   **Done when:** it is on the branch, under review.
 
 ## Keep it current
 

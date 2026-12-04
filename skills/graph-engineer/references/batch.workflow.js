@@ -10,7 +10,7 @@ export const meta = {
   ],
 }
 
-// args, filled by the coordinator from the brief (deploy-agents/SKILL.md):
+// args, filled by the coordinator from the brief (deploy-agents writes the briefs):
 // {
 //   goal, worktree, branch,          // the worktree already exists; every agent works in it
 //   dontTouch: [...],                // paths and actions out of bounds

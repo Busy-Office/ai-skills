@@ -1,6 +1,6 @@
 ---
 name: principle-encode-lessons-in-structure
-description: "Apply when the same mistake or correction happens twice (\"I already told you\", \"again\"), or you are about to write an instruction that already exists: turn it into architecture, a type, a check or a test; leave prose only for judgment calls."
+description: "Apply when the same mistake or correction happens twice (\"I already told you\", \"again\"), or you are about to write an instruction that already exists: turn it into a type, a check or a test; prose only for judgment calls. Not for running the repair (correct)."
 ---
 
 # Encode lessons in structure

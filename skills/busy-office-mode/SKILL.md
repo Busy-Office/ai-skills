@@ -46,7 +46,7 @@ With no todo tool, use a numbered list in the reply. A step you decide to skip s
 |---|---|
 | Plan | `in-your-own-words`: run by the user; say back goal, problem, assumptions and scope before building · `sharpen-intent`: make the project's purpose document steer · `requeue`: rank and sharpen what to work on next · `functional-design`: one page of rules with ids for new behavior, each cited by a test |
 | Understand | `how`: how a part works, traced to `file:line` · `why`: why it is that way, from history and decision records · `blast-radius`: what a change breaks outside its diff |
-| Check the work | `review`: fresh reviewers judge work against the goal, by lens (its comments lens runs `no-comments`) · `no-comments`: strip comments outside a keep list and fix what they excused · `make-verify-skill`: a project skill that proves a change in the running app |
+| Check the work | `review`: fresh reviewers judge work against the goal, by lens (its comments lens reports leftovers) · `no-comments`: before review, strip comments outside a keep list and fix what they excused · `make-verify-skill`: a project skill that proves a change in the running app |
 | Learn | `correct`: make a repeated mistake impossible · `retro`: lessons from a session or a period, each tied to a moment · `calibrate-skills`: one verdict per skill across a library |
 | Delegate | `deploy-agents`: model, effort and brief for every spawn · `graph-engineer`: the shape of one multi-agent run |
 | Delivery | `solo-flow`: branches, worktrees and releases for a single-writer repository |

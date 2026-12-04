@@ -16,7 +16,7 @@ Wherever a step says "run the full suite again", run it alone, on that tip
 4. On the yes, land that tip: through the repository's own landing step if it has one (e.g. a land
    script), otherwise by fast-forwarding the main branch. Main moved after the yes → rebase again;
    the change must match the approved one exactly (`git range-diff` shows no difference), or ask
-   again. Then run the full suite again.
+   again. Run the full suite again only if the rebase moved the tip.
 5. Push only when the repository's rules and the user both say so.
 6. Clean up: remove the worktree, delete the work branch, update the queue item.
 

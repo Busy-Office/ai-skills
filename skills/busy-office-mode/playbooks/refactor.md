@@ -11,9 +11,8 @@
 5. Move in small steps, each ending green. Migrate the callers and delete the old path in the same
    batch.
 6. Parity: the same tests, unedited, still green. A test you had to edit marks a behavior change;
-   name it. Run the verify skill before and after, if the project has one
-   (`principle-prove-it-works`).
-7. `busy-office:review` on the diff, judged against "no behavior change".
+   name it and land it separately (its own batch, `solo-flow`). Check the real app before and after (`principle-prove-it-works`).
+7. `busy-office:no-comments` on the code diff, then `busy-office:review` on it, judged against "no behavior change".
 8. Land through the `feature` playbook's Final check, Explain and Land steps.
 
 **Reply:** the structure before and after in two lines, the parity evidence (Ran), the net change

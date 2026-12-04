@@ -1,6 +1,6 @@
 ---
 name: deploy-agents
-description: "Use before spawning a builder, reviewer, fixer or search agent, writing an agent brief, checking a batch plan, or fanning out workers for coverage or a race. Sets model and effort per job, the brief every agent gets, and a Workflow script for fix rounds. Not for graph design (graph-engineer)."
+description: "Use before spawning a builder, reviewer, fixer or search agent, choosing the model or agent for a job, writing a brief, checking a batch plan, or fanning out workers. Sets model and effort per job and the brief every agent gets. Not for Workflow scripts or graph design (graph-engineer)."
 ---
 
 # Deploy agents
@@ -8,7 +8,7 @@ description: "Use before spawning a builder, reviewer, fixer or search agent, wr
 **You coordinate; agents do the work.** You choose each agent, write its brief, check what it
 returns and carry the result to the user. An agent's report is a claim until you check it
 (`principle-prove-it-works`). The shape of a multi-agent run (where to fan out, merge, verify) is
-`graph-engineer`; this skill is how you staff and launch it.
+`graph-engineer`, as is every Workflow script; this skill is how you staff and brief it.
 
 ## Steps
 
@@ -22,11 +22,11 @@ returns and carry the result to the user. An agent's report is a claim until you
    | a page, doc or report draft | a cheaper model |
    | a search, a lookup, re-running a command | a cheap or explore agent, low effort |
 
-   Done when: every job has a row and a model.
+   **Done when:** every job has a row and a model.
 2. **Stay inside the limits.** How many agents at once, one full suite at a time and short
    commands inside agents are `principle-guard-the-machine`. A limit the user or repository sets
    wins.
-   Done when: the launch is in waves that fit.
+   **Done when:** the launch is in waves that fit.
 3. **Brief each agent.** It knows nothing but its brief, so every brief has all six fields:
 
    ```
@@ -40,10 +40,10 @@ returns and carry the result to the user. An agent's report is a claim until you
    ```
 
    "Until it is good" is not a Goal: an agent with no stop has no reason to return.
-   Done when: no field is missing or vague.
+   **Done when:** no field is missing or vague.
 4. **Run it.** The worktree-to-landing steps are the `feature` playbook in `busy-office-mode`.
    Re-check each claim before you pass it on.
-   Done when: every claim you cite is Ran or Read by you.
+   **Done when:** every claim you cite is Ran or Read by you.
 
 ## Fan-out
 
@@ -64,18 +64,8 @@ Many workers on one job, one answer back.
 
 ## Workflow script
 
-[`references/batch.workflow.js`](references/batch.workflow.js) runs Build, Verify claims, Review
-and Fix rounds as one Workflow: a builder, a cheap verifier after each build or fix, a fresh
-reviewer, and a fresh fixer while should-fix findings stay open. It stops on the
-`principle-stop-on-a-rule` rules; its header lists every status and every `args` field.
-
-- Run it only when the user opted in to a Workflow.
-- Fill `args` from the brief. Give `reviewModel` a different model from `buildModel` when you can;
-  the script logs a match.
-- Agents inside run targeted checks only. After `done`, run the full suite yourself, alone. Red
-  means another fix round within the rounds the workflow left; none left means stop and report
-  what is red.
-- Test its stop rules for free: `node scripts/dry-run.mjs --self-test`.
+Every Workflow script, including the batch script that runs Build, Verify claims, Review and Fix
+rounds, is `graph-engineer`'s. Fill its `args` from the briefs above.
 
 **Reply** when checking a batch plan before launch: [`references/report-template.md`](references/report-template.md)
 exactly: each defect with its line and the rule it breaks, the fixed briefs under the plan's job

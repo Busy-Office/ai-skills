@@ -1,6 +1,6 @@
 ---
 name: in-your-own-words
-description: "Use when the user asks you to say back, in your own words, what you think they want before you build: their goal, the problem behind it, your assumptions and what is out of scope, then wait for the correction. Not for questioning a plan (grill)."
+description: "Use when the user asks you to say back, in your own words, what you think they want before you build: their goal, the problem behind it, your assumptions and what is out of scope, then wait for the correction. Not for questioning a plan (the grill playbook, busy-office-mode)."
 disable-model-invocation: true
 ---
 

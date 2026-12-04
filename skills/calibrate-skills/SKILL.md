@@ -11,7 +11,7 @@ every verdict waits for the user's yes.
 ## Steps
 
 1. **Measure** each input as a number or a shown example, graded (`principle-prove-it-works`).
-   Done when: every skill has every input.
+   **Done when:** every skill has every input.
 
    | input | how |
    |---|---|
@@ -29,7 +29,7 @@ every verdict waits for the user's yes.
    find <dir> -maxdepth 1 -name '*.jsonl' | wc -l   # sessions: top-level transcripts only
    ```
 
-2. **Judge.** One verdict per skill, with its proof. Done when: every skill has both.
+2. **Judge.** One verdict per skill, with its proof. **Done when:** every skill has both.
 
    | verdict | proof |
    |---|---|
@@ -43,10 +43,10 @@ every verdict waits for the user's yes.
 3. **Propose.** Pick at most five changes for this round (`principle-stop-on-a-rule`); the rest
    wait. Ask about each merge, split and delete on its own (`principle-decide-at-the-right-level`).
    A merge removes the old skill and repoints every mention in the same change
-   (`principle-subtract-before-you-add`). Done when: each change has its exact edit and a yes/no.
+   (`principle-subtract-before-you-add`). **Done when:** each change has its exact edit and a yes/no.
 4. **Baseline.** Run the library's checks and trigger prompts now, so whoever applies a yes reruns
    them after and compares. A trigger that moves is a finding: name the prompt and both skills.
-   Done when: the results are in the reply.
+   **Done when:** the results are in the reply.
 
 Measure only the user's own library; never read another project's transcripts. Trigger prompts
 never run inside the project, so they add no transcripts to the count.

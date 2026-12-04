@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// deploy-agents: run references/batch.workflow.js against scripted agents, so
+// graph-engineer: run references/batch.workflow.js against scripted agents, so
 // its stop rules can be checked without spending a token.
 //
 // Usage: node dry-run.mjs --self-test

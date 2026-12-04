@@ -1,6 +1,6 @@
 ---
 name: principle-subtract-before-you-add
-description: "Apply when sizing a change, refactoring, or tempted to add a layer, option, file, dependency or rule: remove what the change makes dead first, then make the smallest diff that solves the asked problem. Never cuts validation or security."
+description: "Apply when sizing a change, refactoring, or tempted to add a layer, option, file, dependency or rule: remove what the change makes dead first, then make the smallest diff that solves the asked problem. Never cuts validation or security. Not for reviewing a finished diff (review's over-building lens)."
 ---
 
 # Subtract before you add

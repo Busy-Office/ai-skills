@@ -34,7 +34,7 @@ whole graph to another tier.
 
 | cap | value | effect on the estimate |
 |---|---|---|
-| concurrency | 3 by default (`principle-guard-the-machine`); `min(16, CPUs − 2)`, not the core count, only when the user opted into that scale | width W runs in `ceil(W / cap)` waves |
+| concurrency | the agent cap of `principle-guard-the-machine` | width W runs in `ceil(W / cap)` waves |
 | items per `parallel()` or `pipeline()` call | 4096; a hard error above | chunk larger lists |
 | agents per run | 1000 | expected rounds × agents per round must fit, with the synthesis left over |
 | `budget.total` | the user's "+N" directive, when set | a hard ceiling; `agent()` throws past it, so reserve the synthesis's share |

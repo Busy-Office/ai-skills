@@ -40,7 +40,7 @@ the agent's own file, its tool grant or its observed runs.
    gate, record and stop, plus `emptyStages`, the stages no file supports.
    With no transcripts, the deck still draws from the definitions; say once on
    the page that runs were not observed, not on every card.
-   Done when `atlas.json` exists and you know which stages are empty.
+   **Done when:** `atlas.json` exists and you know which stages are empty.
 
 2. **Draw the tick** per `references/flow-spec.md`: one tick left to right,
    one lane per actor, the re-arm edge returning underneath, every exit the
@@ -48,7 +48,7 @@ the agent's own file, its tool grant or its observed runs.
    and labeled *no evidence*. If the person is really asking whether the loop
    is safe, stops or contradicts itself, say this picture is the wrong tool and
    hand off to `loop-doctor`.
-   Done when every stage has an actor and a citation or a labeled gap.
+   **Done when:** every stage has an actor and a citation or a labeled gap.
 
 3. **Deal the cards** per `references/card-spec.md`. Besides the defined
    agents, three cards are easy to forget and required when the evidence
@@ -57,20 +57,20 @@ the agent's own file, its tool grant or its observed runs.
    **vacancy**, a class with no agent (`VERIFIER — vacant` is the most common
    and the costliest). Order the deck by observed summons, never-summoned and
    vacancies last.
-   Done when every card has a weakness, every ability a cost, and the summons
+   **Done when:** every card has a weakness, every ability a cost, and the summons
    on the cards add up to the window total.
 
 4. **Publish** per `references/page-spec.md`: the flow and its evidence table
    first, the deck and window counts second, then at most 5 bullets, each
    naming something visible on the page. A judgment the picture does not show
    belongs to `loop-doctor` or `loop-economist`.
-   Done when the page renders in light and dark, with motion off, and loses no
+   **Done when:** the page renders in light and dark, with motion off, and loses no
    information.
 
 5. **A still or a video, only if asked.** Export the page's own SVG, or record
    the page. Never draw the loop a second time: two drawings drift. When the
    loop changes, run the collector again first.
-   Done when the still or recording matches the page, gaps included.
+   **Done when:** the still or recording matches the page, gaps included.
 
 ## Judgment calls
 

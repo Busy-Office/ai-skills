@@ -1,6 +1,6 @@
 ---
 name: correct
-description: "Use for /correct, \"agents keep doing X\", \"I already told you\", or a repeated mistake that retro hands over. Changes the repository so agents cannot repeat the mistake, proving each new check fails on a real past instance. Not for loop design (loop-doctor) or personal preferences (automate-me)."
+description: "Use for /correct, \"agents keep doing X\", \"I already told you\", or a repeated mistake that retro hands over. Changes the repository so agents cannot repeat it; each new check fails on a real past instance. Not for finding lessons in a session (retro), loop design (loop-doctor) or preferences (automate-me)."
 ---
 
 # Correct
@@ -20,15 +20,15 @@ The ladder (architecture, type, check, test, prose) and why it beats a rule in p
    workspace, what `retro` handed over, and the decision log if the user keeps one. Then
    read reverts and fix-up commits (`git log --grep=revert -i`, the diffs that undid an agent's
    change), the agent instruction files, and code comments that explain a workaround.
-   **Done when** every mistake has its evidence: a commit or a `file:line`.
+   **Done when:** every mistake has its evidence: a commit or a `file:line`.
 2. **Group them into classes.** A class needs two occurrences. A mistake seen once is noted and
    left alone. A personal preference (tone, reply length) is not a repository rule; leave it to
    `automate-me`.
-   **Done when** each class has a name, a count and its evidence.
+   **Done when:** each class has a name, a count and its evidence.
 3. **Run the existing check first.** If the repository already has a check for the class, run it at
    a commit where the mistake happened and paste the output. If it passes there, the rule is
    unenforced, whatever the rule table says.
-   **Done when** each existing check has a pasted run.
+   **Done when:** each existing check has a pasted run.
 4. **Pick the level.** Take the highest rung of the principle's ladder that works, and say why each
    higher rung did not. Specific to repositories:
    - Architecture includes hiding internals so the wrong import fails to resolve, and replacing a
@@ -37,24 +37,24 @@ The ladder (architecture, type, check, test, prose) and why it beats a rule in p
    - If the bad pattern is already common, fail only when a change adds a new instance.
    - A test that passes when the behavior breaks, or fails when only internals change, gets fixed
      or deleted (`principle-test-behavior-not-implementation`).
-   **Done when** each class has a level and a reason for every rung above it.
-5. **Fix the most frequent class first**, one commit per class, on a work branch.
-   **Done when** each fix is committed on the branch.
+   **Done when:** each class has a level and a reason for every rung above it.
+5. **Fix the most frequent class first**, each class a separate landing (its own batch), on a work
+   branch. **Done when:** each fix is committed on its branch.
 6. **Prove it.** Check out a commit where the mistake happened, or re-apply its change in a scratch
    worktree. Run the gate's own command (not the check script alone) and paste the failure. Then
    run it on the fixed tree and paste the pass. A check you never saw fail is a guess. Every form
    the mistake took in the past must fail.
-   **Done when** both outputs are pasted from the gate's command.
+   **Done when:** both outputs are pasted from the gate's command.
 7. **Allow exceptions only on the line.** Each one carries a reason, an expiry date and the user's
    approval. The check fails once an exception expires.
-   **Done when** every exception has all three, or there are none.
+   **Done when:** every exception has all three, or there are none.
 8. **Update the rule table.** The repository's agent instruction file pairs each rule with what
    enforces it. Add or update the row. Drop the prose line once the structure makes the mistake
    impossible. A rule row with nothing enforcing it is itself a repeat: fix it in this change.
-   **Done when** each class has a row naming its enforcer.
+   **Done when:** each class has a row naming its enforcer.
 9. **Land it** the way the repository's instructions say. Push, open a pull request or tag only
    when those rules and the user allow it.
-   **Done when** the gate is green on the branch and the reply says what was not pushed.
+   **Done when:** the gate is green on the branch and the reply says what was not pushed.
 
 For an optional second opinion before closing a class, `jev` can judge it (for example
 `jev judge completion` with the failing and passing output attached), if it is installed and

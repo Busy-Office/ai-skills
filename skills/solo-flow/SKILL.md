@@ -19,7 +19,7 @@ repository, a staging deploy.
 
 "It feels safer" and "we may need it later" are not names.
 
-**Done when** the consumer is named, or there is none.
+**Done when:** the consumer is named, or there is none.
 
 ## 2. Know the branches and who may move them
 
@@ -34,7 +34,7 @@ repository, a staging deploy.
   landing on or pushing `main`, tags and releases, CI files, repository settings.
 - **Never:** force-push or delete `main`; put a commit on `main` that the full suite has not run on.
 
-**Done when** every branch in the repository fits a row above or is marked for removal.
+**Done when:** every branch in the repository fits a row above or is marked for removal.
 
 ## 3. Work in worktrees
 
@@ -48,8 +48,11 @@ repository, a staging deploy.
 - Items that touch different files may be built in parallel worktrees; they still land one at a time.
 - A new worktree lacks dependencies and gitignored files. Reinstall from a shared cache, keep the
   agent's state in the primary, use absolute paths. With submodules, one worktree at a time.
+- Each worktree gets its own build and cache folder; two worktrees never share one.
+- Check `git branch --show-current` before every commit, and read `git diff` after any scripted
+  edit.
 
-**Done when** `git worktree list` shows the primary on `main` and one worktree per item in flight.
+**Done when:** `git worktree list` shows the primary on `main` and one worktree per item in flight.
 
 ## 4. Land a change
 
@@ -60,15 +63,19 @@ repository, a staging deploy.
    (`principle-fresh-reviewer`). No pull request drops the ceremony, not the review.
 5. Squash to one commit: `git reset --soft $(git merge-base HEAD origin/main) && git commit`. If
    `origin/main` moved, rebase and run the suite again.
-6. After the yes, in the primary: `git merge --ff-only <branch>`, push `main`, then remove the
-   worktree and the branch.
+6. After the yes, in the primary: `git merge --ff-only <branch>`, push `main` only as the
+   `landing` playbook's push rule allows (`busy-office-mode`), then remove the worktree and the
+   branch.
 7. The commit message is the record: what it closes, net lines changed, decisions, and a release
    recommendation if one is due.
 8. Any hand-off names the exact `main` commit, not "latest main".
 
 Squash plus fast-forward is the default; plain fast-forward or `--no-ff` also work. Pick one, keep it.
 
-**Done when** `main` holds the commit, CI on it is green, and the worktree and branch are gone.
+A change that must be reviewed alone (a pure move, a deletion, one lesson class) lands as its own
+batch, never folded into another. Moves and behavior changes land separately.
+
+**Done when:** `main` holds the commit, CI on it is green, and the worktree and branch are gone.
 
 ## 5. Release
 
@@ -88,14 +95,14 @@ git push origin v1.4.0
   yes, tag that commit, push the tag, publish.
 - **A pushed tag never moves.** To change a release, cut the next patch.
 
-**Done when** the tag is pushed and the notes are published.
+**Done when:** the tag is pushed and the notes are published.
 
 ## 6. Set it up once
 
 CI, branch protection, a baseline tag and retiring an old `develop` are in
 [`references/setup.md`](references/setup.md). Write the rules into `AGENTS.md` or `CLAUDE.md`, once.
 
-**Done when** the first CI run on `main` has passed.
+**Done when:** the first CI run on `main` has passed.
 
 **Reply:** for an audit, every branch and rule found, whether it earns its keep, and the change to
 make; for a setup, the rules written, the CI and protection applied, and the first CI run (Ran).

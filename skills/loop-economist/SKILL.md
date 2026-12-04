@@ -1,6 +1,6 @@
 ---
 name: loop-economist
-description: "Use when someone asks what their loop or agents cost in tokens, whether a loop is worth running, why it keeps redoing work, whether the right model or agent did it, or what every session loads before it starts. Reads transcripts and git. Not for reviewing the loop's design (loop-doctor)."
+description: "Use when someone asks what their loop or agents cost in tokens, whether a loop is worth running, why it keeps redoing work, whether past runs used the right model, or what sessions load first. Reads transcripts and git. Not for loop design (loop-doctor) or picking a model now (deploy-agents)."
 ---
 
 # Loop Economist
@@ -53,7 +53,7 @@ before writing and check the figures with
 No transcripts → the budget dimensions are `NOT MEASURED`. Score the rest from git and the records,
 say which numbers you could not see, and never infer tokens from diff sizes.
 
-Done when: one `runs.json` exists and you know its window, session count and commit count.
+**Done when:** one `runs.json` exists and you know its window, session count and commit count.
 
 ### 2. Read the economics
 
@@ -61,7 +61,7 @@ Use `references/metrics.md` for each metric's band and the cause an out-of-band 
 Start with **tokens per shipping commit** (bookkeeping commits removed), then the three that explain
 it: cache hit rate, subagent share, tool calls per edit.
 
-Done when: the unit cost and its three explainers are read against their bands.
+**Done when:** the unit cost and its three explainers are read against their bands.
 
 ### 3. Measure the preamble
 
@@ -86,7 +86,7 @@ only and say the window total is unknown. Never guess a count.
 
 If the user asked only what a session loads, write `references/preamble-report.md` and stop.
 
-Done when: every loaded file has a row with its provenance, and every cut has a saving, cost and
+**Done when:** every loaded file has a row with its provenance, and every cut has a saving, cost and
 risk.
 
 ### 4. Write the findings
@@ -101,7 +101,7 @@ One row per finding, each citing a session id, a file or a metric:
 
 "Could be more efficient" is not a finding.
 
-Done when: every row has a class and evidence.
+**Done when:** every row has a class and evidence.
 
 ### 5. Score
 
@@ -110,7 +110,7 @@ written before the digit. Show the mean's arithmetic, map it to a verdict (`comp
 · expensive · spinning`), then apply the caps and name each one, including those that do not bind.
 A reason citing two out-of-band metrics cannot carry a 3.
 
-Done when: six scores (or `NOT MEASURED`), the mean, the verdict and all three caps are written.
+**Done when:** six scores (or `NOT MEASURED`), the mean, the verdict and all three caps are written.
 
 ### 6. Prescribe
 
@@ -120,7 +120,7 @@ item one pass cannot reach, a **bounded subloop** (`principle-stop-on-a-rule`) o
 independent attempts, a bar written first, and a judge who wrote none of them. Every prescription
 states its cost.
 
-Done when: each prescription names the findings it closes and its cost.
+**Done when:** each prescription names the findings it closes and its cost.
 
 ### 7. Name the binding constraint
 
@@ -133,7 +133,7 @@ One sentence. It decides the hand-off:
 - **The design** (two drivers, no stop, no gate, or one rule loaded from several files) →
   `loop-doctor`.
 
-Done when: the sentence names one constraint and its hand-off.
+**Done when:** the sentence names one constraint and its hand-off.
 
 ### 8. Write the review
 
@@ -141,17 +141,18 @@ Follow `references/report-template.md` exactly. The crew diagram is drawn from t
 edges that should not exist. If an earlier review exists, lead with the movement ("296k per shipping
 commit, up from 245k"); if none does, call this one a baseline, not a verdict.
 
-Done when: the bar check from step 1 passes against the same `runs.json`.
+**Done when:** the bar check from step 1 passes against the same `runs.json`.
 
 ### 9. Apply, only when asked
 
-One commit per prescription, diff shown first. Never move a file and change a rule in one commit.
+Each prescription is a separate landing (its own batch, `solo-flow`), diff shown first. Never move
+a file and change a rule in one landing.
 For the verifier seam, write `references/personas/verifier.md` into the target's
 `.claude/agents/verifier.md` with its four slots filled, plus the one rule that calls it before the
 commit step. If the check command cannot be established, do not install it, and say why: a verifier
 that runs nothing returns green.
 
-Done when: each applied prescription is its own commit, or nothing was asked and nothing changed.
+**Done when:** each applied prescription is its own landing, or nothing was asked and nothing changed.
 
 ## Judgment calls
 

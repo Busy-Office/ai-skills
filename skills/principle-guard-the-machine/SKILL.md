@@ -19,6 +19,11 @@ test suite, start a long command, or brief a subagent that will run commands.
   output window, a timeout. A long silent command (a full suite, a watch mode, a server) stalls the
   agent and can kill the run.
 - **A crashed or starved run is not a failure.** Re-run it alone before you judge it.
+- **Tests and commands stay local.** No network unless the task needs it; write only under a
+  temporary folder.
+- **Commands must not hang or lie.** No pager (`--no-pager`, `GIT_PAGER=cat`), nothing that reads
+  stdin, keep stderr when an empty result would mean "none found", and build lists that zsh will
+  not word-split by surprise (arrays, not unquoted strings).
 
 These counts are defaults. A limit the user or the repository sets wins, higher or lower.
 

@@ -1,6 +1,6 @@
 ---
 name: principle-fix-root-causes
-description: "Apply when fixing a bug, a failing check or a wrong number (\"fix this error\", \"it crashes when…\"): trace the symptom to where things first went wrong and fix it there, once, where every caller passes. A guard fixes only a legitimate state."
+description: "Apply when fixing a bug, a failing check or a wrong number (\"fix this error\", \"it crashes when…\"): trace the symptom to where things first went wrong and fix it there, once, where every caller passes. Not for a second fix that failed the same way (principle-attack-the-premise)."
 ---
 
 # Fix root causes

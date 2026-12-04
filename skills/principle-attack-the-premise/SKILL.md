@@ -1,6 +1,6 @@
 ---
 name: principle-attack-the-premise
-description: "Apply when a second fix fails the same check, a finding keeps coming back, or patching goes in circles (\"still broken\", \"one more edge case\"): name the belief every fix assumed and test it before writing another fix."
+description: "Apply when a second fix fails the same check, a finding keeps coming back, or patching goes in circles (\"still broken\", \"one more edge case\"): name the belief every fix assumed and test it before another fix. Not for when to stop a round loop (principle-stop-on-a-rule)."
 ---
 
 # Attack the premise

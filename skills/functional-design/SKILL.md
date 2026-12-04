@@ -1,6 +1,6 @@
 ---
 name: functional-design
-description: "Use before building behavior users or other systems see (new module, deeper flow, new rules on records, amounts, access or refusals) or when asked for a functional spec. Writes one page per batch: id'd rules, each settled, default or open, cited by a test. Not for refactors or fixes."
+description: "Use before building behavior users or other systems see (new module, deeper flow, new rules on records, amounts, access or refusals) or for a functional spec. Writes one page of id'd rules per batch, each test-cited. Not for refactors, fixes, a vague goal (sharpen-intent) or restating a request (in-your-own-words)."
 ---
 
 # Functional design
@@ -44,24 +44,24 @@ These `## ` headings, in order; drop any the batch does not touch:
 
 ## Steps
 
-1. **Read** the area's design, its code and the request. Done when you know what the batch changes.
-2. **Settle what sources can settle** (`principle-standard-first`). Done when only real choices are
+1. **Read** the area's design, its code and the request. **Done when:** you know what the batch changes.
+2. **Settle what sources can settle** (`principle-standard-first`). **Done when:** only real choices are
    left open.
-3. **Write the page** for the batch, plain words before ids (`principle-names-first`). Done when
+3. **Write the page** for the batch, plain words before ids (`principle-names-first`). **Done when:**
    every rule has an id, a label and a source.
 4. **Ask once.** The user approves the scope and the open points in one ask; settle
-   each point at the right level (`principle-decide-at-the-right-level`). Done when no open point
+   each point at the right level (`principle-decide-at-the-right-level`). **Done when:** no open point
    blocks the batch.
 5. **Build to it.** Every test title cites its rule id, for example
    `"AR-R12 a credit note cannot exceed its invoice"`. An open rule needs no test until settled.
-   Done when each settled or default rule has one.
+   **Done when:** each settled or default rule has one.
 6. **Run the check** from the repository root:
    `node <skill-dir>/scripts/check-rule-tests.mjs [--design <path>]... [--tests <path>]...`
    (defaults: `docs/design` and the whole repository). It flags a settled or default rule no test
    cites, a test citing an id no design defines, and an id defined twice under `## Rules`. Add it to
-   the project's checks. Done when it passes.
+   the project's checks. **Done when:** it passes.
 7. **Keep it true.** A behavior change updates the page in the same batch; `review` checks the
-   diff against it. Done when page and code agree.
+   diff against it. **Done when:** page and code agree.
 
 **Reply:** the page's path, the batch it covers, the rule count by label (settled / default /
 open), each open point with your recommendation, and the check's result (Ran).

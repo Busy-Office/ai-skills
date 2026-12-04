@@ -20,36 +20,36 @@ the loop will obey it.
    and read all of it: purpose claims and their marks, who references each source, non-goals,
    and which open backlog items share words with the main source. No source at all: say so in
    three lines and go to step 5.
-   Done when: you have read the whole output.
+   **Done when:** you have read the whole output.
 2. **Pick the one canonical file** (`references/anatomy.md`). It is the file the actor loads, not
    the best prose: check `referencedBy` for a rules file. A source nothing points at scores
    canonicity 0. If two sources disagree, that is a finding; settle it in the draft or a question.
-   Done when: one file is named canonical, or "undecided" with the reason.
+   **Done when:** one file is named canonical, or "undecided" with the reason.
 3. **Score** (`references/scorecard.md`): six dimensions, 0 to 5, each with a one-line reason that
    cites a statement or a number, written before the digit. The mean gives the verdict; then
    apply the caps.
-   Done when: six reasoned scores, a verdict and any cap.
+   **Done when:** six reasoned scores, a verdict and any cap.
 4. **Read the untraced items.** Items that share no words with the purpose are the sharpest
    evidence. Mark each one: off-purpose (send to `requeue`), intent out of date (the draft needs a
    sentence), or wording only (let it go). Never propose deleting an item on word overlap alone.
-   Done when: every untraced item has one reading.
+   **Done when:** every untraced item has one reading.
 5. **Draft** (`references/anatomy.md`) in this order: for whom, the change, the bet, the measure
    and horizon, the falsifier, the non-goals; then at most three objectives; then exactly one key
    focus and what it waits until. Build each sentence from the sources or the code; mark the rest
    `TO DECIDE`. Turn each output into the outcome it serves ("ship the export API" becomes "an
    analyst answers a new question without asking an engineer"). Replace each hedge word with the
    claim it avoided.
-   Done when: every sentence traces to a source or is a `TO DECIDE` line.
+   **Done when:** every sentence traces to a source or is a `TO DECIDE` line.
 6. **Ask what is left** (`references/interview.md`): one round, after the draft, at most five
    questions, each with options. Do not ask what the repository answers.
-   Done when: each question names what it blocks.
+   **Done when:** each question names what it blocks.
 7. **Write the report** (`references/report-template.md`) and a terminal summary of eight lines or
    fewer.
-   Done when: every template section is filled.
+   **Done when:** every template section is filled.
 8. **When asked to apply,** write the draft to the named path and add the line in the rules file
    that points at it, in one commit, so an actor loads it. Then offer `requeue`: the queue was
    ordered against the old intent.
-   Done when: the draft is in place and a rules file names it.
+   **Done when:** the draft is in place and a rules file names it.
 
 ## Judgment calls
 

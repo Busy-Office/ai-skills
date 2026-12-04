@@ -19,17 +19,17 @@ written until the user approves the exact diff.
 1. **Find what exists.** Read `~/.claude/CLAUDE.md`. A section that already does this job, under
    any heading, makes this run an **update**: read only sessions newer than the file, ask what
    changed, and edit the section in place.
-   Done when: you know whether this is a first draft or an update.
+   **Done when:** you know whether this is a first draft or an update.
 2. **Read the feedback memories.** Claude Code keeps per-project notes in
    `~/.claude/projects/*/memory/*.md`. Take the ones with `type: feedback` in their frontmatter:
    each is a correction the user already made. One seen in two or more projects is about the
    person. One that names a repository's path, command or branch belongs to that repository.
    Keep the rule, drop the story: no project, path or person goes into the draft.
-   Done when: each memory is marked person, repository or calibration.
+   **Done when:** each memory is marked person, repository or calibration.
 3. **Read the retro lessons.** `~/.claude/retro-lessons.md` holds the lessons about the user that
    the user accepted through `retro`, one per line. Each line is one source. A missing file is
    normal. A mistake repeated inside one repository goes to `correct`, not here.
-   Done when: each line is counted as a source or set aside.
+   **Done when:** each line is counted as a source or set aside.
 4. **Score the decision log.** Run `node scripts/decisions.mjs --reserve <kinds the user also
    keeps>`; the default log is `~/.claude/decision-log.jsonl`. The schema, the reserved kinds and
    the graduation thresholds live only in
@@ -43,7 +43,7 @@ written until the user approves the exact diff.
 
    A thin log the user wants filled: offer `node scripts/backfill.mjs <session.jsonl>` on sessions
    they name. It prints unscored lines for them to review, label and append.
-   Done when: every kind has its printed status and a proposal or none.
+   **Done when:** every kind has its printed status and a proposal or none.
 5. **Mine recent sessions for repeats.** Transcripts live in
    `~/.claude/projects/<encoded-cwd>/*.jsonl` (every non-alphanumeric character of the working
    directory becomes `-`). Read the current workspace only, unless the user asks for more: other
@@ -51,25 +51,25 @@ written until the user approves the exact diff.
    within `principle-guard-the-machine`. Look for response style, what the user lets an agent do
    unasked, what proof "done" needs, delegation, the git and release flow, and recurring
    corrections.
-   Done when: each signal kept is seen in **two or more sessions**; lone signals are dropped.
+   **Done when:** each signal kept is seen in **two or more sessions**; lone signals are dropped.
 6. **Ask one or two questions.** Mining misses intent that has not come up yet. Use
    `AskUserQuestion`: three to five options each, one marked recommended. Good topics: which
    proposed rules to keep, which kinds the user reserves, whether to keep a decision log.
-   Done when: the answers are in.
+   **Done when:** the answers are in.
 7. **Sort person from repository.** Rules about how the user works anywhere go to
    `~/.claude/CLAUDE.md`. Anything naming one repository's path, command, branch or tool is listed
    in the reply with its source and **not written**; the user carries it to that repository.
    How far to trust a judge or a test suite is calibration of the tool, not the user: leave it out.
-   Done when: every kept signal has a destination.
+   **Done when:** every kept signal has a destination.
 8. **Draft, show the diff, write on yes.** Draft from
    [references/how-i-work.md](references/how-i-work.md). Show it as a unified diff against the
    current file, in the shape of [references/report-template.md](references/report-template.md).
    Cut on every round. Write only after the user approves that exact diff; if they edit it, show the
    new diff first.
-   Done when: the user approved and the file is written, or declined and nothing is.
+   **Done when:** the user approved and the file is written, or declined and nothing is.
 9. **Check it reads like them.** Ask whether every line is one they would say yes to, and what is
    missing.
-   Done when: the user confirms or names the gap.
+   **Done when:** the user confirms or names the gap.
 
 ## Writing rules
 

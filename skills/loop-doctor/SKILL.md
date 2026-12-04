@@ -61,7 +61,7 @@ commits. Treat all of it as evidence, not conclusions.
 
 No trigger, no driver and no loop docs: there is no scheduled loop. Say so in three lines and stop.
 
-**Done when** the inventory JSON is in the scratchpad and you have read all of it.
+**Done when:** the inventory JSON is in the scratchpad and you have read all of it.
 
 ### 2. Map one tick
 
@@ -79,7 +79,7 @@ exist. Then write three lines:
 - **Built vs declared:** one sentence on what runs today versus what the documents describe in the
   present tense but is only planned, simulated or dormant.
 
-**Done when** every stage has a file or is marked missing, and the three lines are written.
+**Done when:** every stage has a file or is marked missing, and the three lines are written.
 
 ### 3. Audit
 
@@ -94,7 +94,7 @@ fix. If the loop has a queue, list the ambiguous items (no acceptance line, or j
 as *improve*, *look at*, *clean up*) by id and file:line, and hand them to `requeue`. Don't reword
 them yourself.
 
-**Done when** every checklist item is a row, a pass, or marked not applicable.
+**Done when:** every checklist item is a row, a pass, or marked not applicable.
 
 ### 4. Score
 
@@ -102,14 +102,14 @@ Use `references/scorecard.md`: ten dimensions, 0 to 5. For each, write the one-l
 (a file:line or a number from the project, then the finding ids), count the Invalid ids in it,
 apply the ceiling, and only then write the number. The mean gives the health label.
 
-**Done when** every score obeys its reason's ceiling.
+**Done when:** every score obeys its reason's ceiling.
 
 ### 5. Prescribe
 
 From `references/patterns.md`, recommend only what closes a finding or a gap from step 2, with its
 cost. Three habits kept beat twelve written down.
 
-**Done when** each prescription names the finding it closes.
+**Done when:** each prescription names the finding it closes.
 
 ### 6. Compare with the loop concept
 
@@ -120,7 +120,7 @@ stuck, decide it is done) and what would remove it. Then write the concept's mis
 paste-ready block for the rules file the driver loads: every placeholder a real name, no line that
 contradicts a rule already in that file or a recorded owner decision.
 
-**Done when** every non-present slot has a row and the paste block has no placeholder left.
+**Done when:** every non-present slot has a row and the paste block has no placeholder left.
 
 ### 7. Write the review
 
@@ -128,11 +128,12 @@ Fill `references/report-template.md` exactly. Save it to the scratchpad or the p
 named, never into the target repo. Then give a terminal summary of eight lines or fewer: the loop
 in one sentence, the health label and mean, findings by class, the first fix.
 
-**Done when** the review is saved and its footer receipt is filled in.
+**Done when:** the review is saved and its footer receipt is filled in.
 
 ### 8. Apply, only when asked
 
-Apply the Invalid and Redundant fixes you proposed: show the diff first, one commit per class.
+Apply the Invalid and Redundant fixes you proposed: show the diff first, each class a separate
+landing (its own batch).
 Risk fixes and new patterns are separate decisions. They change how the loop behaves, and a loop's
 behavior must never change as a side effect of being reviewed.
 
@@ -153,7 +154,7 @@ When asked to set up, design or rebuild a loop, run review steps 1 and 2, then:
    person's call.
 4. **Review the result** with the review steps, so a new loop is scored like any other.
 
-**Done when** the committed loop has its own review.
+**Done when:** the committed loop has its own review.
 
 ## Judgment calls
 

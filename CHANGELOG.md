@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.26.0 — 2026-12-04
+
+Every skill says what it is not for, each rule has one owner, and lessons from a public agent-repo
+study are added (no text copied).
+
+### Changed
+- **Boundaries:** every overlapping skill's description ends with "Not for … (→ skill)". Choosing a
+  model or agent for a job is `deploy-agents`; `jev` gives a second opinion on a framed choice;
+  `loop-economist` judges whether past runs used the right model. `how` is not for why or history.
+  `principle-decide-at-the-right-level` lists all four reserved kinds.
+- **One owner per rule:** playbooks and graph-engineer name `principle-guard-the-machine` instead
+  of agent counts, `principle-prove-it-works` instead of restating the verify-skill rule,
+  `principle-stop-on-a-rule` for a plateau, and the reserved kinds in
+  `principle-decide-at-the-right-level`. A fixed finding that comes back goes to
+  `principle-attack-the-premise` before it counts as a plateau. Landing re-runs the full suite after
+  the yes only if the rebase moved the tip; `solo-flow` defers pushing to landing's push rule.
+- **Squash wins:** where a skill said "separate commit" it now says a separate landing (its own
+  batch). `solo-flow` owns the rule: a pure move, a deletion or one lesson class lands as its own
+  batch; moves and behavior changes land separately.
+- **Comments:** `no-comments` is a fix step that playbooks run before review on a code diff, with an
+  editing agent; `review`'s Comments lens only reports leftovers and never edits.
+- **Workflow scripts:** `graph-engineer` owns all of them. The batch script and its dry run moved
+  from `deploy-agents` to `graph-engineer` (`references/batch.workflow.js`,
+  `scripts/dry-run.mjs`); `deploy-agents` keeps staffing, model and effort per job, and briefs.
+- **Bug fix:** the diagnosis step uses an installed diagnosis skill when there is one; it reproduces
+  on the version the report names.
+- **Done when:** one style everywhere, `**Done when:**`.
+- **Lessons:** write the expected result before the run, and never delete, weaken or skip a test to
+  pass a check (feature's Explain step lists every removed test); tests and commands stay off the
+  network and write only under a temp folder; no pagers, stdin reads, swallowed stderr or zsh
+  word-split surprises; check the branch before a commit, read the diff after a scripted edit, one
+  build folder per worktree; read plans from main at pickup; after a plugin release restart,
+  confirm the loaded skills come from the new version.
+
 ## 0.25.0 — 2026-12-04
 
 Every skill rewritten again from scratch, in fresh wording, for any project; every tool-skill step

@@ -34,29 +34,29 @@ exact function in question. Below level 4, the fact is **unproven**.
 1. **Read the change.** The diff, the symbols it adds, changes and removes, and what now behaves
    differently, including what the diff does not spell out. `git log -p` and `git blame` on the
    touched lines show why they look the way they do.
-   **Done when** you can say in two sentences what changed, including the hidden part.
+   **Done when:** you can say in two sentences what changed, including the hidden part.
 2. **Name the one fact.** Most risky-looking changes are safe because of one fact, such as "this
    only evicts entries that are already dead". If it holds, most risks clear together. Spend your
    time here, not on a long list of maybes.
-   **Done when** the fact is written down as one sentence.
+   **Done when:** the fact is written down as one sentence.
 3. **Look where grep stops.** Read the called library's source at its pinned version, plus any
    local patch. Work out timing: async order, teardown, the framework's lifecycle. Follow what a
    symbol search misses: returned JSON, a database column, a file another program reads, another
    language reading the same bytes, a feature flag, a config key, a consumer several hops away or
    in another repository.
-   **Done when** each of those paths is either followed or ruled out with the search that ruled it
+   **Done when:** each of those paths is either followed or ruled out with the search that ruled it
    out.
 4. **Weigh each risk honestly.** Give it a real likelihood and a real cost. Cite a real `file:line`;
    never invent a caller or an API. A search that found nothing is an answer, so name the search.
    A test the change leaves green is a risk in itself unless it would fail on the risk.
-   **Done when** confirmed risks and cleared items sit in separate lists.
+   **Done when:** confirmed risks and cleared items sit in separate lists.
 5. **Prove the one fact.** Write a script or test that runs the real code, run it, and paste what it
    printed. Work on a copy or in the scratchpad unless the user wants the test kept.
-   **Done when** the printed output is in the writeup, or the fact is marked unproven.
+   **Done when:** the printed output is in the writeup, or the fact is marked unproven.
 6. **For a large or wide change**, get independent reads (`principle-fresh-reviewer`) and merge
    their findings. `jev`, if installed and allowed for the repository, can answer a narrow
    question quickly.
-   **Done when** every independent read is merged, or the change was small enough for one.
+   **Done when:** every independent read is merged, or the change was small enough for one.
 
 Keep the writeup short, cite real code, and remove anything private before it goes anywhere public.
 

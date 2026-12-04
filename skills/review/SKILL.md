@@ -23,18 +23,18 @@ The work is judged against its goal, the user's decisions and these principles:
 1. **Collect the inputs.** The diff (`git diff <base>...<tip>`) or the artifact, the goal in one
    sentence, the user's decisions word for word, and the last gate result. Leave out your own
    verdict and the builder's summary.
-   Done when: each input is in hand.
+   **Done when:** each input is in hand.
 2. **Choose the reviewers.** One fresh reviewer by default. Money, contracts, concurrency, security
    or a wide change: as many as `principle-fresh-reviewer` asks for a risky change. When the `jev`
    skill is installed and allowed, a `jev` verdict (`jev rules-check`, `jev judge completion`) can
    join; send it a diff summary and the key files, since it keeps only part of an attachment.
-   Done when: each reviewer has a model named.
+   **Done when:** each reviewer has a model named.
 3. **Choose the lenses.** The **Comments** lens is mandatory on every code diff, and the **Design**
    lens whenever a functional design covers the changed area. The rest are optional: a reviewer
    can take a single lens instead of the whole diff. The `milestone-close` playbook runs them all.
-   - **Comments:** first, one fresh agent runs the stripper brief
-     ([`../no-comments/references/stripper.md`](../no-comments/references/stripper.md)) on the diff.
-     Each comment outside the keep list is a finding. `no-comments` owns the keep list and the fixes.
+   - **Comments:** report each comment left outside the keep list of `no-comments` (which runs
+     before review) and each of its `MUST FIX` flags still open. Report only, never edit;
+     `no-comments` owns the keep list, the stripping and the fixes.
    - **Security:** call every entry point (API, tool, job, webhook) with no key, a bad key, another
      user's or tenant's key, each wrong role, bad input and a replay. Report what an outside caller
      can change.
@@ -46,7 +46,7 @@ The work is judged against its goal, the user's decisions and these principles:
      design update in the same diff; a settled or default rule no test cites by id (the
      `functional-design` skill's `check-rule-tests.mjs`); a test citing an id no design defines; a
      state, refusal or permission the design never names.
-   Done when: every reviewer's brief carries its lens line, a code diff has the Comments lens, and
+   **Done when:** every reviewer's brief carries its lens line, a code diff has the Comments lens, and
    a change to a designed area has the Design lens.
 4. **Challenge mode, when chosen.** Two or more reviewers attack the work separately, each on a
    different model; the spread comes from the models, not from personas. Spawn them in one message.
@@ -68,7 +68,7 @@ The work is judged against its goal, the user's decisions and these principles:
    In challenge mode the Check line becomes: "Find what breaks: a wrong result, a broken decision, a
    missed case, a cheaper design that does the same. Do not approve. If you find nothing, say what
    you tried."
-   Done when: every reviewer has returned a report.
+   **Done when:** every reviewer has returned a report.
 6. **Merge and sort.** Drop duplicates; a finding two reviewers reached separately goes first. Name
    who raised each one. To you, every reviewer claim is Inferred: run it or open the line before it
    enters Act on. When reviewers disagree, show both sides and your call with its reason; never blend
@@ -81,7 +81,7 @@ The work is judged against its goal, the user's decisions and these principles:
    | **Noted** | true but out of scope, or a follow-up | the queue, or one line in the reply |
    | **Dismissed** | wrong, already handled, or noise | a one-line reason each |
 
-   Done when: every finding sits in exactly one group.
+   **Done when:** every finding sits in exactly one group.
 
 **Reply:** the four groups with counts, Act on first; which reviewers ran and on which model; a
 reason per dismissal. In challenge mode, where the reviewers agreed and where they split.

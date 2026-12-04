@@ -6,8 +6,8 @@ Scope: everything the milestone touched, plus its callers. The rest of the repos
 for duplicates, dead code and open doors. A repository names its own entry points, data sizes and
 commands in a playbook that `extends` this one.
 
-1. **Find and prove.** Fresh checkers who built none of it, one per row, at most three at a time
-   (`principle-fresh-reviewer`, `principle-guard-the-machine`). A finding counts only with its
+1. **Find and prove.** Fresh checkers who built none of it, one per row, within the agent cap of
+   `principle-guard-the-machine` (`principle-fresh-reviewer`). A finding counts only with its
    proof (`principle-prove-it-works`):
 
    | checker | finding | proof |
@@ -26,12 +26,12 @@ commands in a playbook that `extends` this one.
    tests added, speed fixed with before and after figures. Ask first before removing a feature, an
    operation or part of a contract, or before changing behavior or who has access.
 3. **Verify.** A verifier who neither built nor fixed re-runs each proof and the targeted tests,
-   plus the project's verify skill if it has one (`principle-prove-it-works`).
+   and checks the real app (`principle-prove-it-works`).
 4. **Adjust** whatever the verifier rejects, then start a new round at step 1.
 
 **Stop** on a clean round: no checker finds anything provable, and nothing found earlier is still
 open. Otherwise stop under `principle-stop-on-a-rule`, with a budget of 3 rounds for the whole
-milestone (not per batch). A round that fixes fewer findings than it finds counts as a plateau.
+milestone (not per batch); a plateau is as that principle defines it.
 Stopped short of clean, the milestone stays open and the user gets the list.
 
 At the end, offer `retro` for the milestone.

@@ -1,6 +1,6 @@
 ---
 name: progress-dashboard
-description: "Load when someone asks how a git project is going: \"where are we\", \"what's blocked\", \"what's waiting on me\", \"what's left\", a status update or progress report, or a refreshed status page. Builds one page from the project's own records. Not for loop cost or loop design reviews."
+description: "Load when someone asks how a git project is going: \"where are we\", \"what's blocked\", \"what's waiting on me\", \"what's left\", a status update or a refreshed status page. Builds one page from the project's records. Not for lessons learned (retro), loop cost or loop design reviews."
 ---
 
 # Progress dashboard
@@ -49,9 +49,9 @@ waiting on a person, and whether work has stalled. A script gathers the facts; y
    If `warnings` says the path is not a git repo, stop and say so. A git repo with no plans or
    decision records still gets a short page from git and GitHub.
 
-   Done when you have read the whole JSON.
+   **Done when:** you have read the whole JSON.
 2. **Pick the page.** A `stakeholder` block in the JSON means follow **Stakeholder page** below and
-   skip steps 3 and 4. Done when you know which page you are building.
+   skip steps 3 and 4. **Done when:** you know which page you are building.
 3. **Judge.**
    - **Headline**, always this shape, in your words:
      `[current phase and what is left]; [verdict] with [N] items waiting on people.` The phase is
@@ -64,7 +64,7 @@ waiting on a person, and whether work has stalled. A script gathers the facts; y
    - **Quiet problems:** `notes.dataQuality` (unknown status words, a phase named but never defined,
      a decision file with no status) goes on the page. `notes.config` goes to the terminal only.
 
-   Done when the headline is written and every human item has a group.
+   **Done when:** the headline is written and every human item has a group.
 4. **Write the page.** Order is the design. The first screen always holds:
    1. **Masthead:** project, branch and commit, phase N of M, the headline, a two-line lede, and two
       stamps (generated at, last moved), each with date, time and age in words.
@@ -85,10 +85,10 @@ waiting on a person, and whether work has stalled. A script gathers the facts; y
    8. **Sources:** each source, how it was found (manifest, shape, origin, default), its shape and last
       change; then the data-quality notes.
 
-   Use color for state (good, warning, critical) and keep it apart from the accent color. Done when
+   Use color for state (good, warning, critical) and keep it apart from the accent color. **Done when:**
    every first-screen block is filled or dropped by the empty-section rule.
 5. **Publish.** Load `artifact-design`, then publish with the Artifact tool under the stable-link
-   rule. Done when the page opens at its link.
+   rule. **Done when:** the page opens at its link.
 
 ## Stakeholder page
 

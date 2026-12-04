@@ -1,6 +1,6 @@
 ---
 name: graph-engineer
-description: "Use to design, parallelize, speed up, cheapen or review a multi-agent workflow, Workflow script, or agent that does A then B then C: parallel() or pipeline(), verifier placement, stopping a discovery loop, agent cost. Redraws it as a graph and lints scripts. Not for scheduled loops (loop-doctor)."
+description: "Use to design, parallelize, speed up, cheapen or review a multi-agent workflow, Workflow script, or agent that does A then B then C: parallel() or pipeline(), verifier placement, stopping a discovery loop. Owns and lints Workflow scripts. Not for scheduled loops (loop-doctor) or briefing and sizing single agents (deploy-agents)."
 ---
 
 # Graph engineer
@@ -62,14 +62,14 @@ a design problem, offer the full review in one line.
    fan-out widths) and one row per mechanical finding, with `G` ids from
    `references/anti-patterns.md`. Rows are evidence; the review adds the
    judgment.
-   Done when every arrow has a value or `none`.
+   **Done when:** every arrow has a value or `none`.
 
 2. **Contract every node and edge** (`references/contracts.md`). A node is one
    agent with one job, explicit input, and output validated by a JSON schema
    on the `agent()` call. An edge is named by the data that crosses it.
    Agents judge; code does the plumbing. Flatten, dedupe, filter, group and
    count are plain JavaScript at zero tokens.
-   Done when every node has a schema (or is a terminal text node for a person)
+   **Done when:** every node has a schema (or is a terminal text node for a person)
    and no `agent()` only rearranges data.
 
 3. **Choose the topology** (`references/topologies.md`). Default to
@@ -79,7 +79,7 @@ a design problem, offer the full review in one line.
    the total, or a prompt that compares items. Routing is a schema-validated
    classification and an `if` in code. Inside a stage callback, use
    `opts.phase`, never `phase()`.
-   Done when each barrier has its cross-item need written down.
+   **Done when:** each barrier has its cross-item need written down.
 
 4. **Put verification where a wrong answer costs** (`references/verification.md`).
    A verifier is a separate node with a different prompt whose only job is to
@@ -89,41 +89,57 @@ a design problem, offer the full review in one line.
    dedupe against everything ever seen (not against what was confirmed), and
    give every loop a counter that reaches zero and a budget guard. Use
    `isolation: 'worktree'` only for agents that write files in parallel.
-   Done when no node checks its own work and every loop provably stops.
+   **Done when:** no node checks its own work and every loop provably stops.
 
 5. **Tier the nodes and estimate the bill** (`references/cost-model.md`).
    Every subagent inherits the session's model and effort unless overridden.
    Bounded, repetitive nodes run a tier down at `effort: 'low'`; the merge,
    the judging and the synthesis stay up. Give three numbers with formulas:
    agents, critical path, and the caps the run will meet. Concurrency follows
-   `principle-guard-the-machine`: at most 3 in flight by default, wider
-   fan-outs chunked into waves; `min(16, CPUs − 2)` only when the user opted
-   into that scale. At most 4096 items per `parallel()` or `pipeline()` call,
+   the agent cap of `principle-guard-the-machine`, wider fan-outs chunked
+   into waves. At most 4096 items per `parallel()` or `pipeline()` call,
    1000 agents per run.
-   Done when each number carries *estimate* and its formula.
+   **Done when:** each number carries *estimate* and its formula.
 
 6. **Write the script, lint it, close every row.** Plain JavaScript with
    `export const meta = {…}` first, as a pure literal. Use `agent()`,
    `parallel()`, `pipeline()`, `phase()` and `log()`. No `Date.now()`,
    `Math.random()`, argless `new Date()`, filesystem or Node calls. Lint what
    you wrote.
-   Done when the lint shows zero rows, or each remaining row is named in the
+   **Done when:** the lint shows zero rows, or each remaining row is named in the
    review as a false positive with its reason.
 
 7. **Write the review** exactly as `references/report-template.md` lays it out:
    at most 60 words before the mermaid diagram, prose outside tables, diagrams
    and code under 450 words, at most 5 do-next items, and a footer receipt
    with the lint rows found and closed.
-   Done when the script in the review is the script that was linted.
+   **Done when:** the script in the review is the script that was linted.
 
 8. **Run only on opt-in.** Say how to run it: paste it into a Workflow call, or
    save it to `.claude/workflows/<name>.js` and run it by name. On "run it",
    use the Workflow tool with `scriptPath`, and read the journal before
    diagnosing an empty result.
 
+## The batch script
+
+[`references/batch.workflow.js`](references/batch.workflow.js) runs Build, Verify claims, Review
+and Fix rounds as one Workflow: a builder, a cheap verifier after each build or fix, a fresh
+reviewer, and a fresh fixer while should-fix findings stay open. It stops on the
+`principle-stop-on-a-rule` rules; its header lists every status and every `args` field.
+
+- Run it only when the user opted in to a Workflow.
+- Fill `args` from the briefs `deploy-agents` writes. Give `reviewModel` a different model from
+  `buildModel` when you can; the script logs a match.
+- Agents inside run targeted checks only. After `done`, run the full suite yourself, alone. Red
+  means another fix round within the rounds the workflow left; none left means stop and report
+  what is red.
+- Test its stop rules for free: `node scripts/dry-run.mjs --self-test`.
+
 ## Files
 
 - `scripts/graph-lint.mjs`: shape summary and lint rows for a Workflow script;
+  `--self-test`.
+- `scripts/dry-run.mjs`: runs `references/batch.workflow.js` against scripted agents;
   `--self-test`.
 - `references/contracts.md`: node and edge contracts, schemas, plumbing as
   code.
