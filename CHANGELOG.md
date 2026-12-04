@@ -35,6 +35,8 @@ says when it is done; duplicated rules now live in one place.
   lines down to 1,009).
 - **`loop-economist`:** rewritten with shorter references; its report templates separate shipping
   commits from record-only ones and show the caps and the binding constraint.
+- loop-economist names graph-engineer's verification reference for verifier and fan-out design
+  instead of restating it.
 - **`loop-atlas`, `graph-engineer`:** rewritten. `loop-atlas` classes agents by name first, as its
   collector does, and avoids SMIL animation; the `graph-engineer` reference cycle carries a budget
   guard.

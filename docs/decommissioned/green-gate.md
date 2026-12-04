@@ -4,9 +4,9 @@ A skill that designed a project's verification gate: three tiers by what a
 change touches, budgets that degrade rather than hang, and a ledger that made
 the gate cheaper over time by demoting checks that caught nothing.
 
-**Kept:** the load-bearing 20% now lives in `loop-economist`'s
-[`references/patterns.md`](../../skills/loop-economist/references/patterns.md),
-under *Verifier seam* — the blocking rule, the two-tier split, selection as a
+**Kept:** the load-bearing 20% now lives in `graph-engineer`'s
+[`references/verification.md`](../../skills/graph-engineer/references/verification.md),
+under *A verifier as a commit gate* — the blocking rule, the two-tier split, selection as a
 fraction, degradation on breach, pinned one-way doors, and mirroring existing
 CI.
 

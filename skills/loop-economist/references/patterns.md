@@ -7,28 +7,10 @@ listed.
 
 **When:** `reworkRate` above 0.25 and no separate verify step. This is the commonest costly gap.
 
-**Shape:** the acceptance test is written into the item before the build. A context that did not
-write the code runs it (`principle-fresh-reviewer`) and reports pass or fail with the real output.
-Only a pass reaches the commit.
-
-**The gate blocks the commit, never the loop.** A red gate sends the item back to the queue with the
-failure text, and the next tick takes other work. A loop that waits on a check has become a queue of
-one, and a gate people wait on gets switched off.
-
-**Two tiers**, because a suite worth having is too slow to run on every commit:
-
-| tier | runs | budget | blocks |
-|---|---|---|---|
-| **commit gate** | tests naming the changed modules, plus the touched workspace's own suite and lint; if it has none, the tests nearest the change. The root suite is the coordinator's, once per batch | a few minutes | the commit |
-| **deep tier** | end-to-end, cross-workspace, build | none, since nothing waits on it; it must pass before the next release | a release |
-
-1. **Select, do not schedule.** Run what the change touches and report it as a fraction ("14 of
-   518"). A change that maps to no test is a coverage finding, not a reason to run everything.
-2. **On a budget breach, degrade, do not hang.** Run the cheaper tier, record what was skipped, and
-   push it to the next deep-tier batch.
-3. **Pin the one-way doors.** Checks guarding money, deletion, migrations or auth always run.
-4. **Mirror the CI that exists.** Adopt its fast/slow split instead of a rival definition of green;
-   when two definitions disagree, people believe neither.
+**Shape:** a context that did not write the change runs the item's acceptance test
+(`principle-fresh-reviewer`); only a pass reaches the commit. How to design it (the gate blocks the
+commit, never the loop; the two tiers; selection, degradation, pinned checks, mirroring CI; the
+ledger) is in `graph-engineer`'s `references/verification.md`, *A verifier as a commit gate*.
 
 **Cost:** one short extra context per item. Usually the cheapest prescription and the missing one.
 
@@ -37,9 +19,7 @@ with four slots. It is not shipped ready-made: a verifier that does not know the
 command returns green without checking. If the command cannot be established, do not install it;
 report the gap.
 
-**Not included:** a ledger of which checks earn their place, so the tiering is judgment. Prescribe a
-ledger (one row per gate run: duration, blocked time, tests selected of total, result, whether the
-failure led to a fix) only when the gate has become the bottleneck: people skip it, or blocked
+Prescribe the gate ledger only when the gate has become the bottleneck: people skip it, or blocked
 minutes per tick rise.
 
 ## Subloop: attempt, verify, adjust, bounded
@@ -69,13 +49,10 @@ being paid for.
 **When:** the item has more than one plausible approach and a wrong pick costs a rework commit, or a
 subloop hit its round cap.
 
-**Shape:** k = 2–3 candidates attempt the item **independently**, in separate contexts, each with a
-diff and its evidence. A judge who wrote none of them scores all k against a **bar written to a file
-before the candidates run**, and keeps at most one. "None clears the bar" is an allowed, recorded
-verdict.
+**Shape:** the judge panel in `graph-engineer`'s `references/verification.md`. Name k, where the bar
+is written and who judges.
 
-**Cost:** k× the attempt. Worth it only where a wrong choice costs more: schema, public interface,
-migration, anything with downstream commits.
+**Cost:** k× the attempt.
 
 ## Route the reading out
 

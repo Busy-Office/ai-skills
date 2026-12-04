@@ -60,8 +60,12 @@ const final = await agent(`Start from the winner; graft the best of the others.\
 ```
 
 Use it when the solution space is wide and a single attempt locks in its first
-idea. Write the bar before the attempts run; judges wrote none of the
-attempts; "none clears the bar" is an allowed verdict.
+idea. Write the bar to a file before the attempts run; judges wrote none of the
+attempts; "none clears the bar" is an allowed, recorded verdict. Two or three
+attempts, each in its own context with its diff and evidence, is usual. It
+costs that many times one attempt, so keep it for picks where a wrong choice
+costs more: a schema, a public interface, a migration, anything later commits
+build on.
 
 ### Completeness critic: what is missing
 
@@ -81,6 +85,55 @@ work list, not a section of the report.
 Scale N to the ask: "find any bugs" gets a single vote; "audit this
 thoroughly" gets three to five votes and a synthesis. Eighty findings checked
 three times is 240 agents; spend that only when the findings matter.
+
+## Before fanning out
+
+- **Run the instrument before the reviewer.** If a script can fail the work (a
+  word count, a missing section, a figure that disagrees with its source), run
+  it and fix what it finds before paying for an agent.
+- Fan out over **independent** parts (files, review axes, candidate
+  approaches), never over the steps of one chain.
+- Every agent gets the goal, the output shape and a budget. Without an output
+  shape it returns prose the caller must re-read.
+- Fan out when reading dominates, not when deciding does. One context, one
+  pass, is right more often than it looks.
+
+## A verifier as a commit gate
+
+When the work lands as commits, the verifier is a gate in front of each one.
+The acceptance test is written into the item before the build; a context that
+did not write the change runs it and reports pass or fail with the real output.
+Only a pass reaches the commit.
+
+**The gate blocks the commit, never the loop.** A red gate sends the item back
+to the queue with the failure text, and the next round takes other work. A run
+that waits on a check has become a queue of one, and a gate people wait on gets
+switched off.
+
+**Two tiers**, because a suite worth having is too slow to run on every commit:
+
+| tier | runs | budget | blocks |
+|---|---|---|---|
+| **commit gate** | tests naming the changed modules, plus the touched workspace's own suite and lint; if it has none, the tests nearest the change. The root suite is the coordinator's, once per batch | a few minutes | the commit |
+| **deep tier** | end-to-end, cross-workspace, build | none, since nothing waits on it; it must pass before the next release | a release |
+
+1. **Select, do not schedule.** Run what the change touches and report it as a
+   fraction ("14 of 518"). A change that maps to no test is a coverage gap,
+   not a reason to run everything.
+2. **On a budget breach, degrade, do not hang.** Run the cheaper tier, record
+   what was skipped, and push it to the next deep-tier batch.
+3. **Pin the one-way doors.** Checks guarding money, deletion, migrations or
+   auth always run.
+4. **Mirror the CI that exists.** Adopt its fast/slow split instead of a rival
+   definition of green; when two definitions disagree, people believe neither.
+
+A verifier that cannot run the check command is reviewing, not verifying: give
+it the command, or report that none exists.
+
+**The ledger, only when the gate is the bottleneck.** One row per gate run:
+duration, blocked time, tests selected of total, result, and whether the
+failure led to a fix. Without it the tiering is judgment; add it when people
+skip the gate or blocked time keeps rising.
 
 ## Effort
 

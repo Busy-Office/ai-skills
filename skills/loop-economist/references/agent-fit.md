@@ -43,19 +43,15 @@ of its bill on 28 summons, about 309k each, while the main actor spent less acro
 - **Cheap questions do not need fresh contexts.** A summon that could have been a grep, a script or
   a check the caller could run pays ~300k to save a few thousand.
 
-## Fan-out rules
+## Judging fan-out
 
-- Fan out over **independent** parts (files, review axes, candidate approaches), never over steps of
-  one chain.
-- Every subagent gets the goal, the output shape and a budget. Without an output shape it returns
-  prose the caller must re-read.
-- Cap the crew per tick (`principle-guard-the-machine`). Unbounded fan-out is how `sidechainShare`
-  passes 0.5 while commits stay flat.
-- **Run the instrument before the reviewer.** If a script can fail the work (a word count, a missing
-  section, a figure that disagrees with the collector), run it and fix what it finds before paying
-  for a summon.
-- Fan out when reading dominates (`toolCallsPerEdit` high), not when deciding does. One context, one
-  pass, is right more often than it looks.
+The design rules for fan-out are in `graph-engineer`'s `references/verification.md`, *Before
+fanning out*; the crew cap is `principle-guard-the-machine`. What the runs show:
+
+- `sidechainShare` above 0.5 while commits stay flat → unbounded fan-out: a Leak.
+- A subagent's output the caller re-derived → no output shape: a Leak.
+- Fan-out where `toolCallsPerEdit` is low → deciding, not reading, was split: a Misroute.
+- A summon a script could have failed first → the instrument did not run before the reviewer.
 
 ## Fix the seam before the roster
 
