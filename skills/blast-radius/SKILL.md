@@ -1,74 +1,67 @@
 ---
 name: blast-radius
-description: "Use for \"blast radius of X\", \"what could this break\", a diff you do not trust, or a brief asserting something about existing code. Finds what a change breaks beyond its diff and proves the one fact it is safe because of by running real code. Not for run shapes (graph-engineer)."
+description: "Use for \"blast radius of X\", \"what could this break\", a diff you do not trust, or a brief claiming something about existing code. Finds what a change breaks outside its diff; proves by running code the one fact its safety rests on. Not for a workflow's shape (graph-engineer)."
 ---
 
 # Blast radius
 
-Use it to find what a change breaks somewhere else, before it ships. Use it before design too, when
-a brief asserts something about existing code ("make endpoint X public", "X already handles Y"):
-the assertion is a hypothesis, and the census of who consumes X decides the design.
+Find what a change breaks somewhere else, before it ships. Use it before design as well: when a
+brief claims something about existing code ("only the web view reads this field", "X already
+handles Y"), treat the claim as a hypothesis, and let the list of real consumers shape the design.
 
-Listing the callers is not the job; grep does that in a second. The job is the breakage grep will
-not show you. Do not trust your own writeup: find the one or two facts the whole thing depends on
-and prove them by running code (`principle-prove-it-works`).
+Grep lists callers in a second. Your job is the breakage grep cannot see. Do not trust your own
+writeup either: find the one or two facts everything rests on, and run code to prove them
+(`principle-prove-it-works`).
 
-## How sure are you
+## How far a fact got
 
-For each fact the change's safety depends on, get it as far down this list as is cheap, and say
-where it stopped.
+Push each fact the change's safety depends on as far down this table as is cheap, and say where it
+stopped.
 
 | level | what you have | grade |
 |---|---|---|
-| 1 | You said so. Worthless on its own. | Inferred |
-| 2 | You pointed at the line: a real `file:line`, or the library's own source. | Read |
-| 3 | You showed the bad case cannot happen: you walked the failure step by step and it does not reach. | Inferred, argued |
-| 4 | You ran it: a script or test that calls the real code and fails loudly if you are wrong. | Ran |
+| 1 | You said it. Worth nothing alone. | Inferred |
+| 2 | You cited the line: a real `file:line`, or the library's own source. | Read |
+| 3 | You traced the failure step by step and showed it cannot reach. | Inferred, argued |
+| 4 | You ran it: a script or test calls the real code and fails loudly if you are wrong. | Ran |
 | 5 | You reproduced it in the running application. | Ran |
 
-Level 4 is usually one small script that imports the same library the application ships and calls
-the exact function you are worried about.
+Level 4 is usually one short script that imports the library the application ships and calls the
+exact function in question. Below level 4, the fact is **unproven**.
 
 ## Steps
 
-1. **Read the change.** The diff; the symbols it adds, changes and deletes; what it now does
+1. **Read the change.** The diff, the symbols it adds, changes and removes, and what now behaves
    differently, including what the diff does not spell out. `git log -p` and `git blame` on the
-   touched lines give the history and why they were shaped that way.
-2. **Find the one fact it is safe because of.** Most changes that look risky are safe because of a
-   single fact, such as "this call only drops cache entries that are already dead and does nothing
-   else". Find that fact. If it holds, most risky cases clear at once. Spend your time here, not on
-   a long list of maybes.
-3. **Look where grep stops.** Read the source of the library you call, and check its pinned version
-   and any local patch. Work out when things run: async ordering, teardown, the framework's
-   lifecycle. Follow what a symbol search misses: the JSON an API returns, a database column, a wire
-   format, another language reading the same bytes, a feature flag, a config key, a consumer three
-   hops downstream or in another repository.
-4. **Be honest about each risk.** Give it a real chance of happening and a real cost if it does.
-   Keep the risks you confirmed; list the ones you checked and cleared separately. Cite a real
-   `file:line`; a search that finds nothing is still an answer, so say which search. Never make up
-   a caller or an API. A test the change leaves green is a risk of its own (blind to the change)
-   unless it would fail on the risk.
-5. **Prove the one fact.** Write a script or test that runs the real code, run it, and paste what
-   it printed. Write it in the scratchpad unless the user wants it kept as a test.
-6. **A big or wide change → independent reads** per `principle-fresh-reviewer`; merge what they
-   find. `jev`, if installed and allowed for the repository, adds a quick second opinion on a
-   narrow question.
+   touched lines show why they look the way they do.
+   **Done when** you can say in two sentences what changed, including the hidden part.
+2. **Name the one fact.** Most risky-looking changes are safe because of one fact, such as "this
+   only evicts entries that are already dead". If it holds, most risks clear together. Spend your
+   time here, not on a long list of maybes.
+   **Done when** the fact is written down as one sentence.
+3. **Look where grep stops.** Read the called library's source at its pinned version, plus any
+   local patch. Work out timing: async order, teardown, the framework's lifecycle. Follow what a
+   symbol search misses: returned JSON, a database column, a file another program reads, another
+   language reading the same bytes, a feature flag, a config key, a consumer several hops away or
+   in another repository.
+   **Done when** each of those paths is either followed or ruled out with the search that ruled it
+   out.
+4. **Weigh each risk honestly.** Give it a real likelihood and a real cost. Cite a real `file:line`;
+   never invent a caller or an API. A search that found nothing is an answer, so name the search.
+   A test the change leaves green is a risk in itself unless it would fail on the risk.
+   **Done when** confirmed risks and cleared items sit in separate lists.
+5. **Prove the one fact.** Write a script or test that runs the real code, run it, and paste what it
+   printed. Work on a copy or in the scratchpad unless the user wants the test kept.
+   **Done when** the printed output is in the writeup, or the fact is marked unproven.
+6. **For a large or wide change**, get independent reads (`principle-fresh-reviewer`) and merge
+   their findings. `jev`, if installed and allowed for the repository, can answer a narrow
+   question quickly.
+   **Done when** every independent read is merged, or the change was small enough for one.
 
-## What to hand back
+Keep the writeup short, cite real code, and remove anything private before it goes anywhere public.
 
-- **What it does.** What changed, including the part that is not obvious.
-- **The one fact it is safe because of.** State it, the level you got it to, and the proof. Could
-  not prove it → write **unproven**.
-- **Risks.** Each names how it breaks, the `file:line`, how likely and how bad, and how to check.
-  Paste the proof for the ones that matter.
-- **Cleared.** What you checked and why it is fine.
-- **Before it lands.** The cheapest test or repro that catches the real bug, including the script
-  you wrote.
-
-Cite real code, keep it short, and strip anything private before it goes anywhere public.
-
-**Reply:** `references/report-template.md`, exactly: the writeup above, with the one safety fact
-either proven or marked unproven.
+**Reply:** `references/report-template.md`, exactly: what it does, the one fact proven or marked
+unproven, the risks, what was cleared, and what to run before it lands.
 
 ---
 

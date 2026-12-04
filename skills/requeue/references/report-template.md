@@ -1,8 +1,7 @@
-# Reprioritization — structure
+# The proposal
 
-The order first, the reasons beside it, the hygiene beneath. Prose outside
-tables and code: **≤ 350 words**. A reader who stops after the first table
-knows what the loop should do next and why.
+Order first, reasons beside it, hygiene below. Prose outside tables and code: **≤ 350 words**. A
+reader who stops after the first table knows what the loop picks up next, and why.
 
 ```markdown
 # Queue review — <project> · <N open items across M files>
@@ -28,8 +27,7 @@ order, and what the next tick should pick up.>
 | 1 | | file:line | unblocks 3 · intent §2 | yes | loop |
 | 2 | | file:line | | sharpen first | loop, subloop |
 
-Rank reason names the deciding factor from `ranking.md` — and when two
-factors disagree, which one won.
+Each reason names the deciding factor from `ranking.md`, and which factor lost when two disagreed.
 
 ## Leaves the loop's queue
 
@@ -60,6 +58,5 @@ target repo untouched.*
 
 ## Terminal summary (≤ 8 lines)
 
-The top three in order with a five-word reason each, what left the loop's
-lane and why, the count sharpened, and the one hygiene item worth acting
-on today.
+The top three in order, each with a five-word reason; what left the loop's lane and why; how many
+items were sharpened; and the one hygiene item worth fixing today.

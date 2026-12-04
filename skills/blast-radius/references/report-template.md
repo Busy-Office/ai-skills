@@ -1,12 +1,12 @@
 # The writeup
 
-What blast-radius hands back. Prose outside tables and code: **≤ 350 words**, of which
-**≤ 120** come before the proof block (the opening line, What it does and the fact).
+What `blast-radius` hands back. Prose outside tables and code: **≤ 350 words**, with **≤ 120** before
+the proof block (the opening line, What it does and the fact).
 
 ````markdown
 # Blast radius — <the change>
 
-<≤ 25 words: safe or not, and the one consumer or fact that decides it.>
+<≤ 25 words: safe or not, and the consumer or fact that decides it.>
 
 ## What it does
 
@@ -45,9 +45,9 @@ $ <the command that runs the real code>
 *Read N files and the patch · proof run on a copy · target repo untouched.*
 ````
 
-- **The one fact**: its level and grade on the first line under the heading; below level 4 it is
-  written **unproven**. The proof block is what the command printed, not what it would print.
-- **Risks**: one row per confirmed risk with a real `file:line`.
-- **Cleared**: what was checked and found fine, with the reason; a search that found nothing names
+- **The one fact**: level and grade on the first line under the heading. Below level 4, write
+  **unproven**. The block holds what the command actually printed, never what it would print.
+- **Risks**: one row per confirmed risk, each with a real `file:line`.
+- **Cleared**: what was checked and found fine, with the reason. A search that found nothing names
   the search.
-- **Before it lands**: ≤ 5 items.
+- **Before it lands**: 5 items or fewer.

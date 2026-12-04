@@ -1,44 +1,39 @@
-# Sharpening — turning a wish into a task
+# Sharpening
 
-An item is a task when an actor who has never seen the conversation can
-start it and know when to stop. Three parts, all required:
+An item is a task when someone who never saw the conversation can start it and knows when to stop.
+It needs all three parts:
 
-1. **Object** — what changes, named: a file, a route, a table, a screen.
-2. **Test** — the observable that says it is done. A command, a status
-   code, a number with a unit, a rendered state.
-3. **Bound** — what it must not touch, or how far it goes.
+1. **Object.** What changes, by name: a file, a route, a table, a screen.
+2. **Test.** What you observe when it is done: a command, a status code, a number with a unit, a
+   rendered state.
+3. **Bound.** What it must not touch, or how far it goes.
 
-## The rewrite
+## Examples
 
 | before | after |
 |---|---|
-| improve the dashboard | Cut first-paint on `/dashboard` to under 1.5 s on a cold load (Lighthouse, throttled 4G); no change to the data API |
-| clean up the parser | Remove the three unused branches in `parser.ts` (`legacy*`); all existing parser tests stay green |
-| review error handling | Every route in `api/` returns a typed error body on 4xx/5xx; add tests for the two that currently return HTML |
-| make it faster | Cut p95 on `GET /search` from 640 ms to under 200 ms, measured by the existing bench; no schema change |
+| improve the dashboard | First paint on `/dashboard` under 1.5 s on a cold load (Lighthouse, throttled 4G); data API unchanged |
+| clean up the parser | Remove the three unused `legacy*` branches in `parser.ts`; every existing parser test stays green |
+| review error handling | Every route in `api/` returns a typed error body on 4xx and 5xx; add tests for the two that return HTML today |
+| make it faster | p95 of `GET /search` from 640 ms to under 200 ms on the existing benchmark; no schema change |
 
-The pattern: replace the judgment verb with the observable that would
-have made you use it.
+Swap the judgment verb ("improve", "clean up") for the observation that would make you say it.
 
-## When you cannot write the test
+## When no test can be written
 
-That is the finding, and there are only three honest outcomes:
+That is the finding. Pick one of three:
 
-- **A question for a person.** State it as one question with options, put
-  the item in the `human` lane, and leave it out of the loop's queue.
-- **A spike.** Rewrite it as a bounded investigation with its own exit:
-  *"Determine whether X is feasible in ≤ 1 run; output: a note naming the
-  approach and the cost. No production code."* A spike's acceptance test
-  is that the note exists and answers the question.
-- **Delete it.** If nobody can say what done looks like and nothing waits
-  on it, the item is a mood, and it has been costing attention every time
-  the queue is read.
+- **A question for a person.** One question with its options. The item goes to the `human` lane and
+  out of the loop's queue.
+- **A spike.** A bounded investigation with its own exit, for example: "Find out in one run whether
+  X is feasible; output a note naming the approach and its cost; no production code." Its test is
+  that the note exists and answers the question.
+- **Delete it.** Nobody can say what done looks like and nothing waits on it.
 
-Never hand an untestable item to the loop with a bigger model attached.
-That is the most expensive way to discover the item was never a task.
+Never pass an untestable item to the loop with a bigger model attached. That is the most expensive
+way to learn it was never a task.
 
-## How much to sharpen
+## How many to sharpen
 
-Sharpen the top of the proposed order — enough for the next few ticks —
-and list the rest as needing it. Rewriting forty items produces forty
-guesses; the loop only ever reads the top of the queue anyway.
+Only the top of the proposed order, enough for the next few runs. List the rest as needing it. The
+loop reads only the top of the queue, and forty rewrites are forty guesses.

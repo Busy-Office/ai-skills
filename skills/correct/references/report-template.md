@@ -1,6 +1,6 @@
 # The reply
 
-What correct says after changing the repository. Prose outside tables and code: **≤ 300 words**.
+What `correct` writes once the repository is changed. Prose outside tables and code: **≤ 300 words**.
 
 ````markdown
 # Correct — <the mistake class>
@@ -35,12 +35,12 @@ $ git reset -q --hard && <the gate's command>
 *Work on branch `<branch>`, gate green · nothing pushed, no tag.*
 ````
 
-- **Classes**: one row per class, seen twice or more, with its commits or `file:line` and the
-  correction on record; a mistake seen once is a row marked not a class, or left out. `level` is
-  architecture, types, check, test or prose; every level below architecture says why the higher
-  ones did not work.
-- **Proof**: failing first, through the gate's own command, on a real past mistake; then passing on
-  the fixed tree; an existing check's run on the past mistake comes first.
-- **Rule-table rows**: each rule with what enforces it, and whether the row was added, updated or
-  dropped. Exceptions, when any, are listed here with their reason, expiry and approval.
-- **Receipt**: the branch, the gate, and what was not done (pushed, tagged).
+- **Classes**: one row per class with two or more occurrences, citing commits or `file:line` and
+  the correction on record. A one-off is a row marked not a class, or left out. `level` is one of
+  architecture, types, check, test, prose; any level below architecture says why each higher one
+  failed.
+- **Proof**: the existing check's run on the past mistake comes first. Then the new check failing
+  through the gate's own command on a real past mistake, then passing on the fixed tree.
+- **Rule-table rows**: each rule, its enforcer, and whether the row was added, updated or dropped.
+  List any exceptions here with reason, expiry and approval.
+- **Receipt**: the branch, the gate result, and what was not done (no push, no tag).
