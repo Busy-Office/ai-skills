@@ -14,7 +14,7 @@
    cheap agent (`principle-prove-it-works`). A claim that does not hold is a finding. If the
    project has a verify skill, run it on the real app.
 6. **Review.** A fresh reviewer reads the diff against the goal and the user's decisions
-   (`busy-office:review`).
+   (`busy-office:review`), with the Design lens when the batch has a functional design.
 7. **Fix rounds.** Each round gets a new fixer, briefed with the open findings. Stop when a stop
    rule holds (`principle-stop-on-a-rule`).
 8. **Final check.** You run the full suite yourself, alone, once per batch

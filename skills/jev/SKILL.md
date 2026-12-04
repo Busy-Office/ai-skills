@@ -37,6 +37,8 @@ When the project's instructions name another way to reach Jev (a script, a relay
 example. For the judges a scheduled loop calls, see
 [`references/recipes.md`](references/recipes.md#in-a-loop).
 
+Done when: you have the judge or command for the decision in front of you.
+
 ## 2. Make the call
 
 Send the state through a **quoted** heredoc or a file. `echo '…'` breaks on the first apostrophe.
@@ -64,6 +66,8 @@ JSON
 - Keep each item raw and short, around 1,500 characters: the real test output and diff stat, not a
   summary of them and not earlier scores. One call per state of the evidence.
 
+Done when: the call returned a decision and an exit code.
+
 ## 3. Read the answer
 
 Away from a terminal the output is JSON; the exit code carries the decision.
@@ -89,6 +93,9 @@ the judge can be calibrated:
 jev outcome <jev_run_id> "tests failed after merge"
 ```
 
+Done when: the user has Jev's verdict and your action in one line, and any later outcome is
+recorded.
+
 ## 4. Never
 
 - Put the API key in chat, ask the user for it, or open `~/.config/jev/secrets.env`.
@@ -98,6 +105,8 @@ jev outcome <jev_run_id> "tests failed after merge"
 - Resend a call that returned `outcome_uncertain`; it may already have run and been billed.
 - Call jev-ai.pro yourself (curl, fetch) instead of through `jev`.
 - Read a PASS as permission, or use Jev to stretch what the user asked for.
+
+Done when: none of these happened in the session.
 
 ## 5. Refusals (exit 64)
 
@@ -123,6 +132,9 @@ a text account instead, section 2) and `missing_state_fields` (add the listed fi
 If `jev` is not found, the plugin is off or the host is not Claude Code (claude.ai and Cowork do
 not install plugin commands). Say so and go on without the check.
 
+Done when: the user has the message as printed, or you fixed one of the four and the call went
+through.
+
 ## 6. Project judges
 
 A project adds its own judge at `<repo>/.jev/judges/<name>.json` and calls it as
@@ -138,6 +150,8 @@ JSON
 
 Only one of `--questions` and `--state` can read stdin; put the other in a file.
 
+Done when: the project judge or the inline questions return a decision.
+
 ## 7. Setup (the user's job, not yours)
 
 - Installing or enabling the plugin asks for the key, whether to add `jev` to the Terminal (on by
@@ -151,5 +165,7 @@ Only one of `--questions` and `--state` can read stdin; put the other in a file.
   the recorded outcomes.
 - Each call is logged under `~/.local/state/jev/audit/<project>/`, without the state and without
   the key.
+
+Done when: `jev doctor` reports the setup is complete.
 
 **Reply:** one line: Jev's decision and action, and what you are doing about it.

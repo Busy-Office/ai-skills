@@ -2,8 +2,10 @@
 
 **Work through a decision tree with the user, one round at a time.**
 
-1. Before the first round's questions, say back what the user wants, as `in-your-own-words`
-   describes. Do not stop for an answer; the user corrects it only where it is wrong.
+1. Before the first round's questions, say back what the user wants in four parts: the goal, the
+   problem behind it, what you assume, and what you take to be out of scope. Do not stop for an
+   answer; the user corrects it only where it is wrong (or runs `/in-your-own-words` for the full
+   say-back).
 2. Draw the tree: the decision and the questions it depends on, ordered so each answer unlocks the
    next.
 3. Settle yourself whatever evidence can settle (`principle-decide-at-the-right-level`). Only the

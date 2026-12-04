@@ -24,7 +24,7 @@ barrier tables, the cost estimate, lint rows and the script.
   scratchpad. A script the user wants kept goes to the path they name
   (`.claude/workflows/` is the usual home).
 - **Never launch the workflow yourself.** Run it only when the user opts in
-  ("run it", "use a workflow"). Otherwise hand back the script and say how to
+  ("run it", "use a workflow", `ultracode`). Otherwise hand back the script and say how to
   run it.
 - **Read bounded.** Read the agent's prompt or script in full. Read what it
   reads (a backlog, a log) by header and size only.

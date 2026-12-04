@@ -1,6 +1,6 @@
 ---
 name: principle-guard-the-machine
-description: "Apply before spawning agents, fanning out a workflow script, or running a full test suite or long command: at most 3 agents at once, one full suite at a time, short commands inside subagents. Not for picking which model does a task."
+description: "Apply before spawning agents, fanning out a workflow script, or running a full test suite or long command: at most 3 agents at once unless the user opts into more, one full suite at a time, short commands inside subagents. Not for picking which model does a task."
 ---
 
 # Guard the machine
@@ -10,8 +10,9 @@ test suite, start a long command, or brief a subagent that will run commands.
 
 **The rule.**
 
-- **No more than 3 agents at once**, whether launched by hand or by a script. Queue the rest, or
-  fan out in waves.
+- **No more than 3 agents at once by default**, whether launched by hand or by a script. Queue
+  the rest, or fan out in waves. More, up to `min(16, CPUs − 2)`, only when the user opted into
+  that scale.
 - **One full test suite at a time** across the coordinator and every agent. Agents run targeted
   tests; the coordinator runs the full suite once, alone, at the end.
 - **Subagents run short commands** that finish and print a result: targeted tests, a bounded

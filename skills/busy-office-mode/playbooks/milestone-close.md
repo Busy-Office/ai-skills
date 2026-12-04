@@ -18,6 +18,7 @@ commands in a playbook that `extends` this one.
    | | over-built | a smaller version shown passing the same tests (`principle-subtract-before-you-add`) |
    | | shortcut | every shortcut marker listed (grep for the marker word; a project with none: grep for comments that name a ceiling or "upgrade when"); each with no upgrade trigger, or whose ceiling today's data already reaches, shown |
    | testability | untested | breaking the code on purpose leaves the tests green |
+   | design | off-design | a behavior change with no design update, a settled or default rule no test cites, or a state, refusal or permission the design never names, shown the way the Design lens of `busy-office:review` says |
    | security | open door | a working call that gets in, tried the way the security lens of `busy-office:review` says |
    | efficiency | slow | measured at a stated data size against a stated limit, the figure explained (`principle-explain-the-number`) |
 

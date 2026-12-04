@@ -46,7 +46,7 @@ A hunch that the task is hard is not.
 
 ## Autonomy load: what it cost a person
 
-`humanTurnsPerSession` **above 3** on a loop that claims to run alone is a finding, not a
+`humanTurnsPerSession` **above 3** on a loop that claims to run alone is an Invalid finding, not a
 preference. Also report `interrupts` and gate-log entries per commit. Autonomy load is a headline
 number and a cap on the verdict, not a scored dimension.
 

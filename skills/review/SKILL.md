@@ -29,9 +29,9 @@ The work is judged against its goal, the user's decisions and these principles:
    skill is installed and allowed, a `jev` verdict (`jev rules-check`, `jev judge completion`) can
    join; send it a diff summary and the key files, since it keeps only part of an attachment.
    Done when: each reviewer has a model named.
-3. **Choose the lenses.** The **Comments** lens is mandatory on every code diff. The rest are
-   optional: a reviewer can take a single lens instead of the whole diff. The `milestone-close`
-   playbook runs them all.
+3. **Choose the lenses.** The **Comments** lens is mandatory on every code diff, and the **Design**
+   lens whenever a functional design covers the changed area. The rest are optional: a reviewer
+   can take a single lens instead of the whole diff. The `milestone-close` playbook runs them all.
    - **Comments:** first, one fresh agent runs the stripper brief
      ([`../no-comments/references/stripper.md`](../no-comments/references/stripper.md)) on the diff.
      Each comment outside the keep list is a finding. `no-comments` owns the keep list and the fixes.
@@ -46,7 +46,8 @@ The work is judged against its goal, the user's decisions and these principles:
      design update in the same diff; a settled or default rule no test cites by id (the
      `functional-design` skill's `check-rule-tests.mjs`); a test citing an id no design defines; a
      state, refusal or permission the design never names.
-   Done when: every reviewer's brief carries its lens line, and a code diff has the Comments lens.
+   Done when: every reviewer's brief carries its lens line, a code diff has the Comments lens, and
+   a change to a designed area has the Design lens.
 4. **Challenge mode, when chosen.** Two or more reviewers attack the work separately, each on a
    different model; the spread comes from the models, not from personas. Spawn them in one message.
    None sees another's report. Lenses still apply.

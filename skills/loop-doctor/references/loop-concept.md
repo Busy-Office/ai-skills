@@ -78,7 +78,7 @@ finding.
 - **The loop labels its own data.** Each answer has a later ground truth the loop already produces:
   the verifier's verdict (1, 3), rework (1, 2), whether the kept try survived the milestone review
   (4), whether a proposal was approved (6). Record each with `jev outcome`. Thresholds start
-  `calibrated: false` and are re-set from these labels by the periodic cost review, as proposals,
+  `calibrated: false` and are re-set from these labels by the weekly cost review, as proposals,
   never by the loop itself.
 - **Evidence is attached, not typed.** Each kind of work has a fixed `--attach-cmd` set (diff stat,
   test output, lint, build), so every call has the same shape and a threshold can hold.
@@ -140,7 +140,7 @@ reads the bar and never writes it; proposed standards go through the gate.
 - **Caps** in config, both enforced: per item (stop, keep the best, log the gap) and per week (then
   light items only, or pause until the period resets).
 - **Model tiers** per the roles table; the strongest only for the planner and milestone review.
-- **Pruned by evidence:** a periodic `loop-economist` pass compares cost per level and per review
+- **Pruned by evidence:** a weekly `loop-economist` pass compares cost per level and per review
   with what each changed, and proposes cuts. The loop never changes its own budget.
 
 Rough guess, not measured: 70% light, 25% standard, one milestone review per ten items gives about
@@ -249,7 +249,7 @@ and move on. Present slots show in the scores; every other slot gets one row. c1
 | c15 | a written bar (intent → standards → measurements); uncited critique dropped | Milestone review |
 | c16 | an improvement share | Cost |
 | c17 | models tiered by role | Cost |
-| c18 | a periodic cost review (`loop-economist`) that proposes cuts | Cost |
+| c18 | a weekly cost review (`loop-economist`) that proposes cuts | Cost |
 | c19 | each Jev point 1–8 called from code, a hook, or a script the rules tell the session to run, with its fallback; one row per point that isn't | Jev |
 | c20 | Jev outcomes recorded against run ids | Jev |
 | c21 | one trigger · wake read order · overlap lock | Doors |

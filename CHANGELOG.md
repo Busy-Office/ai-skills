@@ -40,8 +40,13 @@ says when it is done; duplicated rules now live in one place.
   guard.
 - **`busy-office-mode`:** the router, its two references and all seventeen playbooks rewritten; steps
   and the skills they call are unchanged. The description says when not to load it. The skill
-  index gives each skill a one-line purpose, by layer. The `grill` playbook's first step names
-  `in-your-own-words` instead of restating its four parts.
+  index gives each skill a one-line purpose, by layer.
+- **Review fixes:** `grill` states the four say-back parts inline (the user can run
+  `/in-your-own-words`); `graph-engineer` accepts `ultracode` as an opt-in again;
+  `principle-guard-the-machine` caps agents at 3 by default, more only on the user's opt-in;
+  `loop-doctor` keeps the weekly cost review; `loop-economist` calls over 3 human turns per session
+  an Invalid finding again; `review` requires the Design lens where a functional design covers the
+  change, and `feature` and `milestone-close` run it; every `jev` step has a "Done when".
 - **README:** rewritten around one table per layer and one for the principles; per-skill detail now
   lives only in each skill.
 - **Evals:** the passing `sharpen-intent` fixture scores canonicity 0 when nothing loads the intent,
