@@ -1,32 +1,32 @@
-# The two-branch variant
+# Two shared branches
 
-Use this instead of the single-`main` model only after you have named what, outside the agent, reads
-integration state before a release tag exists: another agent, another repository, a staging deploy.
-If nothing does, the single-branch model is simpler and has one less thing to keep in sync.
+Use this only after naming what, outside the agent, reads unreleased work before a tag exists:
+another agent, another repository, a staging deploy. With no such reader, `main` alone is simpler
+and leaves nothing to keep in sync.
 
-This is GitLab Flow's shape, not GitFlow's: no long-lived `feature/*` branches, no `hotfix/*`
-branch, no pull requests. It adds one integration branch between local work and the tagged branch.
+The shape is GitLab Flow, not GitFlow: no long-lived feature branches, no hotfix branch, no pull
+requests. It adds one integration branch between local work and the tagged branch.
 
-## The model
+## The branches
 
-| branch | where it lives | purpose | who merges |
+| Branch | Lives | Holds | Who moves it |
 |---|---|---|---|
-| `main` | remote | the tagged, consumer-facing branch; it advances only when a release is cut | the agent, after the user approves the release |
-| `develop` | remote, default branch | where the agent's work lands; what the consumer reads ahead of a release | the agent, after the checks pass and the user's yes to the tip it showed, unless the repository's instructions authorize landing without it |
+| `develop` | remote, default | landed work; what the outside reader sees before a release | the agent, once checks pass and the user said yes to the tip shown (unless the repository's instructions allow landing without it) |
+| `main` | remote | the tagged branch consumers pin; moves only at a release | the agent, after the user approves the release |
 | `feat/*`, `fix/*`, `chore/*` | local only | one unit of work | never pushed |
-| `release/x.y.z` | local, short-lived | the version bump and notes | merged into `main`, then back into `develop` |
+| `release/x.y.z` | local, short | the version bump and notes | merged into `main`, then back into `develop` |
 
-## What changes from the single-branch flow
+## What differs from one branch
 
-- Work lands on `develop` exactly as it would land on `main`: fast checks while building, the full
-  suite and one review before landing.
-- CI runs on push to both `develop` and `main`, with the same suite. A failing run on `develop`
-  blocks everything after it.
-- A release is a merge: cut `release/x.y.z` from `develop`, bump and write notes, get the user's
-  yes, merge into `main`, tag `main`, **then merge `main` back into `develop`**.
-- The back-merge is the one extra step. Skip it once and a fix made on `main` during a release looks
-  fixed to consumers, then comes back in the next release cut from `develop`. Write it into the
-  release steps the agent follows, not as a separate manual step.
+- Work lands on `develop` the way it would land on `main`: fast checks while building, the full
+  suite and one fresh review before landing.
+- CI runs the same suite on pushes to both `develop` and `main`. A red run on `develop` blocks
+  everything after it.
+- A release is a merge: cut `release/x.y.z` from `develop`, bump and write notes, get the yes, merge
+  into `main`, tag `main`, **then merge `main` back into `develop`**.
+- That back-merge is the one extra step, and the one that gets forgotten. Miss it and a fix made
+  during the release ships, then disappears in the next release cut from `develop`. Make it a
+  numbered step of the release, never a separate chore.
 
-Everything else carries over from the single-branch model unchanged: the permissions, the local
-branches and worktrees, the release triggers, and the set-up steps in `setup.md`.
+Everything else is unchanged: who may do what, local branches and worktrees, when to release, and
+[`setup.md`](setup.md).
