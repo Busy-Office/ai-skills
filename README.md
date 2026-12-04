@@ -92,6 +92,7 @@ do not symlink from a clone: the link silently overrides the released copy.
 | Delegate | [deploy-agents](skills/deploy-agents/SKILL.md) | Model and effort per job, the brief every agent gets, and a Workflow script for fix rounds |
 | | [graph-engineer](skills/graph-engineer/SKILL.md) | Redraws a multi-agent workflow as a graph: fan-out, verifiers, stopping, cost; lints Workflow scripts |
 | Delivery | [solo-flow](skills/solo-flow/SKILL.md) | Trunk-based branches, worktrees and release tags for a repository with one writer |
+| Write | [write-docs](skills/write-docs/SKILL.md) | Docs, decision records and diagrams: one truth per fact, records superseded not deleted, every drawn box cites its source |
 | Status | [progress-dashboard](skills/progress-dashboard/SKILL.md) | One page on where a project stands and what waits on people, from the records it already keeps |
 | Loop audits | [loop-doctor](skills/loop-doctor/SKILL.md) | Reviews, scores and (on request) sets up a scheduled autonomous loop's design |
 | | [loop-economist](skills/loop-economist/SKILL.md) | What a loop's runs cost and shipped, from transcripts and git, and what every session loads at start |
@@ -117,9 +118,10 @@ do not symlink from a clone: the link silently overrides the released copy.
 | [principle-guard-the-context-window](skills/principle-guard-the-context-window/SKILL.md) | a task means reading a lot |
 | [principle-subtract-before-you-add](skills/principle-subtract-before-you-add/SKILL.md) | sizing a change, or tempted to add a layer, option or file |
 | [principle-make-operations-idempotent](skills/principle-make-operations-idempotent/SKILL.md) | a step may be retried, replayed or interrupted |
+| [principle-evolve-without-breaking](skills/principle-evolve-without-breaking/SKILL.md) | a change alters stored data, a published contract or a version number |
 | [principle-encode-lessons-in-structure](skills/principle-encode-lessons-in-structure/SKILL.md) | the same correction happens twice |
 | [principle-model-the-domain](skills/principle-model-the-domain/SKILL.md) | logic holds state or branches on a value's shape |
-| [principle-boundary-discipline](skills/principle-boundary-discipline/SKILL.md) | writing validation, parsing, error handling or an adapter |
+| [principle-boundary-discipline](skills/principle-boundary-discipline/SKILL.md) | writing validation, parsing, error handling, an adapter or a call into another module |
 | [principle-names-first](skills/principle-names-first/SKILL.md) | writing anything a person reads |
 | [principle-write-nothing-unasked](skills/principle-write-nothing-unasked/SKILL.md) | reviewing or auditing someone else's project |
 

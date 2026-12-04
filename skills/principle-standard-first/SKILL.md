@@ -21,7 +21,12 @@ formatted, who may do what), or you are about to ask the user one.
     choice, with a setting that relaxes it.
   - **open:** the sources are silent or split, or the point is a reserved kind
     (`principle-decide-at-the-right-level`). Only open points go to the user.
-- **Name the source inside the rule itself.**
+  - **unverified:** the source exists but could not be opened (a paywall, a refusal, only a
+    snippet). It stays unverified until an expert in the domain confirms it.
+- **Name the source inside the rule itself.** A rule that is not settled names what was opened and
+  found silent or split; "nothing was opened" is never a label.
+- **Where authorities differ,** make the rule a setting per customer or per tenant, not a branch in
+  the code.
 
 **Why.** Most domain rules were settled long ago by people who saw every edge case. Asking the user
 what a standard already answers wastes their time. Inventing a rule invites the case the standard

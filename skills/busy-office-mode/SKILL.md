@@ -50,6 +50,7 @@ With no todo tool, use a numbered list in the reply. A step you decide to skip s
 | Learn | `correct`: make a repeated mistake impossible · `retro`: lessons from a session or a period, each tied to a moment · `calibrate-skills`: one verdict per skill across a library |
 | Delegate | `deploy-agents`: model, effort and brief for every spawn · `graph-engineer`: the shape of one multi-agent run |
 | Delivery | `solo-flow`: branches, worktrees and releases for a single-writer repository |
+| Write | `write-docs`: docs, decision records and diagrams, one truth per fact, drawn from repository facts |
 | Status | `progress-dashboard`: one page answering "where are we" |
 | Loop audits, on request | `loop-doctor`: the loop's design · `loop-economist`: what its runs cost · `loop-atlas`: the loop and its crew, drawn; their hand-offs are in [references/loop-family.md](references/loop-family.md) |
 | Runtime | `jev`, if installed: a cheap typed second opinion at a decision point · `containers`: databases and services for development and tests |
@@ -72,9 +73,11 @@ Load a principle when its "Apply when" fires, and name it in the reply where it 
   `principle-guard-the-context-window` when a task needs wide reading.
 - **Design.** `principle-subtract-before-you-add` when sizing a change or tempted to add.
   `principle-make-operations-idempotent` when a step can be retried or interrupted.
+  `principle-evolve-without-breaking` when a change alters stored data, a contract or a version.
   `principle-encode-lessons-in-structure` when a correction comes back a second time.
   `principle-model-the-domain` when logic holds state or branches on a value's shape.
-  `principle-boundary-discipline` when writing validation, parsing, errors or an adapter.
+  `principle-boundary-discipline` when writing validation, parsing, errors, an adapter or a call
+  into another module.
 - **Writing.** `principle-names-first` when writing anything a person reads.
 - **Auditing others.** `principle-write-nothing-unasked` when reviewing someone else's project.
 

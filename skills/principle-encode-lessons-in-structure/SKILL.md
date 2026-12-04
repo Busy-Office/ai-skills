@@ -22,6 +22,10 @@ instruction a second time.
 - **Instruction files shrink.** A lesson that becomes structure takes its line out of `AGENTS.md`,
   `CLAUDE.md` or the skill that held it.
 - **The new check must fail on the real past mistake** (`principle-test-behavior-not-implementation`).
+- **A lint rule is a tripwire.** It flags the shapes it can see; review catches the rest, and the
+  rule says which is which. Each message ends with the fix (`path:line: what — fix`). Prove it red
+  first on a real violation, with a set of look-alikes that must pass. Keep the lint within its
+  speed budget. Adding or tightening a rule is yours; loosening one is the user's call.
 
 `correct` runs the full procedure on a repository.
 
