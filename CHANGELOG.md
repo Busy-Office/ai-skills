@@ -11,11 +11,14 @@ needed for them.
   default or open, permissions, data, calculations with worked examples, events, refusals,
   acceptance. The user approves only the scope and the open points, in one ask. Test titles cite
   rule ids, and `scripts/check-rule-tests.mjs` fails when a rule has no test. It runs at the start
-  of `feature` (new step 3) and in a project's new-module and deepen-module playbooks; `review`
-  gains a Design lens. Default path `docs/design/<area>.md`; a project can set its own.
+  of `feature` (new step 3) and in a project's own module playbooks; `review` gains a Design
+  lens. Default path `docs/design/<area>.md`; a project can set its own. Only the `## Rules`
+  section defines a rule; ids in the Acceptance table or Open points are references.
 - **`containers`**: runs development and test containers on Kiri, Docker or Podman, in that order
   (`CONTAINER_CLI` overrides); checks disk first, binds ports to localhost, removes only what it
   created. Project scripts call the detected runtime instead of hard-coding one.
+- `busy-office-mode` indexes both: `functional-design` under Plan, `containers` under Runtime.
+  `AGENTS.md` lists the functional-design test suite with the other checks.
 
 ### Changed
 - `principle-subtract-before-you-add`: try the standard library, a native feature, an installed

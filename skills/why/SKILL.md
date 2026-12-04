@@ -30,6 +30,7 @@ you infer.
    | commit history | the messages and diffs from step 2 |
    | decision log | the project's decision notes; the user's decision log, if they keep one, wherever their rules name it (`grep` it by topic) |
    | decision records | wherever the repository keeps them (`docs/adr/`, `docs/decisions/`, …) |
+   | functional designs | for a business rule, the design page that defines its id and the source it rests on (`docs/design/`, or the path the project names) |
    | other notes | any knowledge base or dependency map the project keeps |
    | issues and PRs | the discussion linked from the commits |
 

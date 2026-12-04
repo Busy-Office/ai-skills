@@ -1,13 +1,12 @@
 ---
 name: functional-design
-description: "Use before building new business behavior (a new module, a deeper flow, new rules for records, money, permissions or refusals), or when asked for a functional design or spec. Writes one page for the next batch: rules with stable ids, each settled, default or open, every rule tied to a named test."
+description: "Use before building new business behavior (a new module, a deeper flow, new rules for records, money, permissions or refusals), or when asked for a functional design or spec. Writes one page per batch: rules with stable ids, each settled, default or open, each tied to a named test."
 ---
 
 # Functional design
 
 **Use it** at the start of `feature` when the work adds or changes behavior a user or another
-system can observe and passes the router's entry test, and in a project's new-module or
-deepen-module playbook. Skip it for a refactor, a bug fix that restores a written rule, or a change
+system can observe and passes the router's entry test, and in a project's own module playbooks. Skip it for a refactor, a bug fix that restores a written rule, or a change
 to copy, layout or tooling.
 
 The design is the source of truth for a module's rules. A rule decision lives in the design, with
@@ -22,15 +21,18 @@ to the check. Data names follow the project's naming rules.
 ## The page
 
 One page. It covers the next batch and its open points only; what is already built stays as it is
-written. One line per rule. Sections, in this order; leave out a section the batch does not touch:
+written. One line per rule. Each section is a `## ` heading named as below, in this order; leave
+out a section the batch does not touch:
 
 1. **Purpose and users:** who uses it, for which job, in two or three lines.
 2. **Objects and states:** the records, and one state machine with its moves and what is never
    possible (`principle-model-the-domain`).
 3. **Flows:** the business jobs, step by step, including cancel, reverse and correct.
-4. **Rules:** `- **AR-R12** (settled: <source>) <rule>`. A short area prefix, `-R`, a number. An id
-   is never reused or renumbered; a dropped rule is struck through, not deleted. Label each rule
-   settled, default or open, with its source (`principle-standard-first`).
+4. **Rules:** `- **AR-R12** (settled: <source>) <rule>`, or a table row `| AR-R12 | settled | … |`.
+   Only this section defines a rule; ids elsewhere on the page are references. A short area
+   prefix, `-R`, a number. An id is never reused or renumbered; a dropped rule is struck through
+   (`- ~~**AR-R12** …~~`), not deleted. Label each rule settled, default or open, with its source
+   (`principle-standard-first`).
 5. **Permissions:** who may do each move, and who may not.
 6. **Data:** fields, types and keys that are new or changed.
 7. **Calculations:** each formula with a worked example, the expected figures written by hand
@@ -54,7 +56,7 @@ written. One line per rule. Sections, in this order; leave out a section the bat
 6. **Check** from the repository root: `node <skill-dir>/scripts/check-rule-tests.mjs
    [--design <path>]... [--tests <path>]...` (defaults `docs/design` and the whole repository). It
    reports a settled or default rule no test file cites, a test citing an id no design defines, and
-   an id defined twice. Add it to the project's checks.
+   an id defined twice under `## Rules`. Add it to the project's checks.
 7. **Keep it current.** A behavior change updates the design in the same batch. `review` checks the
    diff against it.
 

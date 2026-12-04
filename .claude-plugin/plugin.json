@@ -1,7 +1,7 @@
 {
   "name": "busy-office",
   "version": "0.24.0",
-  "description": "Busy Office skills for Claude Code, project-neutral. busy-office-mode routes a task by how it is run (interactive, goal run, loop tick), what kind of work it is and what closes it, and opens its playbook as todos. Layers: Plan (in-your-own-words, sharpen-intent, requeue); Understand (how, why, blast-radius); Check the work (review with lenses, no-comments, make-verify-skill); Learn (correct, retro, calibrate-skills); Delegate (deploy-agents, graph-engineer); Delivery (solo-flow); Status (progress-dashboard); Loop audits, on request (loop-doctor, loop-economist, loop-atlas); Runtime (jev, optional: a typed second opinion from jev-ai.pro; leave the API key empty to skip it); Setup, run by the user (automate-me). Eighteen principle skills hold each shared rule once.",
+  "description": "Busy Office skills for Claude Code, project-neutral. busy-office-mode routes a task by how it is run (interactive, goal run, loop tick), what kind of work it is and what closes it, and opens its playbook as todos. Layers: Plan (in-your-own-words, sharpen-intent, requeue, functional-design); Understand (how, why, blast-radius); Check the work (review with lenses, no-comments, make-verify-skill); Learn (correct, retro, calibrate-skills); Delegate (deploy-agents, graph-engineer); Delivery (solo-flow); Status (progress-dashboard); Loop audits, on request (loop-doctor, loop-economist, loop-atlas); Runtime (containers; jev, optional: a typed second opinion from jev-ai.pro; leave the API key empty to skip it); Setup, run by the user (automate-me). Eighteen principle skills hold each shared rule once.",
   "author": {
     "name": "Busy Office",
     "url": "https://github.com/Busy-Office"

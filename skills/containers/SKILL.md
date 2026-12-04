@@ -14,9 +14,12 @@ Take the first that is installed and answers, in this order: Kiri, Docker, Podma
 set → use only that one.
 
 ```sh
-for c in ${CONTAINER_CLI:-kiri docker podman}; do
-  command -v "$c" >/dev/null && "$c" ps >/dev/null 2>&1 && { CLI=$c; break; }
-done
+if [ -n "$CONTAINER_CLI" ]; then CLI=$CONTAINER_CLI
+else
+  for c in kiri docker podman; do
+    command -v "$c" >/dev/null && "$c" ps >/dev/null 2>&1 && { CLI=$c; break; }
+  done
+fi
 ```
 
 All three take the same commands: `run`, `ps`, `logs`, `exec`, `stop`, `rm`, `images`, `pull`,
@@ -28,7 +31,8 @@ A project's scripts call the detected CLI (`"$CLI" run …`), never a hard-coded
 ## Rules
 
 - **Check free disk before a pull or a build** (`df -h .`); below the limit the user or the
-  repository sets, stop and say so (`principle-guard-the-machine`).
+  repository sets, stop and say so (`principle-guard-the-machine`). A runtime that runs in a VM
+  has its own disk that can fill: check it too (`"$CLI" system df`).
 - **Name every container you start, and prefer `--rm`:**
   `"$CLI" run --rm -d --name <project>-test-db -p 127.0.0.1:5432:5432 <image>`.
 - **Bind ports to `127.0.0.1`**, never to all interfaces.

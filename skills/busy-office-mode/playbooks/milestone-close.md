@@ -16,7 +16,7 @@ commands in a playbook that `extends` this one.
    | | unneeded | no user, test or roadmap item needs it |
    | | comment | one outside `busy-office:no-comments`' keep list, shown |
    | | over-built | a smaller version shown passing the same tests (`principle-subtract-before-you-add`) |
-   | | shortcut | every shortcut marker listed (a grep for the marker word); one with no upgrade trigger, or whose ceiling today's data size reaches, shown |
+   | | shortcut | every shortcut marker listed (a grep for the marker word; a project with none: grep for comments naming a ceiling or "upgrade when"); one with no upgrade trigger, or whose ceiling today's data size reaches, shown |
    | testability | untested | the code broken on purpose leaves the tests green |
    | security | open door | a working call that gets in, tried as `busy-office:review`'s security lens says |
    | efficiency | slow | measured at a stated data size, against a stated limit; the figure explained (`principle-explain-the-number`) |

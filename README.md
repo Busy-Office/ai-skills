@@ -14,14 +14,14 @@ a multi-step task
                           study-before-asking · plugin-release · authoring-a-skill · figure-it-out
                           · a repository's own playbook (its `when:` matches)
   → what closes it        landing · milestone-close · pause-safely · session-pickup
-  → skills by layer       plan: in-your-own-words · sharpen-intent · requeue
+  → skills by layer       plan: in-your-own-words · sharpen-intent · requeue · functional-design
                           understand: how · why · blast-radius
                           check the work: review · no-comments · make-verify-skill
                           learn: correct · retro · calibrate-skills
                           delegate: deploy-agents · graph-engineer
                           delivery: solo-flow · status: progress-dashboard
                           loop audits, on request: loop-doctor · loop-economist · loop-atlas
-                          runtime: jev (optional) · setup, run by you: automate-me
+                          runtime: containers · jev (optional) · setup, run by you: automate-me
   → principles            principle-* — each shared rule, stated once
 ```
 
@@ -200,6 +200,8 @@ Nothing degrades silently: each says which numbers it could not see.
 | [make-verify-skill](#how-it-fits-together) | Builds and keeps a project's own skill that drives its real app the way a user does, proven against a good and a broken state | "make a verify skill", "how do we check this really works" |
 | [no-comments](#how-it-fits-together) | A fresh agent strips every comment outside a short keep list before review; the code a comment excused is fixed, constraint comments become checks | "no comments", "strip the comments", `/busy-office:no-comments` |
 | [review](#how-it-fits-together) | Fresh reviewers on another model; findings Act on · Consider · Noted · Dismissed | "review this", "is this batch ready" |
+| [functional-design](#how-it-fits-together) | One page per batch of new business behavior: rules with stable ids, each settled, default or open, each cited by a named test; a script checks it | "write the functional design", "spec this module", "what are the rules for X" |
+| [containers](#how-it-fits-together) | Runs a dev or test container on the first runtime that answers (Kiri, Docker, Podman, or `CONTAINER_CLI`), checks disk first, removes only what it started | "start a test database", "clean up the containers", "this script hard-codes docker" |
 | `principle-*` (18) | One shared rule each, loaded when its "Apply when" fires | — |
 
 ### The loop family

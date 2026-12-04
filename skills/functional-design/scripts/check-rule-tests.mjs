@@ -9,8 +9,11 @@ import { basename, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ID = /\b[A-Z][A-Z0-9]{0,9}-R\d+\b/g;
-const DEFINES = /^\s*(?:[-*]|\d+\.|\|)\s*[*`]*([A-Z][A-Z0-9]{0,9}-R\d+)\b[*`]*(.*)$/;
-const OPEN = /^\s*\(\s*open\b/i;
+// A rule is defined only under `## Rules`: a list item `- **AR-R1** (settled: …)` or a table row
+// `| AR-R1 | settled | … |`. `~~` marks a dropped rule: its id stays taken, no test is needed.
+const RULES = /^##\s+(?:\d+\.\s*)?Rules\b/i;
+const DEFINES = /^\s*(?:[-*]|\d+\.|\|)\s*(~~)?[*`]*([A-Z][A-Z0-9]{0,9}-R\d+)\b[*`]*(.*)$/;
+const OPEN = /^\(?\s*open\b/i;
 const IGNORE = new Set([".git", "node_modules", "worktrees", "dist", "build", "coverage", ".tmp"]);
 const TEST_FILE = /(^test_|[._-](test|spec)s?\.[^.]+$)/i;
 const TEST_DIR = /(^|\/)(tests?|__tests__|spec)\//;
@@ -32,12 +35,15 @@ export function checkRuleTests(root, { design = ["docs/design"], tests = ["."] }
   const designFiles = design.flatMap((p) => walk(resolve(root, p))).filter((f) => f.endsWith(".md"));
   for (const file of designFiles) {
     const rel = relative(root, file);
+    let inRules = false;
     readFileSync(file, "utf8").split(/\r?\n/).forEach((line, i) => {
-      const m = line.match(DEFINES);
+      if (/^##\s/.test(line)) inRules = RULES.test(line);
+      const m = inRules && line.match(DEFINES);
       if (!m) return;
+      const [, dropped, id, rest] = m;
       const at = `${rel}:${i + 1}`;
-      if (rules.has(m[1])) problems.push(`${at}: ${m[1]} is already defined at ${rules.get(m[1]).at}`);
-      else rules.set(m[1], { at, open: OPEN.test(m[2].replace(/^[\s:.—-]+/, "")) });
+      if (rules.has(id)) problems.push(`${at}: ${id} is already defined at ${rules.get(id).at}`);
+      else rules.set(id, { at, open: !!dropped || OPEN.test(rest.replace(/^[\s:.—|~-]+/, "")) });
     });
   }
   const cited = new Map();
@@ -60,6 +66,7 @@ function parseArgs(argv) {
   const opts = { root: ".", design: [], tests: [] };
   for (let i = 0; i < argv.length; i++) {
     const [flag, value] = [argv[i], argv[i + 1]];
+    if (["--root", "--design", "--tests"].includes(flag) && (value === undefined || value.startsWith("--"))) throw new Error(`${flag} needs a value`);
     if (flag === "--root") opts.root = value;
     else if (flag === "--design") opts.design.push(value);
     else if (flag === "--tests") opts.tests.push(value);
@@ -71,8 +78,13 @@ function parseArgs(argv) {
 
 let direct = false;
 try { direct = realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]); } catch {}
+const USAGE = "usage: node check-rule-tests.mjs [--design <file-or-dir>]... [--tests <file-or-dir>]... [--root <dir>]";
 if (direct) {
-  const { root, design, tests } = parseArgs(process.argv.slice(2));
+  let opts;
+  try { opts = parseArgs(process.argv.slice(2)); } catch (e) { console.error(`${e.message}\n${USAGE}`); process.exit(2); }
+  const { root, design, tests } = opts;
+  const missing = [...design, ...tests].filter((p) => !existsSync(resolve(root, p)));
+  if (missing.length) { console.error(missing.map((p) => `${p}: no such file or directory`).join("\n")); process.exit(2); }
   const problems = checkRuleTests(resolve(root), {
     design: design.length ? design : undefined,
     tests: tests.length ? tests : undefined,
