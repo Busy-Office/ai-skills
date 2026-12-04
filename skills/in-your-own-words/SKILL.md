@@ -1,6 +1,6 @@
 ---
 name: in-your-own-words
-description: "Run with /busy-office:in-your-own-words: says back the user's goal, the problem behind it, what it assumes and what it takes to be out of scope, then waits for the correction."
+description: "Use when the user asks you to say back, in your own words, what you think they want before you build: their goal, the problem behind it, your assumptions and what is out of scope, then wait for the correction. Not for questioning a plan (grill)."
 disable-model-invocation: true
 ---
 
@@ -8,8 +8,15 @@ disable-model-invocation: true
 
 **Say back what you think the user wants before you build on it.**
 
-Answer from the conversation and what you have already read; start no new work. Give the four
-parts the `grill` playbook of `busy-office-mode` puts above its first round (goal, problem,
-assuming, not doing), then stop and wait for the correction.
+Answer from the conversation and what you have already read. Start no new work. Give four parts,
+under a dozen lines:
 
-**Reply:** the four parts, under a dozen lines.
+- **Goal:** what they want to be true when this is done.
+- **Problem:** what is wrong today that makes them want it.
+- **Assuming:** each thing you took for granted that they did not say, phrased so they can answer
+  "no".
+- **Not doing:** what they might expect that you take as out of scope.
+
+Name the specific thing. A restatement that could fit any request is a miss. Then stop and wait.
+
+**Reply:** the four parts, then "Correct me where this is wrong."

@@ -1,13 +1,13 @@
-# Output — the review, the draft, the questions
+# Output: the review, the draft, the questions
 
-Two documents in one message: what is wrong with the intent today, and the
-intent as it should read. Prose outside tables and code blocks: **≤ 350
-words** (the draft is a code block and does not count).
+Two documents in one message: what is wrong with the intent today, and the intent as it should
+read. Prose outside tables and code blocks: **350 words or fewer** (the draft is a code block and
+does not count).
 
 ```markdown
 # Intent review — <project>
 
-<≤ 50 words: where purpose is stated today, whether anything loads it,
+<50 words or fewer: where purpose is stated today, whether anything loads it,
 and the one defect that stops it steering.>
 
 ## Where purpose is stated
@@ -16,11 +16,12 @@ and the one defect that stops it steering.>
 |---|---|---|---|---|
 | | | 2 / 7 | 1 | no |
 
-**Canonical:** `<file>` — or **undecided**, and why.
+**Canonical:** `<file>`, or **undecided** and why.
 
 ## Score
 
 **Verdict: <steering | usable | decorative | absent>** · mean <x.x> / 5
+**Caps:** <the cap that applied and why, or "none">
 
 | dimension | score | why (one line, cites a statement or number) |
 |---|---|---|
@@ -46,16 +47,12 @@ and the one defect that stops it steering.>
 
 **For** <named role>, who today <the friction, in their words>.
 
-**The change:** <what they stop doing / start being able to do>.
+**The change:** <what they stop doing, or can now do>.
 
 **The bet:** <one arguable sentence>.
 
-**We will know it worked when** <measure with a unit> by <horizon> — must not
-restate an objective's own measure verbatim; it is the headline signal, the
-objectives are the components of it.
-**It was wrong if** <the falsifier — attempt a real sentence from what the
-sources support first; only fall back to TO DECIDE if no source gives any
-basis for one, and say so explicitly rather than leaving the line bare>.
+**We will know it worked when** <measure with a unit> by <horizon>.
+**It was wrong if** <the falsifier>.
 
 **Non-goals:** <two, one of them tempting>.
 
@@ -65,37 +62,38 @@ basis for one, and say so explicitly rather than leaving the line bare>.
 3. <outcome> — measure: <…>
 
 ## Key focus — now
-**<the one objective the next weeks belong to>** · until <date or event —
-attempt one from the sources' own horizon before falling back to TO DECIDE>.
+**<the one objective the next weeks belong to>** · until <date or event>.
 Everything else waits, on purpose.
 
-TO DECIDE — <any question the sources could not answer, left as a question>
+TO DECIDE — <each question the sources could not answer>
 ```
 
-Every clause in **The change** and **The bet** must trace to a source
-statement or a collector fact — check each clause against what you actually
-read before writing it. A detail that sounds plausible (including one that
-echoes this skill's own `anatomy.md` examples) but appears in no source is
-invented; mark it TO DECIDE instead of asserting it.
-
-## To decide (≤ 5 questions)
+## To decide (5 or fewer)
 
 1. <question with two options> — blocks: <what cannot be ranked until answered>
 
-## Do next (≤ 5)
+## Do next (5 or fewer)
 
-1. Write the draft's content into `<canonical path>` (create or replace it —
-   pointing a rules file at a file that still holds the old, unsharpened
-   text accomplishes nothing) and point `<rules file>` at that path — the
-   two are one step, not one.
+1. Write the draft into `<canonical path>` and point `<rules file>` at that path. This is one
+   step: a pointer to a file that still holds the old text changes nothing.
 2. …
 
 ---
 *Read <N> documents · draft not written to the repo · target repo untouched.*
 ```
 
-## Terminal summary (≤ 8 lines)
+## Filling the draft
 
-Where intent lives and whether anything loads it, the verdict and mean,
-the one defect that matters, the count of untraced items, and the
-questions that are blocking — nothing else.
+- **The change and the bet:** check every clause against what you read. A plausible detail that
+  appears in no source, including one that echoes `anatomy.md`'s examples, is invented: mark it
+  `TO DECIDE` instead.
+- **The headline measure** is the overall signal. Do not copy an objective's own measure; the
+  objectives are its parts.
+- **The falsifier and the focus's "until":** write a real sentence from what the sources support,
+  such as their own horizon. Fall back to `TO DECIDE` only when no source gives any basis, and say
+  so; never leave the line bare.
+
+## Terminal summary (8 lines or fewer)
+
+Where intent lives and whether anything loads it, the verdict and mean, the one defect that
+matters, the number of untraced items, and the blocking questions. Nothing else.

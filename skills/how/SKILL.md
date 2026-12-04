@@ -1,38 +1,36 @@
 ---
 name: how
-description: "Use for \"how does X work\", a walkthrough before changing something, or where something should live. Explains the overview, key parts, flow, locations and gotchas, from parallel read-only explorers merged into one answer. Why it is that way is the why skill."
+description: "Use when someone asks how X works, wants a walkthrough before changing it, or asks where something lives or should go. Explains the overview, key parts, flow, locations and gotchas, each traced to file:line. Not for why it was built that way (use why)."
 ---
 
 # How
 
-Use it to answer "how does X work" at the depth someone needs to change X safely: a working mental
+**Explain how X works well enough that someone can change it safely.** Give a working mental
 model, not annotated source.
 
 ## Steps
 
-1. **Scope.** Restate X in one line. Ambiguous → state your reading and go; the user can redirect.
-2. **Size it.** Narrow (one module, one function, a few files): explore and explain in one pass,
-   yourself or with one explorer, then go to step 4. Wide (a subsystem, a cross-cutting feature,
-   several services): step 3.
-3. **Explore in parallel.** Split X into 2–3 angles that do not overlap (for example the data
-   model, the request path, the background jobs). Spawn one read-only explorer per angle, in one
-   message, on a cheap model (`principle-guard-the-machine`). Each brief names the question, its
-   angle, and the report: the files and symbols it found with `file:line`, the flow it traced, the
-   surprises, every claim graded (`principle-prove-it-works`). Explorers return findings, not
-   prose.
-4. **Synthesize once**, yourself or with one agent on a strong model given every explorer's
-   findings, into the shape below. Open the `file:line` behind each main claim before it goes in.
+1. **Scope.** Say what X is in one line. If it is ambiguous, state your reading and go on.
+   Done when: X is one line the user could correct.
+2. **Explore.** Narrow X (one module, a few files): read it yourself. Wide X (a subsystem, a
+   feature across modules or services): split it into two or three angles that do not overlap,
+   such as the data model, the request path and the background jobs, and send one read-only
+   explorer per angle in one message (`principle-guard-the-machine`). Each brief asks for files
+   and symbols with `file:line`, the flow traced, the surprises, and a grade on every claim
+   (`principle-prove-it-works`): findings, not prose.
+   Done when: every angle has its findings.
+3. **Write it once,** yourself or with one strong agent given every report, in the shape below.
+   Open the `file:line` behind each main claim before it goes in.
+   Done when: each main claim was checked against its line.
 
 ## The explanation
 
 - **Overview:** what X is for and its shape, in three lines.
 - **Key parts:** the few types, modules or tables that matter, one line each, with `file:line`.
-- **The flow:** what happens in order, from the trigger to the result; a small diagram past four
-  hops.
-- **Where things live:** path → what is there.
-- **Gotchas:** what surprises someone changing it: ordering, hidden state, a second copy, a flag.
+- **The flow:** what happens in order, from trigger to result. Past four hops, add a small diagram.
+- **Where things live:** path, then what is there.
+- **Gotchas:** what surprises someone changing it: an ordering, hidden state, a second copy, a flag.
 
-Drop a section that does not apply. Leave out what the code does that nobody needs in order to
-change it.
+Drop a section that does not apply. Leave out behavior nobody needs to know to change X.
 
 **Reply:** the explanation, then one line on what was not explored.
