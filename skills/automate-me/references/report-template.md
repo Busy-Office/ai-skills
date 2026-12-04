@@ -1,6 +1,6 @@
 # What is shown before writing
 
-What automate-me shows the user at step 6, before anything is written. Prose outside tables and
+What automate-me shows the user at its draft step, before anything is written. Prose outside tables and
 code: **≤ 300 words**.
 
 ````markdown
@@ -53,11 +53,11 @@ nothing is written yet.>
 *Read N files, ran decisions.mjs · CLAUDE.md not written.*
 ````
 
-- **Signals**: one row per signal with its source and a verdict: kept, dropped (one session),
-  contradicted, repository, calibration.
-- **Decision log**: each kind's status as `scripts/decisions.mjs` printed it; on a first run with
-  no log, one line saying so.
-- **To decide**: one or two questions, 3–5 options each, one marked (Recommended).
-- **Draft**: a unified diff against the current `~/.claude/CLAUDE.md`; no project, person or
-  repository path in it.
+- **Signals**: one row each, with source and verdict: kept, dropped (one session), contradicted,
+  repository, calibration.
+- **Decision log**: each kind's status exactly as `scripts/decisions.mjs` printed it. No log yet:
+  one line saying so.
+- **To decide**: one or two questions, three to five options, one marked (Recommended).
+- **Draft**: a unified diff against the current `~/.claude/CLAUDE.md`, naming no project, person
+  or repository path.
 - **Receipt**: what was read, that `decisions.mjs` ran, and that `CLAUDE.md` was not written.

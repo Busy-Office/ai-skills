@@ -1,114 +1,88 @@
 ---
 name: automate-me
-description: "Run by the user only, for \"automate me\" or \"learn how I work\". Learns how the user works and decides from feedback memories, a local decision log, lessons from retro, repeated session patterns and one or two questions, then writes a \"How I work\" section in ~/.claude/CLAUDE.md after the user approves the diff."
+description: "Run only when the user types \"automate me\" or \"learn how I work\". Reads feedback memories, the decision log, retro lessons and repeated session patterns, then drafts a \"How I work\" section for ~/.claude/CLAUDE.md, written only once the user approves the diff. Not for project goals or one repository's rules."
 disable-model-invocation: true
 ---
 
 # Automate me
 
-**Use it** when the user runs it ("automate me", "learn how I work"). No playbook calls it. Not for a
-project's purpose or objectives (`sharpen-intent`), one repository's rules, a task-specific skill
-(write that skill directly) or one narrow workflow (a regular skill, or one line in the repository's
-instructions).
+The user runs this on purpose; nothing else calls it. It produces one thing: a short **"How I
+work"** section in the user's global `~/.claude/CLAUDE.md`, which every session in every project
+loads. It is not for a project's goals (`sharpen-intent`), one repository's rules (that
+repository's own instructions) or one narrow workflow (a regular skill).
 
-The output is a **"How I work"** section in the user's global `~/.claude/CLAUDE.md`, which Claude
-Code loads in every project and session. Nothing is written until the user has seen and approved the
-diff. It reads the user's own local data. None of it leaves the machine, and no step sends it to an
-outside service.
+Everything it reads is the user's own local data. Nothing leaves the machine, and nothing is
+written until the user approves the exact diff.
 
 ## Steps
 
-0. **Check what is there.** Read `~/.claude/CLAUDE.md`. If it already has a "How I work" section (or
-   one doing the same job under another heading), this is an **update**: step 4 reads only sessions
-   since the file last changed, step 5 asks what has changed or is missing, and step 7 edits the
-   section in place.
-1. **Feedback memories, across all projects.** Claude Code's auto-memory keeps per-project notes in
-   `~/.claude/projects/*/memory/*.md`. Read the ones whose frontmatter says `type: feedback`: each is
-   a correction the user already made once. A preference in two or more projects is person-level.
-   One that names a repository's paths, tools or rules belongs to that repository. Take the rule,
-   not the story: no project names, file paths or people go into the draft.
-2. **Lessons from `retro`.** Read `~/.claude/retro-lessons.md`, where `retro` writes the lessons
-   about the user that the user accepted, one per line. A missing file is normal. Each line counts
-   as one source. Repeated mistakes in one repository are not
-   yours: they go to `correct`.
-3. **The decision log.** Run `node scripts/decisions.mjs --reserve <kinds the user also keeps>`
-   (default log `~/.claude/decision-log.jsonl`). The schema, the default reserve list and the
-   graduation thresholds are in [references/decision-log.md](references/decision-log.md), the one
-   place they are stated. A missing log is normal on a first run.
+1. **Find what exists.** Read `~/.claude/CLAUDE.md`. A section that already does this job, under
+   any heading, makes this run an **update**: read only sessions newer than the file, ask what
+   changed, and edit the section in place.
+   Done when: you know whether this is a first draft or an update.
+2. **Read the feedback memories.** Claude Code keeps per-project notes in
+   `~/.claude/projects/*/memory/*.md`. Take the ones with `type: feedback` in their frontmatter:
+   each is a correction the user already made. One seen in two or more projects is about the
+   person. One that names a repository's path, command or branch belongs to that repository.
+   Keep the rule, drop the story: no project, path or person goes into the draft.
+   Done when: each memory is marked person, repository or calibration.
+3. **Read the retro lessons.** `~/.claude/retro-lessons.md` holds the lessons about the user that
+   the user accepted through `retro`, one per line. Each line is one source. A missing file is
+   normal. A mistake repeated inside one repository goes to `correct`, not here.
+   Done when: each line is counted as a source or set aside.
+4. **Score the decision log.** Run `node scripts/decisions.mjs --reserve <kinds the user also
+   keeps>`; the default log is `~/.claude/decision-log.jsonl`. The schema, the reserved kinds and
+   the graduation thresholds live only in
+   [references/decision-log.md](references/decision-log.md). A missing log is normal on a first run.
+   Use the statuses the script prints, as they are:
+   - `may-settle`: propose "settle and report afterwards". Read the kind's `tripwire` line first;
+     if the prediction never differed from the recommendation, say so or hold the kind back.
+   - A kind already settled that now reads `ask`: propose taking it off the settled list.
+   - `reserved`: never proposed, whatever its record.
+   - A correction kind with `propose: true`: one operational rule, written from its notes.
 
-   Scores come from the **prediction line** each decision points at, written by a fresh agent before
-   the recommendation, never from the recommendation.
-   - A kind with status `may-settle` may be **proposed** as "settle and report afterwards". Read its
-     `tripwire` line first, and say it in the proposal when the prediction never differed from the
-     recommendation.
-   - A kind in the settled list that now reads `ask` goes back: propose removing it.
-   - A reserved kind never moves.
-   - A correction kind with `propose: true` becomes one proposed rule, written from its notes.
-
-   If the log is thin and the user wants history in it, offer
-   `node scripts/backfill.mjs <session.jsonl>` on sessions they name. It prints proposed decision
-   lines (no prediction, so never scored) for them to review, label and append themselves.
-
-   How far to trust a source of confidence (a second-opinion verdict, a test suite) is calibration,
-   not the user. It never becomes one of the user's rules.
-4. **Recent sessions, for repeated signals only.** Transcripts are in
-   `~/.claude/projects/<encoded-cwd>/*.jsonl`, the working directory with every character that is not a letter or digit turned into `-`. Read
-   the current workspace's by default. Read other workspaces only if the user asks: they hold private
-   conversations from unrelated work.
-
-   For more than a handful, run subagents over slices (for example the last two to four weeks in
-   three slices) on a cheaper model, within `principle-guard-the-machine`: this is reading, not
-   judgment. Give each the paths and the signals; each returns a short list of patterns with
-   evidence pointers. Signals worth hunting:
-   - response preferences: length, tone, format, "shorter" or "plainer" corrections;
-   - autonomy: what the user lets an agent do unasked, and what they always want asked;
-   - verification: what "done" means, what proof the user accepts;
-   - delegation: subagents, models, parallelism;
-   - process: worktrees, commits, landing, releases;
-   - the corrections that recur (the six kinds in the decision log).
-
-   Keep a signal only if it shows up in **two or more sessions**. Drop a lone signal.
-5. **Ask once.** Mining misses intent that has not come up yet. Ask **one or two** multiple-choice
-   questions with `AskUserQuestion`, three to five options each, each with a recommended option.
-   Good first questions: which proposed rules to keep; which decision kinds the user reserves;
-   whether to keep a decision log.
-6. **Sort: person or repository.**
-
-   | goes to | what |
-   |---|---|
-   | `~/.claude/CLAUDE.md` | how the user works and decides anywhere: style, autonomy, proof, the self-check, the decision rules |
-   | that repository's own instructions | anything naming one repo's paths, commands, branches or tools |
-
-   List the repository rules in the reply, each with its source. **Do not write them**: the user takes
-   them to that repository's `CLAUDE.md` or `AGENTS.md` when they choose.
-7. **Draft, show the diff, write on approval.** Draft the section from
-   [references/how-i-work.md](references/how-i-work.md). The self-check is the only default; every
-   other line is a proposal that needs two or more sources or the user's pick in step 5. Show it as a
-   unified diff against the current `~/.claude/CLAUDE.md`, in the shape of
-   `references/report-template.md`: the signals with their verdicts, the decision-log proposals, the
-   repository rules, the questions, then the diff. Expect more than one round; cut on every round.
-   Write the file only after the user approves that exact diff. If the user edits it, show the new
-   diff before writing.
-
-   A skill-authoring skill (for example skill-creator), if the user has one, can review the prose;
-   the output here is a section of a rules file, not a skill.
-8. **Check it with the user.** The output is subjective: does it read like them, did it miss
-   anything, would they answer yes to every line?
+   A thin log the user wants filled: offer `node scripts/backfill.mjs <session.jsonl>` on sessions
+   they name. It prints unscored lines for them to review, label and append.
+   Done when: every kind has its printed status and a proposal or none.
+5. **Mine recent sessions for repeats.** Transcripts live in
+   `~/.claude/projects/<encoded-cwd>/*.jsonl` (every non-alphanumeric character of the working
+   directory becomes `-`). Read the current workspace only, unless the user asks for more: other
+   workspaces hold unrelated private work. For many sessions, split them across cheaper subagents
+   within `principle-guard-the-machine`. Look for response style, what the user lets an agent do
+   unasked, what proof "done" needs, delegation, the git and release flow, and recurring
+   corrections.
+   Done when: each signal kept is seen in **two or more sessions**; lone signals are dropped.
+6. **Ask one or two questions.** Mining misses intent that has not come up yet. Use
+   `AskUserQuestion`: three to five options each, one marked recommended. Good topics: which
+   proposed rules to keep, which kinds the user reserves, whether to keep a decision log.
+   Done when: the answers are in.
+7. **Sort person from repository.** Rules about how the user works anywhere go to
+   `~/.claude/CLAUDE.md`. Anything naming one repository's path, command, branch or tool is listed
+   in the reply with its source and **not written**; the user carries it to that repository.
+   How far to trust a judge or a test suite is calibration of the tool, not the user: leave it out.
+   Done when: every kept signal has a destination.
+8. **Draft, show the diff, write on yes.** Draft from
+   [references/how-i-work.md](references/how-i-work.md). Show it as a unified diff against the
+   current file, in the shape of [references/report-template.md](references/report-template.md).
+   Cut on every round. Write only after the user approves that exact diff; if they edit it, show the
+   new diff first.
+   Done when: the user approved and the file is written, or declined and nothing is.
+9. **Check it reads like them.** Ask whether every line is one they would say yes to, and what is
+   missing.
+   Done when: the user confirms or names the gap.
 
 ## Writing rules
 
-- **Two instances before a rule.** A preference stated once and contradicted another time is noise.
-- **Operational, not clever.** Every line is something an agent can do or check. No metaphors.
-- **Reference, don't inline.** A skill or document the user relies on appears by name or path.
-- **Minimal sections.** A section exists only for a specific, non-default rule. "Communicate clearly"
-  is not a section; "Lead with the answer; tables when comparing options" is. No process rules worth
-  writing down means no process subsection.
-- **Generic names.** "The user" in skills; "me" in the user's own file. No project names, no
-  colleagues, no paths into one repository.
+- **Two sources before a rule.** Stated once and contradicted once is noise. The self-check block
+  is the only default.
+- **Operational.** Each line is something an agent can do or check. No metaphors.
+- **Name, don't paste.** A skill or document the user relies on appears by name.
+- **Only what is not default.** "Communicate clearly" is not a rule; "Lead with the answer" is.
+- **Generic names.** "Me" in the user's file. No projects, colleagues or repository paths.
 
-**Reply:** `references/report-template.md`: the signals with verdicts and sources, the decision-log
-proposals, the repository rules, the questions, the diff, and a receipt of what was written (nothing,
-until the user approves).
+**Reply:** the report in `references/report-template.md`: signals with sources and verdicts,
+decision-log proposals, repository rules, the questions, the diff, and a receipt saying what was
+written (nothing before approval).
 
 ---
 

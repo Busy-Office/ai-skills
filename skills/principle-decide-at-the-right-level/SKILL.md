@@ -14,7 +14,9 @@ be asked.
    show: build the throwaway. A rule a law or standard may settle: `principle-standard-first`.
 2. **A technical choice with a clear best answer:** decide, and say what you decided.
 3. **Unsure:** get a cheap second opinion (`jev`, if installed) or a stronger model. Decide when it
-   agrees with the evidence.
+   agrees with the evidence. A technical choice (tool order, a script patch, wording) where an
+   independent prediction agrees with you on Ran or Read facts: settle it and report afterwards,
+   even below your usual confidence. Ask only when they disagree or a fact is Inferred.
 4. **Still unsure, or a reserved kind:** ask the user.
 
 **Reserved kinds** always go to the user, however sure you are:
