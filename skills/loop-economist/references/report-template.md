@@ -1,26 +1,26 @@
-# Run review — structure
+# Run review: structure
 
-Numbers first, then where they came from, then what to change. Prose
-outside tables, diagrams and code: **≤ 400 words for the whole review**. A
-reader who stops after the first screen has the unit cost, the verdict and
-the first fix.
+Numbers first, then where they came from, then what to change. Prose outside tables, diagrams and
+code: **at most 400 words**. A reader who stops after the first screen has the unit cost, the
+verdict and the first fix.
 
 ```markdown
 # Run review — <project> · <window, e.g. last 14 days>
 
-<≤ 60 words: how many runs, what they produced, what a unit of change
-cost, and the one thing that is wrong.>
+<≤ 60 words: how many runs, what they produced, what one unit of change cost, and the one thing
+that is wrong.>
 
 ## The economics
 
 | | |
 |---|---|
-| runs / commits | N / M |
-| **tokens per commit** | **X** (billable; cache reads Y, not billed here) |
+| runs / commits | N / M (shipping S · record-only R) |
+| **tokens per shipping commit** | **X** (billable B over S; cache reads Y, not billed here) |
+| tokens per commit, all | T (counts bookkeeping; not the unit cost) |
 | tokens per run | X · range low–high |
 | cache hit rate | 0.xx |
 | subagent share | 0.xx |
-| rework rate | 0.xx (K commits) |
+| rework rate | 0.xx (K of M commits) |
 | human turns per run | x.x · interrupts N |
 | wall clock | N min over the window |
 
@@ -34,12 +34,12 @@ flowchart LR
   V -. thrash: <session ids> .-> B
 ```
 
-*The diagram is the crew as the runs actually show it — including the
-edges that should not exist.*
+*The crew as the runs show it, including the edges that should not exist.*
 
 ## Score
 
-**Verdict: <compounding | productive | expensive | spinning>** · mean <x.x> / 5
+**Verdict: <compounding | productive | expensive | spinning>** · mean <a+b+c+d+e+f ÷ n = x.x> / 5 ·
+caps: nothing shipped <binds | does not bind>, human turns <…>, rework <…>
 
 | dimension | score | why (one line, cites a metric or a session) |
 |---|---|---|
@@ -56,9 +56,8 @@ edges that should not exist.*
 |---|---|---|---|
 | | | | |
 
-One row per bucket that matters (searching, building, verifying,
-subagents, re-reading state). End with the largest line that bought
-nothing.
+One row per bucket that matters (searching, building, verifying, subagents, re-reading state). The
+buckets sum to the billable total. End with the largest line that bought nothing.
 
 ## Findings
 
@@ -66,10 +65,7 @@ nothing.
 |---|---|---|---|---|
 | F1 | Leak \| Misroute \| No-converge \| Ill-formed | | session id / file / metric | one action |
 
-- **Leak** — spend that produced no kept change.
-- **Misroute** — the wrong actor did the work (`agent-fit.md`).
-- **No-converge** — the run could not reach done: thrash, rework, churn.
-- **Ill-formed** — the item was not a task; the run never had a target.
+Leave out a class with no findings rather than writing "none".
 
 ## Runs that did not converge
 
@@ -83,18 +79,13 @@ nothing.
 |---|---|---|---|
 | 1 | | F1, F3 | one ordering change in the driver |
 
+**Binding constraint:** <one sentence> → <the actor | requeue | loop-doctor>.
+
 ## Do next (≤ 5)
 
-1. …
+1. <closes the lowest-scoring dimension, or says why not>
 
 ---
-*Read <N> transcripts (<window>) and <M> commits · no state file read whole ·
-target repo untouched.*
+*Read <N> transcripts (<window>) and <M> commits · no state file read whole · target repo
+untouched.*
 ```
-
-## Terminal summary (≤ 8 lines)
-
-One sentence on what the loop cost per unit of change, the verdict and
-mean, findings by class, the single first fix, and — if plan quality is
-the binding constraint — the sentence "the input, not the actor, is the
-problem" with the `requeue` handoff.

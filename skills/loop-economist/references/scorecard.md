@@ -1,60 +1,54 @@
-# Scorecard — six dimensions of a run
+# Scorecard
 
-Score the **runs**, not the design. Every dimension is 0–5 with a one-line
-reason that cites a metric or a session id. If the reason has no number in
-it, the score is unearned.
+Score the **runs**, not the design. Each dimension gets 0–5 and a one-line reason that cites a
+metric or a session id. A reason with no number has not earned its score.
 
 ## Anchors
 
 | score | meaning |
 |---|---|
-| **5** | the metric is in band and the evidence shows it held across the whole window |
-| **4** | in band, with one session or one file as an exception |
-| **3** | mixed: in band on average, out of band on a third of the runs |
+| **5** | in band, and held across the whole window |
+| **4** | in band, with one session or one file as the exception |
+| **3** | mixed: in band on average, out of band on about a third of the runs |
 | **2** | out of band, cause identified |
-| **1** | out of band with a compounding second cause (e.g. rework *and* thrash) |
-| **0** | the mechanism does not exist at all (no verifier ran; nothing shipped; no records) |
+| **1** | out of band with a second cause compounding it (rework *and* thrash) |
+| **0** | the mechanism does not exist (no verifier ran, nothing shipped, no records) |
 
-Where the evidence is missing rather than bad, write `NOT MEASURED — <why>`
-and leave the dimension out of the mean. Never score upward on absence.
+Missing evidence is not bad evidence: write `NOT MEASURED — <why>` and leave the dimension out of
+the mean. Never score up on absence.
 
 ## Dimensions
 
-| dimension | asks | primary evidence |
+| dimension | question | main evidence |
 |---|---|---|
-| **effectiveness** | did the runs produce shipped, kept change? | `commits`, `doneItems` movement, `zeroCommitSessions` |
-| **efficiency** | what did a unit of change cost? | `tokensPerCommit`, `toolCallsPerEdit`, `minutesTotal` |
-| **budget** | is the spend controlled and cached? | `billableTokens` vs window, `cacheHitRate`, `sidechainShare`, any budget cap in the loop's rules |
-| **plan quality** | was the work a task before it started? | stated-acceptance share, `vagueItems`, thrash-on-vague-item correlation |
-| **agent fit** | right actor, right shape of work? | `modelMix`, `subagentMix`, `topTools` vs `agent-fit.md` |
+| **effectiveness** | did the runs ship kept change? | `commits`, `doneItems` movement, `zeroCommitSessions` |
+| **efficiency** | what did one unit of change cost? | `tokensPerShippingCommit`, `toolCallsPerEdit`, `minutesTotal` |
+| **budget** | is the spend controlled and cached? | `billableTokens` for the window, `cacheHitRate`, `sidechainShare`, any cap in the loop's rules |
+| **plan quality** | was the work a task before it started? | acceptance-test share, `vagueItems`, thrash on vague items |
+| **agent fit** | right actor for the shape of the work? | `modelMix`, `subagentMix`, `topTools` against `agent-fit.md` |
 | **convergence** | does one run reach done and stay done? | `reworkRate`, `thrashSessions`, `churnFiles`, `toolErrorRate` |
 
-**Autonomy load** (`humanTurnsPerSession`, `interrupts`) is not a seventh
-dimension — it is reported as a headline number and it caps the verdict
-(below).
+Autonomy load (`humanTurnsPerSession`, `interrupts`) is a headline number and a cap, not a seventh
+dimension.
 
 ## Verdict
 
-Mean of the scored dimensions:
+Take the mean of the scored dimensions and show the arithmetic.
 
-| mean | verdict | means |
+| mean | verdict | meaning |
 |---|---|---|
-| ≥ 4.0 | **compounding** | the loop is paying for itself; spend the recommendations on scale |
-| 3.0 – 3.9 | **productive** | working, with a known leak; fix the lowest dimension first |
-| 2.0 – 2.9 | **expensive** | it ships, but the unit cost or the rework makes it a bad trade today |
-| < 2.0 | **spinning** | it consumes budget without producing kept change; stop and re-plan the input before spending another tick |
+| ≥ 4.0 | **compounding** | pays for itself; spend the advice on scale |
+| 3.0 – 3.9 | **productive** | works, with a known leak; fix the lowest dimension first |
+| 2.0 – 2.9 | **expensive** | ships, but unit cost or rework makes it a bad trade today |
+| < 2.0 | **spinning** | spends without keeping change; re-plan the input before another tick |
 
-Caps, applied after the mean:
+Then apply the caps, and name all three whether they bind or not:
 
-- `effectiveness` = 0 (nothing shipped in the window) caps the verdict at
-  **spinning**, whatever the other five say.
-- `humanTurnsPerSession > 3` caps at **productive** — a loop a person has
-  to steer four times a run is not compounding, however cheap it is.
-- `reworkRate > 0.4` caps at **expensive**.
+- **Nothing shipped** (`effectiveness` = 0) caps at **spinning**.
+- **`humanTurnsPerSession` above 3** caps at **productive**.
+- **`reworkRate` above 0.4** caps at **expensive**.
 
-## Writing the score
+## Writing a score
 
-Reason first, number second — the same discipline the reasons enforce:
-write the sentence with the metric in it, check it against the anchors,
-then put the digit down. A score and a reason that disagree is a defect in
-the review, not a rounding choice.
+Write the reason with its number first, check it against the anchors, then write the digit. A score
+that disagrees with its reason is a defect in the review.

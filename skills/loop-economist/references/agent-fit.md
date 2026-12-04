@@ -1,112 +1,85 @@
-# Agent fit — who should do which work
+# Agent fit
 
-The loop's actors are a crew, and most cost problems are casting problems:
-the wrong actor, or one actor doing every part.
+Most cost problems are casting problems: the wrong actor, or one actor doing every part. For model
+and effort per job and the brief each agent gets, see `deploy-agents`; this page judges what the
+runs show.
 
 ## Routing table
 
 | work | shape | route to | why |
 |---|---|---|---|
-| locate code / sweep many files for a convention | wide read, narrow answer | a search subagent (`Explore`-class), fresh context | the file dumps stay out of the caller's context; only the conclusion returns |
-| mechanical edit with a stated rule (rename, format, codemod, port a pattern) | deterministic | a small fast model, or a script | reasoning tokens here buy nothing |
-| feature work against a written acceptance test | build + verify | the main actor, one context | it needs the thread of what it just changed |
-| design / trade-off / a plan whose shape is unknown | judgment | the strongest model, once, with a written output | pay for reasoning where the output is the reasoning |
-| review of code the loop just wrote | adversarial | a **separate** context or a reviewer agent | a context cannot independently check itself; it will confirm its own choices |
-| research an external API or unfamiliar library | wide read, cite-heavy | a research subagent writing to a file | keeps the citations, drops the pages |
-| anything with no acceptance criterion | not yet work | `requeue` | no actor can converge on an unstated target |
+| find code, sweep many files for a convention | wide read, narrow answer | a search subagent in a fresh context | the file dumps stay out of the caller; only the answer returns |
+| mechanical edit with a stated rule (rename, format, codemod) | deterministic | a small fast model, or a script | reasoning buys nothing here |
+| feature work against a written acceptance test | build and verify | the main actor, one context | it needs the thread of what it just changed |
+| design, trade-off, a plan of unknown shape | judgment | the strongest model, once, with a written output | pay for reasoning where the reasoning is the output |
+| review of code the loop just wrote | adversarial | a separate context (`principle-fresh-reviewer`) | a context confirms its own choices |
+| research an outside API or library | wide read, many citations | a research subagent writing to a file | keeps the citations, drops the pages |
+| anything with no acceptance test | not yet work | `requeue` | no actor converges on an unstated target |
 
-## Personas worth naming in a loop
+## Personas
 
-A persona is a role with its own inputs, output and refusal — not a tone.
-Four earn their keep in an engineering loop:
+A persona is a role with its own input, output and refusal, not a tone. Four earn their place in an
+engineering loop:
 
-- **Planner** — turns an item into a task with an acceptance test and a
-  file list. Refuses to edit code.
-- **Builder** — makes the change, minimum diff, keeps existing tests
-  green. Refuses to widen scope.
-- **Verifier** — runs the acceptance test and reads the diff against the
-  item. Refuses to fix what it finds; it reports. This is the persona
-  most missing loops lack, and its absence shows up as `reworkRate`.
-- **Editor / integrator** — decides what to keep, records the tick, and
-  is the only one that commits.
+- **Planner:** turns an item into a task with an acceptance test and a file list. Refuses to edit
+  code.
+- **Builder:** makes the smallest change that passes, keeps existing tests green. Refuses to widen
+  scope.
+- **Verifier:** runs the acceptance test and reads the diff against the item. Refuses to fix; it
+  reports. Its absence shows up as `reworkRate`.
+- **Integrator:** decides what to keep, records the tick, and is the only one that commits.
 
-Small loops can collapse Planner into Builder. **Never collapse Verifier
-into Builder** — that is the one seam that pays for itself, and the
-evidence is in the rework and churn numbers.
+A small loop may merge Planner into Builder. **Never merge Verifier into Builder.**
 
-## What a summon actually costs
+## What a summon costs
 
-A subagent pays **full cache-creation cost for a context it uses once**. The
-caller's context is built once and reused — a long session runs at a 0.98 cache
-hit rate across hundreds of turns. A fresh subagent has no cache: it reads its
-brief, its references and the repo, burns that over a handful of tool calls, and
-throws it away.
+A fresh subagent pays full cache creation for a context it uses once. The caller's context is built
+once and reused (a long session can run at a 0.98 cache hit rate). One measured session spent 60%
+of its bill on 28 summons, about 309k each, while the main actor spent less across 737 turns.
 
-Measured on a real session: 28 summons cost **8.17M billable, 60% of everything
-spent**, averaging **309k per run** — against a main actor that spent 5.45M
-across 737 turns.
-
-Two consequences worth carrying:
-
-- **The reported figure is not the bill.** A completion line saying
-  `subagent_tokens: 65k` counts input and output. Billable including cache
-  creation was roughly five times that. Price fan-out from the transcripts
-  (`perAgent[].avgTokensPerRun`), never from the notification.
-- **Cheap questions do not deserve fresh contexts.** A summon that could have
-  been a grep, a script, or a check the caller already had the context for is
-  paying ~300k to avoid a few thousand. Run the mechanical check locally first
-  and summon only for what genuinely needs an independent mind.
+- **The completion line is not the bill.** A reported `subagent_tokens` counts input and output;
+  billable with cache creation has run about five times higher. Price fan-out from
+  `perAgent[].avgTokensPerRun`.
+- **Cheap questions do not need fresh contexts.** A summon that could have been a grep, a script or
+  a check the caller could run pays ~300k to save a few thousand.
 
 ## Fan-out rules
 
-- Fan out over **independent** dimensions (files, review axes, candidate
-  approaches), never over steps of one dependent chain.
-- Every subagent gets: the goal, the output shape, and the budget. A
-  subagent with no output shape returns prose the caller must re-read —
-  paying twice.
-- Cap the crew per tick. Unbounded fan-out is how `sidechainShare` passes
-  0.5 while `commits` stays flat.
-- **Run the instrument before the reviewer.** Where a mechanical check can fail
-  the work — a word count, a missing section, a figure that disagrees with the
-  collector — run it locally and fix what it finds before spending a summon. A
-  reviewer dispatched at a fault the caller could have caught costs ~300k to
-  report something a script reports for nothing.
-- One context, one pass, is the right answer more often than it looks.
-  Judge from `toolCallsPerEdit`: fan-out is worth it when the reading
-  dominates, not when the deciding does.
+- Fan out over **independent** parts (files, review axes, candidate approaches), never over steps of
+  one chain.
+- Every subagent gets the goal, the output shape and a budget. Without an output shape it returns
+  prose the caller must re-read.
+- Cap the crew per tick (`principle-guard-the-machine`). Unbounded fan-out is how `sidechainShare`
+  passes 0.5 while commits stay flat.
+- **Run the instrument before the reviewer.** If a script can fail the work (a word count, a missing
+  section, a figure that disagrees with the collector), run it and fix what it finds before paying
+  for a summon.
+- Fan out when reading dominates (`toolCallsPerEdit` high), not when deciding does. One context, one
+  pass, is right more often than it looks.
 
-## What the roster does not predict
+## Fix the seam before the roster
 
-Across six real projects measured in one 30-day window, **the number of agents
-did not track rework at all**. One project with ten agents and one with a single
-agent both sat at 0.23; the project with *no* agent definitions shipped 2033
-commits at 0.04. What tracked instead was whether anything gated the work — the
-two worst had the least CI, the two best had the most.
-
-Read that as a caution about this whole page rather than a law: n is six,
-`reworkRate` keys on commit subjects and so is sensitive to naming convention,
-and one of the low-rework projects had too few commits to count. But it is
-enough to order the prescriptions. **Fix the seam before the roster.** Adding a
-persona to a loop that gates nothing moves cost around; adding a gate to a loop
-that has none is what moves rework.
+Across six projects measured in one window, the number of agents did not track rework: ten agents
+and one agent both sat at 0.23, and a project with no agent definitions ran at 0.04. What tracked
+was whether anything gated the work. The sample is small and `reworkRate` depends on commit-subject
+habits, but it orders the advice: adding a persona to a loop that gates nothing moves cost around;
+adding a gate is what moves rework.
 
 ## Price the roster before judging it
 
-`perAgent` gives each subagent type's average cost per summon, its model and
-its real tool mix. Read those three together before calling any routing wrong:
+Read each `perAgent` row's cost per summon, model and tool mix together:
 
-- A **verifier** whose tool mix is all `Read`/`Grep` and never runs the test
-  command is not verifying — it is reviewing. Say which you found.
-- A **searcher** that costs as much per summon as the builder is not saving the
-  caller anything; either its brief is too wide or its output shape is unstated.
-- The **most expensive summon on the page** deserves one line of justification
-  in the review, whichever agent it is.
+- A **verifier** whose tools are all Read and Grep and never run the test command is reviewing, not
+  verifying. Say which you found.
+- A **searcher** that costs as much per summon as the builder saves nothing: its brief is too wide or
+  its output shape is missing.
+- The **most expensive summon** gets one line of justification in the review.
 
 ## Reading the mix
 
-- Heavy model + `topTools` dominated by Read/Grep/Bash ⇒ **over-powered**;
-  route the searching out.
-- `subagentMix` empty + `toolCallsPerEdit` high ⇒ **unrouted**; the actor
-  is doing its own sweeping in the expensive context.
-- No reviewer agent, no separate verify session, and `reworkRate` > 0.25
-  ⇒ **no verifier exists**; that is an `agent fit` 0, not a 2.
+- Strong model + `topTools` dominated by Read, Grep and Bash → **over-powered**; route the searching
+  out.
+- `subagentMix` empty + `toolCallsPerEdit` high → **unrouted**; the actor sweeps in the costly
+  context.
+- No reviewer agent, no separate verify session, and `reworkRate` above 0.25 → **no verifier
+  exists**: agent fit 0, not 2.

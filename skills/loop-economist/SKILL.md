@@ -1,17 +1,14 @@
 ---
 name: loop-economist
-description: "Reads session transcripts and git to report what a loop's or agents' runs cost and shipped, and what each session loads before it starts: tokens per commit, rework, thrash, agent fit, preamble weight. Use when someone asks what their loop or agents cost, whether it is worth running, why it redoes work, or which model should do it."
+description: "Use when someone asks what their loop or agents cost in tokens, whether a loop is worth running, why it keeps redoing work, whether the right model or agent did it, or what every session loads before it starts. Reads transcripts and git. Not for reviewing the loop's design (loop-doctor)."
 ---
 
 # Loop Economist
 
-`loop-doctor` reads a loop's documents and asks whether the design is sound. This skill reads what
-the loop **actually did** (every session transcript and every commit in a window) and asks what a
-unit of shipped change cost, and whether the right crew produced it. It also measures the
-**preamble**: what every session or tick loads before it does any work.
-
-A loop can score well on its documents and still spend forty thousand tokens a tick re-reading a
-codebase to change one line, or ship and un-ship the same file four times. Only the runs show that.
+Measures what a loop or a set of agents **actually did**: every session transcript and every commit
+in a window. It reports what one shipped change cost, whether the right actor made it, and what each
+session loads before it works (the **preamble**). `loop-doctor` reads the loop's documents; this
+skill reads its runs, which is where re-reading and rework show.
 
 ```mermaid
 flowchart LR
@@ -20,168 +17,158 @@ flowchart LR
   C --> D["score<br/>6 × 0–5 → verdict"]
   D --> E["prescribe<br/>verifier · routing · subloop · gauntlet · cuts"]
   E --> F{"binding constraint?"}
-  F -- the actor --> G["review"]
+  F -- the actor --> G["prescriptions"]
   F -- the input --> H["requeue"]
   F -- the design --> I["loop-doctor"]
 ```
 
-## The guard-rail
+## Guard-rails
 
-`principle-write-nothing-unasked`, and:
+Follow `principle-write-nothing-unasked`. On top of it:
 
-- **Never quote a transcript.** Sessions hold the user's own words and code. Cite a session by id
-  and a metric, never by content.
-- **Read bounded** means: `derived` and `warnings` fully; `sessions` and `git.commits` by id only,
-  when a finding needs that one entry. Never the full `runs.json`: it scales with the window,
+- **Never quote a transcript.** Transcripts hold the user's words and code. Cite a session by its id
+  and a number only.
+- **Read `runs.json` bounded.** Read `derived` and `warnings` in full. Open one entry of `sessions`
+  or `git.commits` by id, only when a finding cites it. The full file grows with the window;
   `derived` does not.
-- **Estimates are labelled.** Preamble token figures come from character counts, not a bill.
-- **The receipt** names the transcripts read, the window, the commits, and what the preamble
-  collector could not prove.
+- **Label estimates.** Preamble tokens come from character counts, not a bill. Say so.
+- Quote every number per `principle-explain-the-number`: the window and the session count sit
+  beside every rate.
 
-## Workflow
+## Steps
 
 ### 1. Collect
 
 ```bash
 node <skill-dir>/scripts/runs.mjs <repo-path> --since 14d > <scratchpad>/runs.json
 jq '{derived, warnings, records, git: {commits: (.git.commits | length), rework: .git.rework}}' <scratchpad>/runs.json
+jq --arg id "<session-id>" '.sessions[] | select(.id == $id)' <scratchpad>/runs.json   # one session, when cited
 ```
 
-`derived` carries every rate this review reports: tokens per commit, cache hit rate, subagent share,
-rework rate, the session-id lists for thrash and zero-commit. It costs a few hundred tokens at any
-window. Pull one session only when a finding must cite it:
+The window is at least **20 ticks or 14 days**, whichever is longer, and it goes in the review's
+first line. Write the whole review from **one** collection: a rolling window moves, so collect right
+before writing and check the figures with
+`node evals/bar-check.mjs loop-economist <artifact> --collector <runs.json>`.
 
-```bash
-jq --arg id "<session-id>" '.sessions[] | select(.id == $id)' <scratchpad>/runs.json
-```
+No transcripts → the budget dimensions are `NOT MEASURED`. Score the rest from git and the records,
+say which numbers you could not see, and never infer tokens from diff sizes.
 
-Pick the window from the loop's cadence: at least **20 ticks or 14 days**, whichever is longer. Say
-the window in the first line of the review; every rate is meaningless without it.
-
-**Write the review from one collection, and quote that collection's numbers.** A rolling window
-moves. Re-run the collector right before writing, and check with
-`node evals/bar-check.mjs loop-economist <artifact> --collector <run.json>`.
-
-No transcripts → the budget half is `NOT MEASURED`. Score effectiveness, plan quality and
-convergence from git and the records, and say which numbers you could not see. Do not infer tokens
-from diff sizes.
+Done when: one `runs.json` exists and you know its window, session count and commit count.
 
 ### 2. Read the economics
 
-`references/metrics.md`: each metric with its band and the cause a reading out of band implies.
-Establish **tokens per commit** first. Then the three that explain it: cache hit rate, subagent
-share, tool calls per edit.
+Use `references/metrics.md` for each metric's band and the cause an out-of-band reading implies.
+Start with **tokens per shipping commit** (bookkeeping commits removed), then the three that explain
+it: cache hit rate, subagent share, tool calls per edit.
+
+Done when: the unit cost and its three explainers are read against their bands.
 
 ### 3. Measure the preamble
 
-What each session or tick loads before working: `CLAUDE.md`, `AGENTS.md`, their imports, the skills
-loaded at start, the queue, status and map files the rules tell it to read.
+What every session or tick loads before working: `CLAUDE.md`, `AGENTS.md` and their imports, the
+skills loaded at start, and the queue, status and map files the rules say to read.
 
 ```bash
 node <skill-dir>/scripts/weight.mjs <repo-path> --ticks <N> --since 30d > <scratchpad>/weight.json
 ```
 
-`--ticks` is how often the preamble was paid: `derived.inSessionTicks`, cron cadence × window, the
-loop's records, or the session count for interactive work. Unknown → report per tick only and say
-the window total is unknown; never guess one.
+`--ticks` is how many times the preamble was paid: `derived.inSessionTicks`, the cron cadence times
+the window, the loop's records, or the session count for interactive work. Unknown → report per tick
+only and say the window total is unknown. Never guess a count.
 
-- **The numbers:** per tick, across the window, projected at current growth
-  (`references/preamble-budget.md`). With `runs.json` for the same window, also as a share of
-  measured spend.
-- **One row per loaded file**, sorted by weight, each with the file and line that pulls it in.
-  "Context is too big" is not a finding.
-- **What to cut**, in the order of `references/cuts.md`: dead, then elsewhere, then on demand. Each
-  cut carries its saving per tick and per window, its cost and its risk. Then what not to cut: the
-  definition of done, the intent, and anything whose absence turns into re-derivation (check
-  `toolCallsPerEdit` before cutting a map).
-- **Growth is the finding, not size.** A file that gains lines every tick charges the growth to
-  every later run.
+- Three numbers: per tick, across the window, projected at current growth
+  (`references/preamble-budget.md`); plus the share of measured spend when `runs.json` covers the
+  same window.
+- One row per loaded file, heaviest first, with the file and line that pulls it in. Growth, not
+  size, is the finding.
+- Cuts in the order of `references/cuts.md`, each with saving per tick and per window, cost and
+  risk. Never cut the definition of done, the intent, or a map before checking `toolCallsPerEdit`.
 
-Asked only what a session loads → write `references/preamble-report.md` and stop here.
+If the user asked only what a session loads, write `references/preamble-report.md` and stop.
 
-### 4. Find the findings
+Done when: every loaded file has a row with its provenance, and every cut has a saving, cost and
+risk.
 
-One row per finding, classified:
+### 4. Write the findings
 
-- **Leak:** spend that produced no kept change (a zero-commit session, a fan-out whose output was
-  re-derived, a heavy preamble re-read every tick).
+One row per finding, each citing a session id, a file or a metric:
+
+- **Leak:** spend that kept nothing (a zero-commit session, a fan-out whose output was re-derived, a
+  heavy preamble re-read every tick).
 - **Misroute:** the wrong actor did the work (`references/agent-fit.md`).
 - **No-converge:** thrash, rework, a file the loop cannot leave alone.
-- **Ill-formed:** the item had no acceptance test; no actor could have converged.
+- **Ill-formed:** the item had no acceptance test, so no actor could converge.
 
-Each row cites a session id, a file or a metric. "Could be more efficient" is not a row.
+"Could be more efficient" is not a finding.
+
+Done when: every row has a class and evidence.
 
 ### 5. Score
 
-`references/scorecard.md`. Six dimensions 0–5, a one-line reason each citing a number, mean →
-verdict (`compounding · productive · expensive · spinning`), then the caps: nothing shipped caps at
-*spinning*; more than three human turns a run caps at *productive*; rework over 0.4 caps at
-*expensive*.
+Use `references/scorecard.md`: six dimensions 0–5, each with a one-line reason that cites a number,
+written before the digit. Show the mean's arithmetic, map it to a verdict (`compounding · productive
+· expensive · spinning`), then apply the caps and name each one, including those that do not bind.
+A reason citing two out-of-band metrics cannot carry a 3.
 
-Show the mean's arithmetic and name every cap, including the ones that do not bind. Write the reason
-before the digit. A reason citing two out-of-band metrics cannot carry a 3.
+Done when: six scores (or `NOT MEASURED`), the mean, the verdict and all three caps are written.
 
 ### 6. Prescribe
 
-`references/patterns.md`, and only what closes a finding you wrote: verifier seam, route the reading
-out, cache discipline, per-tick budget, persona split, preamble cuts, and for items one pass cannot
-reach a **bounded subloop** (`principle-stop-on-a-rule`) or a **gauntlet** (k independent attempts,
-a bar written first, a judge that wrote none of them). Give every prescription its cost.
+Use `references/patterns.md`, and prescribe only what closes a finding you wrote: the verifier seam,
+routing the reading out, cache discipline, a per-tick budget, a persona split, preamble cuts. For an
+item one pass cannot reach, a **bounded subloop** (`principle-stop-on-a-rule`) or a **gauntlet**: k
+independent attempts, a bar written first, and a judge who wrote none of them. Every prescription
+states its cost.
+
+Done when: each prescription names the findings it closes and its cost.
 
 ### 7. Name the binding constraint
 
 One sentence. It decides the hand-off:
 
-- **the actor:** wrong model, no verifier, unrouted searching → the prescriptions above.
-- **the input:** thrash and rework concentrate on items with no acceptance test, or the queue is too
-  heavy to read each tick → say so and hand off to **`requeue`**.
-- **the design:** the tick itself is unsound (two drivers, no stop, no gate), or the same rule is
-  loaded from several files → hand off to **`loop-doctor`**.
+- **The actor** (wrong model, no verifier, unrouted searching) → the prescriptions above, or
+  `graph-engineer` when the fix is the shape of the run.
+- **The input** (thrash and rework concentrate on items with no acceptance test, or the queue is
+  too heavy to read each tick) → `requeue`.
+- **The design** (two drivers, no stop, no gate, or one rule loaded from several files) →
+  `loop-doctor`.
 
-### 8. Compare against the last review
+Done when: the sentence names one constraint and its hand-off.
 
-Where an earlier review exists, lead with the movement ("296k per shipping commit, up from 245k").
-Where none does, say the review is a baseline, not a verdict.
+### 8. Write the review
 
-### 9. Write the review
+Follow `references/report-template.md` exactly. The crew diagram is drawn from the runs, with the
+edges that should not exist. If an earlier review exists, lead with the movement ("296k per shipping
+commit, up from 245k"); if none does, call this one a baseline, not a verdict.
 
-`references/report-template.md`, exactly: ≤ 60 words, the economics table, the crew diagram drawn
-from the runs (including the edges that should not exist), the score block, findings, non-converging
-runs, prescriptions, do-next (≤ 5), footer receipt. Then a terminal summary of ≤ 8 lines.
+Done when: the bar check from step 1 passes against the same `runs.json`.
 
-### 10. Apply, only when asked
+### 9. Apply, only when asked
 
-One commit per prescription, diff shown first. Never move a file and change a rule in the same
-commit. For the verifier seam, write `references/personas/verifier.md` into the target repo's
-`.claude/agents/verifier.md` with its four slots filled from the project, plus the one rule that
-calls it before the commit step. If the check command cannot be established, do not install it and
-say why: an unwired verifier returns green without running anything.
+One commit per prescription, diff shown first. Never move a file and change a rule in one commit.
+For the verifier seam, write `references/personas/verifier.md` into the target's
+`.claude/agents/verifier.md` with its four slots filled, plus the one rule that calls it before the
+commit step. If the check command cannot be established, do not install it, and say why: a verifier
+that runs nothing returns green.
+
+Done when: each applied prescription is its own commit, or nothing was asked and nothing changed.
 
 ## Judgment calls
 
-**Tokens per commit is a ratio, and both halves lie alone.** Always report the pair.
+- **Report tokens per commit as a pair** (billable total and commit count). Either half alone
+  misleads.
+- **Cache reads are not the bill.** Report them beside the billable total, never inside it.
+- **Fan-out is a cost.** Subagent share above half with flat commits is a finding; the fix is fewer
+  agents with stated output shapes.
+- **An unbuilt query tool is worse than none.** If the rules name an index nobody built, the actor
+  greps anyway and the map stays in the preamble. Build the index, prove a query, then cut the map.
+- **"Loaded at start" is inferred** from rules that name a file with a read verb. Say which preamble
+  rows you could not prove load every tick.
 
-**Cache reads are not the bill.** Report them beside the billable total, never inside it.
+Both scripts take `--self-test`. `evals/gauntlet/BAR.md` and `BAR-preamble.md` are the bars a
+blind critic grades the two reports against.
 
-**Fan-out is a cost, not a virtue.** Subagent share above half with flat commits is a finding; the
-fix is fewer agents with stated output shapes.
-
-**One window is a sample.** Quote the session count next to every rate.
-
-**A query tool the rules name but nobody built is worse than silence.** The actor greps anyway and
-the map stays in the preamble. Build the index first, then cut the map (`references/cuts.md`).
-
-**"Loaded at start" is a heuristic.** It is inferred from rules that name a file with a read verb.
-Say which preamble rows you could not prove load every tick.
-
-## Files
-
-- `scripts/runs.mjs`: transcripts and git collector; `--self-test`.
-- `scripts/weight.mjs`: preamble collector; `--self-test`.
-- `references/metrics.md`, `references/scorecard.md`, `references/agent-fit.md`,
-  `references/patterns.md`, `references/personas/verifier.md`, `references/report-template.md`.
-- `references/preamble-budget.md`, `references/cuts.md`, `references/preamble-report.md`.
-- `evals/`: the prompts; `gauntlet/BAR.md` and `gauntlet/BAR-preamble.md`, the bars a blind critic
-  grades against.
-
-Siblings and hand-offs: `busy-office-mode`'s `references/loop-family.md`.
+**Reply:** the review's path, then at most 8 lines: the window, the unit cost as a pair, the verdict
+and mean, findings by class, the first fix, and the binding constraint with its hand-off. A preamble
+report alone: at most 6 lines with the per-tick and window weight, the heaviest file, the top cut and
+its saving, and the 90-day projection.
