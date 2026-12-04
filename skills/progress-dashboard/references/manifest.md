@@ -1,9 +1,8 @@
-# `.claude/progress.json` — per-project manifest
+# `.claude/progress.json`: the project manifest
 
-Optional. The collector works without it by detecting the *shape* of the
-records it finds; the manifest exists to pin sources the detector can't be
-sure about, opt into the capability axis, and override thresholds. Every key
-is optional. Paths are relative to the repo root and may be globs.
+The manifest is optional. Without it the collector finds records by their shape. Add one to pin a
+source the collector cannot be sure of, to include the capabilities section, or to change a
+threshold. Every key is optional. Paths are relative to the repo root and may be globs.
 
 ```json
 {
@@ -24,63 +23,62 @@ is optional. Paths are relative to the repo root and may be globs.
 }
 ```
 
-| key | meaning | when absent |
+| key | what it sets | default |
 |---|---|---|
-| `project` | display name | repo directory name |
-| `decisions` | files/globs holding decision records (ADRs, DEC notes, design-graph nodes) | shape-detect under `docs/decisions`, `docs/adr`, `adr`, `ADRs`, `**/wiki/decisions`, `docs/DESIGN-GRAPH.md`, `DESIGN-GRAPH.md` |
-| `questions` | files holding open questions (`OQ-` nodes, yaml `questions:`) | same files as `decisions` |
-| `gates` | human sign-off logs | shape-detect `docs/HUMAN-GATES-LOG.md`, `GATES.md`, `docs/GATES.md` |
-| `roadmap` | the phase/milestone file | shape-detect `ROADMAP.md`, `docs/ROADMAP.md`, `PROJECT-PLAN.md`, `PLAN.md` |
-| `refresh` | command that regenerates a *generated* roadmap; run only with `--run-refresh`, after the user agrees | never run anything |
-| `backlog` | checkbox-style task lists | shape-detect `docs/BACKLOG.md`, `BACKLOG.md`, `*-BACKLOG.md` |
+| `project` | display name | the repo folder name |
+| `decisions` | files holding decision records (ADRs, decision notes, design-graph nodes) | found by shape under `docs/decisions`, `docs/adr`, `adr`, `ADRs`, `**/wiki/decisions`, `docs/DESIGN-GRAPH.md`, `DESIGN-GRAPH.md` |
+| `questions` | files holding open questions (`OQ-` nodes, a yaml `questions:` list) | the `decisions` files |
+| `gates` | logs of human sign-offs | found by shape: `docs/HUMAN-GATES-LOG.md`, `GATES.md`, `docs/GATES.md` |
+| `roadmap` | the phase or milestone file | found by shape: `ROADMAP.md`, `docs/ROADMAP.md`, `PROJECT-PLAN.md`, `PLAN.md` |
+| `refresh` | command that regenerates a generated roadmap; runs only with `--run-refresh`, after the user says yes | nothing runs |
+| `backlog` | checkbox task lists | found by shape: `docs/BACKLOG.md`, `BACKLOG.md`, `*-BACKLOG.md` |
 | `changelog` | release notes | `CHANGELOG.md` |
-| `sessions` | session/loop notes for the momentum section | shape-detect `SESSIONS.md`, `**/session-*/**/*.md`, `**/*-session.md`, `LOOPS.md` |
-| `manualActions` | human to-do files that surface under "waiting on humans" | `MANUAL-ACTIONS.md` |
-| `capabilities` | include agents/skills/AGENTS.md inventory | `false` |
-| `github` | `org/repo` for issues/PRs | the `origin` remote |
-| `staleness` | day thresholds for the headline verdict | quiet 7, stalled 14 |
-| `vocabulary` | extra status → canonical mappings | built-in map only |
-| `audience` | `"engineer"` or `"stakeholder"`: which page to build (see below) | `"engineer"`: the page and output above, unchanged |
-| `title` | page title, e.g. `"Harbour Bookings — Project Status"` | the project name |
-| `exitCriteria` | stakeholder mode: repo-relative path to the phase exit-criteria JSON (format B below). Not `gates`, which means human sign-off logs | no exit checks on the page |
-| `activity` | stakeholder mode: `{ "quietDays": 14, "stalledDays": 30 }`, days since the latest milestone | quiet 14, stalled 30 |
-| `plain` | stakeholder mode: the user's plain wording, used verbatim (see below) | every item listed as wording pending |
+| `sessions` | session or loop notes for the momentum section | found by shape: `SESSIONS.md`, `**/session-*/**/*.md`, `**/*-session.md`, `LOOPS.md` |
+| `manualActions` | to-do files for people; their open items count as waiting on people | `MANUAL-ACTIONS.md` |
+| `capabilities` | list agents, skills and `AGENTS.md` | `false` |
+| `github` | `org/repo` for issues and pull requests | the `origin` remote |
+| `staleness` | day limits for the headline verdict | quiet 7, stalled 14 |
+| `vocabulary` | extra status words mapped to the standard ones | the built-in map |
+| `audience` | `"engineer"` or `"stakeholder"`: which page to build | `"engineer"` |
+| `title` | page title | the project name |
+| `exitCriteria` | stakeholder page: path to the exit-criteria file (format below). Not `gates`, which is sign-off logs | no exit checks shown |
+| `activity` | stakeholder page: `{ "quietDays": 14, "stalledDays": 30 }`, days since the latest milestone | quiet 14, stalled 30 |
+| `plain` | stakeholder page: the user's plain wording, printed as written | every item listed as wording pending |
 
-`exitCriteria`, `activity` and `plain` are read only when `audience` is
-`"stakeholder"`; set in engineer mode, they earn a config note and nothing
-else.
+`exitCriteria`, `activity` and `plain` count only when `audience` is `"stakeholder"`. Set on an
+engineer page, each earns a config note and nothing else.
 
-## Canonical vocabulary
+## Standard status words
 
-Decisions: `proposed · accepted · superseded · rejected · deferred`, plus the
-node type `DA` (deliberate absence). Questions and gates: `open · closed`.
-Phases/milestones: `closed · current · next · planned`. Backlog items:
-`todo · doing · done · blocked`.
+- Decisions: `proposed`, `accepted`, `superseded`, `rejected`, `deferred`, plus the node type `DA`
+  (deliberate absence).
+- Questions and gates: `open`, `closed`.
+- Phases and milestones: `closed`, `current`, `next`, `planned`.
+- Backlog items: `todo`, `doing`, `done`, `blocked`.
 
-Built-in mappings (case-insensitive): `ratified→accepted`, `approved→accepted`,
-`parked→deferred`, `postponed→deferred`, `deprecated→superseded`,
-`draft→proposed`, `answered→closed`, `resolved→closed`, `signed→closed`,
-`active→current`, `done→closed`, `verified→closed`. Anything else is
-reported raw and listed as a data-quality note on the page.
+The built-in map, case-insensitive: `ratified`, `approved` → `accepted`; `parked`, `postponed` →
+`deferred`; `deprecated` → `superseded`; `draft` → `proposed`; `answered`, `resolved`, `signed`,
+`done`, `verified` → `closed`; `active` → `current`. Any other word is shown as written and listed as
+a data-quality note.
 
 ## Staleness verdict
 
-Computed from the last commit date and whether anything is waiting on a human:
+Days since the last commit, and whether anything waits on a person:
 
-| age | open human items | verdict |
+| days since last commit | items waiting on people | verdict |
 |---|---|---|
-| < quietDays | any | **active** |
-| quietDays … stalledDays | any | **quiet** |
-| > stalledDays | yes | **stalled** |
-| > stalledDays | no | **dormant** |
+| under quietDays | any | **active** |
+| quietDays up to and including stalledDays | any | **quiet** |
+| over stalledDays | some | **stalled** |
+| over stalledDays | none | **dormant** |
 
-## Stakeholder mode
+## Stakeholder page
 
 ```json
 {
   "project": "Harbour Bookings",
   "audience": "stakeholder",
-  "title": "Harbour Bookings — Project Status",
+  "title": "Harbour Bookings: Project Status",
   "exitCriteria": "bench/scorecard.json",
   "activity": { "quietDays": 14, "stalledDays": 30 },
   "plain": {
@@ -91,32 +89,29 @@ Computed from the last commit date and whether anything is waiting on a human:
 }
 ```
 
-The collector then adds a `stakeholder` block to its output: `title`,
-`headline`, `journey`, `thisPhase` (steps, step counts, exit checks),
-`milestones`, `decisions`, `activity`, `blockers`, `exitCriteria` (file,
-loaded, error) and `wordingPending`. Every other key is as in engineer
-mode, apart from two: `sources` gains the exit-criteria file, and `notes`
-gains the stakeholder notes. When the stakeholder view finds the current
-phase (from the exit criteria or a heading's state), it withdraws the
-roadmap's "no phase status markers" note, which would contradict the page.
+With this set, the collector adds a `stakeholder` block: `title`, `headline`, `journey`, `thisPhase`
+(steps, step counts, exit checks), `milestones`, `decisions`, `activity`, `blockers`, `exitCriteria`
+(file, loaded, error) and `wordingPending`. The rest of the output is the engineer output, except that
+`sources` gains the exit-criteria file and `notes` gains the stakeholder notes. When the stakeholder
+view finds the current phase (from the exit criteria or a heading's state), it drops the roadmap's
+"no phase status markers" note, which would contradict the page.
 
-### `plain` — the glossary
+### The `plain` glossary
 
 | group | key | example |
 |---|---|---|
-| `phases` | the phase id from the exit-criteria file; `phase<number>` or the number alone also match | `"phase1"` |
+| `phases` | the phase id in the exit-criteria file; `phase<number>` or the bare number also match | `"phase1"` |
 | `steps` | `<phase number>.<step number>` | `"1.2"` |
 | `criteria` | the exit-criteria row id | `"R2"` |
 
-Values are one plain sentence (phases) or a plain name (steps, criteria),
-printed verbatim. Every phase, every step of the current phase and every
-exit-criteria row of the current phase not yet at target that has no entry
-is listed in `stakeholder.wordingPending` for the terminal summary.
+A phase value is one plain sentence; a step or criterion value is a plain name. Each is printed as
+written. Every phase, every step of the current phase, and every current-phase criterion not yet at
+target that lacks an entry goes into `stakeholder.wordingPending`.
 
-### Format B — the exit-criteria file
+### The exit-criteria file (version 1)
 
-Written by the project's own tooling; version 1. It should be deterministic
-(no timestamps, stable key order) so a `--check` can compare it.
+The project's own tooling writes it. Keep it deterministic (no timestamps, stable key order) so a
+check can diff it.
 
 ```json
 {
@@ -134,23 +129,19 @@ Written by the project's own tooling; version 1. It should be deterministic
 }
 ```
 
-`status` is `met`, `current` or `not_met` (shown as done, now and next);
-`note` is text, empty when there is none; `rows` and `manual` may be empty
-lists. `overall` is read but not shown to stakeholders. A missing file, a
-path that is a folder or cannot be read, invalid JSON, another version or
-a wrong shape is a data-quality note
-naming the first problems; the page then takes its phases from the roadmap
-and shows no exit checks.
+`status` is `met`, `current` or `not_met`, shown as done, now and next. `note` is text, empty when
+there is none. `rows` and `manual` may be empty. `overall` is read but never shown to stakeholders.
+A missing file, a folder, an unreadable file, bad JSON, another version or a wrong shape becomes a
+data-quality note naming the first problems; phases then come from the roadmap and no exit checks
+show.
 
-### Steps — the roadmap's work-items table
+### Steps: the roadmap's work-items table
 
-The current phase's section of the roadmap (`## Phase <n> — …`, up to the
-next heading of the same level) holds a table whose first column is the
-step number and which has a `Status` column. Each status is exactly one of
-`done`, `in progress` or `not started` (any case). `done` means the step's
-acceptance is met on main; a landed step whose acceptance is not yet met is
-`in progress`. The step name comes from the `Item` (or `Step`, `Name`,
-`Title`) column. Any other status is reported and counted as unknown.
+The current phase's section of the roadmap (`## Phase <n> — …` up to the next heading of the same
+level) holds a table. Its first column is the step number, and it has a `Status` column whose value
+is exactly `done`, `in progress` or `not started` (any case). `done` means the step's acceptance is
+met on the main branch; a merged step whose acceptance is not yet met is `in progress`. The name comes
+from the `Item`, `Step`, `Name` or `Title` column. Any other status is reported and counted as unknown.
 
 ```markdown
 | # | Item | Acceptance | Status |
@@ -159,31 +150,27 @@ acceptance is met on main; a landed step whose acceptance is not yet met is
 | 2 | Hold expiry job | R2 at 3 | in progress |
 ```
 
-Without an exit-criteria file, phases come from the roadmap headings; a
-heading may end with its state: `## Phase 1 — Booking core — current`
-(`met`, `done`, `current`, `next`, `planned` and similar).
+Without an exit-criteria file, phases come from the roadmap headings. A heading may end with its
+state: `## Phase 1 — Booking core — current` (`met`, `done`, `current`, `next`, `planned` and
+similar).
 
-### Milestones, decisions, activity
+### Milestones, decisions, activity, blockers
 
-- **Milestones** are the latest five dated `##` headings of the changelog:
-  `## 2026-09-13 — heading`, `## [1.2.0] — 2026-09-02 (summary)`,
-  `## 1.2.0 (2026-09-02)`. Undated headings (`Unreleased`) are skipped.
-- **Decisions** are the latest five accepted ones, dated from their record
-  (frontmatter `date`, `- Session:`), else, in full mode, from the commit
-  that added the file.
-- **Activity** counts days since the latest milestone, not the latest
-  commit:
+- **Milestones:** the latest five dated `##` headings in the changelog, such as
+  `## 2026-09-13 — heading`, `## [1.2.0] — 2026-09-02 (summary)` or `## 1.2.0 (2026-09-02)`. Undated
+  headings (`Unreleased`) are skipped.
+- **Decisions:** the latest five accepted ones, dated from the record (frontmatter `date`,
+  `- Session:`), else, in a full run, from the commit that added the file.
+- **Activity:** days since the latest milestone, not the latest commit.
 
 | days since the latest milestone | word |
 |---|---|
-| < quietDays | **Moving** |
-| quietDays … stalledDays | **Quiet** |
-| > stalledDays | **Stalled** |
+| under quietDays | **Moving** |
+| quietDays up to and including stalledDays | **Quiet** |
+| over stalledDays | **Stalled** |
 | no dated changelog entry | none; a data-quality note says why |
 
-- **Blockers** are candidates for items waiting on people that block the
-  current phase: open gates, `BLOCKED ON OWNER` lines, needs-human graph
-  nodes, and any open question whose "blocks" names the current phase. An
-  item whose title or "blocks" names other phases but not the current one
-  ("Phase 3: the regulator signs off the launch") is left out. The page
-  shows the rest only where they block the current phase.
+- **Blockers:** candidates waiting on a person that may block the current phase: open gates,
+  `BLOCKED ON OWNER` lines, needs-human graph nodes, and open questions whose "blocks" names the
+  current phase. An item whose title or "blocks" names other phases but not the current one is left
+  out. The page shows the rest only where they block the current phase.
