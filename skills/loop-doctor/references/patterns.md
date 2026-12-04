@@ -1,165 +1,62 @@
-# Patterns that work
+# Prescriptions
 
-Observed in real scheduled loops. Each entry: the problem, the pattern,
-what it costs to adopt. Recommend the ones that answer a finding; don't
-prescribe the list.
+Patterns seen working in real scheduled loops. Each: what it fixes, what it is, what it costs.
+Prescribe one only when it closes a finding; never hand over the list.
 
-## Ownership of "done"
+## Who owns "done"
 
-**Fresh-context falsifier.** The verifier is a separate agent whose
-stated objective is *defects found*, running read-only with no memory
-of the build. Some loops additionally require it to run on a different
-model tier than the author, and report a deletion ratio so "slop" is
-measurable. *Solves:* builder grading its own work. *Cost:* one extra
-agent per tick; a rubric to write.
-
-**Default-FAIL gate criteria flipped only by evidence.** Every gate item
-starts FAIL; it becomes PASS only when the record cites the test output,
-commit sha or journal sequence that proves it. *Solves:* checkbox-by-
-assertion. *Cost:* the gate file format; discipline in the verifier
-prompt.
-
-**Planted-defect check of the verifier.** One gate item exists only to
-test that the falsifier catches a known-bad case. If it passes, the
-verifier is broken. *Solves:* a verifier that rubber-stamps. *Cost:*
-one fixture.
-
-**Red-proved gates.** A gate isn't trusted until it has been watched to
-fail on a deliberately bad input; a red-proof that comes back green is
-presumed a broken injection. *Solves:* gates that pass because they
-check nothing. *Cost:* one bad input per gate, kept.
-
-**The actor cannot declare done.** Completion is machine-checked
-against the whole package as it would be certified, never against the
-last diff, and never on the actor's say-so. *Solves:* "done" drift.
-*Cost:* a deterministic completion check.
+| pattern | fixes | what it is | cost |
+|---|---|---|---|
+| **Fresh-context falsifier** | the builder grading its own work | a separate read-only agent with no memory of the build, whose goal is defects found; optionally on a different model tier | one agent per tick; a rubric |
+| **Default-FAIL criteria** | ticked by assertion | every gate item starts FAIL and flips only when the record cites a test output or sha | a gate file format |
+| **Planted defect** | a verifier that rubber-stamps | one gate item exists only to be caught; if it passes, the verifier is broken | one fixture |
+| **Red-proved gates** | gates that check nothing | a gate is trusted only after it was seen failing on a bad input | one bad input per gate |
+| **Machine-checked completion** | "done" drift | done is checked against the whole package, never the last diff or the actor's word | a deterministic check |
 
 ## Selection
 
-**Deterministic target: first failing scenario, else first failing gate
-finding.** Scenarios start failing; the target is never the actor's
-choice. *Solves:* busywork and cherry-picking. *Cost:* an ordered
-scenario list kept current.
-
-**Counter-based multiplexing with explicit tie-break.** One queue, one
-tick; loop type chosen by counter ("every 3rd standardize, every 12th
-roadmap review"), with "later rows win" stated. *Solves:* many loop
-kinds without many triggers. *Cost:* the counter must live in the state
-file.
-
-**Roadmap loop as dispatcher.** The first thing every wake does is
-triage new input into the roadmap; only then is one loop dispatched.
-*Solves:* new asks bypassing prioritization. *Cost:* a triage step per
-wake.
-
-**Explore only when the queue is empty; steady state is a valid
-outcome.** The fallback when nothing is unblocked is bounded
-exploration, and the loop is allowed to record "steady state, nothing
-done" instead of filling the wake. *Solves:* manufactured work.
-*Cost:* none — it's a permission.
-
-**Re-plan from intent when the queue runs dry — as proposals.** Before
-exploring, the loop reads the project's intent document and the current
-roadmap, drafts the next slice (items or open questions, each citing
-the intent clause it serves), and logs a human gate for the set. It
-never edits intent and never accepts its own proposals; in a
-log-and-continue design it may start the safest one on its fail-closed
-reading. *Solves:* a loop that can only be renewed by a human noticing
-the queue is empty; roadmaps that drift from purpose. *Cost:* an intent
-document worth reading, and a proposal format in the roadmap.
-
-**Periodic objective review.** On a counter ("every 24th wake"), the
-loop re-reads intent against the roadmap regardless of queue state and
-emits proposals/questions — retire items that serve nothing, surface
-gaps. Observed as an "Objective" loop type. *Solves:* purpose drift on
-long-running loops. *Cost:* one counter rule; the review must produce
-gated proposals, not silent re-prioritization.
+| pattern | fixes | what it is | cost |
+|---|---|---|---|
+| **Deterministic target** | busywork, cherry-picking | the first failing scenario, else the first failing gate finding | an ordered list kept current |
+| **Counter with a tie-break** | many loop kinds, many triggers | one queue, one tick; the kind chosen by counter ("every 3rd…, every 12th…"), "later rows win" stated | the counter lives in the state file |
+| **Triage first** | new asks skipping the queue | every wake triages new input into the roadmap before dispatching | one step per wake |
+| **Steady state is allowed** | manufactured work | with nothing unblocked, record "nothing done" or run a bounded explore | none |
+| **Re-plan from intent, as proposals** | a loop only a person can renew; drift from purpose | the empty-queue ladder's rung 2 (`tick-model.md`) | an intent worth reading; a proposal format |
+| **Periodic objective review** | purpose drift on long runs | on a counter, re-read intent against the roadmap and emit gated proposals | one counter rule |
 
 ## State and records
 
-**One state file, read first and written last, with an archive sweep.**
-Everything the next tick needs is in one named file; a threshold moves
-old entries to an `-archive` sibling. *Solves:* unbounded wake cost.
-*Cost:* the sweep rule and a place for the archive.
-
-**Resume file separate from log.** A short `RESUME.md` (uncommitted
-work, unrecorded decisions, toolchain traps) that is rewritten, next to
-an append-only log that is not read on wake. *Solves:* re-reading
-history every tick. *Cost:* two files instead of one, with clear roles.
-
-**Append-only journal as the real state; everything else derived and
-rebuildable.** Markdown or JSON records are the source; a SQLite index
-or generated STATUS is a mirror that `verify-rebuild` can regenerate and
-compare. *Solves:* two sources of truth. *Cost:* a rebuild script and a
-test that it round-trips.
-
-**Closed outcome vocabulary per tick.** `landed | released | logged |
-triaged | refused | reverted` (or the project's own), recorded by a
-script after every commit, with vague words ("shipped") explicitly
-rejected. *Solves:* stuckness hidden in prose. *Cost:* one recording
-command in the commit step.
-
-**Sentinel discipline.** Terminal markers live in a resume/state file
-that is rewritten, never in an append-only log. *Solves:* stop rules
-tripped forever by an old line. *Cost:* moving the marker.
+| pattern | fixes | what it is | cost |
+|---|---|---|---|
+| **One state file with an archive sweep** | growing wake cost | everything the next tick needs in one file; old entries move to an `-archive` sibling past a threshold | the sweep rule |
+| **Resume separate from log** | re-reading history each tick | a short, rewritten resume file beside an append-only log not read at wake | two files, clear roles |
+| **Journal as the source** | two sources of truth | append-only records; indexes and status pages are rebuilt from them and compared | a rebuild script and its test |
+| **Closed outcome words** | stuckness hidden in prose | each tick records one word from a fixed set (landed, logged, refused, reverted…), vague words rejected | one recording command |
+| **Sentinels in the resume file** | a stop rule tripped forever by an old line | terminal markers live in a rewritten file, never an append-only log | moving the marker |
 
 ## Budgets and stopping
 
-**Enumerated outcomes with a stop evaluator.** `green | stopped:budget |
-stopped:no-progress | stopped:repeat-failure | stopped:scope |
-stopped:policy | escalated | abandoned`, each with a rule that produces
-it. *Solves:* loops that never conclude. *Cost:* the rules, and a
-budget manager.
-
-**Session budget in the gate file.** "≤ 10 sessions" is a gate item
-counted from the journal; exhausting it reopens the requirement rather
-than continuing. *Solves:* infinite retry. *Cost:* one counter.
-
-**Change budget, lowerable never raisable.** Caps on files touched, new
-dependencies, permissions, contract changes, migration class; a task
-may lower them; raising needs an escalation answer. *Solves:* scope
-creep inside a tick. *Cost:* a diff-size check.
-
-**Agents-per-tick cap.** A hard number (e.g. ≤ 6) in the rule the tick
-loads. *Solves:* runaway fan-out. *Cost:* none.
-
-**One commit / one push per tick, green or reverted.** The tick never
-hands a red tree to the next tick; it reverts itself. *Solves:*
-cascading breakage. *Cost:* revert discipline in the driver.
+| pattern | fixes | what it is | cost |
+|---|---|---|---|
+| **Listed outcomes with a stop evaluator** | loops that never conclude | `green · stopped:budget · stopped:no-progress · stopped:repeat-failure · stopped:scope · stopped:policy · escalated · abandoned`, each produced by a rule | the rules |
+| **Session budget as a gate item** | endless retry | "≤ N sessions", counted from the journal; spent reopens the item | one counter |
+| **Change budget, lower only** | scope creep inside a tick | caps on files, dependencies, permissions, migrations; a task may lower them, raising needs an escalation answer | a diff-size check |
+| **Agents-per-tick cap** | runaway fan-out | a hard number in the loaded rules | none |
+| **Green or reverted** | cascading breakage | one commit per tick; a red tree is reverted, never handed on | revert discipline |
 
 ## Human gates
 
-**Log the fail-closed reading and continue.** When a decision is the
-sponsor's, the loop records what it assumed and why, proceeds on the
-safe reading, and the sponsor overrules asynchronously in the gate log.
-*Solves:* unattended loops blocking forever. *Cost:* a gate log the
-human actually reads; a rule that the top items must be visible to them.
+| pattern | fixes | what it is | cost |
+|---|---|---|---|
+| **Log fail-closed and continue** | a loop blocked for days | record the safe assumption and why, proceed, the person overrules later in the gate log | a gate log someone reads |
+| **Escalation classes named once** | one class worded three ways | one-way doors listed in the loaded rules, pointed to elsewhere | one consolidation |
+| **Kill switch and steer** | "edit the rules" as the only off switch | a halt file or halt / resume / steer commands checked first at wake | one check |
 
-**Escalation classes named once.** One-way doors, scope, money, legal,
-destructive migrations, new env vars → stop-and-escalate. Named in the
-loaded rule, referenced everywhere else. *Solves:* the same class worded
-three ways. *Cost:* one consolidation.
+## Drift
 
-**Kill switch and steer.** `halt` / `resume` / `steer` as operator
-commands or a flag file the wake stage checks first. *Solves:* the only
-way to stop being "edit the rules". *Cost:* one check at wake.
-
-## Governance and drift
-
-**Assumptions carry review dates.** Every assumption the loop operates
-under has an expiry; an expired one becomes a gate. *Solves:* stale
-premises. *Cost:* a date per assumption.
-
-**Self-correcting documentation.** When a rule was found to be false,
-the file says so in place ("this line previously claimed X, which never
-existed") rather than silently rewriting. *Solves:* trust erosion.
-*Cost:* none.
-
-**Thin `CLAUDE.md`, one loaded playbook.** The rules the tick obeys
-live in one place that is actually loaded; `CLAUDE.md` points to it in
-one line. *Solves:* three renderings of the same ten rules. *Cost:* one
-refactor; resisting the urge to restate.
-
-**Playbook and archive.** The loop playbook holds current loops only;
-settled essays, retired loops and idea backlogs move to an archive
-file. *Solves:* 1,800-line playbooks. *Cost:* a sweep.
+| pattern | fixes | what it is | cost |
+|---|---|---|---|
+| **Thin rules file, one loaded playbook** | the same rules rendered three times | the rules the tick obeys live in one loaded file; others point to it in one line | one refactor |
+| **Playbook and archive** | very long playbooks | current loops only; retired loops and settled essays move to an archive | a sweep |
+| **Assumptions expire** | stale premises | each assumption carries a review date; an expired one becomes a gate | a date each |
+| **Corrections in place** | trust erosion | a rule found false says so where it stood, not silently rewritten | none |

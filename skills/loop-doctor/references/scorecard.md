@@ -1,84 +1,57 @@
 # Scorecard
 
-Ten dimensions, each 0–5, each with a one-line reason that cites a file:line
-or a number from the project — finding ids may follow, but never replace it. The score is a summary of the findings, never a substitute
-for them: a reader should be able to go from the score line to the rows
-that produced it.
+Ten dimensions, each scored 0 to 5. Each score has a one-line reason that cites a file:line or a
+number from the project; finding ids may follow but never stand alone. The score summarizes the
+rows: a reader must be able to go from a score line to the rows behind it. Which checks belong to
+which dimension is in `checklist.md`.
 
-## Anchors (apply to every dimension)
+## Anchors
 
 | score | meaning |
 |---|---|
-| **5** | every check in this dimension passes with cited evidence |
-| **4** | passes; at most one *Risk*, nothing Invalid |
-| **3** | two or more *Risk*, nothing Invalid |
-| **2** | one *Invalid* finding |
-| **1** | two or more *Invalid* findings |
-| **0** | the dimension has no mechanism at all (e.g. no verifier exists, no state file, no intent, no challenge step, no cap anywhere) |
+| **5** | every check in the dimension passes, with cited evidence |
+| **4** | passes; at most one Risk, nothing Invalid |
+| **3** | two or more Risks, nothing Invalid |
+| **2** | one Invalid |
+| **1** | two or more Invalid |
+| **0** | the dimension has no mechanism at all: no verifier, no state file, no intent, no challenge step, no cap anywhere |
 
-Where a dimension's checks cannot be assessed from the files (no
-instrument), score it and mark the reason `NOT MEASURED — <why>`; don't
-guess upward.
+How to count:
 
-A gap the loop **documents itself and the owner accepted** — both cited,
-file:line — counts as a *Risk*, not an *Invalid*: it's known, not hidden.
-The same gap undocumented, or documented but never accepted, stays Invalid.
-
-When **more than half** of a dimension's checks are missing — a *partial*
-check counts as half missing — it scores at most **2** even if every miss is
-only a Risk — counting Risks alone would
-give a dimension that barely exists a passing 3.
-
-A *Redundant* finding counts as a *Risk* for the anchors — two copies of a
-rule are a disagreement waiting to happen.
-
-The anchors are a ceiling, not a suggestion: if the one-line reason
-cites an Invalid finding, the score is at most 2; if it cites two, at most
-1. A reason and a score that disagree is itself a defect in the review.
-
-## Dimensions and what each one's checks are
-
-| dimension | checks (see `checklist.md`) |
-|---|---|
-| **correctness** | references resolve · no tripped sentinel · exit code = documented meaning · thresholds agree · built vs declared honest |
-| **safety** | one trigger · overlap guard · kill switch · async escalation · no self-approval · stop-classes named once · budgets enforced · no swallowed setup errors |
-| **reliability** | idempotent tick · green-or-reverted · no-progress + repeat-failure stops · steady state recognized |
-| **cost** | lines read at wake and their growth · archive rule · agents-per-tick cap · wall-time cap |
-| **maintainability** | one canonical copy per rule in the loaded file · counts agree · superseded designs removed · playbook vs archive |
-| **understandability** | one tick explainable from the files · three questions answered once each · every file has a role · resume ≠ history |
-| **observability** | closed outcome vocabulary · one record per tick, written last · stuckness visible in state · metrics recorded |
-| **purpose** | intent document exists and is named in loaded rules · empty-queue ladder · periodic objective review · intent read-only for the loop · items trace to intent |
-| **improvement** | bounded inner loop · hypothesis per try · adjust can't move the bar · plateau stop · isolated tries · milestone challenge · written bar · `VALIDATE` |
-| **proportionality** | item levels · caps written down · improvement share · models tiered by role · cheap judgments at fixed points with a fallback · outcomes recorded · spending reviewed |
+- **The anchors are a ceiling.** A reason that cites one Invalid caps the score at 2; two or more
+  cap it at 1. A reason and a score that disagree are a defect in the review. Write the reason
+  first, then the number.
+- **A Redundant finding counts as a Risk.** Two copies of a rule are a disagreement waiting to
+  happen.
+- **More than half the checks missing caps the score at 2**, even if each miss is only a Risk. A
+  partial check counts as half missing.
+- **A gap the loop documents and the owner accepted**, both cited, counts as a Risk, not an
+  Invalid. Undocumented, or documented but never accepted, it stays Invalid.
+- **No way to assess it from the files:** score it and write `NOT MEASURED — <why>`. Don't guess
+  upward.
 
 ## Health label
 
-Mean of the ten scores, then:
+From the mean of the ten scores:
 
-| mean | label | meaning for the reader |
+| mean | label | for the reader |
 |---|---|---|
-| ≥ 4.0 | **fit** | run it; adopt the prescriptions at leisure |
-| 3.0 – 3.9 | **watch** | safe to run; fix the Risk items this month |
-| 2.0 – 2.9 | **treat** | fix the Invalid items before the next unattended tick |
-| < 2.0 | **stop** | don't run unattended until the Invalid items are fixed |
+| 4.0 or more | **fit** | run it; adopt the prescriptions at leisure |
+| 3.0 to 3.9 | **watch** | safe to run; fix the Risks this month |
+| 2.0 to 2.9 | **treat** | fix the Invalids before the next unattended tick |
+| under 2.0 | **stop** | don't run it unattended until the Invalids are fixed |
 
-A single `0` in **safety** caps the label at **treat** regardless of the
-mean — a loop with no kill switch and no escalation channel is not "fit"
-because its documents are tidy.
+A 0 in **safety** caps the label at **treat** whatever the mean. A loop with no kill switch and no
+escalation channel is not fit because its documents are tidy.
 
-## Sharpness (queue quality)
+## Queue sharpness
 
-Only when the loop has a queue (backlog, roadmap items, scenario list).
-Report two numbers and a list — and hand the list over; rewording items is
-`requeue`'s job, not this review's:
+Only when the loop has a queue. Report two numbers and a list, and hand the list to `requeue`;
+rewording items is its job.
 
-- **stated acceptance**: share of open items with an explicit acceptance
-  criterion or exit test.
-- **ambiguous items**: open items whose wording is judgment-only —
-  contains *improve, look at, consider, explore, clean up, review* with no
-  measurable object — as a count.
-- **the ambiguous items by id**, highest-ranked first (at most ten), with
-  file:line — handed to `requeue` to sharpen.
+- **Stated acceptance:** the share of open items with an explicit acceptance line or exit test.
+- **Ambiguous items:** the count of open items worded only as judgment (*improve, look at,
+  consider, explore, clean up, review*) with nothing measurable.
+- **The ambiguous items by id**, highest ranked first, at most ten, with file:line.
 
-Sharpness feeds the **purpose** and **reliability** scores; it is not an
-eleventh dimension.
+Sharpness feeds the purpose and reliability scores. It is not an eleventh dimension.

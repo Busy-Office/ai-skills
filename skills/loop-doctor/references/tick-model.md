@@ -1,103 +1,85 @@
-# The canonical tick
+# One tick
 
-Every scheduled autonomous loop, whatever it calls itself, is one pass
-through these stages. Map the project's loop onto them; the gaps and the
-double answers are the review.
-
-```
-trigger ──▶ wake ──▶ select ──▶ act ──▶ verify ──▶ gate ──▶ record ──▶ re-arm / stop
-```
+Every scheduled loop, whatever it calls itself, makes the same pass each time it wakes. Map the
+project's loop onto these eight stages. The gaps and the double answers are the review.
 
 ```mermaid
 flowchart LR
-  T[trigger<br/><small>one source · cadence agreed</small>] --> W[wake<br/><small>bounded read · overlap guard</small>]
-  W --> S[select<br/><small>first of ordered source · empty-queue rule</small>]
-  S --> A[act<br/><small>budget per tick</small>]
-  A --> V[verify<br/><small>separate fresh-context · default-FAIL</small>]
-  V --> G[gate<br/><small>block or log · never self-approve</small>]
-  G --> R[record<br/><small>one file · written last · archive</small>]
-  R --> X{re-arm / stop<br/><small>enumerated stops · steady state · kill switch</small>}
+  T["trigger<br/>one source · one cadence"] --> W["wake<br/>bounded read · overlap lock"]
+  W --> S["select<br/>first of an ordered source · empty-queue rule"]
+  S --> A["act<br/>budget per tick"]
+  A --> V["verify<br/>separate, fresh context · default FAIL"]
+  V --> G["gate<br/>block or log · never self-approved"]
+  G --> R["record<br/>one file · written last · archived"]
+  R --> X{"re-arm or stop<br/>listed stops · steady state · kill switch"}
   X -- re-arm --> T
 ```
 
-| stage | question to answer from the files | typical evidence |
+| stage | answer from the files | where to look |
 |---|---|---|
-| **trigger** | What fires a tick, how often, in which timezone, from which machine? Is there exactly one trigger? | crontab / launchd plist / `schedule:` in a workflow / `/loop 20m` / a driver script's sleep / a cloud routine |
-| **wake** | What is read first, in what order, and how big is it? Is there an overlap guard so tick N+1 can't start while N runs? | "read X first" rules, RESUME/STATE/QUEUE files, lock files, `flock`, a `halt` flag |
-| **select** | How is the unit of work chosen — deterministically from an ordered source, by a counter, or by the actor's judgment? What happens when the queue is empty — and does that path lead back to the project's intent? | backlog/roadmap ordering rules, tick counters ("every 4th"), "if no unblocked item then …", an Objective/intent review step |
-| **act** | Who does the work (main agent, subagent, named builder), with what budget (time, agents, cost, change size)? Is there an inner loop — a failed item retried with a stated change, up to a limit, stopping on a plateau? | builder agent, `≤ N agents per tick`, wall-time caps, change budgets, "max 3 tries per item", hypothesis lines |
-| **verify** | Who decides it worked? Is the verifier a separate, fresh-context, read-only agent? Do criteria default to FAIL until evidence flips them? | verifier/falsifier/evaluator agent, DoD checklist, "run it, don't read it" |
-| **gate** | When a human's decision is needed, does the loop block, or log a fail-closed reading and continue? Can the actor approve its own gate? | HUMAN-GATES-LOG, "never self-approve", `--stop-on-gate`, B3 escalation classes |
-| **record** | What is written at the end of a tick, where, and is that the *only* state the next tick depends on? Is it append-only? Is there an archive rule? | STATUS/QUEUE/LOG lines, commit-per-tick, metrics, outcome enums |
-| **re-arm / stop** | Under what conditions does the loop *not* run again: goal met, budget exhausted, N consecutive failures, no-progress, kill switch? How is "steady state" recognized so the loop doesn't manufacture work? | sentinels (`STATUS: COMPLETE`, `NEEDS-HUMAN`), `max` iterations, "recognize steady state", `halt` |
+| **trigger** | What fires a tick, how often, in which timezone, on which machine? Exactly one thing? | crontab, launchd plist, a workflow `schedule:`, `/loop 20m`, a driver's sleep, a cloud routine |
+| **wake** | What is read first, in what order, how big? Can tick N+1 start while tick N runs? | "read X first" rules, resume or state files, lock files, `flock`, a halt flag |
+| **select** | Is the work picked from an ordered source, by a counter, or by the actor's judgment? What happens when nothing is unblocked, and does that path lead back to intent? | ordering rules, tick counters ("every 4th"), "if no unblocked item", an objective review |
+| **act** | Who does the work, with what budget (time, agents, cost, change size)? Is a failed item retried with a stated change, up to a limit, stopping on a plateau? | builder agents, "≤ N agents per tick", wall-time caps, "max 3 tries" |
+| **verify** | Who decides it worked? A separate, fresh-context, read-only agent? Do criteria start at FAIL? | verifier agents, a definition of done, "run it, don't read it" |
+| **gate** | When a person must decide, does the loop block, or log a fail-closed reading and continue? Can the actor approve its own gate? | a gate log, "never self-approve", stop-on-gate flags, escalation classes |
+| **record** | What is written at the end, where, and is it the only state the next tick needs? Append-only? Archived? | status, queue or log lines, a commit per tick, outcome words |
+| **re-arm or stop** | When does the loop not run again: goal met, budget spent, repeated failure, no progress, kill switch? Does it recognize steady state instead of making work? | sentinels (`STATUS: COMPLETE`, `NEEDS-HUMAN`), max iterations, a halt file |
 
 ## The empty-queue ladder
 
-When nothing is unblocked, a healthy loop climbs this ladder in order
-and stops at the first rung that applies. Skipping straight to the
-bottom rung is how busywork happens.
+When nothing is unblocked, a healthy loop takes the first rung that applies. Jumping to the last
+rung is how busywork starts.
 
-1. **Declare steady state** if the current roadmap slice is genuinely
-   complete — record "nothing to do" and re-arm. This is a valid outcome.
-2. **Re-plan from intent.** Read the project's statement of *why* —
-   wherever it lives (`intent.md`, `CONTEXT.md`, a charter, an Objective
-   section; the roadmap itself does not count, it is the *what*) and the
-   current roadmap; draft the next slice as *proposals* — new roadmap items or
-   questions — and log a human gate for them. The loop reads intent; it
-   never edits it, and it never promotes its own proposals to accepted
-   scope. In a log-and-continue design it may start the safest proposal
-   on its fail-closed reading; in a blocking design it stops here.
-3. **Bounded explore** — a time-boxed investigation that produces a
-   finding, not a change, when even re-planning has nothing to offer.
+1. **Steady state.** The current roadmap slice is truly done: record "nothing to do" and re-arm.
+   This is a valid outcome.
+2. **Re-plan from intent.** Read the statement of *why* (an intent file, a charter, an Objective
+   section; the roadmap is the *what* and doesn't count) and the roadmap. Draft the next slice as
+   proposals, each citing the intent clause it serves, and log one gate for them. The loop never
+   edits intent and never accepts its own proposals. A log-and-continue loop may start the safest
+   proposal on its fail-closed reading; a blocking loop stops here.
+3. **Bounded explore.** A time-boxed investigation that produces a finding, not a change.
 
-A loop with no rung 2 has no way to renew itself except a human
-noticing the queue is empty. A loop with rung 2 but no gate on it is
-writing its own mandate.
+No rung 2: only a person noticing the empty queue can renew the loop. Rung 2 with no gate: the loop
+writes its own mandate.
 
-## Runway — real stops and stalls
+## Runway: real stops and stalls
 
-| real stop (healthy) | stall (the runway's blocker) |
+The runway is how long the loop can run unattended and what ends it first.
+
+| real stop (healthy) | stall (the blocker to name) |
 |---|---|
 | goal met: the exit criteria hold | a person needed for reversible work |
-| steady state, with a rule saying so | a blocking gate and no other work to take |
+| steady state, by a written rule | a blocking gate and no other work to take |
 | a written cap reached | an empty queue with no refill rule |
-| `HALT` | no re-arm, or no scheduler found |
-| a repeat failure or no progress, escalated, other work continuing | a lock with no stale rule (a crash jams every later tick) |
+| the halt file | no re-arm, or no scheduler found |
+| a repeated failure or no progress, escalated, while other work continues | a lock with no stale rule (one crash jams every later tick) |
 | | "continue" typed by a person |
 | | a selection rule the loop skips without saying so |
 
-A one-way door logged and worked around is neither: the loop continues.
+A one-way door that is logged and worked around is neither: the loop continues. A loop that skips
+its own selection rule is the worst stall, because it keeps running.
 
 ## The three questions
 
-Every loop must answer each of these in **exactly one place**. The
-surveyed loops that answered one of them in two files were, without
-exception, the ones with contradictions.
+Each must be answered in exactly one place. Loops that answer one of them in two files are the ones
+with contradictions.
 
-1. **Who owns "done"?** Never the actor that did the work. A separate
-   verifier, a machine-checked gate, or both. If the answer is "the
-   loop checks its own DoD", the loop can declare itself done.
-2. **Where does state live between ticks?** One file or one table,
-   named in one place, read first and written last. Two state files
-   with two counters means two loops.
-3. **Do human gates block or log?** Either is a valid design. What is
-   not valid is one file saying block and another saying log, or
-   log-and-continue with no asynchronous channel and no kill switch.
+1. **Who owns "done"?** Never the actor that did the work: a separate verifier, a machine check, or
+   both. "The loop checks its own definition of done" means it can declare itself finished.
+2. **Where does state live between ticks?** One file or table, named once, read first, written last.
+   Two state files with two counters are two loops.
+3. **Do human gates block or log?** Either is valid. One file saying block and another saying log is
+   not, nor is log-and-continue without an asynchronous channel and a kill switch.
 
-## Cross-cutting properties of an unattended loop
+## Properties of the whole tick
 
-These have no single stage; check them across the whole tick.
-
-- **Idempotence** — if a tick crashes halfway and the next tick starts,
-  is the world consistent? (Commit-per-tick and append-only records
-  usually give this for free; half-written state files don't.)
-- **Bounded context** — the sum of what the wake stage reads must not
-  grow without a rule. Line count × ticks-per-day is the bill.
-- **Observable stuckness** — from the state file alone, can a person
-  tell the loop is stuck (same item N ticks running, no commits, budget
-  breaches) without reading transcripts?
-- **Kill switch** — one documented action that stops the next tick from
-  doing anything, that doesn't require editing the rules.
-- **Single source of the cadence** — the interval appears in the
-  scheduler *and* in the docs; they must agree, and the doc should say
-  which is authoritative.
+- **Idempotent:** if a tick dies halfway, the next one finds a consistent world. A commit per tick
+  and append-only records usually give this; half-written state files don't.
+- **Bounded context:** what wake reads must not grow without a rule. Lines times ticks per day is
+  the bill.
+- **Visible stuckness:** the state file alone shows the same item running N ticks, no commits, or
+  budget breaches, without reading transcripts.
+- **Kill switch:** one documented action stops the next tick without editing the rules.
+- **One cadence:** the interval in the scheduler and in the docs agree, and the docs say which one
+  rules.

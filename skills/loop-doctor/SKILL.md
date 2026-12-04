@@ -1,58 +1,50 @@
 ---
 name: loop-doctor
-description: "Reviews or sets up a scheduled autonomous loop (cron, /loop, routine, driver script): draws one tick, scores it, finds stale, contradictory or unsafe rules. Use when someone asks how their loop works, wants it reviewed or made safer, or says it is stuck, drifting, doing busywork or doesn't stop."
+description: "Use when someone asks how their scheduled autonomous loop works (cron, /loop, a routine, a driver script), wants it reviewed, scored, made safer or set up, or says it is stuck, drifting, doing busywork or won't stop. Not for run costs (loop-economist) or the agents inside one run (graph-engineer)."
 ---
 
 # Loop Doctor
 
-A scheduled loop runs when nobody is looking, and its design is never in
-one file: scheduler → driver → skill → rules in `CLAUDE.md` → a
-definition-of-done → a gate log → a state file. Each was written at a
-different time, and they drift. The loop keeps running on whichever copy
-it happens to read.
+A loop that runs on a schedule is described in many files: the scheduler, a driver, a skill, the
+rules file, a definition of done, a gate log, a state file. They were written at different times
+and they drift apart. The loop obeys whichever copy it happens to load.
 
-Loop-doctor has two modes. **Review** (the default) produces one artifact —
-a review that is **diagram first, score second, rows third** — and costs the
-project nothing. **Setup** (only when asked to set up, design or fix a loop)
-walks through the few decisions the project must make and writes the loop's
-rules and config as one diff, after approval. Both measure against
-`references/loop-concept.md`, the complete loop: roadmap-driven, re-planning
-from intent, try-verify-adjust until right, challenged at milestones against
-a cited bar, spending in proportion, with Jev at fixed points when present.
+This skill has two modes:
+
+- **Review** (the default): one report, diagram first, score second, finding rows third. It costs
+  the project nothing.
+- **Setup** (only when asked to set up, design or rebuild a loop): ask the few questions the files
+  can't answer, then write the loop's rules and config as one diff, after a yes.
+
+Both measure the loop against `references/loop-concept.md`, the complete loop.
 
 ```mermaid
 flowchart LR
-  A["inventory.mjs<br/>≤ 2 s · read-only"] --> B["map onto<br/>the tick"]
+  A["inventory<br/>read-only, ≤ 2 s"] --> B["map onto<br/>the tick"]
   B --> C["audit<br/>Invalid · Redundant · Risk"]
-  C --> D["score<br/>10 × 0–5 → health"]
-  D --> E["prescribe<br/>what closes a finding"]
-  E --> F["review<br/>diagram · score · rows · do-next"]
-  F -. only when asked .-> G["apply"]
+  C --> D["score<br/>10 × 0–5"]
+  D --> E["prescribe"]
+  E --> F["compare with<br/>the concept"]
+  F --> G["write the review"]
+  G -. only when asked .-> H["apply"]
 ```
 
-## The guard-rail: no overhead on the project
+## Reading rules
 
-Review mode follows `principle-write-nothing-unasked` (no `refresh`
-command either). What is particular to this skill:
+Follow `principle-write-nothing-unasked`. On top of it:
 
-- **Read from the digest, not the files.** The inventory's `rulesDigest`
-  (the lines that govern behavior, with file:line, the sections a tick
-  uses first) and `sections` (every heading's line range, `used` where the
-  loaded rules point) are the reading. Open a file only to confirm a
-  finding's citation or to read a `used` section the digest can't settle —
-  and batch those reads, several ranges in one command. **Budget: ~1,500
-  lines of governing text opened in all** — the rules files, the sections a
-  tick uses, the scripts the rules run, and the intent and config sections;
-  the skill's own files don't count. The receipt reports the number.
-  The inventory gives each state file's line count, and the count *is* the
-  finding. A queue or log under about 40 lines may be read whole; say so in
-  the receipt.
-- **Stay blind to earlier reviews.** Don't open the files the inventory
-  lists under `priorReviews`; a previous score anchors the new one. The
-  footer says they were skipped.
-- **The receipt** also says that no state file was read whole.
+- **Read the digest, not the files.** The inventory's `rulesDigest` (the governing lines, with
+  file:line) and `sections` (every heading's line range, marked `used` where the loaded rules
+  point) are your reading. Open a file only to confirm a citation or to read a `used` section the
+  digest can't settle. Batch those reads.
+- **Budget: about 1,500 governing lines opened in all**: rules files, the sections a tick uses, the
+  scripts the rules run, the intent and config. This skill's own files don't count.
+- **State files are measured, not read.** The inventory gives each one's line count and growth;
+  that number is the finding. A file under about 40 lines may be read whole; say so in the footer.
+- **Don't open earlier reviews** (`priorReviews`). An old score anchors the new one. The footer
+  says they were skipped.
 
-## Workflow
+## Review
 
 ### 1. Inventory
 
@@ -60,203 +52,152 @@ command either). What is particular to this skill:
 node <skill-dir>/scripts/inventory.mjs <repo-path> > <scratchpad>/loop-inventory.json
 ```
 
-Triggers (cron, launchd, workflow `schedule:`, `/loop Nm`, cloud-routine
-mentions), drivers, governing docs, loop skills/commands, agents, state
-files with size and growth, the intent document and who references it,
-queue sharpness, and the cheap checks: repeated sentences across files,
-dangling references (dead vs moved), numbers that disagree for the same
-phrase, terminal sentinels with entries after them, swallowed errors,
-single-OS drivers. Under `concept`: a loop config file, Jev calls (from
-the driver or a hook, or only in docs), verifier agents, kill-switch, cap,
-inner-loop and challenge mentions, and milestone tags — the evidence for
-step 5b. `runway` holds what could stall the loop (re-arm evidence, the
-lock and its stale rule, the oldest open gates, the empty-queue rule) and
-the recent record commits. Read all of it. It is evidence, not conclusions.
+It finds triggers, drivers, governing docs, loop skills, agents, state files (size and growth),
+the intent document, queue sharpness, and runs the cheap checks: repeated sentences, dead or moved
+references, numbers that disagree, sentinels with entries after them, swallowed errors, single-OS
+drivers. `concept` holds the evidence for step 6 (config file, Jev calls, verifier agents, kill
+switch, caps, milestone tags). `runway` holds what could stall the loop and the recent record
+commits. Treat all of it as evidence, not conclusions.
 
-No trigger, no driver, no loop docs → this project has no scheduled
-loop. Say so in three lines and stop.
+No trigger, no driver and no loop docs: there is no scheduled loop. Say so in three lines and stop.
 
-### 2. Map onto the tick
+**Done when** the inventory JSON is in the scratchpad and you have read all of it.
 
-`references/tick-model.md`. Fill the eight nodes — trigger, wake, select,
-act, verify, gate, record, re-arm/stop — with the project's real file
-names and numbers. A node with two answers is a finding; a node with none
-is usually the worse one. Answer the three questions once each: who owns
-"done", where does state live between ticks, do human gates block or log.
-Climb the empty-queue ladder (steady state → re-plan from intent as
-proposals → bounded explore) and note which rungs exist.
+### 2. Map one tick
 
-State the **runway** in one line: how long the loop can run unattended
-and what stops it first — a real stop (goal met, steady state, a written
-cap, `HALT`, an escalated repeat failure while other work continues) or a
-stall (a person needed for reversible work, a blocking gate with nothing
-else to take, an empty queue with no refill rule, no re-arm, a lock with
-no stale rule, "continue" typed by hand, a rule the loop skips without
-saying so). The first stall is the blocker, with file:line; add an
-estimate in ticks or days only when cadence, cap and queue length are all
-written down, labelled *estimate*. Check the recent record commits
-(`runway.recentTicks`) against what the selection rule would have picked —
-a loop that silently skips its own rule stalls in the worst way: it keeps
-running. `tick-model.md` has the lists.
+Fill the eight stages of `references/tick-model.md` (trigger, wake, select, act, verify, gate,
+record, re-arm or stop) with the project's real file names and numbers. A stage with two answers
+is a finding; a stage with none is usually a worse one. Note which rungs of the empty-queue ladder
+exist. Then write three lines:
 
-State **built vs declared** in one sentence: what runs today, what the
-documents describe in the present tense that is only planned, simulated
-or dormant. It is often the sentence the reader needs most.
+- **The three questions**, each answered once: who owns "done", where state lives between ticks,
+  do human gates block or log.
+- **Runway:** what stops the loop first, a real stop or a stall, with file:line. Check the recent
+  record commits (`runway.recentTicks`) against what the selection rule would have picked. Give a
+  time or tick figure only when cadence, cap and queue length are all written down, and label it
+  *estimate*.
+- **Built vs declared:** one sentence on what runs today versus what the documents describe in the
+  present tense but is only planned, simulated or dormant.
+
+**Done when** every stage has a file or is marked missing, and the three lines are written.
 
 ### 3. Audit
 
-`references/checklist.md` — every item says why it matters unattended and
-how a miss is classified:
+Walk `references/checklist.md`. Class each miss:
 
-- **Invalid** — the loop does not do what its files say, or cannot.
-- **Redundant** — the same rule in more than one place; name the copy the
-  loop actually loads.
-- **Risk** — nothing wrong yet; the design lets it go wrong silently.
+- **Invalid**: the loop does not do what its files say, or cannot.
+- **Redundant**: the same rule in more than one file. Name the copy the loop loads.
+- **Risk**: nothing is wrong yet, but the design lets it go wrong silently.
 
-One row per finding: id · what · where (file:line) · exact fix.
-"Consider consolidating" is not a row.
+One row per finding: id, what, where (file:line), the exact fix. "Consider consolidating" is not a
+fix. If the loop has a queue, list the ambiguous items (no acceptance line, or judgment words such
+as *improve*, *look at*, *clean up*) by id and file:line, and hand them to `requeue`. Don't reword
+them yourself.
 
-If the loop has a queue, list the **ambiguous items** — acceptance
-unstated, or judgment-worded (*improve, look at, consider, clean up*) — by
-id and file:line, and hand them to `requeue`. Rewording them is its job.
+**Done when** every checklist item is a row, a pass, or marked not applicable.
 
 ### 4. Score
 
-`references/scorecard.md`. Ten dimensions, 0–5 by the anchors, one-line
-reason each citing a file or a number; mean → health label (`fit · watch
-· treat · stop`; a 0 in safety caps at *treat*). The score summarizes the
-rows; a reader must be able to go from a score line to the rows behind it.
+Use `references/scorecard.md`: ten dimensions, 0 to 5. For each, write the one-line reason first
+(a file:line or a number from the project, then the finding ids), count the Invalid ids in it,
+apply the ceiling, and only then write the number. The mean gives the health label.
 
-Score last, and score from the reason: write the one-line reason first —
-a file:line or a number from the project, then the finding ids —
-count the Invalid ids in it, and apply the ceiling (one → ≤ 2, two or more
-→ ≤ 1) before writing the number. Scores drift high on exactly the dimensions
-whose reasons cite two Invalids.
+**Done when** every score obeys its reason's ceiling.
 
 ### 5. Prescribe
 
-`references/patterns.md`. Recommend only what closes a finding or a gap
-from step 2, with its cost. Three habits kept beat twelve written down.
+From `references/patterns.md`, recommend only what closes a finding or a gap from step 2, with its
+cost. Three habits kept beat twelve written down.
 
-### 5b. Compare against the loop concept
+**Done when** each prescription names the finding it closes.
 
-`references/loop-concept.md` is the target. Go through its slots `c1`–`c26`
-and mark each **present** (file:line), **missing** (where it should live)
-or **contradicted** (both answers). One row for every missing or
-contradicted slot; the present ones show in the scores. List every **human-input point** (start
-it, answer a blocking gate, clarify an item, refill the queue, notice it
-is stuck, decide it is done) with what removes each. Then the concept's
-rules the loop lacks, **worded for this project's files, paste-ready** for
-the rules file the driver actually loads — every placeholder a real name,
-and no line that contradicts a rule already in that file. Keep the principles: the human
-leaves the critical path, not the decision; good, not just done — in
-proportion.
+### 6. Compare with the loop concept
 
-### 6. Write the review
+Mark each slot `c1` to `c26` of `references/loop-concept.md` present, partial, missing,
+contradicted, or not applicable. Every slot that is not present gets a row. List every point where
+a person must act today (start it, answer a gate, clarify an item, refill the queue, notice it is
+stuck, decide it is done) and what would remove it. Then write the concept's missing rules as a
+paste-ready block for the rules file the driver loads: every placeholder a real name, no line that
+contradicts a rule already in that file or a recorded owner decision.
 
-`references/report-template.md`, exactly: ≤ 60 words, the tick diagram
-with real file names, files-by-role, the score block, the finding tables,
-prescriptions, the concept comparison, do-next (≤ 5), footer receipt. Prose outside tables/diagrams/code ≤ 450 words in total (the
-paste-ready rule is a code block and doesn't count). Then a terminal
-summary of ≤ 8 lines: one sentence on the loop, the health label and
-mean, findings by class, the first fix.
+**Done when** every non-present slot has a row and the paste block has no placeholder left.
 
-### 7. Apply — only when asked
+### 7. Write the review
 
-Invalid and Redundant fixes you proposed, one commit per class, diff
-shown first. Risk items and pattern adoption stay separate decisions:
-they change how the loop behaves, and a loop's behavior should never
-change as a side effect of being looked at.
+Fill `references/report-template.md` exactly. Save it to the scratchpad or the path the person
+named, never into the target repo. Then give a terminal summary of eight lines or fewer: the loop
+in one sentence, the health label and mean, findings by class, the first fix.
 
-## Setup mode — only when asked
+**Done when** the review is saved and its footer receipt is filled in.
 
-When someone asks to set up, design or rebuild their loop (not to review
-it), after steps 1–2:
+### 8. Apply, only when asked
 
-1. **Ask only what the files can't answer**, each with the concept's default
-   as the recommendation: where the roadmap and intent live (if the
-   inventory didn't find them), which kinds of work need which critique
-   lenses, the per-item and per-week caps, the improvement share, the
-   escalation channel, and whether Jev is available (`jev doctor`). At most
-   seven questions; take "defaults" as an answer.
-2. **Draft one diff**, written for this project's files: the concept's
-   rules as a section of the rules file the driver loads (never a second
-   copy); a `loop.config.json` with levels, caps, share, lenses, models,
-   stops, halt file and channel; the role → agent mapping; the Jev calls
-   at their fixed points, each with its fallback, if Jev is available.
-3. **Show it and wait.** Write only after an explicit yes, as one commit.
-   Never write the scheduler or driver entry — say which to use and why;
-   where money and machines are involved, the person decides.
-4. Then run review mode on the result, so the new loop gets the same score
-   as any other.
+Apply the Invalid and Redundant fixes you proposed: show the diff first, one commit per class.
+Risk fixes and new patterns are separate decisions. They change how the loop behaves, and a loop's
+behavior must never change as a side effect of being reviewed.
+
+## Setup
+
+When asked to set up, design or rebuild a loop, run review steps 1 and 2, then:
+
+1. **Ask only what the files can't answer**, at most seven questions, each with the concept's
+   default as your recommendation: where the roadmap and intent live, which critique lens fits
+   which kind of work, caps per item and per week, the improvement share, the escalation channel,
+   and whether Jev is available (`jev doctor`). Accept "defaults" as an answer.
+2. **Draft one diff** for this project's files: the concept's rules as a section of the rules file
+   the driver loads (never a second copy), a `loop.config.json` (levels, caps, share, lenses,
+   models, stops, halt file, channel), the role-to-agent mapping, and, if Jev is available, its
+   calls at their fixed points, each with a fallback.
+3. **Show it and wait.** Write it as one commit only after an explicit yes. Never write the
+   scheduler or driver entry yourself: say which to use and why. Money and machines are the
+   person's call.
+4. **Review the result** with the review steps, so a new loop is scored like any other.
+
+**Done when** the committed loop has its own review.
 
 ## Judgment calls
 
-**The copy that's loaded is the real one.** A rule in `CLAUDE.md`, a
-`SKILL.md` and a `docs/*.md` is obeyed in whichever the driver puts in
-context. Keep that one; turn the others into a one-line pointer.
-
-**Sentinels are state, not history.** A stop rule that greps for
-`STATUS: COMPLETE` works once. If the log continued past it, the stop
-rule is broken *now*. Rank it above almost everything.
-
-**Two drivers is zero drivers.** Don't pick the winner; report that
-precedence is undefined and propose the person choose.
-
-**Absence of a stop is a finding; absence of a human is not.** Log-and-
-continue is a legitimate design. It must then have an asynchronous
-escalation channel and a kill switch — check for those instead.
-
-**Intent is read, never written, by the loop.** Re-planning from intent
-when the queue runs dry is the right rung — as gated proposals. A loop
-that promotes its own proposals is writing its own mandate.
-
-**Good, not just done — in proportion.** A loop with no challenge step
-converges on "done"; one that challenges every item never finishes. Look for
-the middle: one lens on standard items, a real review per milestone, a
-written share and caps.
-
-**The doer never moves the bar.** A loop that can rewrite an acceptance
-line to pass will, eventually. Rank it with self-approval.
-
-**Jev advises; code decides.** A Jev call that lives only in a skill is a
-wish; one that replaces the verifier is a hole. Look for it in the driver
-or a hook, with a fallback, and with its outcomes recorded.
-
-**The user's decisions stand.** A slot the user deliberately left out
-(Jev at two points only, a rule they refused) is *not applicable — user
-decision* with the file:line, not a gap to argue with. Before pasting or
-prescribing anything, look for a recorded "refused", "do not re-raise" or
-"decided" on the same subject; if there is one, don't paste against it —
-one row saying the concept differs and the user decided, nothing more.
-
-**Continuous means never stalled, not never stopped.** A loop that reaches
-steady state and stops is healthy; one that always has a next item because
-a rule is always true is not continuous, it's unbounded. How clear the
-objective is belongs to `sharpen-intent`; this review checks the loop is
-anchored to it and knows when it's met.
-
-**No driver script is not no loop.** When the Claude session following the
-rules is the driver, the scripts the rules tell it to run
-(`instructedScripts`) are its code — guards, recorders, locks.
-
-**Explain before you judge.** If the diagram was hard to draw from the
-files, say so once — that difficulty is itself a finding.
+- **The loaded copy is the real one.** When a rule sits in several files, keep it where the driver
+  loads it and make the others one-line pointers.
+- **A sentinel is current state, not history.** A stop rule that greps for `STATUS: COMPLETE` is
+  broken now if the log continued past the marker. Rank it near the top.
+- **Two drivers means no driver.** Don't pick the winner. Report that precedence is undefined and
+  let the person choose.
+- **No driver script is still a loop.** When the session following the rules is the driver, the
+  scripts the rules tell it to run (`instructedScripts`) are its code.
+- **No stop is a finding; no human is not.** Log-and-continue is a valid design if it has an
+  asynchronous escalation channel and a kill switch. Check for those.
+- **Continuous means never stalled, not never stopped.** A loop that reaches steady state and stops
+  is healthy. One that always has work because a rule is always true is unbounded.
+- **The loop reads intent; it never writes it.** Re-planning from intent is right only as gated
+  proposals. A loop that accepts its own proposals writes its own mandate. Whether the intent is
+  clear is `sharpen-intent`'s job.
+- **The doer never moves the bar.** A loop that can edit an acceptance line to pass will. Rank it
+  with self-approval.
+- **Good, not just done, in proportion.** No challenge step converges on "done"; a challenge on
+  every item never finishes. Look for one lens on standard items, one review per milestone, a
+  written share and caps.
+- **Jev advises; code decides.** A Jev call that lives only in a skill is a wish; one that replaces
+  the verifier is a hole. It belongs in the driver or a hook, with a fallback and recorded
+  outcomes.
+- **Recorded owner decisions stand.** If the files say the owner refused, closed or limited
+  something, mark that slot *not applicable — owner decision* with the file:line. Don't paste or
+  prescribe against it.
+- **Hard to draw is a finding.** If the diagram was hard to build from the files, say so once.
 
 ## Files
 
-- `scripts/inventory.mjs` — discovery + cheap checks; `--self-test`.
-- `references/tick-model.md` — the tick, the empty-queue ladder, the
-  three questions.
-- `references/checklist.md` — dimensions → checks, with the why.
-- `references/scorecard.md` — anchors, health label, sharpness.
-- `references/patterns.md` — prescriptions catalog.
-- `references/loop-concept.md` — the target: the complete loop, its roles,
-  Jev points, inner loop, challenge, proportion, doors and stops, config,
-  and paste-ready rules.
-- `references/report-template.md` — the review, exactly.
-- `evals/gauntlet/` — the bar this skill's output is graded against.
+- `scripts/inventory.mjs`: discovery and cheap checks; `--self-test` runs it on `fixtures/`.
+- `references/tick-model.md`: the eight stages, the empty-queue ladder, runway, the three questions.
+- `references/checklist.md`: every check, why it matters unattended, and its class.
+- `references/scorecard.md`: anchors, ceilings, health label, queue sharpness.
+- `references/patterns.md`: prescriptions with their cost.
+- `references/loop-concept.md`: the target loop, slots `c1` to `c26`, config, paste-ready rules.
+- `references/report-template.md`: the review, exactly.
+- `evals/gauntlet/`: the bar the review is graded against.
 
-## Related
+Sibling skills and hand-offs: `busy-office-mode`'s `references/loop-family.md`.
 
-Siblings and hand-offs: `busy-office-mode`'s `references/loop-family.md`.
+**Reply:** the review in `references/report-template.md`, saved outside the target repo, plus an
+eight-line terminal summary; in setup mode, the diff and the questions first, and nothing written
+before a yes.
