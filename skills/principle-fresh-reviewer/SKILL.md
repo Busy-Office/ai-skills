@@ -1,28 +1,27 @@
 ---
 name: principle-fresh-reviewer
-description: "Apply when work is about to be reviewed, verified or judged: the reviewer never built it. Another model, or a fresh context handed the diff, the goal and the principles it judges against, not the builder's conclusion."
+description: "Apply when work is about to be reviewed, verified or judged: the judge is not the builder. Use another model or a fresh context, handed the work and the goal, not the builder's verdict. Not for running the review itself (use review)."
 ---
 
 # Fresh reviewer
 
-**Apply when** a change, plan, report or claim is about to be judged: a review round, a verifier, a
-check before the user sees it.
+**Apply when** a change, plan, report or claim is about to be judged: a review round, a verifier
+step, a last check before the user sees it.
 
 **The rule.**
 
-- **The reviewer did not build it.** Another model where one is available, otherwise a fresh
-  context. Never the builder grading its own work, and never a context that holds the builder's
-  reasons.
-- **Hand it the work, not your view of it:** the diff or the artifact, the goal, the user's
-  decisions verbatim, and the principles it judges against. A reviewer handed a hypothesis tends to
-  return it confirmed.
-- **It reports; it does not fix.** A fix is the next round, by a fresh fixer, and the fix gets its
-  own review.
-- **Wide or risky change:** two reviewers on different models. Different reviewers catch different
-  real bugs. Merge their findings; do not average them.
+- **The judge did not build it.** Another model when available, otherwise a new context. Never
+  the builder grading itself, never a judge briefed from the builder's reasoning.
+- **Hand over the work, not an opinion of it:** the diff or artifact, the goal, the user's
+  decisions word for word, and the principles it is judged against. A judge told what to expect
+  tends to find it.
+- **The judge reports; it does not fix.** A fresh fixer fixes in the next round, and the fix is
+  judged again.
+- **Wide or risky change:** two judges on different models. Each catches real bugs the other
+  misses. Merge their findings; never average them.
 
-**Why.** The builder's context holds every reason the work looks right. A fresh reader sees only
-what is on the page, which is all the next reader will see.
+**Why.** The builder remembers every reason the work should be right. A fresh reader sees only the
+page, which is all the next reader gets.
 
-**The sign you skipped it.** "I reviewed my changes and they look good"; a reviewer briefed with the
-builder's summary; one agent fixing and approving in the same turn.
+**The sign you skipped it.** "I reviewed my own changes and they look good"; a judge briefed with
+the builder's summary; one agent fixing and approving in the same turn.

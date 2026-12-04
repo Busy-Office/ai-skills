@@ -1,26 +1,26 @@
 ---
 name: principle-attack-the-premise
-description: "Apply when two fixes that share one premise have failed the same check: write the premise down and test it directly before writing another fix that assumes it."
+description: "Apply when a second fix fails the same check, a finding keeps coming back, or patching goes in circles (\"still broken\", \"one more edge case\"): name the belief every fix assumed and test it before writing another fix."
 ---
 
 # Attack the premise
 
-**Apply when** a second fix built on the same belief fails the same check, or a round of patching
-keeps reopening the same finding.
+**Apply when** two fixes that rest on the same belief have failed the same check, or one finding
+reopens round after round.
 
 **The rule.**
 
-- **Write the premise down:** the one sentence every failed fix assumed.
-- **Test it before the next fix.** Find an observation that would come out differently if the
-  premise were false, and make it (Ran). Look at where the failures fall, not only how many there
-  are.
-- **Follow the evidence.** Premise false → the cause is elsewhere; look for what the failures share
-  that the premise did not predict. Premise true → ask the next why (`principle-fix-root-causes`).
-- **Redesign rather than patch** when the premise falls. Remove the condition; do not add a
+- **Name the premise:** the sentence every failed fix took for granted.
+- **Test the premise, not a fix.** Make an observation that would come out differently if the
+  premise were false (Ran). Study where the failures fall, not only how many.
+- **Go where the evidence points.** Premise false: look for what the failures share that the
+  premise did not predict. Premise true: ask the next why
+  (`principle-fix-root-causes`).
+- **Redesign when the premise falls.** Remove the condition that causes the failure. Do not add a
   mechanism that cleans up after it.
 
-**Why.** Each failed fix is evidence against the belief it assumed. A third fix on that belief
+**Why.** Each failed fix is evidence against the belief behind it. A third fix on the same belief
 spends effort where the evidence says the cause is not.
 
-**The sign you skipped it.** Round three of fixes to one design; "one more edge case" on a finding
-that keeps coming back; a clean-up job added to undo what the design keeps doing.
+**The sign you skipped it.** A third round of fixes to one design; "one more edge case" for a
+finding that keeps returning; a cleanup job added to undo what the design keeps doing.

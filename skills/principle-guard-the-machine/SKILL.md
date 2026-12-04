@@ -1,29 +1,28 @@
 ---
 name: principle-guard-the-machine
-description: "Apply before spawning agents, writing a Workflow script's fan-out or running a test suite: by default at most 3 agents at once and one full test suite at a time, and short commands that finish inside subagents."
+description: "Apply before spawning agents, fanning out a workflow script, or running a full test suite or long command: at most 3 agents at once, one full suite at a time, short commands inside subagents. Not for picking which model does a task."
 ---
 
 # Guard the machine
 
-**Apply when** you spawn agents, write or review a Workflow script's fan-out, run a full test suite,
-start a long command, or brief a subagent that will run commands.
+**Apply when** you spawn agents, write or review a script that fans work out to agents, run a full
+test suite, start a long command, or brief a subagent that will run commands.
 
 **The rule.**
 
-- **At most 3 agents at once**, launched by hand or fanned out by a Workflow script. Queue the rest,
-  or run the fan-out in waves.
-- **One full test suite at a time**, across every agent and the coordinator. Agents run targeted
-  tests; the full suite runs once, alone, at the end, by the coordinator.
-- **Short commands in subagents.** A subagent runs commands that finish and print a result:
-  targeted tests, a bounded window, a timeout. A long silent command (a full suite, a watch mode, a
-  server) stalls the agent and can kill the run.
-- **A crashed or starved run is not red.** Re-run it alone before judging it.
+- **No more than 3 agents at once**, whether launched by hand or by a script. Queue the rest, or
+  fan out in waves.
+- **One full test suite at a time** across the coordinator and every agent. Agents run targeted
+  tests; the coordinator runs the full suite once, alone, at the end.
+- **Subagents run short commands** that finish and print a result: targeted tests, a bounded
+  output window, a timeout. A long silent command (a full suite, a watch mode, a server) stalls the
+  agent and can kill the run.
+- **A crashed or starved run is not a failure.** Re-run it alone before you judge it.
 
-The agent count and the suite count are defaults. A limit the user or the repository states wins,
-higher or lower.
+These counts are defaults. A limit the user or the repository sets wins, higher or lower.
 
-**Why.** Parallel suites and too many agents starve one machine. Runs crash with no summary, which
-reads as a red build and spends a round on nothing.
+**Why.** Parallel suites and too many agents starve one machine. Runs die without a summary, which
+looks like a red build and wastes a round.
 
-**The sign you skipped it.** Two suites in flight; a fourth agent "just for this"; a subagent that
-never returned; a failure that passed when re-run alone.
+**The sign you skipped it.** Two suites running at once; a fourth agent "just for this"; a subagent
+that never came back; a failure that passed when re-run alone.

@@ -1,33 +1,32 @@
 ---
 name: principle-prove-it-works
-description: "Apply before saying done, citing an agent's report, or recommending on a fact: grade every claim Ran, Read or Inferred, and re-run a claim before citing it."
+description: "Apply before saying done, passing on what a subagent reported, or recommending on a fact: grade each claim Ran, Read or Inferred, and re-run or reopen it before citing it. Not for plain answers."
 ---
 
 # Prove it works
 
-**Apply when** you are about to say "done", cite what an agent reported, recommend on a fact, or
+**Apply when** you are about to say "done", repeat an agent's report, recommend on a fact, or
 hand the user evidence.
 
-**The rule.** Every claim carries one grade:
+**The rule.** Give every claim one grade:
 
-| grade | means |
+| grade | meaning |
 |---|---|
-| **Ran** | a tool printed it in this session; the command and its output are there to point at |
-| **Read** | you opened the line: a real `file:line`, or the library's own source |
-| **Inferred** | anything else: memory, an agent's summary, an argument for why it should hold |
+| **Ran** | a tool printed it in this session; you can point at the command and output |
+| **Read** | you opened the exact line: a real `file:line`, or the library's own source |
+| **Inferred** | everything else: memory, an agent's summary, an argument |
 
-- **Re-run before citing.** An agent's Ran claim is Inferred to you until you re-run it. Its Read
-  citation is Inferred until you open the line. A claim that fails when re-run is a finding.
-- **Decide on Ran or Read.** An Inferred fact a decision rests on gets run or read first, or is
-  reported as **unproven**.
-- **Check the real thing**, not a proxy: the feature path and the actual value, not "it compiles",
-  a file's timestamp or an agent's self-report. When the project has a verify skill
-  (`make-verify-skill` makes one), run it on the real app. A green suite alone is not the real
-  output.
+- **Old or borrowed proof is Inferred.** An agent's Ran claim, or your own from before the last
+  edit, stays Inferred until you re-run it; a cited `file:line` until you open it. A claim that
+  fails when re-run is a finding.
+- **Decide only on Ran or Read.** If a decision rests on an Inferred fact, run or read it first, or
+  report the fact as **unproven**.
+- **Check the real output.** Run the feature path and read the actual value, not "it compiles"
+  or a self-report. If the project has a verify skill (`make-verify-skill` builds one), run it on
+  the real app. A green suite alone is not done.
 
-**Why.** A writeup that sounds right reads the same whether or not it is true. The grade tells the
-reader how much weight each sentence bears. Re-running catches the report that describes the work
-it meant to do.
+**Why.** A report reads the same whether it is true or not. The grade shows how much weight each
+sentence bears; re-running catches the report that describes the work it meant to do.
 
-**The sign you skipped it.** A "done" with no command output beside it; "the agent confirmed"; a
-`file:line` nobody opened; a test result from before the last edit.
+**The sign you skipped it.** A "done" with no output next to it; "the agent confirmed"; a
+`file:line` nobody opened; a test run from before the last change.

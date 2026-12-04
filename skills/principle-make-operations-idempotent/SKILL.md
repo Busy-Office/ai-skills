@@ -1,25 +1,25 @@
 ---
 name: principle-make-operations-idempotent
-description: "Apply when designing a command, handler, migration or loop step that can be retried, replayed or interrupted: running it twice, or resuming it halfway, ends in the same state as running it once."
+description: "Apply when designing a command, handler, job, migration or loop step that may be retried, replayed or interrupted: running it twice, or resuming it halfway, must end in the same state as one clean run. Not for read-only queries."
 ---
 
 # Make operations idempotent
 
 **Apply when** an operation can run more than once: a retried request, a redelivered event, a job
-restarted after a crash, a migration re-run, a loop tick that wakes twice.
+restarted after a crash, a migration run again, a scheduled step that fires twice.
 
 **The rule.**
 
 - **Same input, same end state.** A second run finds the work done and does nothing, or converges
-  to the same result. It never doubles a record, a payment or a message.
-- **Key the effect, not the attempt:** an idempotency key, a natural unique key or a stored
-  "already done" marker, checked in the same transaction as the write.
-- **Interrupted halfway → resumable.** Each step is safe to repeat, or the whole operation is one
-  transaction.
-- **Test it:** run it twice, and kill it halfway and run it again. The state matches one clean run.
+  on the same result. It never doubles a record, a charge or a message.
+- **Key the effect, not the attempt:** an idempotency key, a natural unique key, or a stored "done"
+  marker, checked in the same transaction as the write.
+- **Interrupted halfway means resumable.** Every step is safe to repeat, or the whole operation is
+  one transaction.
+- **Prove it:** run it twice; kill it halfway and rerun. The state matches one clean run.
 
-**Why.** Retries, redelivery and restarts are normal. An operation that is only correct once is
-wrong on the first network timeout.
+**Why.** Retries, redelivery and restarts are normal. An operation right only once breaks on the
+first timeout.
 
-**The sign you skipped it.** "It only runs once"; a duplicate after a retry; a clean-up script for
-half-finished runs.
+**The sign you skipped it.** "This only ever runs once"; a duplicate after a retry; a clean-up
+script for half-finished runs.
