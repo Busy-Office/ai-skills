@@ -17,7 +17,7 @@ const confirmed = []
 let dry = 0
 
 while (dry < 2 && (!budget.total || budget.remaining() > 50_000)) {  // K = 2; headroom
-  const found = []                                     // waves of 3, see topologies.md
+  const found = []                                     // waves of the default cap (3, principle-guard-the-machine); topologies.md, Waves
   for (const wave of waves(FINDERS))
     found.push(...(await parallel(wave.map((f) => () =>
       agent(f.prompt, { phase: 'Find', label: `find:${f.key}`, schema: BUGS }))))

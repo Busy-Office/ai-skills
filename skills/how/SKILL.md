@@ -1,6 +1,6 @@
 ---
 name: how
-description: "Use when someone asks how X works or where something lives or should go. Explains the overview, key parts, flow, locations and gotchas, each traced to file:line. Not why or history (why)."
+description: "Use when someone asks how X works or where something lives or should go. Explains the overview, key parts, flow, locations and gotchas, each traced to file:line. Not for why or history (why)."
 ---
 
 # How

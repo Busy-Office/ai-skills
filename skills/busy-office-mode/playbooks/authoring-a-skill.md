@@ -23,7 +23,8 @@
    (`principle-prove-it-works`). A score from that run → `principle-explain-the-number`.
 6. **Run the repository's checks**, one at a time: frontmatter, links and named skills resolve,
    its consistency or lint scripts.
-7. **Review.** `busy-office:review` on the diff against the goal.
+7. **Review.** `busy-office:review` on the diff against the goal. A skill or docs diff is not a code
+   diff, so review runs without `busy-office:no-comments`.
 8. **Ship.** A plugin releases through `plugin-release`; anything else lands through `landing`.
 
 **Reply:** what the skill does and what triggers it, its layer, the trigger tests (should load /

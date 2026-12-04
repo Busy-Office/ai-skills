@@ -126,6 +126,8 @@ a design problem, offer the full review in one line.
 and Fix rounds as one Workflow: a builder, a cheap verifier after each build or fix, a fresh
 reviewer, and a fresh fixer while should-fix findings stay open. It stops on the
 `principle-stop-on-a-rule` rules; its header lists every status and every `args` field.
+A fixed finding that comes back stops it with `returning finding`, not `plateau`: run
+`principle-attack-the-premise` on the belief behind it next.
 
 - Run it only when the user opted in to a Workflow.
 - Fill `args` from the briefs `deploy-agents` writes. Give `reviewModel` a different model from

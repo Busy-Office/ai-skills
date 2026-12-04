@@ -27,10 +27,12 @@ export const meta = {
 // suite (principle-guard-the-machine).
 //
 // Returns { status, why, rounds }. status, the principle-stop-on-a-rule stop
-// rules plus two of this script's own:
+// rules plus three of this script's own:
 //   done           clean review, every claim Ran or Read; the coordinator's
 //                  full suite comes next
-//   plateau        a fixed finding came back, or two rounds fixed nothing new
+//   returning finding  a fixed finding came back; not yet a plateau: run
+//                  principle-attack-the-premise on the belief behind it next
+//   plateau        two rounds fixed nothing new
 //   budget         3 review rounds used, or the "+Nk" budget cannot pay a round
 //                  (agent count and minutes stay with the coordinator)
 //   scope growth   an agent named a new contract, package or permission
@@ -169,7 +171,7 @@ for (let round = 1; round <= maxRounds && !result; round++) {
   const decision = shouldFix.length === 0 && work.claims.length === 0 ? ['unproven', 'no claims returned, so nothing was checked']
     : shouldFix.length === 0 && unproven.length === 0 ? ['done', 'no should-fix findings; every claim Ran or Read']
     : shouldFix.length === 0 ? ['unproven', `still Inferred: ${unproven.map((r) => r.claim).join('; ')}`]
-    : returned.length ? ['plateau', `came back: ${returned.map((x) => x.id).join(', ')}`]
+    : returned.length ? ['returning finding', `came back: ${returned.map((x) => x.id).join(', ')}; attack the premise next (principle-attack-the-premise)`]
     : stale >= 2 ? ['plateau', 'two rounds fixed nothing new']
     : round === maxRounds ? ['budget', `${maxRounds} review rounds used, ${shouldFix.length} should-fix open`]
     : null

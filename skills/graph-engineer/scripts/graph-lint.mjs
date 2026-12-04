@@ -393,7 +393,8 @@ export function lint(src, file = "<stdin>") {
     return w;
   };
   const widthOf = (c) => listWidth(c.argStart);
-  // G16 unchunked fan-out: more than 3 agents in flight. A fan-out's width is
+  // G16 unchunked fan-out: more agents in flight than the default cap (3,
+  // principle-guard-the-machine). A fan-out's width is
   // what listWidth shows, or one wave when it runs over a singular
   // chunk/wave/batch name (`chunks` is every wave at once): the size argument
   // of the call its own for-of reads (`waves(xs, 5)` is 5; `chunk(xs, CAP)`
@@ -446,7 +447,7 @@ export function lint(src, file = "<stdin>") {
     }
     return false;
   };
-  const G16_FIX = "run it in waves of 3 (`principle-guard-the-machine`): chunk the items, then `for (const wave of waves) out.push(...(await parallel(wave.map(...))))`; a nested fan-out counts its enclosing waves too";
+  const G16_FIX = "run it in waves no wider than the default cap (3, `principle-guard-the-machine`): chunk the items, then `for (const wave of waves) out.push(...(await parallel(wave.map(...))))`; a nested fan-out counts its enclosing waves too";
   for (const c of fan) {
     const w = fanWidth(c);
     if (w === null) { row("G16", "warn", c.idx, `${c.kind}() over a list of unknown width with no visible chunking`, G16_FIX); continue; }

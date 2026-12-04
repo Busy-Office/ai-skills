@@ -75,7 +75,8 @@ Squash plus fast-forward is the default; plain fast-forward or `--no-ff` also wo
 A change that must be reviewed alone (a pure move, a deletion, one lesson class) lands as its own
 batch, never folded into another. Moves and behavior changes land separately.
 
-**Done when:** `main` holds the commit, CI on it is green, and the worktree and branch are gone.
+**Done when:** `main` holds the commit, the worktree and branch are gone, and, once pushed, CI on
+`main` is green; until then, the landed tip passed the full suite locally.
 
 ## 5. Release
 

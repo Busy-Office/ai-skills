@@ -1,6 +1,6 @@
 ---
 name: no-comments
-description: "Use for \"no comments\", \"/no-comments\", \"strip the comments\", or when a comment narrates code, cites a decision record or excuses a workaround. A fresh agent deletes comments outside a keep list and flags what each excused; you fix the cause. Not for docs, commit messages or a full review (review)."
+description: "Use for \"no comments\", \"/no-comments\", \"strip the comments\", or when a comment narrates code, cites a decision record or excuses a workaround. An editing agent strips comments outside a keep list and flags what each excused; you fix the cause. Not for docs, commit messages or a full review (review)."
 ---
 
 # No comments

@@ -1,6 +1,6 @@
 ---
 name: principle-decide-at-the-right-level
-description: "Apply before asking the user anything (\"should I…?\") or acting without asking (\"can I just push?\"): settle what evidence can settle; ask on low confidence or a reserved kind (shared-branch push, irreversible, access, protected file), yes/no with a recommendation. Not for learning the user's answers (automate-me)."
+description: "Apply before asking the user (\"should I…?\") or acting without asking (\"can I just push?\"): settle what evidence can settle; ask on low confidence or a reserved kind (landing or pushing to a shared branch, irreversible, access, protected file), yes/no with a recommendation. Not for learning the user's answers (automate-me)."
 ---
 
 # Decide at the right level
@@ -21,7 +21,7 @@ be asked.
 
 **Reserved kinds** always go to the user, however sure you are:
 
-- landing on a shared branch;
+- landing or pushing to a shared branch;
 - editing a protected file;
 - anything irreversible;
 - anything that widens access (a new role, grant, key or permission);

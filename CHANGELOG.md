@@ -33,6 +33,11 @@ study are added (no text copied).
   word-split surprises; check the branch before a commit, read the diff after a scripted edit, one
   build folder per worktree; read plans from main at pickup; after a plugin release restart,
   confirm the loaded skills come from the new version.
+- **Review fixes:** the batch script stops with `returning finding` (attack the premise next), not
+  `plateau`, when a fixed finding comes back; `perf-issue` runs `no-comments` before review on a
+  code diff, and a skill or docs diff skips it; `milestone-close` keeps its stricter plateau (a
+  round that fixes fewer findings than it finds); the agent cap and the reserved kinds each name
+  their one owner; `solo-flow` accepts a local full-suite pass until `main` is pushed.
 
 ## 0.25.0 — 2026-12-04
 

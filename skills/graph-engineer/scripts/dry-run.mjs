@@ -16,7 +16,7 @@ const SRC = readFileSync(join(HERE, "..", "references", "batch.workflow.js"), "u
   .replace("export const meta", "const meta");
 const AsyncFunction = (async () => {}).constructor;
 const body = new AsyncFunction("agent", "phase", "log", "args", "budget", SRC);
-const STATUSES = ["done", "plateau", "budget", "scope growth", "cannot verify", "unproven", "agent failed"];
+const STATUSES = ["done", "returning finding", "plateau", "budget", "scope growth", "cannot verify", "unproven", "agent failed"];
 
 const f = (id) => ({ id, severity: "should-fix", where: "a.js:1", problem: id });
 const held = (grade = "Ran") => ({ results: [{ claim: "tests pass", held: true, couldRun: true, grade, evidence: "…" }] });
@@ -46,7 +46,7 @@ async function selfTest() {
     ["clean first review → done, after build, verify and review only", async () => { const r = await s(); return r.status === "done" && r.calls.join() === "build,verify r1,review r1"; }],
     ["no agent is asked to run the full suite", async () => { const r = await s({ reviews: [[f("x")], []] }); return Object.values(r.prompts).every((p) => /Never run the full suite \(npm test\); the coordinator runs it/.test(p)); }],
     ["fixed on round 2 → done", async () => (await s({ reviews: [[f("x")], []] })).status === "done"],
-    ["a fixed finding returns → plateau", async () => (await s({ reviews: [[f("x")], [f("y")], [f("x")]] })).status === "plateau"],
+    ["a fixed finding returns → returning finding, attack the premise next", async () => { const r = await s({ reviews: [[f("x")], [f("y")], [f("x")]] }); return r.status === "returning finding" && /attack-the-premise/.test(r.why); }],
     ["the reviewer sees fixed findings as objects, with their ids", async () => /"fixed":\[\{"id":"x"/.test((await s({ reviews: [[f("x")], [f("y")], [f("z")]] })).prompts["review r3"].replace(/\s/g, ""))],
     ["two rounds fixing nothing new → plateau", async () => (await s({ reviews: [[f("x")], [f("x"), f("y")], [f("x"), f("y")]] })).status === "plateau"],
     ["progress every round → budget after 3 reviews", async () => { const r = await s({ reviews: [[f("a")], [f("b")], [f("c")], [f("d")]] }); return r.status === "budget" && r.calls.filter((c) => c.startsWith("review")).length === 3; }],

@@ -1,6 +1,6 @@
 ---
 name: principle-guard-the-machine
-description: "Apply before spawning agents, fanning out a workflow script, or running a full test suite or long command: at most 3 agents at once unless the user opts into more, one full suite at a time, short commands inside subagents. Not for picking which model does a task."
+description: "Apply before spawning agents, fanning out a workflow script, or running a full test suite or long command: at most 3 agents at once unless the user opts into more, one full suite at a time, short commands inside subagents. Not for picking which model does a task (deploy-agents)."
 ---
 
 # Guard the machine

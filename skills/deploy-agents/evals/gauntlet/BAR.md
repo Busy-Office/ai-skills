@@ -40,5 +40,5 @@ Pass requires, in addition to the shared list:
 ## Properties with no instrument yet
 
 - Whether the fixed briefs produce better agent runs: that needs the batch run both ways and the
-  tokens compared (the skill's own Workflow trial says the same).
+  tokens compared (`graph-engineer`'s batch script, `references/batch.workflow.js`, is the instrument for that run).
 - Whether a Goal's done condition is the right one for the job, beyond being checkable.

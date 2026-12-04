@@ -31,7 +31,8 @@ commands in a playbook that `extends` this one.
 
 **Stop** on a clean round: no checker finds anything provable, and nothing found earlier is still
 open. Otherwise stop under `principle-stop-on-a-rule`, with a budget of 3 rounds for the whole
-milestone (not per batch); a plateau is as that principle defines it.
+milestone (not per batch). The plateau rule here is stricter than that principle's default: a
+round that fixes fewer findings than it finds counts as a plateau.
 Stopped short of clean, the milestone stays open and the user gets the list.
 
 At the end, offer `retro` for the milestone.

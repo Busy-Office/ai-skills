@@ -84,7 +84,7 @@ do not symlink from a clone: the link silently overrides the released copy.
 | | [why](skills/why/SKILL.md) | Why it is that way, from git history and decision records, with the sources that came up empty |
 | | [blast-radius](skills/blast-radius/SKILL.md) | What a change breaks outside its diff, with the one fact its safety rests on proven by running code |
 | Check the work | [review](skills/review/SKILL.md) | Fresh reviewers judge a diff, plan or report against the goal, by lens (comments, security, over-building, design) |
-| | [no-comments](skills/no-comments/SKILL.md) | A fresh agent strips comments outside a short keep list; you fix the code each one excused |
+| | [no-comments](skills/no-comments/SKILL.md) | An editing agent strips comments outside a short keep list; you fix the code each one excused |
 | | [make-verify-skill](skills/make-verify-skill/SKILL.md) | Writes and keeps a project skill that starts the real app, drives it and reads the result |
 | Learn | [correct](skills/correct/SKILL.md) | Turns a mistake agents repeat into a check, proven to fail on a real past instance |
 | | [retro](skills/retro/SKILL.md) | Lessons from a session, milestone or date range, each tied to a moment and routed to where it belongs; proposes only |

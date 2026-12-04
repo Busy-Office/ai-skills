@@ -8,7 +8,8 @@
 3. Write the changelog entry for someone who uses the plugin: what changed for them.
 4. Run the plugin's checks one at a time, from the repository's own list (for example in its
    `AGENTS.md`).
-5. `busy-office:review` on the release diff.
+5. `busy-office:review` on the release diff. A skill or docs diff is not a code diff, so review runs
+   without `busy-office:no-comments`.
 6. Commit, then rebase onto the main branch, so the tip you show is the tip that ships. The rebase
    moved the tip → run the checks again on it.
 7. Ask the user one yes/no that names the version and the tip.

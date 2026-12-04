@@ -73,12 +73,13 @@ Use exactly these correction kinds:
 
 ## Reserved kinds
 
-These four never graduate, whatever their record. Log them with exactly these slugs so the reserve
-list catches them:
+`principle-decide-at-the-right-level` owns the reserved kinds; this table is a copy that gives
+each its log slug. They never graduate, whatever their record. Log them with exactly these slugs so
+the reserve list catches them:
 
 | kind | the decision |
 |---|---|
-| `land-shared-branch` | landing or pushing on a branch others or the release build use |
+| `land-shared-branch` | landing or pushing to a shared branch |
 | `protected-file` | a file the repository protects: its rules, CI, permissions |
 | `irreversible` | anything that cannot be undone: deleting data, publishing, sending |
 | `widen-access` | a new role, grant, key or permission |

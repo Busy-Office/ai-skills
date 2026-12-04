@@ -1,6 +1,6 @@
 ---
 name: busy-office-mode
-description: "Use when a task touches more than one file, changes something others call or stored data, involves a design choice, or is a bug of unknown cause. Opens the matching playbook's steps as todos and indexes every skill. Not when one skill already fits (how, why, review)."
+description: "Use when a task touches more than one file, changes something others call or stored data, involves a design choice, or is a bug of unknown cause. Opens the matching playbook's steps as todos and indexes every skill. Not for a task one skill already fits (how, why, review)."
 ---
 
 # Busy Office mode
