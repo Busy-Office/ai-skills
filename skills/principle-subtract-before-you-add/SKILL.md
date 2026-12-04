@@ -27,8 +27,9 @@ abstraction, a flag, a wrapper or something "for later".
   triggers the upgrade. A marker with no trigger is a finding.
 - **Report what you skipped** in one line: "skipped X, add it when Y".
 - **Name the excess and the deficit** before calling it done: what the change does beyond the ask
-  (a helper with one caller, a flag, a check on an internal boundary, a test beyond one per
-  behavior), and what the ask still lacks. Remove the excess; never trim into a deficit.
+  (a helper with one caller, a flag, a compatibility shim nothing old still calls, a check on an
+  internal boundary, a test beyond one per behavior, mannered prose where a plain sentence does),
+  and what the ask still lacks. Remove the excess; never trim into a deficit.
 
 **Why.** Every added line is read by every later agent. Code and rules grow by default and shrink
 only on purpose.
