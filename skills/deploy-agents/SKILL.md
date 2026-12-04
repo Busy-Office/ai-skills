@@ -1,82 +1,82 @@
 ---
 name: deploy-agents
-description: "Use before spawning a builder, reviewer, fixer or search agent, when writing an agent brief, before citing an agent's report, or to fan out workers for coverage or a race. Says which model and effort per job, the brief every agent gets, and an optional Workflow script for the build-to-fix steps. Graph design is graph-engineer."
+description: "Use before spawning a builder, reviewer, fixer or search agent, writing an agent brief, checking a batch plan, or fanning out workers for coverage or a race. Sets model and effort per job, the brief every agent gets, and a Workflow script for fix rounds. Not for graph design (graph-engineer)."
 ---
 
 # Deploy agents
 
-**Use it** before you spawn a builder, reviewer, fixer or search agent, when you write an agent
-brief, before you cite an agent's report, or to fan out workers for coverage or a race. Designing or
-reviewing the graph of a multi-agent run is `graph-engineer`.
-
-You are the **coordinator**. Agents do the work. You pick them, brief them, check what they claim
-and carry the result to the user. You cite only what you checked yourself.
+**You coordinate; agents do the work.** You choose each agent, write its brief, check what it
+returns and carry the result to the user. An agent's report is a claim until you check it
+(`principle-prove-it-works`). The shape of a multi-agent run (where to fan out, merge, verify) is
+`graph-engineer`; this skill is how you staff and launch it.
 
 ## Steps
 
-1. **Pick the agent for the job.**
+1. **Match the agent to the job.**
 
    | job | model and effort |
    |---|---|
-   | hard-rule code: money, payments, concurrency, security, anything a test cannot fully pin | the strongest model, high effort |
+   | code a test cannot fully pin: money, payments, concurrency, security | strongest model, high effort |
    | an ordinary build or fix | a standard strong model, default effort |
-   | review | per `principle-fresh-reviewer`: another model, or a fresh context |
-   | a page, a doc or a report draft | a cheaper model |
-   | a search, a lookup, a re-run of a command | a cheap or explore agent, low effort |
+   | a review | another model or a fresh context (`principle-fresh-reviewer`) |
+   | a page, doc or report draft | a cheaper model |
+   | a search, a lookup, re-running a command | a cheap or explore agent, low effort |
 
-2. **Respect the limits.** The agent count, the one-suite rule and short commands are
-   `principle-guard-the-machine`. Its numbers are defaults the user or the repository can change.
-3. **Write the brief.** An agent knows only its brief. Every brief carries all of these:
+   Done when: every job has a row and a model.
+2. **Stay inside the limits.** How many agents at once, one full suite at a time and short
+   commands inside agents are `principle-guard-the-machine`. A limit the user or repository sets
+   wins.
+   Done when: the launch is in waves that fit.
+3. **Brief each agent.** It knows nothing but its brief, so every brief has all six fields:
 
    ```
-   Goal: <one sentence: what is true when it is done>
+   Goal: <one sentence: what is true when it is done, and the check that shows it>
    Where: worktree <path>, branch <name>. Work only there.
-   Do not touch: <paths, files, services; and: never push, merge or land>
-   Decisions (verbatim): <the user's words, quoted, not summarized>
-   Test: <exact commands for targeted checks>; never the full suite — the coordinator runs it
-   Report: what changed (files, commits), then each claim graded Ran, Read or Inferred
-           (principle-prove-it-works), with the command or line that shows it
+   Do not touch: <paths, files, services>; never push, merge or land.
+   Decisions (verbatim): <the user's words, quoted, never paraphrased>
+   Test: <exact targeted commands>; never the full suite, the coordinator runs it
+   Report: what changed (files, commits), each claim graded Ran, Read or Inferred
+           (principle-prove-it-works), with the command or line behind it
    ```
 
-4. **Run the batch.** The steps from worktree to landing are the `feature` playbook in
-   `busy-office-mode`.
+   "Until it is good" is not a Goal: an agent with no stop has no reason to return.
+   Done when: no field is missing or vague.
+4. **Run it.** The worktree-to-landing steps are the `feature` playbook in `busy-office-mode`.
+   Re-check each claim before you pass it on.
+   Done when: every claim you cite is Ran or Read by you.
 
 ## Fan-out
 
-For parallel coverage or a race: many workers on one job, one report back. The graph's shape (where
-to fan out and merge, verifiers, model tiers) is `graph-engineer`. This section is how you run it.
+Many workers on one job, one answer back.
 
-1. **Frame before spawning.** State the done predicate and what the fan-out returns. Pick coverage
-   (each worker takes one slice, and the slices cover the whole) or a race (identical briefs). For a
-   race, declare the winner rule now: first pass, rank all, or best of.
-2. **Spawn** in waves within the limits. Each worker writes only to its own output (a worktree, a
-   file, a directory). Every brief stands alone: goal, scope, its exact slice or race arm, how to
-   verify, what to report. A worker that measures or checks names the exact commit and the method.
-3. **Reports** are `PASS`, `ISSUES` or `BLOCKED`, each with evidence. `ISSUES` lists every defect the
-   worker can prove, not only the first.
-4. **Aggregate.** Every slice needs a result. A missing or malformed result is a gap, never a pass:
-   respawn that worker once, then record the gap. For a race, apply the declared rule.
-5. **Report once:** one table of slices or arms with their verdicts, the issues in one line each, the
-   gaps, the race rule. No raw worker output.
+1. **Frame first.** Write the done condition and what comes back. Choose coverage (each worker
+   owns one slice; the slices cover the whole) or a race (identical briefs). For a race, fix the
+   winner rule now: first pass, rank all, or best of.
+2. **Launch in waves.** Each worker writes only to its own output (worktree, file or folder). Each
+   brief stands alone: its slice or arm, how to check, what to report. A worker that measures names
+   the exact commit and method.
+3. **Workers answer** `PASS`, `ISSUES` or `BLOCKED`, with evidence. `ISSUES` lists every defect the
+   worker can prove, not just the first.
+4. **Merge.** Every slice needs an answer. A missing or malformed one is a gap, never a pass:
+   relaunch that worker once, then record the gap. For a race, apply the rule you fixed.
+5. **Report once:** one table of slices or arms and verdicts, one line per issue, the gaps, the
+   race rule. No raw worker output.
 
-## Workflow option
+## Workflow script
 
-[`references/batch.workflow.js`](references/batch.workflow.js) runs the `feature` playbook's Build,
-Verify claims, Review and Fix rounds steps as one Workflow script: a builder, a cheap verifier on
-each edge, a fresh reviewer, and a fresh fixer while should-fix findings stay open, under the
-`principle-stop-on-a-rule` stop rules. Agents in it run targeted checks only. Its header lists every
-status it can return. Only the round records and the result come back to your context.
+[`references/batch.workflow.js`](references/batch.workflow.js) runs Build, Verify claims, Review
+and Fix rounds as one Workflow: a builder, a cheap verifier after each build or fix, a fresh
+reviewer, and a fresh fixer while should-fix findings stay open. It stops on the
+`principle-stop-on-a-rule` rules; its header lists every status and every `args` field.
 
-- The Workflow tool runs only when the user explicitly opts in.
-- Fill `args` from the brief; the header comment lists the fields.
-- Every agent in it is a fresh context. Set `reviewModel` to another model than `buildModel` when
-  one is available. The script logs it when they match.
-- Check its stop rules without spending tokens: `node scripts/dry-run.mjs --self-test`.
-- The other steps stay with you. On done, run the Final check (the full suite, alone) after the
-  workflow. Red: another fix round under `principle-stop-on-a-rule`, within the rounds left of the
-  workflow's budget. Budget spent: stop and report what is still red.
-- To change the graph's shape (fan out, add verifiers, tier models), use `graph-engineer`.
+- Run it only when the user opted in to a Workflow.
+- Fill `args` from the brief. Give `reviewModel` a different model from `buildModel` when you can;
+  the script logs a match.
+- Agents inside run targeted checks only. After `done`, run the full suite yourself, alone. Red
+  means another fix round within the rounds the workflow left; none left means stop and report
+  what is red.
+- Test its stop rules for free: `node scripts/dry-run.mjs --self-test`.
 
-**Reply** when you check a batch plan before spawning: `references/report-template.md`, exactly: the
-defects with their lines and the rule each breaks, the fixed briefs under the plan's job headings,
-the launch in waves within the limits, and a receipt that nothing was spawned.
+**Reply** when checking a batch plan before launch: [`references/report-template.md`](references/report-template.md)
+exactly: each defect with its line and the rule it breaks, the fixed briefs under the plan's job
+headings, the launch in waves, and a receipt that nothing was spawned.
