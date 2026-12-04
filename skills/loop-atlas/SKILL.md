@@ -1,145 +1,102 @@
 ---
 name: loop-atlas
-description: "Draws a loop end to end as one animated page and its agents, subagents and skills as a deck of cards. Use when someone wants to see, map or diagram their loop or pipeline, or a roster of their AI crew."
+description: "Use when someone wants to see, map or diagram their agent loop or pipeline end to end, or wants an overview of their AI crew: each agent, what it is good at, when to summon it. Draws one animated page. Not for judging the loop (loop-doctor) or its cost (loop-economist)."
 ---
 
-# Loop Atlas
+# Loop atlas
 
-Two questions people ask about a multi-agent loop, and neither is
-answered by reading its files: **what actually happens on one run**, and
-**who is on this team and what is each of them for**.
+People ask two things about a multi-agent loop that its files do not answer
+directly: what happens on one run, and who is on the team. This skill answers
+both on one page. The top half is one tick, drawn by actor and animated once.
+The bottom half is the crew, one card per agent, where every value comes from
+the agent's own file, its tool grant or its observed runs.
 
-Loop-atlas answers both on one page: the flow, animated once through a
-single tick, and the crew as a deck of cards where every number on every
-card comes from the agent's own definition or from the runs.
+## Rules
 
-```mermaid
-flowchart LR
-  A["atlas.mjs<br/>roster + flow · read-only"] --> B["the tick<br/>stages · actors · files"]
-  B --> C["the gaps<br/>stages with no evidence"]
-  C --> D["the deck<br/>one card per agent · vacancies too"]
-  D --> E["artifact<br/>animated SVG + card grid"]
-```
-
-## The guard-rail
-
-`principle-write-nothing-unasked`: the page is an artifact, with a receipt
-in its footer. And:
-
-- **Nothing on a card is invented.** Every ability, stat and weakness
-  traces to the agent's own file, its tool grant, or its observed runs. A
-  stat that cannot be derived prints `—`. People will route real work by
-  this deck.
-- **Draw the gaps.** A stage with no evidence and a class with no agent
-  are rendered as labelled holes, not omitted.
+- `principle-write-nothing-unasked`: the page is the output, with a receipt in
+  its footer. Nothing is written to the target repo.
+- **Invent nothing.** A card value that cannot be traced to a file, a tool
+  grant or a run prints `—`. People route real work by this deck, so a
+  plausible number is worse than a hole.
+- **Draw the gaps.** A stage with no evidence and a class with no agent appear
+  as labeled holes, never left out.
+- **Cite every stage.** Each stage carries a `file:line`, or the words *no
+  evidence in any file*.
 - **Never quote a transcript.** Counts and ids only.
-- **Install nothing.** The page animates itself.
+- **Install nothing.** The page animates itself with inline SVG and CSS.
 
-## Workflow
+## Steps
 
-### 1. Collect
+1. **Collect.**
 
-```bash
-node <skill-dir>/scripts/atlas.mjs <repo-path> --since 30d > <scratchpad>/atlas.json
-```
+   ```bash
+   node <skill-dir>/scripts/atlas.mjs <repo-path> --since 30d > <scratchpad>/atlas.json
+   ```
 
-The roster (project and user agent definitions with frontmatter, tools,
-model, inferred class), the skills available, observed summons by
-subagent type with average brief length, skills invoked, main vs
-subagent tokens, the tools used inside sidechains, and the flow evidence:
-lines in the project's own files that fire, select, act, verify, gate,
-record and stop — plus `emptyStages`, the stages nothing in the files
-supports.
+   It returns the roster (agent files, their tools, model and inferred class),
+   the skills on hand, observed summons per subagent type with average brief
+   length, skills invoked, main versus subagent tokens, tools used inside
+   subagents, and the flow evidence: lines that fire, select, act, verify,
+   gate, record and stop, plus `emptyStages`, the stages no file supports.
+   With no transcripts, the deck still draws from the definitions; say once on
+   the page that runs were not observed, not on every card.
+   Done when `atlas.json` exists and you know which stages are empty.
 
-No transcripts → the deck still draws from definitions; every `Seen:`
-line reads `not observed in this window`. Say that once on the page
-rather than on every card.
+2. **Draw the tick** per `references/flow-spec.md`: one tick left to right,
+   one lane per actor, the re-arm edge returning underneath, every exit the
+   tick can take, the file name on every stage, and each empty stage dashed
+   and labeled *no evidence*. If the person is really asking whether the loop
+   is safe, stops or contradicts itself, say this picture is the wrong tool and
+   hand off to `loop-doctor`.
+   Done when every stage has an actor and a citation or a labeled gap.
 
-### 2. Build the tick
+3. **Deal the cards** per `references/card-spec.md`. Besides the defined
+   agents, three cards are easy to forget and required when the evidence
+   supports them: the **main actor** (the session itself, often the most
+   expensive), any **undefined but summoned** subagent type, and each
+   **vacancy**, a class with no agent (`VERIFIER — vacant` is the most common
+   and the costliest). Order the deck by observed summons, never-summoned and
+   vacancies last.
+   Done when every card has a weakness, every ability a cost, and the summons
+   on the cards add up to the window total.
 
-`references/flow-spec.md`. One tick, left to right, actor lanes, the
-re-arm edge returning underneath, and **every exit** a tick can take —
-done, gate, budget, error, stop sentinel. Put the real file name on every
-stage. Where `emptyStages` names a stage, draw it dashed and labelled
-*no evidence*.
+4. **Publish** per `references/page-spec.md`: the flow and its evidence table
+   first, the deck and window counts second, then at most 5 bullets, each
+   naming something visible on the page. A judgment the picture does not show
+   belongs to `loop-doctor` or `loop-economist`.
+   Done when the page renders in light and dark, with motion off, and loses no
+   information.
 
-If the loop's design is what they are actually asking about — is it
-safe, does it stop, is it contradictory — that is `loop-doctor`, and this
-picture is the wrong tool. Say so and hand off.
-
-### 3. Deal the cards
-
-`references/card-spec.md`. One card per agent: class (from what the
-description does, not from the name), model, "good at" in one plain line,
-2–4 abilities each with a cost, four stats derived from the tool grant
-and the runs, summon-when, **weakness**, hands-off-to, and the observed
-`Seen:` line.
-
-Three cards people forget and this skill must not:
-
-- **the main actor** — usually the most expensive agent on the page,
-- **undefined but summoned** — a subagent type the runs used that no file
-  defines,
-- **the vacancy** — a class with no agent, drawn as an empty slot.
-  `VERIFIER — vacant` is the most common and the most expensive.
-
-Order the deck by observed summons, not by the order the files list them.
-
-### 4. Publish
-
-`references/page-spec.md`: flow first with its evidence table under it,
-deck second with the window counts, then ≤ 5 bullets that each name
-something *visible* in the picture. Self-contained inline SVG animated
-with CSS, theme-aware, reduced-motion safe, replay by button and never on
-autoplay loop.
-
-### 5. A still or a video — only if they ask
-
-The page is enough for understanding and sharing. A still is the page's
-own SVG, exported. A video or GIF is a recording of the page, never a
-second drawing: two drawings of one loop drift, and a gap stays a
-labelled gap in every derivative. When the loop changes, re-run the atlas
-first.
+5. **A still or a video, only if asked.** Export the page's own SVG, or record
+   the page. Never draw the loop a second time: two drawings drift. When the
+   loop changes, run the collector again first.
+   Done when the still or recording matches the page, gaps included.
 
 ## Judgment calls
 
-**The picture is a claim, and claims cite.** Every stage carries a
-`file:line`. A diagram with no file names is a drawing of what someone
-hoped they had built.
-
-**A lane that builds and verifies its own work needs no caption.** Draw
-the lanes honestly and the finding draws itself. That is the whole reason
-to lay the flow out by actor.
-
-**Card stats route work, so they are load-bearing.** `cost: 5` must mean
-this one is expensive, consistently, or the deck quietly teaches the
-wrong routing. Print `—` sooner than a plausible number.
-
-**Weakness is the useful field.** A deck of strengths tells nobody
-anything; "never hand it work it wrote itself" is what stops a bad
-summon.
-
-**Never-summoned is interesting.** An agent defined months ago and never
-used is either a gap in the loop's rules or dead weight — print the fact
-and let the reader decide.
-
-**Card-shaped, not cartoon.** Flavour lives in the layout and the class
-names. No lore, no levels, no evolution chains, no battle stats.
-
-**Animation is sequence, not information.** The static frame must carry
-everything; motion only says what happens in what order.
+- **A lane that both builds and verifies needs no caption.** Laying the flow
+  out by actor makes that finding visible on its own.
+- **Stats must mean the same thing on every card.** `cost 5` means expensive
+  everywhere on the page, or the deck teaches the wrong routing.
+- **The weakness is the most useful field.** "Never hand it work it wrote
+  itself" prevents a bad summon; a list of strengths prevents nothing.
+- **Never summoned is worth printing.** An agent nobody calls is either a gap
+  in the loop's rules or dead weight. State the fact; the reader decides.
+- **Card-shaped, not cartoon.** No lore, levels or battle stats.
+- **Motion shows order only.** The still frame carries every label and value.
 
 ## Files
 
-- `scripts/atlas.mjs` — roster + flow collector; `--self-test`.
-- `references/flow-spec.md` — what the flow must show, layout, animation
-  rules, the self-contained SVG/CSS technique.
-- `references/card-spec.md` — the card grammar and how every field is
-  derived.
-- `references/page-spec.md` — the published page, exactly.
-- `evals/` — the prompts, and `gauntlet/BAR.md`, the bar this skill's
-  pages are graded against by a blind critic.
+- `scripts/atlas.mjs`: roster and flow collector; `--self-test`.
+- `references/flow-spec.md`: what the tick shows, layout, animation, SVG
+  technique.
+- `references/card-spec.md`: the card fields and how each is derived.
+- `references/page-spec.md`: the published page.
+- `evals/`: prompts, fixture, and `gauntlet/BAR.md`, the bar a blind critic
+  grades pages against.
 
-## Related
+Sibling skills and hand-offs: `busy-office-mode`'s `references/loop-family.md`.
 
-Siblings and hand-offs: `busy-office-mode`'s `references/loop-family.md`.
+**Reply:** the page URL, then at most 8 lines: the tick in one sentence, how
+many stages have no evidence, crew size and the most-summoned agent, and any
+vacancy.

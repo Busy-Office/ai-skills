@@ -1,18 +1,18 @@
-# The agent card
+# Agent cards
 
-One card per agent, laid out like a collectible: a reader should be able
-to pick the right one for a job from the card alone. The gimmick is the
-layout; **every value on it is evidence**.
+One card per agent, laid out like a trading card so a reader can pick the
+right agent for a job from the card alone. The layout is the only playful
+part; every value on it is evidence.
 
-## Anatomy
+## Layout
 
 ```
 ┌─────────────────────────────────────────┐
-│ NAME                     class · model  │   class: scout · planner · builder
-│ ┌─────────────────────────────────────┐ │          · verifier · scribe
+│ NAME                     class · model  │
+│ ┌─────────────────────────────────────┐ │
 │ │  emblem (emoji or inline SVG)       │ │
 │ └─────────────────────────────────────┘ │
-│ "Good at: <one line, plain>"            │
+│ Good at: <one plain line>               │
 │                                         │
 │ ABILITIES                               │
 │  ▸ <name> — <what it does> · cost <…>   │
@@ -22,89 +22,76 @@ layout; **every value on it is evidence**.
 │ COST  ██░░░ 2   AUTONOMY  ████░ 4       │
 │                                         │
 │ SUMMON WHEN  <the trigger, one line>    │
-│ WEAKNESS     <what it must not be given>│
-│ HANDS OFF TO <agent / stage>            │
+│ WEAKNESS     <what it must never get>   │
+│ HANDS OFF TO <card or stage>            │
 │                                         │
 │ Seen: 12 summons · avg brief 40 words   │
 │ Tools: Read · Grep · Glob               │
 └─────────────────────────────────────────┘
 ```
 
-## Rules for each field
+## Fields
 
-**Name, class, model** — from the agent file's frontmatter. The classes are
-`scout` (finds), `planner` (decides shape), `builder` (changes code),
-`verifier` (checks someone else's work) and `scribe` (records, reports,
-publishes).
+**Name and model** come from the agent file's frontmatter.
 
-Take the class from the **name** first — people name an agent by its job, and
-`ui-tester`, `skeptic` and `principal-engineer` each say what they are — then
-from what the description says it *does*. Two rules keep that honest: a
-refusal clause describes what the agent must **not** do, so "refuses to edit
-code" never makes a builder; and an agent whose name and description disagree
-is a finding, said in one line on the card rather than resolved silently.
+**Class** is one of `scout` (finds), `planner` (decides the shape), `builder`
+(changes code), `verifier` (checks someone else's work) or `scribe` (records,
+reports, publishes). Read it from the name first, since people name agents by
+their job (`ui-tester`, `skeptic`), then from what the description says the
+agent does. A refusal clause says what the agent must not do, so "refuses to
+edit code" never makes a builder. When the name and the description disagree,
+say so in one line on the card instead of picking one quietly.
 
-**Good at** — one line, plain, no adjectives that could describe any
-agent. "Sweeps many files and returns only the conclusion" is good;
-"powerful search capabilities" is not.
+**Good at** is one plain line that could not describe any other agent.
+"Sweeps many files and returns only the conclusion" works; "powerful search
+capabilities" does not.
 
-**Abilities** — 2–4, each with a *cost*: a fresh context, a token
-ceiling, a wall-clock, or "one commit". An ability with no cost is
-marketing. Draw them from the agent's own instructions — an ability the
-file does not grant is not on the card.
+**Abilities**: 2 to 4, each drawn from the agent's own instructions and each
+with a cost: a fresh context, a token figure, a wall-clock time, or one
+commit. An ability the file does not grant is not on the card. An ability
+with no cost is advertising.
 
-**Stats** — 0–5 bars, and each must be defensible from something:
+**Stats** are 0 to 5 bars, each derived from something:
 
-| stat | means | derive from |
+| stat | meaning | derived from |
 |---|---|---|
-| **reach** | how much ground one summon covers | tool grant (Glob/Grep/WebFetch = wide), whether it gets its own context |
-| **precision** | how narrow and checkable its output is | whether the agent file states an output shape; observed avg brief length |
-| **cost** | what a summon spends (**5 = expensive**, label it so) | `observed.avgTokensPerRun` when the runs show it — a measured number, not a guess. Falling back to model and re-reading behavior is for agents never summoned |
-| **autonomy** | how far it goes without a human | tool grant (write access, Bash), whether its instructions end in a gate |
+| reach | ground one summon covers | tool grant (Glob, Grep, WebFetch are wide); whether it gets its own context |
+| precision | how narrow and checkable the output is | whether the file states an output shape; observed average brief length |
+| cost | what one summon spends; label it **5 = expensive** | observed average tokens per run when the runs show it; model and re-reading behavior only for agents never summoned |
+| autonomy | how far it goes without a human | tool grant (write access, Bash); whether its instructions end at a gate |
 
-Where a stat cannot be derived, print `—`, not a guess. A deck of
-invented numbers is worse than a deck with holes: people will route work
-by them.
+A stat that cannot be derived prints `—`.
 
-**Summon when** — the concrete trigger, in the caller's words: *"you need
-every call site of X and you don't want the file dumps."*
+**Summon when** is the concrete trigger in the caller's words: "you need every
+call site of X without the file dumps."
 
-**Weakness** — the real one, and every agent has one: what it must never
-be handed. *"An item with no acceptance test"*, *"work it wrote itself"*,
-*"anything requiring a credential"*. This field is what makes the deck
-useful rather than decorative.
+**Weakness** is what the agent must never be handed, and every agent has one:
+"an item with no acceptance test", "work it wrote itself", "anything needing a
+credential". A strength in disguise ("too thorough") is not a weakness.
 
-**Hands off to** — the next card or the next stage. Together these edges
-must reconstruct the flow diagram; if a card hands off to nothing, it is
-either the last stage or a dead end, and the page says which.
+**Hands off to** names the next card or stage. Together, the hand-offs must
+rebuild the flow diagram. A card that hands off to nothing is either the last
+stage or a dead end; the page says which.
 
-**Seen** — observed summons in the window, average brief length, and from the
-agent's own subagent transcripts: average tokens per run, the model it actually
-ran on, and its real top tools. `Never summoned in <window>` is a fine and
-interesting value: print it.
+**Seen** gives observed summons in the window, average brief length, and,
+from the agent's own subagent transcripts, average tokens per run, the model
+it actually ran on, and its most-used tools. `Never summoned in <window>` is a
+valid value; print it. When the runs used a different model from the one the
+file declares, the card shows both: that is a finding.
 
-The model on the card is the one the runs used, which is not always the one the
-file declares. An agent whose frontmatter says `sonnet` and whose transcripts
-say `opus-4-8` is a finding, and the card shows both.
+## Cards beyond the defined agents
 
-## The main actor gets a card too
-
-The session itself is an agent — usually the most expensive one on the
-page. Give it a card with its real model mix and its stats, or the deck
-implies the work is done by subagents when most of it is not.
-
-## Two cards worth adding when the evidence supports them
-
-- **Undefined but summoned** — a `subagent_type` the runs used that no
-  file defines (built-in, or from a plugin). Card it from what the runs
-  show, marked *undefined here*; that gap is worth seeing.
-- **The vacancy** — a class with no agent at all. Draw it as an empty
-  slot: `VERIFIER — vacant`. A missing verifier is the most common
-  vacancy and the most expensive one.
+- **Main actor.** The session itself is an agent, usually the most expensive
+  one. Give it a card with its real model mix, or the deck implies subagents
+  do the work when mostly they do not.
+- **Undefined but summoned.** A subagent type the runs used that no file
+  defines (built in, or from a plugin). Build the card from what the runs
+  show and mark it *undefined here*.
+- **Vacancy.** A class with no agent, drawn as an empty slot:
+  `VERIFIER — vacant`. A missing verifier is the most common vacancy and the
+  most expensive.
 
 ## Tone
 
-Card-shaped, not cartoon. Flavour lives in the layout, the emblem and the
-class name; the text stays literal enough that someone can route real
-work with it. No invented lore, no levels, no evolution chains, no
-mock-battle statistics.
+Literal enough to route real work. Flavor lives in the layout, the emblem and
+the class name. No invented lore, levels, evolution or battle stats.

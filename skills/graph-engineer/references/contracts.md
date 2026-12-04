@@ -1,26 +1,23 @@
-# Contracts — what a node promises, what an edge carries
+# Contracts: what a node returns, what an edge carries
 
-A node you cannot describe in one line of input and one line of output is a
-node you cannot parallelize, verify, or swap. The contract is what makes the
-graph a graph instead of a chain with hope in it.
+If you cannot state a node's input and output in one line each, you cannot
+run it in parallel, verify it or replace it. Contracts are what turn a chain
+into a graph.
 
----
+## Nodes
 
-## The node contract
-
-One `agent()` call is one node. It has exactly three properties:
+One `agent()` call is one node, with three properties:
 
 | property | rule | why |
 |---|---|---|
-| **one job** | the prompt asks for one thing, described in a sentence | two jobs in one node is a chain hiding inside a node — it cannot be tiered, verified or fanned out separately |
-| **explicit input** | everything the node reads is in its prompt (or fetched by the node from a path the prompt names) | a subagent has no shared window; anything you assumed it "already knows" it does not know |
-| **validated output** | `opts.schema` is set, so the node returns a shape, not prose | the next node consumes a field, not a paragraph; validation happens at the tool-call layer and the model retries on mismatch, so a bad return never reaches your code |
+| one job | the prompt asks for one thing, stated in a sentence | two jobs in one node is a hidden chain; neither can be tiered, verified or fanned out alone |
+| explicit input | everything the node needs is in its prompt, or at a path the prompt names | a subagent shares no context; what you assume it knows, it does not |
+| validated output | `opts.schema` is set | the next node reads a field, not a paragraph; the model retries on a mismatch, so a bad shape never reaches your code |
 
-Without `schema`, `agent()` returns the final text as a string. That is fine
-for a terminal synthesis whose reader is a person. It is never fine for a
-node whose reader is another node.
+Without a schema, `agent()` returns plain text. That suits a final synthesis
+read by a person, never a node read by another node.
 
-### Schema rules
+### Schemas
 
 ```js
 const FINDING = {
@@ -36,59 +33,50 @@ const FINDING = {
 }
 ```
 
-- Root `type` is `'object'` with `properties`. Anything else throws at
-  `agent()`.
-- `required ⊆ properties`. A required key with no property is unsatisfiable
-  and throws — the lint's **G12** catches the mismatch before the run does.
-- `additionalProperties: false`. Otherwise the model pads the object with
-  fields your code never reads and your tokens paid for.
-- Enums for anything downstream code branches on. `severity: 'High'` versus
-  `'high'` is a routing bug you find in production.
-- Arrays of objects for lists — `{ type: 'array', items: FINDING }` — so a
+- The root is `type: 'object'` with `properties`; anything else throws.
+- Every `required` key is in `properties`, or the schema cannot be satisfied
+  and throws (lint **G12**).
+- `additionalProperties: false`, so the model does not pad the object with
+  fields nobody reads.
+- Enums for anything code branches on; `'High'` versus `'high'` is a routing
+  bug.
+- Lists are arrays of objects (`{ type: 'array', items: FINDING }`) so a
   fan-in can `flatMap` without parsing.
 
-### `agent()` returns null
+### Null results
 
-On a user skip or a terminal API error after retries, `agent()` resolves to
-`null`, not a throw. Every consumer of a node's output handles `null`:
-`.filter(Boolean)` on collections, an `if (!r)` on a single call. A node
-that assumes its upstream always returned is a node that crashes the run on
-the one flaky agent.
+After a user skip or a terminal API error, `agent()` resolves to `null`
+rather than throwing. Every consumer handles it: `.filter(Boolean)` on a
+collection, `if (!r)` on a single call. Otherwise one flaky agent crashes the
+run.
 
----
+## Edges
 
-## The edge contract
+An edge is "A produces this shape and B was built to read it", not "B after
+A". Naming it by its data does two things:
 
-An edge is not "B after A". It is: **A produces this shape; B was built to
-consume it.** Name the edge by the data, and two things follow:
+- **It tests the edge.** Ask which value crosses. If nothing leaves A's return
+  and enters B's prompt, there is no edge, only typed order. Cut it; A and B
+  can run at once.
+- **It makes ends swappable.** While the shape holds, a different finder or
+  writer plugs in without other changes.
 
-- You can tell whether the edge is real. Apply the one test — *which
-  variable crosses?* If no value leaves A's return and enters B's prompt,
-  there is no edge, only the order you typed. Cut it; A and B are
-  independent and can run at once.
-- You can swap either end. As long as the shape holds, a different finder
-  or a different synthesizer plugs in without touching the rest.
-
-Write edges down as rows: `from · to · what crosses`. An edge whose *what
-crosses* cell reads "the context" or "everything so far" is not an edge; it
-is a chain node that has not been contracted yet.
-
----
+Write edges as rows: `from · to · what crosses`. "The context" or "everything
+so far" in the last cell means a node still needs a contract.
 
 ## Plumbing is code
 
-Most of what sits between two agents is not judgment. It is flatten,
-dedupe, filter, group, count. That is the edge, the edge is plain JavaScript,
-and plain JavaScript costs zero tokens and runs the same way every time.
+Most of what sits between two agents is not judgment: it is flatten, dedupe,
+filter, group and count. That is plain JavaScript: free and deterministic.
 
 ```js
 // flatten a fan-out's returns
 const items = collected.flatMap((c) => c.items)
 
-// dedupe on a stable key — a Map keeps the first of each
+// dedupe on a stable key; a Map keeps the first of each
 const unique = [...new Map(items.map((i) => [i.url, i])).values()]
 
-// filter to what the next stage wants, count what you dropped
+// filter, and log what was dropped
 const high = unique.filter((i) => i.impact === 'high')
 log(`kept ${high.length} of ${unique.length} (dropped ${unique.length - high.length} non-high)`)
 
@@ -96,26 +84,20 @@ log(`kept ${high.length} of ${unique.length} (dropped ${unique.length - high.len
 const byFile = unique.reduce((g, i) => ((g[i.file] ??= []).push(i), g), {})
 ```
 
-**The agent-as-plumbing smell (G7).** An `agent()` whose prompt opens with
-*combine these*, *merge*, *flatten*, *dedupe*, *aggregate*, *collect*,
-*gather* is paying rent on wiring. Ask what the node is deciding. If the
-answer is "nothing, it is arranging", replace it with the three lines above.
-Keep an agent at the merge only when the merge is a judgment — *rank by
-impact*, *resolve which of these two contradicts the source* — and give it
-the already-flattened, already-deduped list so it judges instead of
-arranges.
+**Agent as plumbing (G7).** An `agent()` whose prompt starts with *combine*,
+*merge*, *flatten*, *dedupe*, *aggregate*, *collect* or *gather* is paying
+tokens to arrange data. Ask what it decides; if nothing, replace it with the
+lines above. Keep an agent at a merge only when the merge is a judgment
+(rank by impact, decide which of two claims contradicts the source), and give
+it an already flattened and deduped list.
 
----
+## Labels, phases and logs
 
-## Legibility: label and phase
-
-- `opts.label` — `research:${source.key}`, `verify:${f.file}`. The progress
-  tree shows labels; a run of eighteen agents named `agent` is unreadable
-  when one of them stalls.
-- `opts.phase` — the group the node belongs to. Inside a `pipeline()` or
-  `parallel()` stage callback use `opts.phase`, never a bare `phase()` call:
-  `phase()` sets global display state and stage callbacks interleave, so the
+- `opts.label` such as `research:${source.key}` or `verify:${f.file}`, so a
+  stalled agent is identifiable in the progress tree.
+- `opts.phase` inside any `pipeline()` or `parallel()` callback. A bare
+  `phase()` sets global display state; stage callbacks interleave and the
   labels race (**G11**).
-- `log()` — one line per stage boundary with the count that crossed it.
-  Anything you drop, cap or skip is logged with its number (**G14**);
-  silence reads as "covered everything".
+- `log()` one line per stage boundary with the count that crossed. Log
+  everything you drop, cap or skip, with its number (**G14**); silence reads
+  as "covered everything".

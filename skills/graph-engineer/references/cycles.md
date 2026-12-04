@@ -1,27 +1,23 @@
-# Cycles — an edge back, and the guards that make it converge
+# Cycles: an edge back, and the guards that make it stop
 
-Some jobs have no size until you are inside them: a bug sweep where each
-bug reveals three more, a source list that grows as you read. That is a
-cycle — a controlled edge back to an earlier node — and it is the one shape
-that can spend your whole budget without producing anything.
+Some jobs have no size until you are inside them: a bug sweep where each bug
+reveals more, a source list that grows as you read. That calls for a cycle,
+an edge back to an earlier node. It is the one shape that can spend the whole
+budget and produce nothing. It is a `while` loop, a counter that reaches zero,
+and a `Set`.
 
-A cycle is not a primitive. It is a `while` loop, a counter that reaches
-zero, and a `Set`.
+## Loop until dry (the reference form)
 
----
-
-## Loop-until-dry — the reference form
-
-Stop when K consecutive rounds surface nothing new.
+Stop after K rounds in a row with nothing new.
 
 ```js
-const key = (b) => `${b.file}:${b.line}:${b.kind}`   // stable, not the description text
+const key = (b) => `${b.file}:${b.line}:${b.kind}`   // stable fields, not the description
 const seen = new Set()
 const confirmed = []
 let dry = 0
 
-while (dry < 2) {                                      // K = 2 empty rounds → stop
-  const found = []                                     // waves of 3 — topologies.md
+while (dry < 2 && (!budget.total || budget.remaining() > 50_000)) {  // K = 2; headroom
+  const found = []                                     // waves of 3, see topologies.md
   for (const wave of waves(FINDERS))
     found.push(...(await parallel(wave.map((f) => () =>
       agent(f.prompt, { phase: 'Find', label: `find:${f.key}`, schema: BUGS }))))
@@ -30,9 +26,9 @@ while (dry < 2) {                                      // K = 2 empty rounds →
   const fresh = found.filter((b) => !seen.has(key(b)))  // dedupe against SEEN
   if (!fresh.length) { dry++; log(`round dry (${dry}/2)`); continue }
   dry = 0
-  fresh.forEach((b) => seen.add(key(b)))               // add before verifying
+  fresh.forEach((b) => seen.add(key(b)))               // mark seen before verifying
 
-  const judged = []                                    // verify only what is fresh,
+  const judged = []                                    // verify only fresh items,
   for (const b of fresh) {                             // one finding's 3 lenses at a time
     const vs = await parallel(['correctness', 'security', 'repro'].map((lens) => () =>
       agent(`Judge "${b.desc}" via the ${lens} lens. Real?`, { phase: 'Verify', schema: VERDICT })))
@@ -45,21 +41,19 @@ while (dry < 2) {                                      // K = 2 empty rounds →
 return confirmed
 ```
 
-Four lines carry the whole pattern:
+Four lines carry the pattern:
 
-| line | why it is there |
+| line | why |
 |---|---|
-| `key(b)` on stable fields | two finders describe the same bug in different words; a key on `file:line:kind` sees one bug, a key on `desc` sees two and never runs dry |
-| `!seen.has(key(b))` — **seen, not confirmed** | the finding a judge rejected last round is found again this round; deduped against `confirmed` it is fresh again, verified again, rejected again, forever. This is the line almost every first cycle gets wrong (**G9**) |
-| `seen.add` before verify | a finding that fails verification is still *seen* — that is the whole point |
-| verify only `fresh` | the confirmed set is not re-judged; each round's cost is proportional to what is new |
+| `key(b)` on stable fields | two finders word one bug differently; a key on `file:line:kind` sees one bug, a key on the description sees two and never runs dry |
+| `!seen.has(key(b))`: **seen, not confirmed** | a finding rejected last round is found again; deduped against `confirmed`, it is fresh again, verified again and rejected again, forever (**G9**). First cycles almost always get this wrong |
+| `seen.add` before verifying | a finding that fails verification is still seen |
+| verify only `fresh` | confirmed items are not judged again; each round costs in proportion to what is new |
 
-`dry` resets to zero on any fresh round. It counts consecutive empties, not
-total empties.
+`dry` resets on any round with fresh items: it counts consecutive empty
+rounds.
 
----
-
-## Loop-until-count — accumulate to a target
+## Loop until a count
 
 ```js
 const bugs = [], seen = new Set()
@@ -72,12 +66,10 @@ while (bugs.length < 10 && rounds < 6) {                // both guards
 }
 ```
 
-A count target alone is not a guard: a corpus with seven bugs never reaches
-ten. Pair it with a round cap and say in the report which one stopped it.
+A target alone is no guard: a codebase with seven bugs never reaches ten. Pair
+it with a round cap, and say in the review which one stopped the loop.
 
----
-
-## Loop-until-budget — scale depth to the user's "+500k"
+## Loop until the budget
 
 ```js
 const found = []
@@ -88,35 +80,28 @@ while (budget.total && budget.remaining() > 50_000) {  // guard on budget.total
 }
 ```
 
-`budget.total` is `null` when no target was set; then `remaining()` is
-`Infinity` and the loop runs to the 1000-agent cap. The `budget.total &&`
-guard is not optional. The target is a hard ceiling — once `spent()` reaches
-it, `agent()` throws — so leave headroom for the synthesis that comes after
-the loop.
+With no target set, `budget.total` is `null` and `remaining()` is `Infinity`,
+so without the `budget.total &&` guard the loop runs to the 1000-agent cap.
+The target is a hard ceiling (`agent()` throws past it), so leave headroom for
+the synthesis after the loop.
 
----
+## Guards every cycle has
 
-## Convergence guards — every cycle has all of these
-
-| guard | form | what it prevents |
+| guard | form | prevents |
 |---|---|---|
-| a counter that reaches zero | `dry < K`, `rounds < N` | the loop that never stops because "nothing new" never quite happens |
-| a budget guard | `budget.total && budget.remaining() > headroom` | spending the synthesis's tokens on round nine |
-| a key and a seen-set | `seen.has(key(x))` | rediscovery; the loop that pays to find the same dead end each round |
-| a log per round | `log(fresh, confirmed, dry)` | a run that looks alive and is spinning |
+| counter that reaches zero | `dry < K`, `rounds < N` | a loop where "nothing new" never quite happens |
+| budget guard | `budget.remaining() > headroom`; as the only guard, `budget.total &&` first | round nine spending the synthesis's tokens |
+| key and seen set | `seen.has(key(x))` | paying to rediscover the same dead end each round |
+| log per round | `log(fresh, confirmed, dry)` | a run that looks alive while spinning |
 
-**The 1000-agent lifetime cap is a backstop, not a design.** A cycle that
-relies on it to stop has already spent everything it was going to. The lint
-(**G8**) flags a `while` with none of the guards above; the review flags a
-cycle with a guard that cannot fire.
+The 1000-agent lifetime cap is a backstop, not a design: a cycle that needs it
+to stop has already spent everything. The lint flags a loop with none of these
+guards (**G8**); the review flags a guard that can never fire.
 
----
+## Change the approach each round
 
-## Each round must change the approach
-
-A round that re-runs the same finders on the same input is not a round; it
-is the same call billed again. Feed the round what changed: the `seen` keys
-as an exclusion list, the last round's rejections as "not these", a
-different lens or region per round. Three identical rounds returning the
-same three findings is the evidence for a wider fan-out or a different
-key, not for a fourth round.
+A round that reruns the same finders on the same input is the same call billed
+twice. Feed each round what changed: the seen keys as exclusions, last round's
+rejections as "not these", a different lens or region. Three identical rounds
+returning the same three findings call for a wider fan-out or a different key,
+not a fourth round.

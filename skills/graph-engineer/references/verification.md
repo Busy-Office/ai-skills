@@ -1,27 +1,20 @@
-# Verification — a node on the edge whose job is to kill the finding
+# Verification: a node on the edge that tries to kill the finding
 
-The leverage of a graph is not more agents. It is the structure you can wrap
-around them to buy confidence: a verifier sits on the edge before a result
-is allowed downstream, and only what survives it reaches the answer.
+More agents do not buy confidence; structure does. A verifier sits on an edge,
+and only what survives it moves downstream. Every pattern below is `agent()`,
+`parallel()` and a line of code that counts votes.
 
-Verifiers are not a primitive. Every pattern here is `agent()` plus
-`parallel()` plus a line of code that counts votes.
+## The rule
 
----
+**The node that produced a finding cannot verify it.** A context explains its
+own work instead of refuting it. A verifier is a separate `agent()` with a
+different prompt whose only job is to make the finding fail. "Now double-check
+your answer" at the end of a finder's prompt is a self-check and counts as no
+verifier.
 
-## The one rule
+## Patterns
 
-**A verifier that produced the finding is not a verifier.** A context
-cannot refute its own work; it will explain it. The verifier is a separate
-`agent()` with a different prompt whose *only* job is to make the finding
-fail. A "now double-check your answer" line at the end of the finder's
-prompt is a self-check, and the review counts it as no verifier at all.
-
----
-
-## The patterns
-
-### Adversarial — N refuters, majority survives
+### Adversarial: N refuters, majority survives
 
 ```js
 const VERDICT = { type: 'object', additionalProperties: false,
@@ -34,13 +27,12 @@ const votes = await parallel(Array.from({ length: 3 }, (_, i) => () =>
 const survives = votes.filter(Boolean).filter((v) => !v.refuted).length >= 2
 ```
 
-**When:** the finding is a claim that can be true or false — a bug, a
-missing check, a factual assertion. **Why default-to-refuted:** a verifier
-asked "is this real?" agrees; one asked "kill this" looks for the evidence.
-The default makes an uncertain verifier vote against, which is the
-direction that costs less when it is wrong.
+Use it for a claim that is true or false: a bug, a missing check, a fact. Ask
+the verifier to kill the claim, and default to refuted when unsure. A verifier
+asked "is this real?" tends to agree; the default puts an unsure vote on the
+cheaper side.
 
-### Perspective-diverse — one lens per verifier
+### Perspective-diverse: one lens per verifier
 
 ```js
 const LENSES = ['correctness', 'security', 'does it reproduce']
@@ -50,12 +42,11 @@ const views = await parallel(LENSES.map((lens) => () =>
 const real = views.filter(Boolean).filter((v) => !v.refuted).length >= 2
 ```
 
-**When:** a finding can fail in more than one way. Three identical refuters
-share a blind spot; three lenses do not. Use it for code review, where
-"compiles" and "safe" and "actually happens at runtime" are different
-questions.
+Use it when a finding can be wrong in several ways. Three identical refuters
+share one blind spot; three lenses do not. Code review is the usual case:
+"compiles", "safe" and "happens at runtime" are separate questions.
 
-### Judge panel — N attempts, parallel judges, synthesize from the winner
+### Judge panel: N attempts, separate judges, build from the winner
 
 ```js
 const ANGLES = ['MVP-first', 'risk-first', 'user-first']
@@ -68,41 +59,32 @@ const winner = attempts[scores.map((s) => s.score).indexOf(Math.max(...scores.ma
 const final = await agent(`Start from the winner; graft the best of the others.\n\nWinner:\n${JSON.stringify(winner)}\n\nOthers:\n${JSON.stringify(attempts)}`)
 ```
 
-**When:** the solution space is wide and one-attempt-iterated tends to lock
-in the first idea. **Non-negotiables:** the bar is written *before* the
-attempts run; the judges wrote none of them; "none clears the bar" is an
-allowed verdict.
+Use it when the solution space is wide and a single attempt locks in its first
+idea. Write the bar before the attempts run; judges wrote none of the
+attempts; "none clears the bar" is an allowed verdict.
 
-### Completeness critic — what is missing
+### Completeness critic: what is missing
 
-One agent at the end whose prompt is *what did this not cover — a source
-unread, a modality not searched, a claim asserted without a verifier?* Its
-answer is not a section of the report; it is the next round's work-list.
+One agent at the end asks what the run did not cover: a source unread, a
+place not searched, a claim with no verifier. Its answer is the next round's
+work list, not a section of the report.
 
----
+## Choosing and costing
 
-## Which one, and what it costs
-
-| pattern | apply when | agents per finding | keep if |
+| pattern | when | agents per finding | keep if |
 |---|---|---|---|
-| adversarial | a claim that is true or false | N (3 typical) | ≥ majority not refuted |
-| perspective-diverse | can be wrong in several distinct ways | one per lens (3 typical) | ≥ majority pass |
-| judge panel | wide solution space, wrong pick is expensive | N attempts + N judges + 1 | highest score above the bar |
-| completeness critic | the sweep might have gaps | 1 per run | — feeds the next round |
+| adversarial | true-or-false claim | N, usually 3 | a majority not refuted |
+| perspective-diverse | several distinct ways to be wrong | one per lens, usually 3 | a majority pass |
+| judge panel | wide space, a wrong pick is expensive | N attempts + N judges + 1 | top score clears the bar |
+| completeness critic | the sweep may have gaps | 1 per run | feeds the next round |
 
-Scale N to what was asked: "find any bugs" → single-vote verify; "audit this
-thoroughly" → three-to-five-vote adversarial pass and a synthesis. Every
-verifier is an agent; a graph that verifies eighty findings three times has
-spent 240 agents on confidence, and that is the right spend only when the
-findings were going somewhere that matters.
+Scale N to the ask: "find any bugs" gets a single vote; "audit this
+thoroughly" gets three to five votes and a synthesis. Eighty findings checked
+three times is 240 agents; spend that only when the findings matter.
 
----
+## Effort
 
-## Effort on the verify stage
-
-Finders can run at the session's effort. Verify and judge stages carry the
-judgment, so they are the one place to spend *up*: `effort: 'high'` on a
-refuter is cheaper than a wrong finding in the report. The reverse holds
-too — a verifier on a bounded, mechanical check ("does this file import
-X?") runs at `effort: 'low'` and a tier down, because it is a check, not a
-judgment. `cost-model.md` for the tiering rule.
+Verify and judge stages carry the judgment the graph exists for, so they are
+where to spend up: `effort: 'high'` on a refuter costs less than a wrong
+finding. A verifier doing a bounded, mechanical check ("does this file import
+X?") runs a tier down at `effort: 'low'`. See `cost-model.md`.
