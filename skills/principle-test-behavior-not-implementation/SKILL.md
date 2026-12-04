@@ -15,6 +15,8 @@ description: "Apply when writing, changing or keeping a test or a check: assert 
   before the code runs. A value copied from the code's own output proves only that it runs.
 - **Prove it bites.** Break the behavior on purpose, see the test go red, restore it. A new check
   bites on the real past mistake it was written for.
+- **Leave one small check behind** for non-trivial logic (a branch, a loop, a parser, a money or
+  security path): the smallest test that fails if it breaks. A trivial one-liner needs none.
 - **A test you had to edit marks a behavior change.** Name it; do not slip it in as a fix.
 
 **Why.** A test tied to internals breaks on every refactor and still passes when the behavior is

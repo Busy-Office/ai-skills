@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.24.0 — 2026-12-04
+
+Two new skills, and the "build the least that works" rules made complete, so no second plugin is
+needed for them.
+
+### Added
+- **`functional-design`**: one page per batch of new behavior: purpose, one state machine, flows
+  including cancel, reverse and correct, rules with stable ids (`AR-R12`) each labelled settled,
+  default or open, permissions, data, calculations with worked examples, events, refusals,
+  acceptance. The user approves only the scope and the open points, in one ask. Test titles cite
+  rule ids, and `scripts/check-rule-tests.mjs` fails when a rule has no test. It runs at the start
+  of `feature` (new step 3) and in a project's new-module and deepen-module playbooks; `review`
+  gains a Design lens. Default path `docs/design/<area>.md`; a project can set its own.
+- **`containers`**: runs development and test containers on Kiri, Docker or Podman, in that order
+  (`CONTAINER_CLI` overrides); checks disk first, binds ports to localhost, removes only what it
+  created. Project scripts call the detected runtime instead of hard-coding one.
+
+### Changed
+- `principle-subtract-before-you-add`: try the standard library, a native feature, an installed
+  dependency, then one line before new code; never subtract boundary validation, data-loss
+  handling, security or what was asked; mark a shortcut with its ceiling and upgrade trigger;
+  report skips as "skipped X, add it when Y".
+- `principle-test-behavior-not-implementation`: leave one small check behind for non-trivial logic.
+- `review`: the Over-building lens tags findings delete / stdlib / native / yagni / shrink and ends
+  with "net: -N lines possible"; new Design lens.
+- `milestone-close`: lists every shortcut marker and flags those with no trigger or a ceiling
+  already reached; `no-comments` keeps only markers that name both.
+- `principle-names-first`: name a branch by what it holds, then the branch in brackets; no commit
+  ids in prose.
+
 ## 0.23.0 — 2026-12-04
 
 Every skill is rewritten in plain words: short sentences, one voice, rules only. Fewer skills, two

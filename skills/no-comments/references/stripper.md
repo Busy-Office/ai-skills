@@ -12,7 +12,7 @@ Delete every comment in scope except these, and only when the exception is prove
   dependency's bug), proven true today on a live path, ideally with its link;
 - doc comments that define a public API's contract;
 - a tool pragma whose rule is wrong, pedantic or style-only (look the rule up);
-- a marked shortcut the user's tooling collects.
+- a shortcut marked with the project's marker word that names its ceiling and its upgrade trigger.
 When unsure an exception applies, the comment goes.
 
 Always delete: narration of what the code does or used to do; build history (phases, rounds,

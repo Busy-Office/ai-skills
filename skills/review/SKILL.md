@@ -41,7 +41,13 @@ Reviewers judge the work against the goal, the user's decisions and these princi
      another user's or tenant's key, each wrong role, bad input and a replay. Say what an outside
      caller can change.
    - **Over-building:** each part with no user, test or roadmap item; each duplicate; each layer a
-     smaller version would pass the same tests without (`principle-subtract-before-you-add`).
+     smaller version would pass the same tests without (`principle-subtract-before-you-add`). Tag
+     each finding `delete`, `stdlib`, `native`, `yagni` or `shrink` with what replaces it, and end
+     with "net: -N lines possible".
+   - **Design:** each behavior change against the area's functional design: a changed rule with no
+     design update in the same diff, a settled or default rule with no test citing its id
+     (`functional-design`'s `check-rule-tests.mjs`), a test citing an id no design defines, a state,
+     refusal or permission the design does not name.
    - **Comments:** before the other reviewers, a fresh agent runs the `no-comments` stripper brief
      ([`../no-comments/references/stripper.md`](../no-comments/references/stripper.md)) over the
      diff. A comment outside its keep list is a finding. The `no-comments` skill holds the keep list

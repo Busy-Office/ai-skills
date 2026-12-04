@@ -37,6 +37,7 @@ single-skill symlink in the README is for people who do not install the plugin.)
 
     node --test skills/jev/test/     # the jev suite; needs no key or network
     node --test skills/busy-office-mode/scripts/   # the project-playbook check
+    node --test skills/functional-design/scripts/  # the rule-to-test check
     node evals/consistency.mjs       # the collectors agree; every named skill exists (its header says where it looks)
 
 Run them one at a time (`principle-guard-the-machine`).

@@ -22,7 +22,8 @@ belongs where an agent loads it; the reason belongs in the commit that made it.
 - doc comments that define a public API's contract;
 - a tool pragma (`// prettier-ignore`, a lint suppression) whose rule is wrong, pedantic or
   style-only; a suppression of a rule that guards correctness or safety is a finding;
-- a marked shortcut the user's tooling collects.
+- a marked shortcut that names its ceiling and upgrade trigger
+  (`principle-subtract-before-you-add`); `milestone-close` collects them.
 
 A surprise in our own code is not on the list. Rename, extract, type or redesign it until no comment
 is needed.

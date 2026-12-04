@@ -44,7 +44,7 @@ todo tool → a numbered list in the reply. A step you choose not to do stays li
 
 | group | skills |
 |---|---|
-| Plan | `in-your-own-words` (slash-only), `sharpen-intent`, `requeue` |
+| Plan | `in-your-own-words` (slash-only), `sharpen-intent`, `requeue`, `functional-design` (new behavior: one page of rules with ids, each tied to a test) |
 | Understand | `busy-office:how`, `busy-office:why`, `busy-office:blast-radius` |
 | Check the work | `busy-office:review` (its comments lens runs `busy-office:no-comments`), `make-verify-skill` (no scripted way to prove a change in the running app) |
 | Learn | `busy-office:correct`, `retro`, `calibrate-skills` |
@@ -52,7 +52,7 @@ todo tool → a numbered list in the reply. A step you choose not to do stays li
 | Delivery | `solo-flow` (branches, worktrees, release tags) |
 | Status | `progress-dashboard` ("where are we") |
 | Loop audits, on request | `loop-doctor`, `loop-economist`, `loop-atlas`; their hand-offs are in [references/loop-family.md](references/loop-family.md) |
-| Runtime | `jev`, if installed (a cheap second opinion at a decision point) |
+| Runtime | `jev`, if installed (a cheap second opinion at a decision point); `containers` (databases and services for development and tests) |
 | Setup, run by the user | `busy-office:automate-me` |
 
 ## Principles

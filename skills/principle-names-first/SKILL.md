@@ -12,6 +12,8 @@ other things.
 
 - First mention: the plain name, the code after it. "The nightly export (`export_nightly`)", "the
   stop rules (`principle-stop-on-a-rule`)", "the payments tests (`npm test -w payments`)".
+- A branch: what it holds in 3–5 plain words, then the branch in brackets: "Customer import
+  rules [feat/customer-import]". Commit ids stay out of what people read.
 - Later mentions: the plain name alone, or the code alone in a table column whose heading names it.
 - A term the reader may not know gets a half-line gloss the first time.
 - Bare codes, ids and paths belong in machine files and command lines.
