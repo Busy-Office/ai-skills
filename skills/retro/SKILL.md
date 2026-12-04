@@ -1,82 +1,79 @@
 ---
 name: retro
-description: "Use for /retro, \"what did we learn\", \"retro this session\" or a milestone or date-range retro: reads this project's session transcripts and commits, traces each finding to a moment, and proposes where each lesson goes (a check, a review lens, a skill edit, the user's profile). Proposes; never applies."
+description: "Use for /retro, \"what did we learn\", \"retro this session\", or a milestone or date-range retro. Ties each finding in the transcripts and commits to a moment and proposes where each lesson goes: a check, review lens, skill edit or the user's profile. Not for one known mistake (correct)."
 ---
 
 # Retro
 
-One learner, two scopes. It proposes changes and applies none: a skill edit waits for the user's
-yes, bundled into the next release question.
+Learns from finished work and proposes changes. It applies none until the user says yes.
 
-**Runs** when the user types `/retro`. Offer it at the end of `goal-run`, `milestone-close` and
-`pause-safely`, and after the user corrects you twice in one session.
+**Run it** on `/retro`. Offer it when a goal run, milestone or pause ends, and after the user
+corrects you twice in one session.
 
 ## Scope
 
-- **Session** (the default): this session's transcript.
-- **Period** (`/retro milestone`, or a date range): every session and commit in the period. Costs
-  come from `loop-economist` (`runs.mjs --since`).
+- **Session** (default): the current session's transcript.
+- **Period** (`/retro milestone` or a date range): every session and commit in that window. Take
+  the costs from `loop-economist` (its `runs.mjs --since`).
 
-Transcripts are read only from this project's directory, `~/.claude/projects/<the project path with every
-character that is not a letter or digit replaced by ->/`, and the same for its worktrees' paths, never another project's. The session is the newest `*.jsonl` there, or the one
-whose id this session reports. Bulk reading goes to subagents (`principle-guard-the-context-window`).
+Read transcripts only from this project's folder: `~/.claude/projects/<project path, every
+non-alphanumeric character replaced by ->/`, plus the same folder for each of its worktrees. Never
+read another project's. The current session is the newest `*.jsonl` there, or the one matching this
+session's id. Bulk reading goes to subagents (`principle-guard-the-context-window`).
 
-A lesson proposed for a shared skill is written in generic words: no project names, no quoted
-transcript text, "the user" for the person.
+A lesson for a shared skill uses generic words: no project names, no quoted transcript text, "the
+user" for the person.
 
 ## Steps
 
-1. **Pre-screen, cheaply.** Count the user's corrections, overturned decisions and retries (the
-   same command or edit repeated after a failure). All zero, and nothing in the period went red →
-   say so in one line and stop.
-2. **Read in parallel**, three fresh readers (`principle-fresh-reviewer`), each handed the
-   transcript paths, the commit range and these rules, not your view:
-   - **judgment:** where a decision went wrong or the user had to step in;
-   - **tooling:** slow, failing, repeated or expensive tool use, missing access, missing guardrails;
-   - **what nobody raised:** the work that went quietly worse than it looks.
-3. **Trace or drop.** Every finding names its moment: a transcript file and line, or a commit sha.
-   No moment → drop it.
-4. **Classify.** **Mechanical** (a machine can catch it) → propose a check; once seen twice, via
-   `busy-office:correct`.
-   **Judgment** → prose, in a review lens, not prose an implementer must read
-   (`principle-encode-lessons-in-structure`).
-5. **Route and place**, by what the lesson is about:
-   - the work in general → a proposed edit to a busy-office skill;
+1. **Pre-screen.** Count the user's corrections, overturned decisions and retries (the same command
+   or edit repeated after a failure). If all are zero and nothing in the period failed, say so in one
+   line and stop. Done when: the three counts are shown.
+2. **Read with three fresh readers** in parallel (`principle-fresh-reviewer`). Give each the
+   transcript paths, the commit range and these rules, not your view.
+   - **Judgment:** where a decision went wrong or the user had to step in.
+   - **Tooling:** slow, failing, repeated or costly tool use; missing access or guardrails.
+   - **Unraised:** work quietly worse than it looks.
+
+   Done when: all three have reported.
+3. **Tie each finding to a moment**: a transcript file and line, or a commit sha. No moment → drop
+   it. Done when: every kept finding has one.
+4. **Classify.** A machine could catch it → **mechanical**: propose a check (a second sighting
+   goes to `busy-office:correct`). Otherwise → **judgment**: propose a standard in a review lens,
+   not prose an implementer must read (`principle-encode-lessons-in-structure`).
+5. **Route.** What the lesson is about decides its owner:
+   - work in general → an edit to a shared skill;
    - this project → the project's own skill or `AGENTS.md`;
-   - the user → a line in `~/.claude/retro-lessons.md` (one lesson per line), which
-     `busy-office:automate-me` reads;
+   - the user → one line in `~/.claude/retro-lessons.md` (one lesson per line; `automate-me` reads
+     it);
    - a mistake seen twice → `busy-office:correct`.
 
-   Then pick the destination from the table below.
-6. **Combine.** One combiner merges the readers' findings, removes duplicates, and sorts each into
-   **Accepted** (traced, routed, with a destination), **Rejected** (with the reason) or **Backlog**
-   (real but not worth a change now).
-7. **Propose.** Show the Accepted list with each exact edit. Apply nothing. On the user's yes, a
-   project change becomes a normal task; a skill edit joins the next release; a user lesson is
-   written to `~/.claude/retro-lessons.md`.
+   Then pick its form from the table below. Done when: each finding has a class, owner and form.
+6. **Combine.** One combiner merges the readers' findings, drops duplicates and sorts each into
+   **Accepted** (tied, routed, placed), **Rejected** (with why) or **Backlog** (real, not
+   worth changing now). Done when: each finding sits in one list.
+7. **Propose.** Show each Accepted item with its exact edit, unasked. On a yes, a project change
+   becomes a task, a skill edit joins that skill's next release, and a user lesson is appended to
+   `~/.claude/retro-lessons.md`. Done when: the list is shown.
 
-## Destinations
+## Forms
 
-| the lesson needs | destination |
+| the lesson needs | put it in |
 |---|---|
 | to be seen when it matters | a one-line pointer in a file the agent already reads at that step |
 | to be enforced | a check in the gate (`busy-office:correct`) |
 | a reviewer's judgment | a standard in a review lens (`busy-office:review`) |
-| less noise at start | steering moved out of a long `AGENTS.md` or `CLAUDE.md` into the skill or check it belongs to |
-| less cost | a streamlined expensive tool or command, or a preamble cut (`loop-economist`) |
-| nothing | delete the no-op line that did not change behavior |
-| more reach | wider access, e.g. a log written to a file the agent can read |
+| a lighter start | steering moved from a long `AGENTS.md` or `CLAUDE.md` into the skill or check that owns it |
+| a lower cost | a leaner command or tool, or a shorter preamble (`loop-economist`) |
+| nothing | deletion of the line that changed no behavior |
+| more reach | wider access, such as a log the agent can read |
 
-A repository with no guardrails (no pre-commit hook, and no CI that runs lint, typecheck and tests)
-is a finding by itself, with its own destination: the check.
+A repository with no guardrails (no pre-commit hook, no CI running lint, typecheck and tests) is a
+finding on its own; its form is a check.
 
-## Reply
-
-**Session:** the pre-screen counts, then Accepted (finding · moment · class · destination · exact
-edit), Rejected and Backlog, one line each.
-
-**Period:** one page, in this order: what shipped (from git), what it cost (from
-`loop-economist`), what went wrong, what worked, and the actions, each with its destination. Every
-line traces to a moment.
+**Reply:** Session: the three counts, then Accepted (finding · moment · class · owner · exact
+edit), Rejected and Backlog, one line each. Period: one page: what shipped (git), what it cost
+(`loop-economist`), what went wrong, what worked, and the actions with owners; each line names its
+moment.
 
 Idea credit: after aihero.dev's `/retro` (see NOTICE.md).
