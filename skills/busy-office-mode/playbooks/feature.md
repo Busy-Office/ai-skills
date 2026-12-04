@@ -1,26 +1,27 @@
 ### Feature
 
-**You own the design. Delegate the build; verify every claim.**
+**The design is yours. Hand off the build, then check every claim it makes.**
 
-1. **Worktree.** Open a worktree and a branch for the batch (`solo-flow`). Write the gate and the
-   budget (`principle-stop-on-a-rule`).
-2. **How.** If how the affected part works is not already clear, `busy-office:how` first.
-3. **Design.** New behavior a user or another system can observe → `functional-design` for this
-   batch: one ask for its scope and open points; the builder's tests cite its rule ids.
-4. **Build.** Brief one builder (`deploy-agents`): the goal, the worktree, the user's decisions
-   verbatim, the targeted tests, a graded report.
-5. **Verify claims.** Re-run its Ran claims and open its Read citations, yourself or with a cheap
-   agent (`principle-prove-it-works`). A claim that does not reproduce is a finding. Run the
-   project's verify skill on the real app, if it has one.
-6. **Review.** A fresh review of the diff against the goal and the user's decisions
+1. **Worktree.** Open a worktree and a branch for the batch (`solo-flow`). Write down the gate and
+   the budget before any work (`principle-stop-on-a-rule`).
+2. **How.** Unsure how the part you will change works today → `busy-office:how` first.
+3. **Design.** The batch adds behavior a user or another system can see → `functional-design`:
+   the user answers its scope and open points in one ask, and the builder's tests cite its rule
+   ids.
+4. **Build.** Brief one builder with `deploy-agents`: the goal, the worktree, the user's decisions
+   word for word, the targeted tests, and a report with every claim graded.
+5. **Verify claims.** Re-run each Ran claim and open each Read citation, yourself or through a
+   cheap agent (`principle-prove-it-works`). A claim that does not hold is a finding. If the
+   project has a verify skill, run it on the real app.
+6. **Review.** A fresh reviewer reads the diff against the goal and the user's decisions
    (`busy-office:review`).
-7. **Fix rounds.** A fresh fixer each round, briefed with the open findings, until a stop rule
-   holds (`principle-stop-on-a-rule`).
-8. **Final check.** The full suite, run alone, by you, once per batch
-   (`principle-guard-the-machine`). Red → another fix round within the round budget, then the Final
-   check again. Budget spent → stop and report what is still red.
-9. **Explain.** The repository's own explain step, if it has one. Otherwise a short message: what
-   changed, why, the evidence with its grades, what is open.
-10. **Land** through `landing`: squash and rebase, one yes/no about that exact tip, then land.
+7. **Fix rounds.** Each round gets a new fixer, briefed with the open findings. Stop when a stop
+   rule holds (`principle-stop-on-a-rule`).
+8. **Final check.** You run the full suite yourself, alone, once per batch
+   (`principle-guard-the-machine`). Red → one more fix round inside the budget, then this check
+   again. Budget gone → stop and report what is still red.
+9. **Explain.** Use the repository's own explain step if it has one. If not, write a short note:
+   what changed, why, the graded evidence, what is still open.
+10. **Land** through `landing`: squash, rebase, ask one yes/no about that exact tip, then land it.
 
-**Reply:** what changed, the evidence with its grades, what is still open.
+**Reply:** what changed, the graded evidence, and what is still open.

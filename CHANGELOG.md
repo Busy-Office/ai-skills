@@ -1,5 +1,52 @@
 # Changelog
 
+## 0.25.0 — 2026-12-04
+
+Every skill rewritten again from scratch, in fresh wording, for any project; every tool-skill step
+says when it is done; duplicated rules now live in one place.
+
+### Changed
+- **Principles:** all eighteen rewritten for any project; each description says when not to load
+  it. `principle-prove-it-works` treats your own evidence from before an edit as Inferred.
+  `principle-write-nothing-unasked` also fires on review and audit requests.
+  `principle-decide-at-the-right-level` fires on "can I just push / delete it?".
+  `principle-fix-root-causes` points to `principle-attack-the-premise` after two failed fixes.
+- **`how`, `why`, `in-your-own-words`, `sharpen-intent`:** rewritten. `in-your-own-words` states its
+  four parts itself; `sharpen-intent` is not for reordering the backlog.
+- **`correct`, `blast-radius`, `requeue`:** rewritten. `correct` names
+  `principle-encode-lessons-in-structure` instead of keeping its own ladder; `requeue` is not for
+  writing intent.
+- **`review`, `no-comments`:** rewritten. `review` names `principle-fresh-reviewer` for how many
+  reviewers to use; every step has a "Done when".
+- **`deploy-agents`, `make-verify-skill`:** rewritten. `deploy-agents` no longer covers citing an
+  agent's report (`principle-prove-it-works` owns it), and the agent limit lives only in
+  `principle-guard-the-machine`.
+- **`solo-flow`, `containers`:** rewritten. `solo-flow` setup compares by patch id and sets strict
+  status checks as a boolean; container detection is safe under `set -u`.
+- **`functional-design`, `jev`:** rewritten, no rule changes; every `functional-design` step has a
+  "Done when".
+- **`retro`, `calibrate-skills`:** rewritten; `calibrate-skills` only proposes, and records a
+  baseline before any change.
+- **`automate-me`:** rewritten. A technical choice the prediction agrees with settles at once under
+  `principle-decide-at-the-right-level` instead of waiting to graduate; the always-ask template
+  includes widening access.
+- **`progress-dashboard`:** rewritten; every step has a "Done when".
+- **`loop-doctor`:** rewritten as a tool skill; each repeated rule lives in one reference (1,376
+  lines down to 1,009).
+- **`loop-economist`:** rewritten with shorter references; its report templates separate shipping
+  commits from record-only ones and show the caps and the binding constraint.
+- **`loop-atlas`, `graph-engineer`:** rewritten. `loop-atlas` classes agents by name first, as its
+  collector does, and avoids SMIL animation; the `graph-engineer` reference cycle carries a budget
+  guard.
+- **`busy-office-mode`:** the router, its two references and all seventeen playbooks rewritten; steps
+  and the skills they call are unchanged. The description says when not to load it. The skill
+  index gives each skill a one-line purpose, by layer. The `grill` playbook's first step names
+  `in-your-own-words` instead of restating its four parts.
+- **README:** rewritten around one table per layer and one for the principles; per-skill detail now
+  lives only in each skill.
+- **Evals:** the passing `sharpen-intent` fixture scores canonicity 0 when nothing loads the intent,
+  as the scorecard says.
+
 ## 0.24.0 — 2026-12-04
 
 Two new skills, and the "build the least that works" rules made complete, so no second plugin is

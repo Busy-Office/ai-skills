@@ -14,8 +14,8 @@ loads one. Five of seven statements are outputs, not changes for anyone.
 
 ## Score
 
-**Verdict: decorative** · mean 2.2 / 5
-**Caps:** nothing loads `intent.md`, so canonicity is 1 and the verdict is capped at decorative regardless of the mean.
+**Verdict: decorative** · mean 2.0 / 5
+**Caps:** nothing loads `intent.md`, so canonicity is 0 and the verdict is capped at decorative regardless of the mean.
 
 | dimension | score | why |
 |---|---|---|
@@ -23,7 +23,7 @@ loads one. Five of seven statements are outputs, not changes for anyone.
 | falsifiability | 3 | one measure, no falsifier |
 | focus | 2 | 5 objectives, none marked current |
 | boundaries | 3 | one non-goal, costs nothing |
-| canonicity | 1 | no rules file references `intent.md` |
+| canonicity | 0 | no rules file references `intent.md` |
 | traceability | 2 | 7 of 17 items share language (0.41) |
 
 ## Does the work trace back?

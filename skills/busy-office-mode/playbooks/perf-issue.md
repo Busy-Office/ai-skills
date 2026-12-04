@@ -1,22 +1,21 @@
 ### Perf issue
 
-**Measure before you change anything. The number decides, not the guess.**
+**Measure first. A number decides the fix, not a hunch.**
 
-1. Open a worktree and a branch (the `feature` playbook's Worktree step).
-2. Write the claim to test: which operation, how slow, at what data size, against what limit.
-3. Take a baseline on the real path: run it several times and record the median and range, the
-   data size and the commit (`principle-explain-the-number`). A number you cannot repeat is not a
-   baseline.
-4. Profile before you form a theory: a profiler, timing around the suspected parts, the query plan.
-   Find what limits it: CPU, I/O, the database, the network, waiting on a lock.
-5. Fix the limiter at its cause (`principle-fix-root-causes`). Try the cheapest first and stop when
-   the target is met: don't do the work; don't do it twice; do less; do it later; do it
-   concurrently; do it cheaper. A change the measurement does not support does not ship.
-6. Measure again the same way, alternating before and after. Report the change only with both
-   medians and ranges. A gain inside the noise is "inconclusive".
-7. Check nothing else broke: the targeted tests, and the project's verify skill if it has one
+1. Open a worktree and a branch, as in the `feature` playbook's Worktree step.
+2. State the claim under test: which operation, how slow, at what data size, against what limit.
+3. Take a baseline on the real path. Run it several times; record the median, the range, the data
+   size and the commit (`principle-explain-the-number`). A figure you cannot repeat is no baseline.
+4. Profile before you guess: a profiler, timers around the suspect parts, the query plan. Name the
+   limiter: CPU, I/O, the database, the network, or waiting on a lock.
+5. Fix the limiter at its cause (`principle-fix-root-causes`). Try the cheapest move first and stop
+   once the target is met: skip the work, stop doing it twice, do less, do it later, do it in
+   parallel, do it cheaper. A change the numbers do not back does not ship.
+6. Measure again the same way, alternating before and after. Report a change only with both
+   medians and both ranges. A gain inside the noise is "inconclusive".
+7. Check nothing else broke: the targeted tests, plus the verify skill if the project has one
    (`principle-prove-it-works`). Then `busy-office:review`.
 8. Land through the `feature` playbook's Final check, Explain and Land steps.
 
-**Reply:** the claim, the limiter and how it was found, the before and after figures with their
-method (Ran), and what else the change could touch.
+**Reply:** the claim, the limiter and how you found it, the before and after figures with their
+method (Ran), and what else the change could reach.

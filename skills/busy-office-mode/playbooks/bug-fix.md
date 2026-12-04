@@ -1,24 +1,24 @@
 ### Bug fix
 
-**Reproduce first. Fix the cause, not the symptom.**
+**See it fail before you touch it. Fix where it starts, not where it shows.**
 
-1. Open a worktree and a branch (the `feature` playbook's Worktree step).
-2. Reproduce it where it was reported, and write down the exact failing command or steps. Use the
-   project's verify skill on the real app, if it has one (`principle-prove-it-works`). No
-   reproduction yet → run the `investigation` playbook until there is one.
-3. The failing path is not clear yet → `busy-office:how` over it.
-4. Find the root cause (`principle-fix-root-causes`): ask why until the answer is a line of code or
-   a fact, not another symptom. Find every caller of the function you will touch. A second fix on
-   the same belief failed → `principle-attack-the-premise`.
-5. Write a test that fails on the bug, and run it to see it fail (Ran)
+1. Open a worktree and a branch, as in the `feature` playbook's Worktree step.
+2. Reproduce the bug where it was reported. Write down the exact command or steps that fail. If
+   the project has a verify skill, use it on the real app (`principle-prove-it-works`). Cannot
+   reproduce it yet → run the `investigation` playbook until you can.
+3. The failing path is still unclear → `busy-office:how` over it.
+4. Find the root cause (`principle-fix-root-causes`): keep asking why until the answer is a line
+   of code or a fact, not another symptom. List every caller of the function you will change. A
+   second fix built on the same belief has failed → `principle-attack-the-premise`.
+5. Write a test that fails because of the bug, and watch it fail (Ran)
    (`principle-test-behavior-not-implementation`).
-6. Fix it once, where every caller routes through.
+6. Fix it once, at the point every caller passes through.
 7. The fix touches something shared (callers, a wire format, stored data) →
    `busy-office:blast-radius`.
-8. Run the new test and the targeted tests, and re-run the reproduction, with the project's verify
-   skill if it has one. Then `busy-office:review` on the diff.
-9. You have seen this mistake before → `busy-office:correct`, so it cannot happen a third time.
+8. Run the new test, the targeted tests and the reproduction again, with the verify skill if the
+   project has one. Then `busy-office:review` on the diff.
+9. This mistake has happened before → `busy-office:correct`, so a third time cannot happen.
 10. Land through the `feature` playbook's Final check, Explain and Land steps.
 
-**Reply:** the reproduction, the root cause with its `file:line`, the test that failed before and
-passes now (Ran), and what else the fix could touch.
+**Reply:** the reproduction, the root cause at its `file:line`, the test that failed before and
+passes now (Ran), and what else the fix could reach.

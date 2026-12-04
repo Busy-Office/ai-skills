@@ -1,18 +1,18 @@
 ### Loop tick
 
-**One unattended run: pick, do, verify, record, stop. Nobody is watching.**
+**One unattended run: pick, do, verify, record, stop. No one is watching.**
 
 1. Load the loop's rules (the repository's own step, if it has one, e.g. a rules file) and the
-   resume state. Nothing else at wake; `loop-economist` measures what a wake costs.
-2. Pick one item (`jev judge pick`, if installed). An item that is not yet a task goes back to the
+   resume state. Load nothing else at wake; `loop-economist` measures what a wake costs.
+2. Pick one item (`jev judge pick`, when installed). An item that is not yet a task goes back to the
    queue with its question (`requeue`).
 3. Do it through its playbook (`feature`, `bug-fix`, …), trying and adjusting until a stop rule
    holds (`principle-stop-on-a-rule`).
-4. Verify with a verifier that did not do the work (`principle-fresh-reviewer`), and grade the
+4. Verify with a verifier that did none of the work (`principle-fresh-reviewer`), and grade the
    evidence.
-5. Gate: a reserved kind waits for the user as a logged ask. The tick never approves its own gate.
+5. Gate: a reserved kind waits for the user as a logged ask. A tick never approves its own gate.
 6. Record one line, written last: the item, the outcome, the evidence, the cost.
-7. Re-arm or stop: the stop sentinel, the budget, an empty queue. Re-planning from intent is a
-   gated proposal, never an action.
+7. Re-arm or stop: the stop sentinel, the budget, an empty queue. Re-planning from intent is a gated
+   proposal, never an action.
 
 **Reply:** the tick's record line.
