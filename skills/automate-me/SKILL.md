@@ -41,6 +41,11 @@ written until the user approves the exact diff.
    - `reserved`: never proposed, whatever its record.
    - A correction kind with `propose: true`: one operational rule, written from its notes.
 
+   How often the agent needed the user: `node scripts/asks.mjs [--since YYYY-MM-DD]` counts the
+   question-tool calls in the workspace's transcripts per day, and how many were met with the
+   user's own words, a skip or a denial (unwanted in that form). Report questions per day and the
+   unwanted share beside the kinds' statuses.
+
    A thin log the user wants filled: offer `node scripts/backfill.mjs <session.jsonl>` on sessions
    they name. It prints unscored lines for them to review, label and append.
    **Done when:** every kind has its printed status and a proposal or none.
