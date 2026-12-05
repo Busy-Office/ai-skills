@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.30.0 — 2026-12-05
+
+### Added
+- **`automate-me`:** `scripts/asks.mjs` counts the questions an agent put to the user per day and
+  how each was met: a listed option, the user's own words, a skip or a denial. `--pairs` prints each
+  question with its answer for reading on the same machine.
+- **`automate-me`:** a step that reads how the user decides. Each refused question is read for the
+  move the user made instead of choosing; a move seen on two or more days becomes a line of a
+  "How I decide" block, with a target for questions per day.
+
+### Changed
+- **`automate-me`:** the questions step asks only what the evidence leaves open.
+- **`retro`:** the pre-screen counts refused questions, and the judgment reader names the move
+  behind each.
+
 ## 0.29.0 — 2026-12-05
 
 ### Changed

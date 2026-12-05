@@ -26,12 +26,14 @@ user" for the person.
 
 ## Steps
 
-1. **Pre-screen.** Count the user's corrections, overturned decisions and retries (the same command
+1. **Pre-screen.** Count the user's corrections, overturned decisions, refused questions (met with
+   the user's own words, a skip or a denial: `automate-me`'s `scripts/asks.mjs`) and retries (the same command
    or edit repeated after a failure). If all are zero and nothing in the period failed, say so in one
-   line and stop. **Done when:** the three counts are shown.
+   line and stop. **Done when:** the four counts are shown.
 2. **Read with three fresh readers** in parallel (`principle-fresh-reviewer`). Give each the
    transcript paths, the commit range and these rules, not your view.
-   - **Judgment:** where a decision went wrong or the user had to step in.
+   - **Judgment:** where a decision went wrong or the user had to step in. For each refused
+     question: the move the user made instead of choosing, and what would have settled it unasked.
    - **Tooling:** slow, failing, repeated or costly tool use; missing access or guardrails.
    - **Unraised:** work quietly worse than it looks.
 
