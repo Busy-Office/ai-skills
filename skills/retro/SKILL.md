@@ -51,7 +51,8 @@ user" for the person.
    - a mistake seen twice → `busy-office:correct`.
 
    Then pick its form from the table below. **Done when:** each finding has a class, owner and form.
-6. **Combine.** One combiner merges the readers' findings, drops duplicates and sorts each into
+6. **Combine.** One combiner merges the readers' findings, drops duplicates, orders them most
+   costly first (a quiet, expensive mistake outranks a loud, cheap one) and sorts each into
    **Accepted** (tied, routed, placed), **Rejected** (with why) or **Backlog** (real, not
    worth changing now). **Done when:** each finding sits in one list.
 7. **Propose.** Show each Accepted item with its exact edit, unasked. On a yes, a project change
@@ -72,6 +73,8 @@ user" for the person.
 
 A repository with no guardrails (no pre-commit hook, no CI running lint, typecheck and tests) is a
 finding on its own; its form is a check.
+A check that exists but is not wired in is connected, not rebuilt. A rule for the user goes into
+their global instructions only when no skill or check can hold it: that file loads in every session.
 
 **Reply:** Session: the four counts, then Accepted (finding · moment · class · owner · exact
 edit), Rejected and Backlog, one line each. Period: one page: what shipped (git), what it cost

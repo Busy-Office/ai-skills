@@ -1,6 +1,8 @@
 # The "How I work" section
 
-What `automate-me` drafts for `~/.claude/CLAUDE.md`. About 40 lines at most.
+What `automate-me` drafts for `~/.claude/CLAUDE.md`. About 40 lines at most: the file loads in every session, so a line that a skill or a check
+can hold does not go here, and an update leaves the section no longer than it found it unless the
+user asks for more.
 
 The self-check is the only default block. Every other line is a proposal that goes in only on
 evidence: two or more sources (feedback memories, sessions, decision-log corrections, retro
@@ -38,13 +40,12 @@ with a confidence. Never decide on an Inferred fact; run or read it first.
 - Split a question that holds several independent choices.
 - Anything over two lines: one line first, the detail under it.
 
-**How I decide**, when the refused questions show the same move on two or more days. Each line is
-a check the agent runs before a question reaches the user, in the order the user makes them:
+**How I decide**, when the refused questions show the same move on two or more days. One line per
+move, each a check the agent runs before a question reaches the user, and only moves no skill
+already holds (`principle-decide-at-the-right-level`, `principle-standard-first`):
 
-- <the first thing I check, e.g. "Show me the standard or the evidence before the options.">
-- <the next, e.g. "Is there a leaner version? Offer it first.">
-- <what I hand back, e.g. "Wording I can change later: decide it and list it.">
-- Target: <N> questions a day or fewer, <P>% or less met with my own words, a skip or a denial.
+- <a move, e.g. "General first; the specific case later, behind a setting.">
+- <the target, e.g. "5 questions a day or fewer; 10% or less refused.">
 
 **Decision log**, when the user keeps one or picks it in the questions step. These lines keep the
 log fed; the when-to-ask rule itself stays in `principle-decide-at-the-right-level`:
