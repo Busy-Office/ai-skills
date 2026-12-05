@@ -51,7 +51,9 @@ export function scanner() {
           if (m < 0) { t.skipped += 1; pairs.push({ day: call.day, met: "skipped", question: q.text, options: q.labels, answer: "" }); continue; }
           const rest = text.slice(m + q.text.length + 4);
           const answer = rest.slice(0, rest.search(/"(, "|\. |$)/) < 0 ? 300 : rest.search(/"(, "|\. |$)/));
-          const option = q.labels.some((l) => rest.startsWith(l + '"'));
+          // a multi-select answer is its labels joined by ", "
+          const picked = (rem) => rem.startsWith('"') || q.labels.some((l) => rem.startsWith(l) && (rem[l.length] === '"' || (rem.startsWith(l + ", ") && picked(rem.slice(l.length + 2)))));
+          const option = rest[0] !== '"' && picked(rest);
           if (option) t.option += 1; else t.own += 1;
           pairs.push({ day: call.day, met: option ? "option" : "own", question: q.text, options: q.labels, answer });
         }
@@ -77,9 +79,9 @@ function files(paths) {
 function selfTest() {
   const ask = (id, qs) => JSON.stringify({ type: "assistant", timestamp: "2026-01-02T00:00:00Z", message: { content: [{ type: "tool_use", id, name: "AskUserQuestion", input: { questions: qs.map((q) => ({ question: q, options: [{ label: "Yes" }, { label: "No" }] })) } }] } });
   const res = (id, text, err) => JSON.stringify({ type: "user", timestamp: "2026-01-02T00:01:00Z", message: { content: [{ type: "tool_result", tool_use_id: id, is_error: err, content: text }] } });
-  const rows = scan([ask("a", ["Q1?", "Q2?", "Q3?"]), res("a", 'The user answered: "Q1?"="Yes", "Q2?"="do it another way". skipped question 3'), ask("b", ["Q4?"]), res("b", "Denied by user", true)]);
+  const rows = scan([ask("a", ["Q1?", "Q2?", "Q3?"]), res("a", 'The user answered: "Q1?"="Yes", "Q2?"="do it another way". skipped question 3'), ask("b", ["Q4?"]), res("b", "Denied by user", true), ask("c", ["Q5?", "Q6?"]), res("c", 'The user answered: "Q5?"="Yes, No", "Q6?"="Yes, but later".')]);
   const t = rows[0];
-  const ok = t.calls === 2 && t.questions === 4 && t.option === 1 && t.own === 1 && t.skipped === 1 && t.denied === 1 && t.unwanted === 3;
+  const ok = t.calls === 3 && t.questions === 6 && t.option === 2 && t.own === 2 && t.skipped === 1 && t.denied === 1 && t.unwanted === 4;
   console.log(ok ? "self-test: ok" : "self-test: FAILED " + JSON.stringify(t)); process.exit(ok ? 0 : 1);
 }
 

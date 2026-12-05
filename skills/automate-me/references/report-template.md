@@ -69,7 +69,7 @@ nothing is written yet.>
   count; a move seen on one day is dropped. No question tool in the transcripts: one line saying so.
 - **Decision log**: each kind's status exactly as `scripts/decisions.mjs` printed it. No log yet:
   one line saying so.
-- **To decide**: one or two questions, three to five options, one marked (Recommended).
+- **To decide**: at most two questions, three to five options, one marked (Recommended).
 - **Draft**: a unified diff against the current `~/.claude/CLAUDE.md`, naming no project, person
   or repository path.
 - **Receipt**: what was read, that `decisions.mjs` ran, and that `CLAUDE.md` was not written.
