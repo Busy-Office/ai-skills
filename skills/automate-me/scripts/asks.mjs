@@ -7,10 +7,11 @@
 // the user's own words, a skip or a denial marks a question the user did not
 // want in that form.
 //
-// Usage: node asks.mjs [dir-or-file ...] [--since YYYY-MM-DD] [--json]
+// Usage: node asks.mjs [dir-or-file ...] [--since YYYY-MM-DD] [--json] [--pairs]
 //        node asks.mjs --self-test
 // Default: the current workspace's transcripts under ~/.claude/projects/.
-// Read-only; prints counts only, never question or answer text.
+// Read-only. Prints counts only; --pairs prints each question with its answer (JSON lines) for
+// reading how the user decides, and that text stays on this machine.
 
 import { createReadStream, readdirSync, statSync, existsSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -21,6 +22,7 @@ import { homedir } from "node:os";
 export function scanner() {
   const calls = new Map(); // tool_use id -> { day, questions: [{ text, labels }] }
   const days = new Map();
+  const pairs = []; // every question with how it was met; text stays on this machine
   const day = (d) => days.get(d) ?? days.set(d, { calls: 0, questions: 0, option: 0, own: 0, skipped: 0, denied: 0, turns: 0 }).get(d);
   const feed = (line) => {
     if (!line.includes('"timestamp"')) return;
@@ -39,18 +41,25 @@ export function scanner() {
         const call = calls.get(part.tool_use_id); calls.delete(part.tool_use_id);
         const text = typeof part.content === "string" ? part.content : (part.content ?? []).map((c) => c.text ?? "").join(" ");
         const t = day(call.day);
-        if (part.is_error || !/answered/i.test(text)) { t.denied += call.questions.length; continue; }
+        if (part.is_error || !/answered/i.test(text)) {
+          t.denied += call.questions.length;
+          for (const q of call.questions) pairs.push({ day: call.day, met: "denied", question: q.text, options: q.labels, answer: text.slice(0, 300) });
+          continue;
+        }
         for (const q of call.questions) {
           const m = text.indexOf(`"${q.text}"="`);
-          if (m < 0) { t.skipped += 1; continue; }
-          const answer = text.slice(m + q.text.length + 4);
-          if (q.labels.some((l) => answer.startsWith(l + '"'))) t.option += 1; else t.own += 1;
+          if (m < 0) { t.skipped += 1; pairs.push({ day: call.day, met: "skipped", question: q.text, options: q.labels, answer: "" }); continue; }
+          const rest = text.slice(m + q.text.length + 4);
+          const answer = rest.slice(0, rest.search(/"(, "|\. |$)/) < 0 ? 300 : rest.search(/"(, "|\. |$)/));
+          const option = q.labels.some((l) => rest.startsWith(l + '"'));
+          if (option) t.option += 1; else t.own += 1;
+          pairs.push({ day: call.day, met: option ? "option" : "own", question: q.text, options: q.labels, answer });
         }
       }
     }
   };
   const rows = () => [...days.entries()].filter(([, t]) => t.calls || t.turns).sort(([a], [b]) => a.localeCompare(b)).map(([d, t]) => ({ day: d, ...t, unwanted: t.own + t.skipped + t.denied }));
-  return { feed, rows };
+  return { feed, rows, pairs };
 }
 
 export function scan(lines) { const s = scanner(); for (const l of lines) s.feed(l); return s.rows(); }
@@ -90,6 +99,7 @@ if (isMain) {
     for await (const line of createInterface({ input: createReadStream(f), crlfDelay: Infinity })) sc.feed(line);
   }
   const rows = sc.rows().filter((r) => r.day >= since);
+  if (args.includes("--pairs")) { for (const p of sc.pairs) if (p.day >= since) console.log(JSON.stringify(p)); process.exit(0); }
   if (args.includes("--json")) { console.log(JSON.stringify(rows)); process.exit(0); }
   console.log("day         turns calls questions option own skipped denied unwanted");
   for (const r of rows) console.log([r.day, r.turns, r.calls, r.questions, r.option, r.own, r.skipped, r.denied, r.unwanted].map((v, i) => String(v).padEnd([11, 5, 5, 9, 6, 3, 7, 6, 8][i])).join(" "));

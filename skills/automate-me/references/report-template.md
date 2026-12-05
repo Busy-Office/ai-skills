@@ -27,6 +27,16 @@ nothing is written yet.>
 | <kind> | may-settle, prediction never differed | held back: tripwire |
 | <kind> | reserved | never moves |
 
+## How the user decides
+
+<questions per day> a day over <N> days; <P>% met with the user's own words, a skip or a denial
+(`asks.mjs`).
+
+| move | what the user checks | seen | before asking, the agent should |
+|---|---|---|---|
+| <asked for the evidence> | <is there a standard> | <n> times on <d> days | <open the source first> |
+| <a move seen on one day> | | 1 day | dropped |
+
 ## Repository rules (not written)
 
 - <the rule> — from `<memory>.md:<line>`; it belongs in that repository's instructions.
@@ -55,6 +65,8 @@ nothing is written yet.>
 
 - **Signals**: one row each, with source and verdict: kept, dropped (one session), contradicted,
   repository, calibration.
+- **How the user decides**: the two numbers from `scripts/asks.mjs`, then one row per move with its
+  count; a move seen on one day is dropped. No question tool in the transcripts: one line saying so.
 - **Decision log**: each kind's status exactly as `scripts/decisions.mjs` printed it. No log yet:
   one line saying so.
 - **To decide**: one or two questions, three to five options, one marked (Recommended).

@@ -1,6 +1,6 @@
 ---
 name: automate-me
-description: "Run only when the user types \"automate me\" or \"learn how I work\". Reads feedback memories, the decision log, retro lessons and repeated session patterns, then drafts a \"How I work\" section for ~/.claude/CLAUDE.md, written only once the user approves the diff. Not for project goals or one repository's rules."
+description: "Run only when the user types \"automate me\", \"learn how I work\" or \"learn how I decide\". Reads feedback memories, the decision log, retro lessons, the questions the user refused and repeated session patterns, then drafts a \"How I work\" section for ~/.claude/CLAUDE.md, written only once the user approves the diff. Not for project goals or one repository's rules."
 disable-model-invocation: true
 ---
 
@@ -41,15 +41,18 @@ written until the user approves the exact diff.
    - `reserved`: never proposed, whatever its record.
    - A correction kind with `propose: true`: one operational rule, written from its notes.
 
-   How often the agent needed the user: `node scripts/asks.mjs [--since YYYY-MM-DD]` counts the
-   question-tool calls in the workspace's transcripts per day, and how many were met with the
-   user's own words, a skip or a denial (unwanted in that form). Report questions per day and the
-   unwanted share beside the kinds' statuses.
-
    A thin log the user wants filled: offer `node scripts/backfill.mjs <session.jsonl>` on sessions
    they name. It prints unscored lines for them to review, label and append.
    **Done when:** every kind has its printed status and a proposal or none.
-5. **Mine recent sessions for repeats.** Transcripts live in
+5. **Read how the user decides.** Answers show what they chose; the questions they refused show
+   how they think. Run `node scripts/asks.mjs` for the count: questions per day, and the share met
+   with the user's own words, a skip or a denial. Then `node scripts/asks.mjs --pairs` and read
+   every question not met with a listed option. For each, name the move the user made instead of
+   choosing (asked for the evidence, questioned the premise, asked for less, asked for a loop,
+   handed the decision back) and what the agent should have done before asking. That text stays
+   on this machine.
+   **Done when:** the two numbers are shown, and each move kept is seen on **two or more days**.
+6. **Mine recent sessions for repeats.** Transcripts live in
    `~/.claude/projects/<encoded-cwd>/*.jsonl` (every non-alphanumeric character of the working
    directory becomes `-`). Read the current workspace only, unless the user asks for more: other
    workspaces hold unrelated private work. For many sessions, split them across cheaper subagents
@@ -57,22 +60,23 @@ written until the user approves the exact diff.
    unasked, what proof "done" needs, delegation, the git and release flow, and recurring
    corrections.
    **Done when:** each signal kept is seen in **two or more sessions**; lone signals are dropped.
-6. **Ask one or two questions.** Mining misses intent that has not come up yet. Use
+7. **Ask at most two questions, only on what the evidence leaves open.** Mining misses intent
+   that has not come up yet; what the evidence settles is not asked. Use
    `AskUserQuestion`: three to five options each, one marked recommended. Good topics: which
    proposed rules to keep, which kinds the user reserves, whether to keep a decision log.
    **Done when:** the answers are in.
-7. **Sort person from repository.** Rules about how the user works anywhere go to
+8. **Sort person from repository.** Rules about how the user works anywhere go to
    `~/.claude/CLAUDE.md`. Anything naming one repository's path, command, branch or tool is listed
    in the reply with its source and **not written**; the user carries it to that repository.
    How far to trust a judge or a test suite is calibration of the tool, not the user: leave it out.
    **Done when:** every kept signal has a destination.
-8. **Draft, show the diff, write on yes.** Draft from
+9. **Draft, show the diff, write on yes.** Draft from
    [references/how-i-work.md](references/how-i-work.md). Show it as a unified diff against the
    current file, in the shape of [references/report-template.md](references/report-template.md).
    Cut on every round. Write only after the user approves that exact diff; if they edit it, show the
    new diff first.
    **Done when:** the user approved and the file is written, or declined and nothing is.
-9. **Check it reads like them.** Ask whether every line is one they would say yes to, and what is
+10. **Check it reads like them.** Ask whether every line is one they would say yes to, and what is
    missing.
    **Done when:** the user confirms or names the gap.
 

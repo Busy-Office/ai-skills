@@ -38,6 +38,14 @@ with a confidence. Never decide on an Inferred fact; run or read it first.
 - Split a question that holds several independent choices.
 - Anything over two lines: one line first, the detail under it.
 
+**How I decide**, when the refused questions show the same move on two or more days. Each line is
+a check the agent runs before a question reaches the user, in the order the user makes them:
+
+- <the first thing I check, e.g. "Show me the standard or the evidence before the options.">
+- <the next, e.g. "Is there a leaner version? Offer it first.">
+- <what I hand back, e.g. "Wording I can change later: decide it and list it.">
+- Target: <N> questions a day or fewer, <P>% or less met with my own words, a skip or a denial.
+
 **Decision log**, when the user keeps one or picks it in the questions step. These lines keep the
 log fed; the when-to-ask rule itself stays in `principle-decide-at-the-right-level`:
 
