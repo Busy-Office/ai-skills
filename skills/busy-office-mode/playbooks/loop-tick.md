@@ -2,8 +2,8 @@
 
 **One unattended run: pick, do, verify, record, stop. No one is watching.**
 
-1. Load the loop's rules (the repository's own step, if it has one, e.g. a rules file) and the
-   resume state. Load nothing else at wake; `loop-economist` measures what a wake costs.
+1. Load the loop's rules (the repository's loop file, written from `loop-doctor`'s wake-prompt
+   skeleton, `references/wake-prompt.md`) and the resume state. Load nothing else at wake; `loop-economist` measures what a wake costs.
 2. Pick one item (`jev judge pick`, when installed). An item that is not yet a task goes back to the
    queue with its question (`requeue`).
 3. Do it through its playbook (`feature`, `bug-fix`, …), trying and adjusting until a stop rule

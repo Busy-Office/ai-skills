@@ -142,13 +142,16 @@ behavior must never change as a side effect of being reviewed.
 When asked to set up, design or rebuild a loop, run review steps 1 and 2, then:
 
 1. **Ask only what the files can't answer**, at most seven questions, each with the concept's
-   default as your recommendation: where the roadmap and intent live, which critique lens fits
-   which kind of work, caps per item and per week, the improvement share, the escalation channel,
-   and whether Jev is available (`jev doctor`). Accept "defaults" as an answer.
-2. **Draft one diff** for this project's files: the concept's rules as a section of the rules file
-   the driver loads (never a second copy), a `loop.config.json` (levels, caps, share, lenses,
-   models, stops, halt file, channel), the role-to-agent mapping, and, if Jev is available, its
-   calls at their fixed points, each with a fallback.
+   default as your recommendation: where the roadmap and intent live, which command binds each
+   beat of `references/wake-prompt.md`, which critique lens fits which kind of work, caps per item
+   and per week, the improvement share, the escalation channel, and whether Jev is available
+   (`jev doctor`). Accept "defaults" as an answer.
+2. **Draft one diff** for this project's files: the loop file the wake runs (the rules file the
+   driver loads, never a second copy), written from `references/wake-prompt.md` with bindings only;
+   the project's long procedure goes in its own loop skill, which the loop file names. Add a
+   `loop.config.json` (levels, caps, share, lenses, models, stops, halt file, channel), the
+   role-to-agent mapping, and, if Jev is available, its calls at their fixed points, each with a
+   fallback.
 3. **Show it and wait.** Write it as one commit only after an explicit yes. Never write the
    scheduler or driver entry yourself: say which to use and why. Money and machines are the
    person's call.
@@ -194,6 +197,7 @@ When asked to set up, design or rebuild a loop, run review steps 1 and 2, then:
 - `references/scorecard.md`: anchors, ceilings, health label, queue sharpness.
 - `references/patterns.md`: prescriptions with their cost.
 - `references/loop-concept.md`: the target loop, slots `c1` to `c26`, config, paste-ready rules.
+- `references/wake-prompt.md`: the generic loop file setup fills in with a project's bindings.
 - `references/report-template.md`: the review, exactly.
 - `evals/gauntlet/`: the bar the review is graded against.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.28.0 — 2026-12-05
+
+### Changed
+- **`loop-doctor`:** setup writes a project's loop.md from a generic wake-prompt skeleton
+  (`references/wake-prompt.md`): bindings only, the project's own procedure stays in its own loop
+  skill. `loop-tick` and the paste-ready rules point at it.
+
 ## 0.27.0 — 2026-12-04
 
 Generic rules moved up from a project's local skills: two new skills, additions to five principles

@@ -184,7 +184,9 @@ A `null` cap is a finding: an unwritten cap doesn't exist.
 
 ## Paste-ready rules
 
-For the rules file the driver loads, reworded with the project's names:
+For the rules file the driver loads, reworded with the project's names. A project binds them through
+`wake-prompt.md`: its slots hold the project's commands and files, and these rules are not copied
+twice.
 
 ```
 Each tick:
