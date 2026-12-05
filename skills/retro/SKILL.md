@@ -73,7 +73,7 @@ user" for the person.
 A repository with no guardrails (no pre-commit hook, no CI running lint, typecheck and tests) is a
 finding on its own; its form is a check.
 
-**Reply:** Session: the three counts, then Accepted (finding · moment · class · owner · exact
+**Reply:** Session: the four counts, then Accepted (finding · moment · class · owner · exact
 edit), Rejected and Backlog, one line each. Period: one page: what shipped (git), what it cost
 (`loop-economist`), what went wrong, what worked, and the actions with owners; each line names its
 moment.
