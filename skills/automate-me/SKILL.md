@@ -50,7 +50,8 @@ written until the user approves the exact diff.
    every question not met with a listed option. For each, name the move the user made instead of
    choosing (asked for the evidence, questioned the premise, asked for less, asked for a loop,
    handed the decision back) and what the agent should have done before asking. That text stays
-   on this machine.
+   on this machine. The moves go to the repository's own skill for how the user decides, if they
+   keep one (such as `<prefix>-automate-me`), shown as a diff; never to `~/.claude/CLAUDE.md`.
    **Done when:** the two numbers are shown, and each move kept is seen on **two or more days**.
 6. **Mine recent sessions for repeats.** Transcripts live in
    `~/.claude/projects/<encoded-cwd>/*.jsonl` (every non-alphanumeric character of the working

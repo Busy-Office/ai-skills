@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31.0 — 2026-12-05
+
+### Changed
+- **`automate-me`:** "How I decide" is no longer drafted into `~/.claude/CLAUDE.md`. The moves read from
+  refused questions go to the repository's own skill for how the user decides, if they keep one.
+
 ## 0.30.0 — 2026-12-05
 
 ### Added
