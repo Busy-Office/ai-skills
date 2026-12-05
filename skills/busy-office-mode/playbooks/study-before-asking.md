@@ -8,8 +8,8 @@ repository adds its own source order and scenario columns in a playbook that `ex
 
 1. **Study.** Build one table with a row for each point the change decides: the point, the source
    you opened and its quote, and a label of settled, default or open (`principle-standard-first`).
-   Some points stay open whatever the sources say: the reserved kinds of
-   `principle-decide-at-the-right-level`, or a departure from what the user approved. Build nothing that rests on an open point until the user answers it.
+   Some points stay open whatever the sources say: the kinds
+   `principle-decide-at-the-right-level` always asks, or a departure from what the user approved. Build nothing that rests on an open point until the user answers it.
 2. **Scenario matrix.** One row per rule. Columns: the normal case, the limits, undo and redo in
    any order, past and future dates, two users at once, each role, plus the repository's own
    columns. Every cell holds a named test, "not applicable: why", or a listed gap. Expected values

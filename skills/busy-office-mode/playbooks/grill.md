@@ -8,8 +8,9 @@
    say-back).
 2. Draw the tree: the decision and the questions it depends on, ordered so each answer unlocks the
    next.
-3. Settle yourself whatever evidence can settle (`principle-decide-at-the-right-level`). Only the
-   rest go to the user.
+3. Settle yourself whatever evidence can settle: verify, justify, confirm, and loop on what is
+   not yet justified (`principle-decide-at-the-right-level`). Only what its loop leaves undecided
+   goes to the user.
 4. Ask the whole open frontier in one round: every question no unanswered question blocks, each
    with its options and your recommendation, plain words first (`principle-names-first`).
 5. Record each answer, numbered (Q1, Q2, …), in the user's words, with what it settles. If the

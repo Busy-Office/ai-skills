@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.29.0 — 2026-12-05
+
+### Changed
+- **`principle-decide-at-the-right-level`:** the rule is now verify, justify, confirm. A choice
+  that is not yet justified runs a loop before anyone is asked: predict the user's answer, grill
+  the question into smaller ones, open a source for what is left, verify again and decide. An
+  unsure second opinion starts another round; it is no longer a reason to ask. Three rounds at
+  most, then one ask for what is still undecided. Reserved kinds are unchanged and always asked.
+- **`grill` playbook:** step 3 names the loop.
+- **`principle-standard-first`, `study-before-asking`:** they name "the kinds always asked", so a kind the
+  user reserved that an opened and quoted standard settles is applied and reported in all three places.
+
 ## 0.28.0 — 2026-12-05
 
 ### Changed
