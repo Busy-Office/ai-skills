@@ -35,6 +35,7 @@ const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 const COND_RE = /^([A-Za-z0-9_-]{1,64})(?:\.([A-Za-z0-9_-]{1,64}))?\s*(>=|<=|>|<)\s*(-?\d+(?:\.\d+)?)$/;
 const MAX_BODY = 250_000;
+const MAX_IMAGE_BODY = 32 * 1024 * 1024;
 const MAX_STATE_TOKENS = 30_000;
 const ATTACH_CHARS = 8_000;
 const DEFAULT_TIMEOUT = 20_000;
@@ -339,7 +340,7 @@ export function validateQuestions(qs, where) {
     const q = qs[id];
     if (!ID_RE.test(id)) bad(`questions.${id}`, "id must match [A-Za-z0-9_-]{1,64}");
     if (id === "pick" || id === "fallback") bad(`questions.${id}`, "pick and fallback are reserved");
-    if (!["noul", "choice", "score"].includes(q?.type)) bad(`questions.${id}.type`, "must be noul, choice or score");
+    if (!["noul", "choice", "score", "box"].includes(q?.type)) bad(`questions.${id}.type`, "must be noul, choice, score or box");
     if (!q.instructions) bad(`questions.${id}.instructions`, "required");
     if (q.type === "choice" && q.criteria_from !== undefined) {
       if (typeof q.criteria_from !== "string" || !ID_RE.test(q.criteria_from)) bad(`questions.${id}.criteria_from`, "must name a state field");
@@ -366,6 +367,7 @@ export function validateJudge(j, where) {
     if (!p) bad(field, `"${c}" is not <question>[.<option>] <op> <number>`);
     const q = qs[p.q];
     if (!q) bad(field, `"${c}" names unknown question ${p.q}`);
+    if (q.type === "box") bad(field, `"${c}": a box answer is a region, not a number; no condition can name it`);
     if (q.type === "choice" && !p.opt) bad(field, `"${c}": a choice condition names an option (${p.q}.<option>)`);
     if (q.type !== "choice" && p.opt) bad(field, `"${c}": only choice questions take .<option>`);
     if (q.criteria_from) bad(field, `"${c}": ${p.q}'s options come from the state (criteria_from), so no condition can name one`);
@@ -454,6 +456,10 @@ export function readAnswers(questions, raw) {
       if (!probs || typeof probs !== "object") throw unverified("bad_response", `jev: answer "${id}" has no probabilities.`);
       const top = Object.entries(probs).sort((x, y) => y[1] - x[1])[0];
       out[id] = { type: "choice", value: a.choice ?? top?.[0], probabilities: probs };
+    } else if (q.type === "box") {
+      const b = a.box;
+      if (!b || !["top", "bottom", "left", "right"].every((k) => typeof b[k] === "number")) throw unverified("bad_response", `jev: answer "${id}" has no box.`);
+      out[id] = { type: "box", value: b, confidence: typeof a.confidence === "number" ? a.confidence : null };
     } else {
       if (typeof a.score !== "number") throw unverified("bad_response", `jev: answer "${id}" has no score.`);
       out[id] = { type: "score", value: a.score, ...(a.probabilities ? { probabilities: a.probabilities } : {}) };
@@ -487,6 +493,7 @@ function confidenceOf(a) {
   if (!a) return null;
   if (a.type === "choice") return Math.max(...Object.values(a.probabilities));
   if (a.type === "noul") return Math.max(a.value, 1 - a.value);
+  if (a.type === "box") return a.confidence;
   return a.probabilities ? Math.max(...Object.values(a.probabilities)) : null;
 }
 
@@ -556,7 +563,104 @@ export function looksBinary(buf) {
   const ctrl = (text.match(/[\x00-\x08\x0E-\x1F]/g) ?? []).length;
   return text.length > 0 && (bad + ctrl) / text.length > 0.05;
 }
-const BINARY_HINT = "Jev judges text only — attach a text description instead: an accessibility or layout scan, image dimensions (identify / sips), OCR output, or a reviewer's notes. For visual work, a reviewer who can look at the image is the check that counts.";
+const BINARY_HINT = "--attach takes text only. For a PNG or JPEG, send it with --image name=file instead (a pinned model, jev-1.14.0 or jev-1.13.0). For anything else attach a text description: an accessibility or layout scan, OCR output, or a reviewer's notes.";
+
+// ------------------------------------------------------------------ images --
+// --image name=file sends a still PNG or JPEG in the request's top-level
+// `assets` map (vendor: experimental, pinned models only, never an alias).
+// Format comes from the magic bytes, size from the PNG IHDR or JPEG SOF.
+export const IMAGE_MODELS = ["jev-1.14.0", "jev-1.13.0"];
+export const BOX_MODELS = ["jev-1.14.0"];
+const IMG = { maxBytes: 16 * 1024 * 1024, minSide: 256, maxSide: 1568, minPixels: 78_400, maxPixels: 2_458_624 };
+
+export function imageInfo(buf) {
+  if (buf.length >= 24 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) && buf.toString("latin1", 12, 16) === "IHDR") {
+    return { format: "png", width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  }
+  if (buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < buf.length) {
+      if (buf[i] !== 0xff) return null;
+      const m = buf[i + 1];
+      if (m === 0xff) { i++; continue; }
+      if (m === 0xd8 || m === 0x01 || (m >= 0xd0 && m <= 0xd7)) { i += 2; continue; }
+      if (m === 0xd9 || m === 0xda) return null;
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) {
+        return { format: "jpg", width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
+      }
+      i += 2 + buf.readUInt16BE(i + 2);
+    }
+  }
+  return null;
+}
+
+// Checked after a moving alias is resolved: the vendor takes images only on a
+// concrete model, and boxes only on jev-1.14.0.
+export function checkImageModel(model, images, questions) {
+  if (images.length && !IMAGE_MODELS.includes(model)) {
+    throw refuse("image_refused", `jev: --image needs a model that reads images (${IMAGE_MODELS.join(" or ")}, or jev-latest while it points to one); this call uses ${model}. Nothing was sent.`);
+  }
+  if (Object.values(questions).some((q) => q.type === "box") && (!images.length || !BOX_MODELS.includes(model))) {
+    throw refuse("image_refused", `jev: a box question needs an --image and ${BOX_MODELS.join(" or ")}; this call has ${images.length} image(s) on ${model}. Nothing was sent.`);
+  }
+}
+
+// jev-latest / jev-preview move; the vendor answers them as a concrete model
+// and refuses them with images. GET /v1/models (free) says what they point to
+// now; the concrete name is what is sent, so the answering model can match it.
+// ponytail: today the list says it only in prose ("currently jev-1.14.0"); a
+// structured field wins when the vendor adds one, and no match is a refusal.
+export const MOVING = ["jev-latest", "jev-preview"];
+const CONCRETE_RE = /^jev-\d+\.\d+\.\d+$/;
+export function aliasTarget(json, alias) {
+  const list = Array.isArray(json) ? json : Array.isArray(json?.data) ? json.data : Array.isArray(json?.models) ? json.models : [];
+  const e = list.find((m) => (m?.name ?? m?.id) === alias);
+  const prose = /\bcurrently\s+(?:typesafe-ai\/)?(jev-\d+\.\d+\.\d+)\b/.exec(String(e?.description ?? ""))?.[1];
+  const cands = [e?.points_to, e?.target, e?.resolves_to, e?.alias_of, e?.aliased_to, e?.resolved, e?.current, json?.aliases?.[alias], prose];
+  for (const c of cands) {
+    const t = typeof c === "string" ? c.replace(/^typesafe-ai\//, "") : null;
+    if (t && CONCRETE_RE.test(t)) return t;
+  }
+  return null;
+}
+
+export async function resolveModel(io, key, model) {
+  if (!MOVING.includes(model)) return model;
+  const how = `Pass a full model name instead (--model jev-1.14.0, or "model" in the judge file), or try again.`;
+  let resp;
+  try { resp = await call(io, "GET", "/v1/models", undefined, key, 10_000); }
+  catch (e) { throw refuse("model_unresolved", `jev: can't tell which model ${model} points to (${e.message}) Nothing was sent. ${how}`); }
+  const t = aliasTarget(resp.json, model);
+  if (!t) {
+    throw refuse("model_unresolved", `jev: the models list does not say which model ${model} points to (${(() => { const l = resp.json?.models ?? resp.json?.data ?? []; const e = Array.isArray(l) && l.find((m) => (m?.name ?? m?.id) === model); return e ? `its entry: ${JSON.stringify(e).slice(0, 400)}` : "no entry for it"; })()}). Nothing was sent. ${how}`);
+  }
+  return t;
+}
+
+export function readImages(specs, top) {
+  const assets = {}, images = [];
+  if (!specs?.length) return { assets, images };
+  const bad = (msg) => refuse("image_refused", `jev: ${msg}; nothing was sent.`);
+  for (const spec of specs) {
+    const i = spec.indexOf("=");
+    if (i < 1) throw refuse("usage", `jev: --image takes name=file, got "${spec}".`);
+    const name = spec.slice(0, i), file = resolve(top, spec.slice(i + 1));
+    if (!ID_RE.test(name)) throw refuse("usage", `jev: image name "${name}" must match [A-Za-z0-9_-]{1,64}.`);
+    if (assets[name]) throw refuse("usage", `jev: --image ${name} is given twice.`);
+    let buf;
+    try { buf = readFileSync(file); } catch { throw refuse("usage", `jev: --image ${name}: can't read ${file}.`); }
+    const info = imageInfo(buf);
+    if (!info) throw bad(`--image ${name}: ${file} is not a PNG or JPEG (checked by content, not extension)`);
+    const { width: w, height: h } = info;
+    if (buf.length > IMG.maxBytes) throw bad(`--image ${name}: ${buf.length} bytes; the limit is ${IMG.maxBytes} (16 MiB)`);
+    if (Math.min(w, h) < IMG.minSide || Math.max(w, h) > IMG.maxSide || w * h < IMG.minPixels || w * h > IMG.maxPixels) {
+      throw bad(`--image ${name}: ${w}x${h} pixels is out of range (each side ${IMG.minSide}–${IMG.maxSide}, total ${IMG.minPixels}–${IMG.maxPixels} pixels); resize it (sips -Z ${IMG.maxSide} file)`);
+    }
+    assets[name] = { type: "image", format: info.format, data_base64: buf.toString("base64") };
+    images.push({ name, format: info.format, bytes: buf.length, width: w, height: h, sha256: createHash("sha256").update(buf).digest("hex") });
+  }
+  return { assets, images };
+}
 
 const clip = (s) => (s.length > ATTACH_CHARS ? s.slice(0, ATTACH_CHARS) + `\n…[truncated ${s.length - ATTACH_CHARS} chars]` : s);
 
@@ -646,7 +750,7 @@ function keepCase(env, project, rec) {
 
 // ------------------------------------------------------------------- flags --
 const BOOLEAN = new Set(["json", "help", "all", "web", "no-web", "keep-cases", "no-keep-cases"]);
-const REPEAT = new Set(["pass", "fail", "attach", "attach-cmd"]);
+const REPEAT = new Set(["pass", "fail", "attach", "attach-cmd", "image"]);
 
 export function parseArgs(argv) {
   const _ = [], flags = {};
@@ -679,7 +783,7 @@ function envelope(base, err) {
     decision: base.decisionOnError, action: base.decisionOnError ? "human_review" : null,
     confidence: null, unverified: true, calibrated: false, evidence_provenance: base.provenance || {},
     advice: err.message, result: {}, answers: {}, reasons: [],
-    judge: base.judgeInfo || null, project: base.project || null, agent: base.agent, model: base.model || null,
+    judge: base.judgeInfo || null, project: base.project || null, agent: base.agent, model_requested: base.modelRequested || null, model: base.model || null,
     jev_run_id: null, usage: null, latency_ms: null, warnings: base.warnings || [],
     error: { code: err.code, message: err.message },
   };
@@ -699,7 +803,7 @@ async function evaluate(kind, args, io) {
   try {
     id = identify(io.cwd);
     ctx.project = id.name;
-    let judgeInfo, questions, conditions = null, model, state, provenance = {}, attachments = [], j = null;
+    let judgeInfo, questions, conditions = null, model, state, provenance = {}, attachments = [], j = null, assets = {}, images = [];
 
     if (kind === "judge") {
       const ref = args._[1];
@@ -710,7 +814,7 @@ async function evaluate(kind, args, io) {
       ctx.judgeInfo = judgeInfo;
       if (j.pick) ctx.decisionOnError = "REVIEW";
       questions = j.questions;
-      model = j.model || "jev-1.13.0";
+      model = j.model || "jev-latest";
       state = readInput(flags.state, io, "the state") ?? {};
     } else if (kind === "ask") {
       if (flags.questions === "-" && flags.state === "-") throw refuse("usage", "jev: only one of --questions and --state can read stdin.");
@@ -745,9 +849,19 @@ async function evaluate(kind, args, io) {
       const missing = (j?.state?.required || []).filter((f) => state[f] === undefined || state[f] === "");
       if (missing.length) throw refuse("missing_state_fields", `jev: the state is missing ${missing.join(", ")}. See: jev judge ${args._[1]} --help`);
       if (kind === "judge") { questions = materialize(questions, state); j = { ...j, questions }; }
+      ({ assets, images } = readImages(flags.image, id.top));
+      if (!MOVING.includes(model)) checkImageModel(model, images, questions);
+    } else if (flags.image?.length) {
+      throw refuse("usage", "jev: jev web takes no --image.");
     }
 
     const key = readKey(env);
+    const modelRequested = model;
+    ctx.modelRequested = model;
+    if (kind !== "web") {
+      model = await resolveModel(io, key, model);
+      checkImageModel(model, images, questions);
+    }
     ctx.model = model;
 
     let body, path;
@@ -770,10 +884,16 @@ async function evaluate(kind, args, io) {
       path = "/v1/systemone";
     }
 
+    // Image data is base64, not text: scanning it finds nothing real and costs time.
     const hit = scanSecrets(body, key);
     if (hit) throw refuse("secret_detected", `jev: the request contains what looks like a secret (${hit}). Remove it from the state or evidence and call again.`);
     const bytes = Buffer.byteLength(JSON.stringify(body));
     if (bytes > MAX_BODY) throw refuse("too_large", `jev: the request is ${bytes} bytes; the limit is ${MAX_BODY}. Trim the evidence.`);
+    if (images.length) {
+      body.assets = assets;
+      const total = Buffer.byteLength(JSON.stringify(body));
+      if (total > MAX_IMAGE_BODY) throw refuse("too_large", `jev: with its images the request is ${total} bytes; the limit is ${MAX_IMAGE_BODY}. Send fewer or smaller images.`);
+    }
     const tokens = Math.ceil(JSON.stringify(state).length / 4);
     if (tokens > MAX_STATE_TOKENS) throw refuse("too_large", `jev: the state is about ${tokens} tokens; the limit is about ${MAX_STATE_TOKENS}. Trim the evidence.`);
 
@@ -796,7 +916,7 @@ async function evaluate(kind, args, io) {
       }
       if (kind === "judge") {
         if (respModel === null) warnings.push("model_unreported");
-        else if (respModel !== model) {
+        else if (respModel.replace(/^typesafe-ai\//, "") !== model) {
           warnings.push("model_unexpected");
           if (d.decision === "PASS") {
             d = { ...d, decision: "REVIEW", action: j.on_review ?? j.pick?.below_floor?.action ?? "human_review", reasons: [...d.reasons, `capped: answered by ${respModel}, not the pinned ${model}`] };
@@ -808,7 +928,7 @@ async function evaluate(kind, args, io) {
           warnings.push("stated_evidence_only");
           d = { ...d, decision: "REVIEW", action: j.on_review ?? "human_review", reasons: [...d.reasons, `capped: ${got} attached evidence item(s), this judge needs ${need} to PASS`] };
         }
-      } else if (respModel && !/^(jev|laya)-/.test(respModel)) {
+      } else if (respModel && respModel.replace(/^typesafe-ai\//, "") !== model) {
         warnings.push("model_unexpected");
       }
       const adv = j?.advice?.[d.decision];
@@ -828,16 +948,16 @@ async function evaluate(kind, args, io) {
       unverified: false, calibrated: false, evidence_provenance: provenance,
       advice: out.advice, result: out.result, answers: out.answers ?? {}, reasons: out.reasons,
       judge: judgeInfo, project: id.name, ...(id.label ? { label: id.label } : {}), agent,
-      model: out.model ?? null, jev_run_id: resp.runId,
+      model_requested: kind === "web" ? null : modelRequested, model: out.model ?? null, jev_run_id: resp.runId,
       usage: { input_tokens: resp.json.usage?.input_tokens ?? null, billing: resp.billing, credits_charged: resp.credits != null ? Number(resp.credits) : null },
       latency_ms: resp.latency, warnings, error: null,
     };
     const ok = audit(env, id.name, {
-      ...rec, project: id.name, judge: judgeInfo, model: result.model, decision: result.decision, action: result.action,
+      ...rec, project: id.name, judge: judgeInfo, model_requested: result.model_requested, model: result.model, decision: result.decision, action: result.action,
       confidence: result.confidence, unverified: false, refused: false, calibrated: false, error_code: null,
       warnings, reasons: result.reasons, answers: result.answers, jev_run_id: resp.runId, billing: resp.billing,
       input_tokens: result.usage.input_tokens, credits_charged: result.usage.credits_charged, latency_ms: resp.latency,
-      evidence_provenance: provenance, attachments, state_sha256: sha256(JSON.stringify(state)),
+      evidence_provenance: provenance, attachments, ...(images.length ? { images } : {}), state_sha256: sha256(JSON.stringify(state)),
       state_bytes: Buffer.byteLength(JSON.stringify(state)), state_fields: Object.keys(state),
       web_sources: kind === "web" ? (out.result.sources || []).map((s) => s?.url).filter(Boolean) : undefined,
     });
@@ -848,7 +968,7 @@ async function evaluate(kind, args, io) {
     const err = e instanceof JevError ? e : new JevError("internal", "internal", `jev: internal error: ${e?.message || e}`);
     const env2 = envelope(ctx, err);
     audit(env, id?.name ?? null, {
-      ...rec, project: id?.name ?? null, judge: ctx.judgeInfo ?? null, model: ctx.model ?? null,
+      ...rec, project: id?.name ?? null, judge: ctx.judgeInfo ?? null, model_requested: ctx.modelRequested ?? null, model: ctx.model ?? null,
       decision: env2.decision, action: env2.action, confidence: null, unverified: true, refused: err.kind === "refused",
       calibrated: false, error_code: err.code, warnings: ctx.warnings, reasons: [], latency_ms: Date.now() - t0,
     });
@@ -930,7 +1050,7 @@ export function rulesJudge(rules, source) {
     pass.push(`${id}.violates <= 0.30`);
   });
   const judge = {
-    revision: 1, description: `Does the diff follow the rules in ${source}?`, model: "jev-1.13.0",
+    revision: 1, description: `Does the diff follow the rules in ${source}?`, model: "jev-latest",
     state: { required: ["evidence"], optional: ["context"] },
     questions, labels, main: "r1", fail, pass, on_fail: "retry", on_review: "human_review", pass_requires_attached: 1,
     advice: {
@@ -1005,7 +1125,7 @@ function print(io, flags, result, code) {
     else {
       lines.push(`${result.decision ?? "ANSWERS"}${result.action ? " · " + result.action : ""} — ${result.advice}`);
       for (const r of result.reasons || []) lines.push(`  ${r}`);
-      for (const [k, a] of Object.entries(result.answers || {})) lines.push(`  ${k}: ${a.type === "choice" ? `${a.value} ${JSON.stringify(Object.fromEntries(Object.entries(a.probabilities).map(([o, p]) => [o, fmt(p)])))}` : fmt(a.value)}`);
+      for (const [k, a] of Object.entries(result.answers || {})) lines.push(`  ${k}: ${a.type === "box" ? `${JSON.stringify(a.value)} confidence ${fmt(a.confidence)}` : a.type === "choice" ? `${a.value} ${JSON.stringify(Object.fromEntries(Object.entries(a.probabilities).map(([o, p]) => [o, fmt(p)])))}` : fmt(a.value)}`);
       if (result.warnings?.length) lines.push(`  warnings: ${result.warnings.join(", ")}`);
       if (!result.calibrated) lines.push("  (thresholds are provisional — treat this as advice)");
     }
@@ -1217,7 +1337,7 @@ function judgeHelp(ref, io) {
   try { top = identify(io.cwd).top; } catch {}
   const { id, judge: j } = loadJudge(ref, top);
   say(io, [
-    `${id} (revision ${j.revision}, model ${j.model || "jev-1.13.0"})`,
+    `${id} (revision ${j.revision}, model ${j.model || "jev-latest"})`,
     j.description || "",
     `State fields — required: ${(j.state?.required || []).join(", ") || "none"}; optional: ${(j.state?.optional || []).join(", ") || "none"}`,
     j.pass_requires_attached ? `PASS needs at least ${j.pass_requires_attached} attached evidence item(s): --attach name=file or --attach-cmd name="command".` : "",
@@ -1352,6 +1472,7 @@ const HELP = `jev — typed second opinions from jev-ai.pro. Jev recommends; you
   jev judges                              list judges
   jev judge <name> --state <file|->       run a judge (PASS / REVIEW / FAIL)
       --attach name=file  --attach-cmd name="command"   evidence jev reads itself
+      --image name=file   a PNG or JPEG in assets.<name> (experimental; jev-latest, jev-1.14.0 or jev-1.13.0)
   jev judge <name> --help                 state fields and an example
   jev rules-check [--rules CLAUDE.md] [--section "…"] --attach-cmd diff="git diff HEAD"   one question per project rule (reads evidence.diff)
   jev hook pre-tool-use                   Claude Code PreToolUse hook: tool-guard on consequential Bash commands

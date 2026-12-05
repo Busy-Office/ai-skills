@@ -36,15 +36,28 @@ function response(body, { status = 200, headers = {} } = {}) {
   };
 }
 
-// A fetch that answers every systemone call from `answers` and records what it was sent.
+// The models list as the vendor sends it: the alias's target only in its description.
+const MODELS = { models: [
+  { name: "jev-latest", description: "The latest stable Jev release (currently jev-1.14.0, as on TypeSafe).", configured: true },
+  { name: "jev-preview", description: "Preview (currently jev-1.14.0).", configured: true },
+  { name: "jev-1.14.0", description: "Jev 1.14.0", configured: true },
+] };
+
+// A fetch that answers every systemone call from `answers` and records what it
+// was sent; GET /v1/models (alias resolution) is answered from `opts.models` and
+// counted in f.gets, not f.calls (opts.raw: the answer function gets it too).
 function jev(answers, opts = {}) {
-  const calls = [];
+  const calls = [], gets = [];
   const f = async (url, init) => {
+    if (!opts.raw && init.method === "GET" && url.endsWith("/v1/models")) {
+      gets.push(url);
+      return opts.models instanceof Error ? Promise.reject(opts.models) : response(opts.models ?? MODELS, { status: opts.modelsStatus ?? 200 });
+    }
     calls.push({ url, init, body: init.body ? JSON.parse(init.body) : undefined });
     if (typeof answers === "function") return answers(calls.length, url, init);
-    return response({ model: opts.model ?? "jev-1.13.0", answers, usage: { input_tokens: 612 } }, opts);
+    return response({ model: opts.model ?? "jev-1.14.0", answers, usage: { input_tokens: 612 } }, opts);
   };
-  f.calls = calls;
+  f.calls = calls; f.gets = gets;
   return f;
 }
 
@@ -220,7 +233,7 @@ test("judge PASS with attached evidence: result, exit 0, audit line", async () =
   assert.equal(r.json.judge.id, "agent/task-completion");
   assert.match(r.json.judge.hash, /^sha256:/);
   const sent = f.calls[0].body;
-  assert.equal(sent.model, "jev-1.13.0");
+  assert.equal(sent.model, "jev-1.14.0");
   assert.equal(sent.state.evidence.tests, "PASS 12/12\n");
   assert.equal(f.calls[0].init.headers.authorization, `Bearer ${KEY}`);
   assert.match(f.calls[0].init.headers["user-agent"], /^busy-office-jev\//);
@@ -257,6 +270,17 @@ test("a different model than the pinned one caps PASS at REVIEW", async () => {
   const r = await run(sb, ["judge", "completion", "--state", "-", "--attach", "tests=t.log"], { fetch: jev(completionPass, { model: "openrouter/some-model" }), stdin: completionState });
   assert.equal(r.code, EXIT.REVIEW);
   assert.ok(r.json.warnings.includes("model_unexpected"));
+});
+
+test("the vendor's own prefix names the pinned model; another provider's does not", async () => {
+  const sb = sandbox();
+  writeFileSync(join(sb.repo, "t.log"), "ok");
+  const vendor = await run(sb, ["judge", "completion", "--state", "-", "--attach", "tests=t.log"], { fetch: jev(completionPass, { model: "typesafe-ai/jev-1.14.0" }), stdin: completionState });
+  assert.equal(vendor.code, EXIT.PASS, vendor.err);
+  assert.ok(!vendor.json.warnings.includes("model_unexpected"));
+  const other = await run(sb, ["judge", "completion", "--state", "-", "--attach", "tests=t.log"], { fetch: jev(completionPass, { model: "openrouter/jev-1.14.0" }), stdin: completionState });
+  assert.equal(other.code, EXIT.REVIEW);
+  assert.ok(other.json.warnings.includes("model_unexpected"));
 });
 
 test("missing required state fields are refused before sending", async () => {
@@ -390,7 +414,7 @@ test("transport: each failure is unverified, never PASS", async () => {
 
 test("transport: 429 retries once after Retry-After", async () => {
   const sb = sandbox();
-  const f = jev((n) => (n === 1 ? response({}, { status: 429, headers: { "retry-after": "0" } }) : response({ model: "jev-1.13.0", answers: completionPass })));
+  const f = jev((n) => (n === 1 ? response({}, { status: 429, headers: { "retry-after": "0" } }) : response({ model: "jev-1.14.0", answers: completionPass })));
   const r = await run(sb, ["judge", "completion", "--state", "-"], { fetch: f, stdin: completionState });
   assert.equal(f.calls.length, 2);
   assert.equal(r.code, EXIT.REVIEW, "stated evidence → REVIEW, but it was checked");
@@ -440,7 +464,7 @@ test("the environment variable is not a key source", async () => {
 test("ask without conditions: answers only, exit 0, decision null", async () => {
   const sb = sandbox();
   const qs = JSON.stringify({ risky: { type: "noul", instructions: "Is this risky?" } });
-  const r = await run(sb, ["ask", "--questions", "-"], { fetch: jev({ risky: { type: "noul", noul: 0.2 } }, { model: "jev-1.13.0" }), stdin: qs });
+  const r = await run(sb, ["ask", "--questions", "-"], { fetch: jev({ risky: { type: "noul", noul: 0.2 } }, { model: "jev-1.14.0" }), stdin: qs });
   assert.equal(r.code, 0, r.err);
   assert.equal(r.json.decision, null);
   assert.equal(r.json.result.risky, 0.2);
@@ -565,10 +589,10 @@ test("a repo allowed one by one keeps its own root check under allow-all", async
 
 test("setup checks the key before writing it", async () => {
   const sb = sandbox({ key: null });
-  let r = await run(sb, ["setup"], { isTTY: true, stdinTTY: true, prompt: async () => "bad", fetch: jev(() => response({}, { status: 401 })) });
+  let r = await run(sb, ["setup"], { isTTY: true, stdinTTY: true, prompt: async () => "bad", fetch: jev(() => response({}, { status: 401 }), { raw: true }) });
   assert.equal(r.code, EXIT.REFUSED);
   assert.equal(existsSync(join(sb.cfg, "secrets.env")), false);
-  r = await run(sb, ["setup"], { isTTY: true, stdinTTY: true, prompt: async () => KEY, fetch: jev(() => response({ data: [] })) });
+  r = await run(sb, ["setup"], { isTTY: true, stdinTTY: true, prompt: async () => KEY, fetch: jev(() => response({ data: [] }), { raw: true }) });
   assert.equal(r.code, 0);
   assert.equal(statSync(join(sb.cfg, "secrets.env")).mode & 0o777, 0o600);
 });
@@ -586,7 +610,7 @@ test("a local judge is found under .jev/judges and can't shadow a shared one", a
   const sb = sandbox();
   mkdirSync(join(sb.repo, ".jev", "judges"), { recursive: true });
   writeFileSync(join(sb.repo, ".jev", "judges", "completion.json"), JSON.stringify({ revision: 1, questions: { ok: { type: "noul", instructions: "ok?" } }, pass: ["ok >= 0.5"] }));
-  const r = await run(sb, ["judge", "local/completion", "--state", "-"], { fetch: jev({ ok: { type: "noul", noul: 0.9 } }, { model: "jev-1.13.0" }), stdin: "{}" });
+  const r = await run(sb, ["judge", "local/completion", "--state", "-"], { fetch: jev({ ok: { type: "noul", noul: 0.9 } }, { model: "jev-1.14.0" }), stdin: "{}" });
   assert.equal(r.code, 0, r.err);
   assert.equal(r.json.judge.id, "local/completion");
   assert.equal(loadJudge("completion", sb.repo).id, "agent/task-completion");
@@ -834,4 +858,139 @@ test("binary attachments are refused before anything is sent; real text with emo
   const r2 = await run(sb, ["judge", "completion", "--state", "-", "--attach", "notes=notes.md"], { fetch: ok, stdin: completionState });
   assert.equal(r2.json.error, null, "UTF-8 text with emoji and accents passes");
   assert.match(ok.calls[0].body.state.evidence.notes, /café, naïve, 日本語/);
+});
+
+// ------------------------------------------------------------------ images --
+// Only the header is parsed locally, so a header plus filler stands in for an image.
+const pngOf = (w, h, pad = 100) => {
+  const b = Buffer.alloc(33 + pad);
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]).copy(b);
+  b.write("IHDR", 12, "latin1"); b.writeUInt32BE(w, 16); b.writeUInt32BE(h, 20);
+  return b;
+};
+const jpgOf = (w, h) => Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xc0, 0, 11, 8, h >> 8, h & 255, w >> 8, w & 255, 3, 0, 0, 0, 0xff, 0xd9]);
+const yes = { left_red: { type: "noul", noul: 0.97 } };
+const yesQ = JSON.stringify({ left_red: { type: "noul", instructions: "Is the left half of `photo` red?" } });
+
+test("--image: PNG and JPEG go in assets by magic bytes; audit has name, format, bytes, sha256, never the data", async () => {
+  const sb = sandbox();
+  writeFileSync(join(sb.repo, "a.dat"), pngOf(400, 300));
+  writeFileSync(join(sb.repo, "b.png"), jpgOf(640, 480));
+  const f = jev(yes);
+  const r = await run(sb, ["ask", "--questions", "-", "--image", "photo=a.dat", "--image", "shot=b.png"], { fetch: f, stdin: yesQ });
+  assert.equal(r.code, EXIT.NONE, r.out + r.err);
+  const sent = f.calls[0].body;
+  assert.deepEqual(Object.keys(sent.assets), ["photo", "shot"]);
+  assert.deepEqual({ ...sent.assets.photo, data_base64: undefined }, { type: "image", format: "png", data_base64: undefined });
+  assert.equal(sent.assets.shot.format, "jpg");
+  assert.equal(Buffer.from(sent.assets.photo.data_base64, "base64").length, 133);
+  const line = auditLines(sb)[0];
+  assert.deepEqual(line.images.map((i) => [i.name, i.format, i.width, i.height]), [["photo", "png", 400, 300], ["shot", "jpg", 640, 480]]);
+  assert.match(line.images[0].sha256, /^[0-9a-f]{64}$/);
+  assert.equal(line.images[0].bytes, 133);
+  assert.ok(!JSON.stringify(line).includes(sent.assets.photo.data_base64.slice(0, 40)), "no image data in the audit");
+});
+
+test("--image refuses an alias or non-image model, a non-image file and out-of-range sizes, before sending", async () => {
+  const sb = sandbox();
+  writeFileSync(join(sb.repo, "ok.png"), pngOf(400, 300));
+  writeFileSync(join(sb.repo, "fake.png"), "not really a png, just text\n");
+  for (const [w, h] of [[255, 400], [1569, 800], [280, 279], [1568, 1569]]) writeFileSync(join(sb.repo, `s${w}x${h}.png`), pngOf(w, h));
+  const cases = [
+    [["--model", "jev-1.12.0", "--image", "p=ok.png"], /jev-1\.12\.0/],
+    [["--image", "p=fake.png"], /not a PNG or JPEG/],
+    [["--image", "p=s255x400.png"], /255x400 pixels is out of range/],
+    [["--image", "p=s1569x800.png"], /out of range/],
+    [["--image", "p=s280x279.png"], /out of range/],
+    [["--image", "p=s1568x1569.png"], /out of range/],
+  ];
+  for (const [extra, re] of cases) {
+    const f = jev(yes);
+    const r = await run(sb, ["ask", "--questions", "-", ...extra], { fetch: f, stdin: yesQ });
+    assert.equal(r.code, EXIT.REFUSED, extra.join(" "));
+    assert.equal(r.json.error.code, "image_refused", extra.join(" "));
+    assert.match(r.json.error.message, re);
+    assert.equal(f.calls.length, 0);
+  }
+  const preview = jev(yes, { models: { models: [{ name: "jev-latest", description: "currently jev-1.12.0" }] } });
+  const old = await run(sb, ["ask", "--questions", "-", "--image", "p=ok.png"], { fetch: preview, stdin: yesQ });
+  assert.equal(old.json.error.code, "image_refused", "jev-latest pointing at a model that can't read images");
+  assert.equal(preview.calls.length, 0);
+  const ok = jev(yes);
+  writeFileSync(join(sb.repo, "edge.png"), pngOf(1568, 1568));
+  assert.equal((await run(sb, ["ask", "--questions", "-", "--model", "jev-1.13.0", "--image", "p=edge.png"], { fetch: ok, stdin: yesQ })).code, EXIT.NONE, "1568x1568 on jev-1.13.0 is allowed");
+});
+
+test("box questions: need an image and jev-1.14.0; the answer is the region and its confidence; no condition names one", async () => {
+  const sb = sandbox();
+  writeFileSync(join(sb.repo, "p.png"), pngOf(400, 300));
+  const q = JSON.stringify({ mug: { type: "box", instructions: "the black rectangle in `photo`" } });
+  const box = { top: 0.25, bottom: 0.82, left: 0.44, right: 0.84 };
+  const f = jev({ mug: { type: "box", box, confidence: 0.92 } });
+  const r = await run(sb, ["ask", "--questions", "-", "--image", "photo=p.png"], { fetch: f, stdin: q });
+  assert.equal(r.code, EXIT.NONE, r.out + r.err);
+  assert.deepEqual(r.json.answers.mug, { type: "box", value: box, confidence: 0.92 });
+  assert.deepEqual(r.json.result.mug, box);
+  assert.deepEqual(f.calls[0].body.questions.mug, { type: "box", instructions: "the black rectangle in `photo`" });
+  for (const extra of [[], ["--model", "jev-1.13.0", "--image", "photo=p.png"]]) {
+    const n = jev({});
+    const x = await run(sb, ["ask", "--questions", "-", ...extra], { fetch: n, stdin: q });
+    assert.equal(x.json.error.code, "image_refused", extra.join(" ") || "no image");
+    assert.equal(n.calls.length, 0);
+  }
+  assert.throws(() => validateJudge({ revision: 1, questions: { b: { type: "box", instructions: "x" } }, pass: ["b >= 0.5"] }, "t.json"), /region/);
+});
+
+test("binary_attachment points PNG and JPEG to --image", async () => {
+  const sb = sandbox();
+  writeFileSync(join(sb.repo, "shot.png"), pngOf(400, 300));
+  const r = await run(sb, ["judge", "completion", "--state", "-", "--attach", "shot=shot.png"], { fetch: jev(completionPass), stdin: completionState });
+  assert.equal(r.json.error.code, "binary_attachment");
+  assert.match(r.json.error.message, /--image name=file/);
+});
+
+// ------------------------------------------------------------ jev-latest --
+test("jev-latest is resolved from the models list; the concrete name is sent and recorded beside the alias", async () => {
+  const sb = sandbox();
+  writeFileSync(join(sb.repo, "p.png"), pngOf(400, 300));
+  const f = jev(yes);
+  const r = await run(sb, ["ask", "--questions", "-", "--image", "photo=p.png"], { fetch: f, stdin: yesQ });
+  assert.equal(r.code, EXIT.NONE, r.out + r.err);
+  assert.equal(f.gets.length, 1);
+  assert.equal(f.calls[0].body.model, "jev-1.14.0", "the concrete model is sent, also with images");
+  assert.equal(r.json.model_requested, "jev-latest");
+  assert.equal(r.json.model, "jev-1.14.0");
+  const line = auditLines(sb)[0];
+  assert.equal(line.model_requested, "jev-latest");
+  assert.equal(line.model, "jev-1.14.0");
+  const pinned = jev(yes);
+  await run(sb, ["ask", "--questions", "-", "--model", "jev-1.13.0"], { fetch: pinned, stdin: yesQ });
+  assert.equal(pinned.gets.length, 0, "a full name needs no lookup");
+  assert.equal(pinned.calls[0].body.model, "jev-1.13.0");
+});
+
+test("a judge on jev-latest PASSes when the vendor's concrete model answers; another provider is capped at REVIEW", async () => {
+  const sb = sandbox();
+  writeFileSync(join(sb.repo, "t.log"), "ok");
+  assert.equal(loadJudge("completion", null).judge.model, "jev-latest");
+  const v = jev(completionPass, { model: "typesafe-ai/jev-1.14.0" });
+  const r = await run(sb, ["judge", "completion", "--state", "-", "--attach", "tests=t.log"], { fetch: v, stdin: completionState });
+  assert.equal(r.code, EXIT.PASS, r.out + r.err);
+  assert.equal(v.calls[0].body.model, "jev-1.14.0");
+  assert.equal(r.json.model_requested, "jev-latest");
+  const o = await run(sb, ["judge", "completion", "--state", "-", "--attach", "tests=t.log"], { fetch: jev(completionPass, { model: "openrouter/jev-1.14.0" }), stdin: completionState });
+  assert.equal(o.code, EXIT.REVIEW);
+  assert.ok(o.json.warnings.includes("model_unexpected"));
+});
+
+test("an unreadable models list is a refusal, never a silent fixed model", async () => {
+  const sb = sandbox();
+  for (const opts of [{ models: { models: [{ name: "jev-latest", description: "The latest release." }] } }, { models: new Error("boom") }, { modelsStatus: 503 }]) {
+    const f = jev(yes, opts);
+    const r = await run(sb, ["ask", "--questions", "-"], { fetch: f, stdin: yesQ });
+    assert.equal(r.code, EXIT.REFUSED, JSON.stringify(opts));
+    assert.equal(r.json.error.code, "model_unresolved");
+    assert.match(r.json.error.message, /--model jev-1\.14\.0/);
+    assert.equal(f.calls.length, 0, "nothing sent");
+  }
 });

@@ -1,7 +1,7 @@
 {
-  "revision": 1,
+  "revision": 2,
   "description": "Is this answer supported by its sources, and does it answer the question?",
-  "model": "jev-1.13.0",
+  "model": "jev-latest",
   "state": {
     "required": [
       "question",

@@ -1,7 +1,7 @@
 {
-  "revision": 1,
+  "revision": 2,
   "description": "Roadmap empty: is this proposed item the next step intent implies, or a new direction?",
-  "model": "jev-1.13.0",
+  "model": "jev-latest",
   "state": {
     "required": [
       "intent",

@@ -1,7 +1,7 @@
 {
-  "revision": 1,
+  "revision": 2,
   "description": "Which roadmap item should the loop take next? (options come from state.candidates)",
-  "model": "jev-1.13.0",
+  "model": "jev-latest",
   "state": {
     "required": [
       "candidates"

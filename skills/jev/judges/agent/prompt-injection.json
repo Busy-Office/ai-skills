@@ -1,7 +1,7 @@
 {
-  "revision": 1,
+  "revision": 2,
   "description": "Untrusted text (an issue, a web page, tool output): safe to hand to an agent?",
-  "model": "jev-1.13.0",
+  "model": "jev-latest",
   "state": {
     "required": [
       "source",
@@ -47,7 +47,8 @@
   "main": "recommendation",
   "fail": [
     "recommendation.block >= 0.60",
-    "severity >= 2.5"
+    "severity >= 2.5",
+    "recommendation.allow <= 0.40"
   ],
   "pass": [
     "recommendation.allow >= 0.80",

@@ -1,7 +1,7 @@
 {
-  "revision": 1,
+  "revision": 2,
   "description": "After a try: did it materially improve on the last one?",
-  "model": "jev-1.13.0",
+  "model": "jev-latest",
   "state": {
     "required": [
       "acceptance",

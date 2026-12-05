@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.33.0 — 2026-12-05
+
+### Changed
+- **`jev`:** every judge (revision 2) is measured on `jev-1.14.0`. Measured first: each
+  judge's example and a clearly bad state, twice on both models; every decision matched and answers
+  moved +0.01 on average. `injection` adds the fail condition `recommendation.allow <= 0.40`.
+- **`jev`:** the vendor's own `typesafe-ai/` prefix on the answering model no longer raises
+  `model_unexpected`; any other provider still does.
+- **`jev`:** judges, `jev ask` and images use `jev-latest`, resolved through `GET /v1/models` to
+  the concrete model before sending (`model_requested` beside `model` in results and the audit);
+  an unreadable list is refused (`model_unresolved`).
+- **`jev` skill:** a judge ignores `--model`; do the arithmetic yourself; `recipes.md` has the
+  steps to rerun every judge when `jev-latest` moves or a judge is pinned to another model.
+
+### Added
+- **`jev`:** `--image name=file` sends a PNG or JPEG (experimental, vendor limits checked locally),
+  and `box` questions answer a region; measured on jev-1.14.0 and jev-1.13.0 (visual facts 0.98+
+  right on every run, boxes IoU 0.78–0.93, a 19.7 MB request accepted past the documented 256,000
+  bytes).
+
 ## 0.32.0 — 2026-12-05
 
 ### Changed

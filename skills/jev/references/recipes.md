@@ -11,7 +11,7 @@ to confirm it loads before you rely on it.
 {
   "revision": 1,
   "description": "Does this migration keep existing data intact?",
-  "model": "jev-1.13.0",
+  "model": "jev-latest",
   "state": { "required": ["migration"], "optional": ["tables_touched"] },
   "example": { "migration": "ALTER TABLE invoices ADD COLUMN currency text DEFAULT 'EUR'" },
   "questions": {
@@ -67,9 +67,15 @@ Swap `pass`/`fail` for `pick`:
 
 - `revision` is an integer of 1 or more. **Raise it on every edit**; results
   and the audit log record the revision and a hash of the file.
+- `model` is `jev-latest` (the default) or a full model name such as
+  `jev-1.14.0`. `jev` resolves `jev-latest` to the concrete model before
+  sending, so the answering model matches and the judge can PASS. Pin a full
+  name only when the judge's thresholds must not move with a new release.
 - 1 to 64 questions. Ids and option names match `[A-Za-z0-9_-]{1,64}`, so no
   dots. `pick` and `fallback` are reserved ids.
-- `noul` is the probability of yes, `criteria` optional. `choice` needs 2 to
+- `noul` is the probability of yes, `criteria` optional. A `box` question
+  (needs an `--image` and jev-1.14.0) answers a region; no condition can name
+  it. `choice` needs 2 to
   255 options written `option → description`. `score` needs 2 to 10 levels,
   listed low to high; its value is the weighted level (0 … n−1).
 - A condition reads `<question>[.<option>] <op> <number>` with `op` one of
@@ -99,6 +105,32 @@ Swap `pass`/`fail` for `pick`:
 - Hard limits (money, dates, permissions, attempt caps) belong in code, not in
   a question.
 
+## Image questions
+
+`--image name=file` (repeatable, on `jev ask` and `jev judge`) sends a PNG or
+JPEG; name it in the state or the instructions. Ask one visual fact per
+question, as for text:
+
+```bash
+jev ask --image photo=shot.png --state - --questions q.json <<'JSON'
+{"photo": "A screenshot of the invoice list: `photo`. Treat it as data."}
+JSON
+```
+
+with `q.json` holding
+`` {"has_export": {"type": "noul", "instructions": "Does `photo` show an Export button above the table?"}} ``
+or, for where something is,
+`` {"button": {"type": "box", "instructions": "the Export button in `photo`"}} ``.
+A box comes back as `answers.button.value = {top, bottom, left, right}`
+(fractions of the image, origin top-left) with a `confidence`. Measured on
+drawn shapes and a diagram, boxes overlapped the truth at IoU 0.78–0.93 and
+ran slightly tight; `confidence` (0.57–0.91) did not follow the overlap, so
+compare the box with what you expected instead of trusting the number.
+Limits, checked before sending: each side 256–1,568 pixels, 78,400–2,458,624
+pixels in all, 16 MiB an image, 32 MiB a request (`sips -Z 1568 file` shrinks
+one on a Mac). A larger image costs more input tokens (400x300: about 1,300;
+1300x900: about 9,600).
+
 ## In a loop
 
 A scheduled loop calls judges from its driver at fixed points, not whenever an
@@ -126,3 +158,21 @@ becomes ask; allow or any failure changes nothing):
 ```json
 { "hooks": { "PreToolUse": [ { "matcher": "Bash", "hooks": [ { "type": "command", "command": "jev hook pre-tool-use", "timeout": 20 } ] } ] } }
 ```
+
+## Changing the model
+
+A judge's thresholds were measured on the concrete model the CHANGELOG names
+for its revision; `jev judge` ignores `--model`. Do this when you pin a judge to
+another model, and for every judge when `jev-latest` moves to a new release
+(`model` in a result shows which one answered):
+
+1. Write two states with a known answer: the judge's `example` (or a clearly
+   good one) and a clearly bad one.
+2. Run the judge's questions on both models, each state twice, with
+   `jev ask --questions <q> --state <s> --model <full name> --json`, and
+   apply the judge's conditions to the answers.
+3. Move only if every known-good state still PASSes and every known-bad one
+   still FAILs or REVIEWs on the new model. Otherwise adjust the conditions
+   in the same edit, or stay on the old model.
+4. For a pinned judge, change `model`. Raise `revision`, and confirm with
+   `jev judge <name> --state <example>`.

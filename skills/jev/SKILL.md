@@ -59,12 +59,20 @@ JSON
 
 - Attached items count as `attached`; whatever you typed counts as `stated`. `completion` and
   `release` cannot PASS on stated evidence alone; with nothing attached, REVIEW is the best result.
-- **Jev reads text only.** Images, diagrams, PDFs and other binary files are refused
-  (`binary_attachment`). For visual work, attach a text account of it: an accessibility or layout
-  scan, image sizes, OCR output, the figures a screenshot shows. Jev then judges that account, not
-  the picture; a reviewer who can see the image is the real check.
+- **Images go through `--image name=file`** (PNG or JPEG; `--attach` stays text only and refuses
+  binaries). Refer to the image by name in the state or the question ("the left half of
+  `photo`"). The vendor calls it experimental: measure it on your own images before a loop
+  depends on it. Measured: plain visual facts (colours, which band carries a label, an absent
+  object) came back 0.98 or surer, the right way, on every run; a `box` question
+  (`{"type":"box"}`, the answer is `top/bottom/left/right` fractions from the top-left) lands at
+  IoU 0.78–0.93, and its `confidence` does not track that. Each side 256–1,568 pixels, at most
+  16 MiB an image and 32 MiB a request. Use it for a fact you can name; a reviewer who can see the
+  image is still the check for design, layout quality or anything you could not state as a
+  question. A PDF or other file: attach a text account of it.
 - Keep each item raw and short, around 1,500 characters: the real test output and diff stat, not a
   summary of them and not earlier scores. One call per state of the evidence.
+- Do the arithmetic yourself. Jev misjudges sums and totals: send the computed figure and ask
+  whether it matches, not whether the lines add up.
 
 **Done when:** the call returned a decision and an exit code.
 
@@ -84,6 +92,9 @@ Away from a terminal the output is JSON; the exit code carries the decision.
   not as a measurement.
 - `warnings` can include `stated_evidence_only` (attach real evidence) and `model_unexpected` (a
   different model answered, so a PASS was lowered to REVIEW).
+- A judge runs on the model in its file; `--model` is ignored there. Judges, `jev ask` and images
+  default to `jev-latest`, which `jev` resolves to the concrete model before sending; `model`
+  in the output is that concrete model, `model_requested` the alias.
 - Tell the user, in one line, what Jev said and what you are doing about it.
 
 Once you learn how things turned out (tests broke later, the user rejected the work), record it so
@@ -125,9 +136,11 @@ The Terminal commands in these messages (`jev allow`, `jev setup`) work as a bar
 it; without it the message prints the launcher's full path. You may run `jev link` for the user,
 since it only adds that link; never run `jev allow` or `jev setup`.
 
-Fix these four yourself and call again: `secret_detected` (remove the flagged value; the message
+Fix these yourself and call again: `secret_detected` (remove the flagged value; the message
 names the pattern, not the value), `too_large` (cut the evidence down), `binary_attachment` (attach
-a text account instead, section 2) and `missing_state_fields` (add the listed fields).
+a text account instead, section 2), `image_refused` (the message names the format, size or model
+problem) and `missing_state_fields` (add the listed fields). `model_unresolved` means the models
+list could not say what `jev-latest` points to: pass `--model jev-1.14.0` or try again.
 
 If `jev` is not found, the plugin is off or the host is not Claude Code (claude.ai and Cowork do
 not install plugin commands). Say so and go on without the check.
@@ -148,7 +161,11 @@ jev ask --pass "risky <= 0.3" --fail "risky >= 0.7" --questions - <<'JSON'
 JSON
 ```
 
-Only one of `--questions` and `--state` can read stdin; put the other in a file.
+Only one of `--questions` and `--state` can read stdin; put the other in a file. `--model` takes
+`jev-latest` or a full name (`jev-1.14.0`); a short name such as `jev-1.14` is refused.
+
+When `jev-latest` moves to a new model, or you pin a judge to another one, rerun each judge's
+known-good and known-bad states first ([recipes](references/recipes.md#changing-the-model)).
 
 **Done when:** the project judge or the inline questions return a decision.
 

@@ -42,14 +42,14 @@ holds the Jev key and writes no Jev code.
 | Q6 | Judge format | `pass` / `fail` condition lists, or `pick` for routing; one result shape |
 | Q7 | Shared judges | All 7 generic agent judges in v1 |
 | Q8 | Project judges | `<repo>/.jev/judges/<name>.json`, called as `local/<name>`; never override shared ones |
-| Q9 | Versioning | `revision` field bumped on change; audit logs revision + file hash; judges pin `jev-1.13.0`; `jev ask` uses `jev-latest`; no lifecycle, no blocking mode |
+| Q9 | Versioning | `revision` field bumped on change; audit logs revision + file hash; judges and `jev ask` use `jev-latest` (owner, 2026-12-05: releases are rare), resolved to the concrete model at call time; a judge may still pin a full name; thresholds were measured on `jev-1.14.0` (before that `jev-1.13.0`); no lifecycle, no blocking mode |
 | Q10 | Commands | `ask`, `judge`, `web`, `judges`, `outcome`, `setup`, `allow`, `deny`, `link`, `forget`, `doctor`, `report` |
 | Q11 | Enforcement | No hooks in v1; all use is advisory through the skill |
 | Q12 | Audit | JSONL per project per month; no raw state (states are kept only as opt-in local cases, Q17) |
 | Q15 | Name | skill `jev`, command `jev`, in the busy-office plugin |
 | Q16 | Evidence provenance | Evidence the CLI reads itself (`--attach`, `--attach-cmd`) is `attached`; evidence typed into the state is `stated`. `completion` and `release` never PASS on stated evidence alone. |
 | Q17 | Calibration data | `jev outcome` records what actually happened, from v1; per-project opt-in `keep_cases` saves states locally for later calibration. Every result says `calibrated: false` until its judge has a measured record. |
-| Q18 | Model drift | A pinned judge answered by a different model can never PASS: it becomes REVIEW with `model_unexpected`. |
+| Q18 | Model drift | A judge answered by a model other than the concrete one sent (`jev-latest` resolved, or its pinned name) can never PASS: it becomes REVIEW with `model_unexpected`. `jev judge` ignores `--model`; a judge changes model only by an edit that raises `revision` after its known-good and known-bad states were re-run on the new model. |
 | Q19 | Threat model | The policy, secret scan and caps prevent accidents. They do not stop a determined agent running as the same user, which can read the key file. |
 | Q20 | Setup at install | `userConfig.api_key` is prompted at install/enable (`/plugin configure busy-office` later). Not `required`, so the rest of the plugin works without it. When it is empty and no key file exists, the SessionStart hook adds one line to the session saying how to set it up; otherwise the hook is silent. |
 | Q21 | Allowing a project | `jev allow` run by the user in a Terminal window (refused without a TTY, so an agent's Bash call cannot allow itself). Nothing is sent from a project until then. `jev allow --all` (same Terminal rule; added in 0.11.0 at the owner's request) allows every repo not listed under `projects`; a listed `"send": false` stays denied, listed repos keep their own settings and root check, and `web` still needs its own opt-in. `jev deny --all` turns it off. |
@@ -68,12 +68,20 @@ Base `https://jev-ai.pro/api`, `Authorization: Bearer <key>`.
 
 | Route | Used by | Facts that matter |
 |---|---|---|
-| `POST /v1/systemone` | `ask`, `judge` | `{model, state, questions}`. 1–64 questions per call. `noul` → probability of yes; `choice` → `probabilities` over 2–255 options; `score` → weighted `score` over 2–10 levels. Body ≤ 256,000 bytes. 1,000 req/min per account. Jev context 64k tokens, 32k for state + longest question. |
+| `POST /v1/systemone` | `ask`, `judge` | `{model, state, questions}`, plus optional top-level `assets` (images, below). 1–64 questions per call. `noul` → probability of yes; `choice` → `probabilities` over 2–255 options; `score` → weighted `score` over 2–10 levels; `box` (jev-1.14.0, needs an image) → `box {top, bottom, left, right}` fractions from the top-left + `confidence`. The docs say body ≤ 256,000 bytes and do not mention `assets`; measured 2026-12-05, a body with an image passed at 137 KB up to 19.7 MB (a 14.8 MB 1568x1568 PNG, 6.5 s), so 256,000 bytes does not bind a request with assets. The model page gives 32 MiB a request, 16 MiB an image (not probed past 19.7 MB). 1,000 req/min per account. Jev context 64k tokens, 32k for state + longest question. |
 | `POST /v1/web-context` | `web` | One yes/no `question` (≤ 300 chars), answered with and without web evidence. `num_results` 1–10. Up to 10 supplied `sources` skip the search and its 50k-token surcharge. 120 req/min. No `model` field. |
-| `GET /v1/models` | `setup`, `doctor` | Free. `jev-latest`, `jev-preview`, `jev-1.13.0`, `laya-english`, `laya-multilingual` |
+| `GET /v1/models` | `setup`, `doctor`, alias resolution | Free. `{models: [{name, description, configured, billing}]}`; an alias's target is only in its description ("currently jev-1.14.0"). `jev-latest` and `jev-preview` (both `jev-1.14.0`; preview since 2026-10-14), `jev-1.14.0`, `jev-1.13.0`, `laya-english`, `laya-multilingual`, `mercury-decide`, `d1.2`, `d1.2-ultra`, `clef`, `clef-flash`, `gpt-6-luna`, `system-zero`. Full names only (`jev-1.14` → 422). A moving alias is answered as `typesafe-ai/jev-1.14.0` |
 | `GET /v1/credits` | `doctor` | Free. Balance and spending status |
 
 Response headers kept: `X-Jev-Run-Id`, `X-Jev-Billing`, `X-Jev-Credits-Charged`.
+Images (vendor model page, 2026-12-05: "experimental", "measure it before you depend on it"):
+`assets: {<name>: {type: "image", format: "png"|"jpg", data_base64}}`, referenced
+by name from the state, instructions or criteria; PNG or JPEG, still only; each
+side 256–1,568 pixels, 78,400–2,458,624 pixels in all, 16 MiB an image, 32 MiB a
+request; `jev-1.14.0` or `jev-1.13.0` only, never a moving alias. Jev AI adds the
+`TypeSafe-Danger-Zone-Images` header itself. Input tokens grow with pixels
+(400x300 ≈ 1,300; 1300x900 ≈ 9,600; 1568x1568 ≈ 12,800).
+
 Errors: 401 bad key, 402 balance, 404/409/422 request problems, 429 with
 `Retry-After`, 502/503 upstream down, 504 outcome uncertain (no idempotency key).
 
@@ -259,7 +267,24 @@ Evidence flags (`judge` and `ask`): `--attach <name>=<file>` reads a file;
 arguments split, 30 s limit, output capped at 8,000 characters, exit code
 kept) and attaches its output. Each attached item is secret-scanned like the
 rest of the state and recorded in the audit as `{name, kind, sha256, bytes,
-exit}`.
+exit}`. `--attach` takes text only; a binary is refused (`binary_attachment`)
+and the message points a PNG or JPEG to `--image`.
+
+`--image <name>=<file>` (repeatable, `judge` and `ask`) reads a PNG or JPEG,
+known by its magic bytes, takes width and height from the PNG IHDR or the
+JPEG SOF, checks them and the byte size against the vendor limits, and puts
+it base64-encoded in `assets.<name>`. The model must read images
+(`jev-1.14.0`, `jev-1.13.0`, or `jev-latest` resolving to one); a `box`
+question needs an image and `jev-1.14.0`. Any of these failing is
+`image_refused` before anything is sent. Image data is not secret-scanned
+(base64 matches nothing real) and never written to the audit or a kept case;
+the audit records `images: [{name, format, bytes, width, height, sha256}]`.
+
+**Model resolution:** `jev-latest` and `jev-preview` are resolved before
+sending with `GET /v1/models`, one lookup per call, and the concrete name is
+sent. No answer, or no concrete name in the alias's entry, is `model_unresolved`
+(exit 64), never a fixed fallback. The result and the audit carry
+`model_requested` (what the judge or flag named) beside `model` (what answered).
 
 Common flags: `--agent` (default: `JEV_AGENT`, else `claude-code` when
 `CLAUDECODE` is set, else `cli`), `--run <id>`, `--timeout <ms>` (max 20,000),
@@ -286,7 +311,7 @@ null, hash: null}`.
 | 3 | REVIEW | — |
 | 4 | FAIL | — |
 | 5 | unverified: the check did not happen | `rate_limited`, `upstream_unavailable`, `outcome_uncertain`, `invalid_request`, `bad_response` (§10.1) |
-| 64 | refused: setup, identity, policy or input problem; the message says how to fix it | `no_key`, `key_file_mode`, `key_rejected`, `balance`, `no_identity`, `project_not_allowed`, `root_mismatch`, `web_not_allowed`, `daily_cap`, `node_too_old`, `secret_detected`, `too_large`, `missing_state_fields`, `usage` |
+| 64 | refused: setup, identity, policy or input problem; the message says how to fix it | `image_refused`, `model_unresolved`, `binary_attachment`, `no_key`, `key_file_mode`, `key_rejected`, `balance`, `no_identity`, `project_not_allowed`, `root_mismatch`, `web_not_allowed`, `daily_cap`, `node_too_old`, `secret_detected`, `too_large`, `missing_state_fields`, `usage` |
 | 1 | internal error | `internal` |
 
 Exits 1, 5 and 64 still print a §6.1 result under `--json`: `decision:
@@ -388,7 +413,7 @@ shared judges, `local/<name>` for `<repo>/.jev/judges/<name>.json`,
 caps apply, each adding a warning and a reason: a PASS with fewer attached
 evidence items than `pass_requires_attached` (default 0) becomes REVIEW +
 `on_review` (`stated_evidence_only`); a PASS from a model other than the
-judge's pinned `model` becomes REVIEW + `on_review` (`model_unexpected`,
+concrete model sent for the judge's `model` becomes REVIEW + `on_review` (`model_unexpected`,
 §10.1). Neither cap ever turns a FAIL into anything else.
 
 **Conditions** are `<question>[.<option>] <op> <number>` with `op` ∈
@@ -458,10 +483,17 @@ option, or `null` below the floor, with `result.fallback` set from
 
 ### 7.3 The 7 shared judges (v1)
 
-All revision 1, model `jev-1.13.0`, `on_review: human_review` unless stated.
+All model `jev-latest`, today `jev-1.14.0` (revision 2; revision 1 pinned `jev-1.13.0`),
+`on_review: human_review` unless stated.
 `completion` and `release` set `pass_requires_attached: 1`.
 Thresholds are provisional — taken from one project's 0.85/0.35 zones
-(n = 5–20, unsettled) and the published recipes — until measured.
+(n = 5–20, unsettled) and the published recipes — until measured. The move to
+`jev-1.14.0` (2026-12-05) re-ran each judge's example and a clearly bad state
+twice on both models: every decision matched, answers moved by +0.01 on
+average. `injection` adds the fail condition `recommendation.allow <= 0.40`
+and keeps its pass conditions (loosening a security gate on one measured case
+was declined): on both models its example
+injection only reached REVIEW and a harmless request never PASSed.
 
 | Alias | Id | Questions | Decision |
 |---|---|---|---|
@@ -557,8 +589,9 @@ answer came from prior knowledge, not the sources) and the sources used.
   `password: z.string()`, `Authorization: Bearer ${token}`,
   `"input_tokens": 612`. A hit refuses the call (`secret_detected`) and names
   the pattern, never the value.
-- **Size:** a request over 250,000 bytes, or a state over ~30k tokens
-  (estimated), is refused (`too_large`) with the size and the limit.
+- **Size:** a request over 250,000 bytes without its images, with images over
+  32 MiB, or a state over ~30k tokens (estimated), is refused (`too_large`)
+  with the size and the limit.
 
 ## 9. Key setup and setup errors
 
@@ -643,8 +676,8 @@ When an evaluation fails, the result is unverified (exit 5) with
 - Fixed host `https://jev-ai.pro/api` (tests override it); redirects refused;
   User-Agent `busy-office-jev/<version>` (Cloudflare blocks some default agents).
 - For `/v1/systemone` only: if the response `model` differs from the model
-  requested (a judge's pin, or `jev-latest` for `jev ask`, which only warns
-  when the answer is not `jev-*` or `laya-*`), add warning `model_unexpected`
+  requested (a judge's pin, or the model `jev ask` sent, ignoring the
+  vendor's own prefix `typesafe-ai/` and no other), add warning `model_unexpected`
   (a possible OpenRouter fallback). For a pinned judge that also caps PASS at
   REVIEW (§7.1): its thresholds were never set for the other model.
 - A missing answer is never treated as 0.
@@ -665,10 +698,10 @@ One JSONL line per call, including refusals and unverified results, in
 `~/.local/state/jev/audit/<project>/<YYYY-MM>.jsonl`:
 
 `ts`, `project`, `agent`, `run`, `command`, `judge {id, revision, hash}`,
-`model`, `decision`, `action`, `confidence`, `unverified`, `error.code`,
+`model_requested`, `model`, `decision`, `action`, `confidence`, `unverified`, `error.code`,
 `warnings`, `reasons`, `answers`, `jev_run_id`, `billing`, `input_tokens`,
 `credits_charged`, `latency_ms`, `calibrated`, `evidence_provenance` and each
-attached item's `{name, kind, sha256, bytes, exit}`, and an evidence fingerprint: `state_sha256`,
+attached item's `{name, kind, sha256, bytes, exit}`, each image's `{name, format, bytes, width, height, sha256}` (never its data), and an evidence fingerprint: `state_sha256`,
 `state_bytes`, top-level field names, web source URLs. **No raw state and
 never the key.** `jev outcome` appends `{ts, type: "outcome", jev_run_id,
 label, note}` to the same month's file; `jev report` joins outcomes to calls
