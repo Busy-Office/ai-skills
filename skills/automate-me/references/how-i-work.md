@@ -45,15 +45,16 @@ log fed; the when-to-ask rule itself stays in `principle-decide-at-the-right-lev
 
 - Predict first, except for an Always-ask kind. Before forming a recommendation for a decision you
   might put to me, spawn a fresh, cheap agent with only: the kind, the question, the options, this
-  section, and my past answers for that kind (`grep -iE '"kind": ?"<kind>"'
-  ~/.claude/decision-log.jsonl | grep -E '"type": ?"decision"' | tail -20`). Append its answer as
+  section, and my past answers for that kind in this repository (`grep -iE '"kind": ?"<kind>"'
+  ~/.claude/decision-log.jsonl | grep -E '"type": ?"decision"' | grep -E '"repo": ?"<repo>"' | tail -20`). Append its answer as
   a prediction line, then form your recommendation.
 - Decide where to take it by `principle-decide-at-the-right-level`.
 - After I answer, or after you settle and report, append the decision line; if I overturn a settled
-  one, append a reversal; when I correct you, append the correction with its kind. Fields and kinds:
+  one, append a reversal; when I correct you, append the correction with its kind. Every line names
+  its `repo`: a decision belongs to its project and is never reused in another. Fields and kinds:
   `automate-me`'s `references/decision-log.md`. The log stays on this machine: never commit,
   publish or send it.
-- Settle and report afterwards: <kinds, or "none yet">
+- Settle and report afterwards: the kinds each repository's own skill lists, never a list here.
 - Always ask: land-shared-branch, protected-file, irreversible, widen-access, <kinds I reserve>
 
 ## Writing it
@@ -64,5 +65,5 @@ log fed; the when-to-ask rule itself stays in `principle-decide-at-the-right-lev
 - Name a skill or document the user relies on; do not paste it.
 - On an update, edit the existing section in place: keep what the user has not contradicted,
   revise what has new evidence, add only what is new.
-- The settled and reserved lists are the only state the decision rules hold. Propose changes to
-  them; never move a kind yourself.
+- The reserved list is the only state the decision rules here hold. Settled kinds belong to a
+  repository and live in its own skill. Propose changes to either; never move a kind yourself.

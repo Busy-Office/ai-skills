@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.32.0 — 2026-12-05
+
+### Changed
+- **`automate-me`:** a decision belongs to its context. `decisions.mjs` scores only the current
+  repository's lines (`--repo`, `--all-repos` to inspect); `repo` is required on every log line;
+  the prediction command filters by repository; settled kinds live in each repository's own
+  skill, never in the global instructions.
+
 ## 0.31.0 — 2026-12-05
 
 ### Changed

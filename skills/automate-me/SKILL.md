@@ -31,7 +31,8 @@ written until the user approves the exact diff.
    normal. A mistake repeated inside one repository goes to `correct`, not here.
    **Done when:** each line is counted as a source or set aside.
 4. **Score the decision log.** Run `node scripts/decisions.mjs --reserve <kinds the user also
-   keeps>`; the default log is `~/.claude/decision-log.jsonl`. The reserved kinds are owned by
+   keeps>`; the default log is `~/.claude/decision-log.jsonl`, and only the current repository's
+   lines are scored (a decision is specific to its context; `--all-repos` only to inspect). The reserved kinds are owned by
    `principle-decide-at-the-right-level`; the schema, the kinds' log slugs and the graduation
    thresholds are in [references/decision-log.md](references/decision-log.md). A missing log is normal on a first run.
    Use the statuses the script prints, as they are:

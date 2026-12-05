@@ -12,7 +12,11 @@
 // settled kind would act on. A prediction written on the decision line itself,
 // or after it, is not scored.
 //
-// Usage: node decisions.mjs [log] [--reserve kindA,kindB | --reserve=kindA,kindB]
+// A decision belongs to its context: only lines whose `repo` names the current repository are
+// read (the main checkout's directory name, so a worktree counts as its repository). --all-repos
+// reads every line; --repo <name> names another.
+//
+// Usage: node decisions.mjs [log] [--reserve kindA,kindB | --reserve=kindA,kindB] [--repo <name> | --all-repos]
 //        node decisions.mjs --self-test
 //
 // Read-only. The default log is ~/.claude/decision-log.jsonl; a missing log is
@@ -20,7 +24,7 @@
 
 import { readFileSync, existsSync, realpathSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { join, dirname } from "node:path";
+import { join, dirname, basename } from "node:path";
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 
@@ -39,7 +43,8 @@ const same = (a, b) => label(a) === label(b);
 const time = (ts) => { const t = Date.parse(ts ?? ""); return Number.isNaN(t) ? null : t; };
 const isObject = (r) => r !== null && typeof r === "object" && !Array.isArray(r);
 
-export function analyse(text, { reserve = DEFAULT_RESERVE } = {}) {
+export function analyse(text, { reserve = DEFAULT_RESERVE, repo = null } = {}) {
+  const skipped = { other: 0, unlabelled: 0 };
   const reserved = new Set(reserve.map(norm));
   const predictions = new Map(); // id → prediction line, as seen so far
   const decisions = new Map();
@@ -69,6 +74,7 @@ export function analyse(text, { reserve = DEFAULT_RESERVE } = {}) {
     let r;
     try { r = JSON.parse(line); } catch { malformed++; return; }
     if (!isObject(r)) { malformed++; return; }
+    if (repo !== null && r.repo !== repo) { skipped[r.repo ? "other" : "unlabelled"]++; return; }
     if (r.type === "correction") { addCorrection(r, r.ts); return; }
     if (r.type === "prediction" && r.id != null) { predictions.set(r.id, r); return; }
     if (r.type !== "decision" || !r.kind) { malformed++; return; }
@@ -117,7 +123,7 @@ export function analyse(text, { reserve = DEFAULT_RESERVE } = {}) {
     };
   });
   const rules = [...corrections].map(([kind, r]) => ({ kind, count: r.count, propose: r.count >= RULE_AFTER, notes: r.notes }));
-  return { kinds, corrections: rules, malformed, unknownCorrections };
+  return { ...(repo !== null && { repo, skipped }), kinds, corrections: rules, malformed, unknownCorrections };
 }
 
 // A synthetic log for the edge cases: one prediction line, a second earlier,
@@ -145,7 +151,7 @@ function selfTest() {
   const kind = (k, g = got) => g.kinds.find((x) => x.kind === k);
   const corr = (k) => got.corrections.find((x) => x.kind === k)?.propose;
   const status = (rows, opts) => kind("k", analyse(synth(rows), opts));
-  const cli = (...a) => spawnSync(process.execPath, [fileURLToPath(import.meta.url), ...a], { encoding: "utf8" });
+  const cli = (...a) => spawnSync(process.execPath, [fileURLToPath(import.meta.url), "--all-repos", ...a], { encoding: "utf8" });
   const fixture = join(HERE, "..", "fixtures", "decision-log.jsonl");
   const checks = [
     // the protocol
@@ -190,6 +196,10 @@ function selfTest() {
     ["--reserve=x form accepted", JSON.parse(cli(fixture, "--reserve=dependency-bump").stdout).kinds.find((x) => x.kind === "dependency-bump").status === "reserved"],
     ["unknown flag → exit 2", cli(fixture, "--unreserve", "protected-file").status === 2],
     ["--reserve with no value → exit 2", cli(fixture, "--reserve").status === 2 && cli(fixture, "--reserve=").status === 2],
+    // the context
+    ["another repository's lines are not scored", (() => { const t = synth(rep(20, () => ({}))).split("\n").map((l) => l.trim() ? JSON.stringify({ ...JSON.parse(l), repo: "b" }) : l).join("\n"); const g = analyse(t, { repo: "a" }); return g.kinds.length === 0 && g.skipped.other > 0; })()],
+    ["the current repository's lines are scored", (() => { const t = synth(rep(20, () => ({}))).split("\n").map((l) => l.trim() ? JSON.stringify({ ...JSON.parse(l), repo: "a" }) : l).join("\n"); return kind("k", analyse(t, { repo: "a" })).status === "may-settle"; })()],
+    ["an unlabelled line is not scored for a repository", (() => { const g = analyse(synth(rep(20, () => ({}))), { repo: "a" }); return g.kinds.length === 0 && g.skipped.unlabelled > 0; })()],
   ];
   for (const [name, ok] of checks) console.log(`${ok ? "✓" : "✗"} ${name}`);
   const failed = checks.filter(([, ok]) => !ok).length;
@@ -207,13 +217,15 @@ const isMain = process.argv[1] && (() => {
 })();
 if (isMain) {
   const args = process.argv.slice(2);
-  const usage = (why) => { console.error(`${why}\nusage: node decisions.mjs [log] [--reserve kindA,kindB]`); process.exit(2); };
+  const usage = (why) => { console.error(`${why}\nusage: node decisions.mjs [log] [--reserve kindA,kindB] [--repo <name> | --all-repos]`); process.exit(2); };
   if (args.includes("--self-test")) selfTest();
   else {
     const add = [];
-    let log = null;
+    let log = null, repo, all = false;
     for (let i = 0; i < args.length; i++) {
       const a = args[i];
+      if (a === "--all-repos") { all = true; continue; }
+      if (a === "--repo") { repo = args[++i]; if (!repo || repo.startsWith("-")) usage("--repo needs a name"); continue; }
       const value = a === "--reserve" ? args[++i] : a.startsWith("--reserve=") ? a.slice(10) : null;
       if (value !== null) {
         const kinds = (value ?? "").split(",").filter(Boolean);
@@ -224,7 +236,12 @@ if (isMain) {
     }
     const reserve = reserveList(add);
     log ??= join(homedir(), ".claude", "decision-log.jsonl");
+    if (all) repo = null;
+    else if (repo === undefined) {
+      const git = spawnSync("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], { encoding: "utf8" });
+      repo = git.status === 0 ? basename(dirname(git.stdout.trim())) : null;
+    }
     if (!existsSync(log)) { process.stdout.write(JSON.stringify({ log: "missing", reserve, kinds: [], corrections: [] }, null, 2) + "\n"); process.exit(0); }
-    process.stdout.write(JSON.stringify({ reserve, ...analyse(readFileSync(log, "utf8"), { reserve }) }, null, 2) + "\n");
+    process.stdout.write(JSON.stringify({ reserve, ...analyse(readFileSync(log, "utf8"), { reserve, repo }) }, null, 2) + "\n");
   }
 }

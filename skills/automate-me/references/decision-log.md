@@ -47,7 +47,7 @@ reported and the user could reverse it. It points at its prediction and holds no
 | `outcome` | `accepted` (the recommendation stood) or `changed` (the user chose otherwise or reversed it) |
 | `reverses` | reversal lines only: the `ts` of the settled decision the user overturned |
 | `corrections` | the user's follow-up corrections, each `{kind, note}` |
-| `repo` | optional; the log is local, so it may name the repository |
+| `repo` | required: the repository the decision is about, as its main checkout's directory name. A decision belongs to its context; `decisions.mjs` scores only the current repository's lines, and a line without `repo` is not scored |
 | `source` | optional; written by `backfill.mjs`: the session id and the question header |
 
 **Reversing a settled decision later.** Leave the original line alone. Append a new decision line

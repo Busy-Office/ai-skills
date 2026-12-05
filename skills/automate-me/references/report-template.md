@@ -23,7 +23,7 @@ nothing is written yet.>
 
 | kind | status from decisions.mjs | proposal |
 |---|---|---|
-| <kind> | may-settle, <counts> | settle and report afterwards |
+| <kind> | may-settle, <counts> | settle and report afterwards, in this repository's own skill |
 | <kind> | may-settle, prediction never differed | held back: tripwire |
 | <kind> | reserved | never moves |
 
