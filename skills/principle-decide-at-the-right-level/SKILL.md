@@ -36,26 +36,23 @@ Stop under `principle-stop-on-a-rule`; here a round that opened no new source an
 is a plateau. Whatever is still undecided goes to the user in one ask, with the
 rounds' evidence.
 
-**Reserved kinds** always go to the user, however sure you are:
+**Reserved kinds** go to the user, however sure you are. The always-asked kinds:
 
 - landing or pushing to a shared branch, tags and releases included;
 - editing a protected file (CI files and repository settings included);
 - anything irreversible;
-- anything that widens access (a new role, grant, key or permission);
-- any kind the user reserves in their own rules.
+- anything that widens access (a new role, grant, key or permission).
 
-The first four kinds are always asked. A kind the user reserved is asked too, unless a standard
-you opened and quoted settles it and leaves no choice: then it is applied and reported
-(`principle-standard-first`). A reserved kind still gets verify and justify first, so the ask
-carries its evidence.
+Any kind the user reserves in their own rules is asked too, with one exception: a standard you
+opened and quoted settles it and leaves no choice; then apply it and report it
+(`principle-standard-first`). The always-asked kinds have no exception. A reserved kind still gets
+verify and justify first, so the ask carries its evidence.
 
 **How to ask:** one decision per question; your recommendation first, with its confidence and the
 grade of the evidence behind it (`principle-prove-it-works`); answerable yes or no in under a
 minute.
 
-**Why.** Each question costs the user a context switch. Questions the evidence could answer teach
-them to stop reading questions. A reserved decision taken silently costs more than every question
-saved.
+**Why.** A reserved decision taken silently costs more than every question saved.
 
 **The sign you skipped it.** "Should I run the tests?"; five open questions with no recommendation;
 a question about wording that can be changed back; "the second opinion was unsure, so I asked";

@@ -74,8 +74,8 @@ Use exactly these correction kinds:
 ## Reserved kinds
 
 The reserved kinds are listed in `principle-decide-at-the-right-level`; they never graduate,
-whatever their record. Log its first four, in its order, with exactly these slugs so the reserve
-list catches them: `land-shared-branch`, `protected-file`, `irreversible`, `widen-access`.
+whatever their record. Log its always-asked kinds, in its order, with exactly these slugs so
+the reserve list catches them: `land-shared-branch`, `protected-file`, `irreversible`, `widen-access`.
 
 `--reserve kindA,kindB` (or `--reserve=kindA,kindB`) adds the user's own. Nothing removes a kind.
 The script prints the list it used.
