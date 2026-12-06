@@ -32,20 +32,10 @@ written until the user approves the exact diff.
    **Done when:** each line is counted as a source or set aside.
 4. **Score the decision log.** Run
    `node <skill-dir>/scripts/decisions.mjs --reserve <kinds the user also keeps>`; the default log
-   is `~/.claude/decision-log.jsonl`, and only the current repository's lines are scored (a
-   decision is specific to its context; `--all-repos` only to inspect). The reserved kinds are
-   owned by `principle-decide-at-the-right-level`; the schema, the kinds' log slugs and the
-   graduation thresholds are in [references/decision-log.md](references/decision-log.md). A missing
-   log is normal on a first run.
-   Use the statuses the script prints, as they are:
-   - `may-settle`: propose "settle and report afterwards". Read the kind's `tripwire` line first;
-     if the prediction never differed from the recommendation, say so or hold the kind back.
-   - A kind already settled that now reads `ask`: propose taking it off the settled list.
-   - `reserved`: never proposed, whatever its record.
-   - A correction kind with `propose: true`: one operational rule, written from its notes.
-
-   A thin log the user wants filled: offer `node <skill-dir>/scripts/backfill.mjs <session.jsonl>`
-   on sessions they name. It prints unscored lines for them to review, label and append.
+   is `~/.claude/decision-log.jsonl`, and only the current repository's lines are scored
+   (`--all-repos` only to inspect). A missing log is normal on a first run. What each printed
+   status proposes, the tripwire, the reserved kinds and backfilling a thin log:
+   [references/decision-log.md](references/decision-log.md).
    **Done when:** every kind has its printed status and a proposal or none.
 5. **Read how the user decides.** Answers show what they chose; the questions they refused show how
    they think. Run `node <skill-dir>/scripts/asks.mjs` for the count: questions per day, and the
@@ -65,7 +55,8 @@ written until the user approves the exact diff.
    **Done when:** each signal kept is seen in **two or more sessions**; lone signals are dropped.
 7. **Ask at most two questions, only on what the evidence leaves open.** Mining misses intent
    that has not come up yet; what the evidence settles is not asked. Use
-   `AskUserQuestion`: three to five options each, one marked recommended. Good topics: which
+   `AskUserQuestion`, or a numbered list in chat when the host has no question tool: three to five
+   options each, one marked recommended. Good topics: which
    proposed rules to keep, which kinds the user reserves, whether to keep a decision log.
    **Done when:** the answers are in.
 8. **Sort person from repository.** Rules about how the user works anywhere go to

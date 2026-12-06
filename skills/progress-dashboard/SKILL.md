@@ -86,9 +86,8 @@ waiting on a person, and whether work has stalled. A script gathers the facts; y
 
    Use color for state (good, warning, critical) and keep it apart from the accent color. **Done when:**
    every first-screen block is filled or dropped by the empty-section rule.
-5. **Publish.** If this project already has a dashboard, find it with the Artifact tool
-   (`action: "list"`), read it, and publish to its `url`; otherwise publish a new one. Load
-   `artifact-design` first when the host has it. No Artifact tool: leave the page at
+5. **Publish** with the host's artifact or page tool, if any: find this project's dashboard,
+   read it and publish to it; otherwise publish a new one. No such tool: leave the page at
    `<scratchpad>/<project>-progress.html` and reply with its path.
    **Done when:** the page opens at its link, or its path is given.
 

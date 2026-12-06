@@ -63,7 +63,8 @@ the agent's own file, its tool grant or its observed runs.
 4. **Publish** per `references/page-spec.md`: the flow and its evidence table
    first, the deck and window counts second, then at most 5 bullets, each
    naming something visible on the page. A judgment the picture does not show
-   belongs to `loop-doctor` or `loop-economist`.
+   belongs to `loop-doctor` or `loop-economist`. Publish with the host's artifact or page tool,
+   if any; otherwise leave the page at `<scratchpad>/<loop>-atlas.html` and give its path.
    **Done when:** the page renders in light and dark, with motion off, and loses no
    information.
 
@@ -97,6 +98,6 @@ the agent's own file, its tool grant or its observed runs.
 
 Sibling skills and hand-offs: `busy-office-mode`'s `references/loop-family.md`.
 
-**Reply:** the page URL, then at most 8 lines: the tick in one sentence, how
+**Reply:** the page URL (or its path), then at most 8 lines: the tick in one sentence, how
 many stages have no evidence, crew size and the most-summoned agent, and any
 vacancy.
