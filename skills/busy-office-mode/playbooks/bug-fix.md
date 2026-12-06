@@ -14,7 +14,7 @@
    second fix built on the same belief has failed → `principle-attack-the-premise`.
 5. Write a test that fails because of the bug, and watch it fail (Ran)
    (`principle-test-behavior-not-implementation`).
-6. Fix it once, at the point every caller passes through.
+6. Fix it once (`principle-fix-root-causes`).
 7. The fix touches something shared (callers, a wire format, stored data) →
    `busy-office:blast-radius`.
 8. Run the new test, the targeted tests and the reproduction again, on the real app

@@ -31,8 +31,7 @@ With no todo tool, use a numbered list in the reply. A step you decide to skip s
 
 ## How to work
 
-- **Deciding:** `principle-decide-at-the-right-level`. Reversible local work on a work branch: do
-  it, then report. "Keep going" or "I'm away": keep going and collect the questions in one list.
+- **Deciding:** `principle-decide-at-the-right-level`.
 - **Agents:** brief and tier each one through `deploy-agents`. Every round, fix or retry, gets a
   new agent with the whole brief; stop an abandoned agent before starting its replacement. No
   independent reviewer could run → the review gate stays closed (`principle-fresh-reviewer`).
