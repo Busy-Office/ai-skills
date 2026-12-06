@@ -12,8 +12,8 @@ Wherever a step says "run the full suite again", run it alone, on that tip
 2. Main has moved since the `feature` playbook's Final check → run the full suite again. Otherwise
    that check stands.
 3. Ask one yes/no about that exact tip, with the explanation
-   (`principle-decide-at-the-right-level`). A big or risky batch gets an explain page
-   ([references/explain-page.md](../references/explain-page.md)). Anything committed after the
+   (`principle-decide-at-the-right-level`). Whether it gets an explain page: "When one is due"
+   in [references/explain-page.md](../references/explain-page.md). Anything committed after the
    ask → ask again.
 4. On the yes, land that tip: through the repository's own landing step if it has one (e.g. a land
    script), otherwise by fast-forwarding the main branch. Main moved after the yes → rebase again;

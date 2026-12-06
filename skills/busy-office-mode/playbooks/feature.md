@@ -5,9 +5,7 @@
 1. **Worktree.** Open a worktree and a branch for the batch (`solo-flow`). Write down the gate and
    the budget before any work (`principle-stop-on-a-rule`).
 2. **How.** Unsure how the part you will change works today → `busy-office:how` first.
-3. **Design.** The batch adds behavior a user or another system can see → `functional-design`:
-   the user answers its scope and open points in one ask, and the builder's tests cite its rule
-   ids.
+3. **Design.** The batch adds behavior a user or another system can see → `functional-design`.
 4. **Build.** Brief one builder with `deploy-agents`: the goal, the worktree, the user's decisions
    word for word, the targeted tests, and a report with every claim graded.
 5. **Verify claims.** Re-run each Ran claim and open each Read citation, yourself or through a
@@ -20,9 +18,10 @@
 8. **Final check.** You run the full suite yourself, alone, once per batch
    (`principle-guard-the-machine`). Red → one more fix round inside the budget, then this check
    again. Budget gone → stop and report what is still red.
-9. **Explain.** Use the repository's own explain step if it has one. If not, write a short note:
-   what changed, why, the graded evidence, what is still open, and every test removed or weakened,
-   by name.
+9. **Explain.** The repository's own explain step, if it has one. Otherwise an explain page when
+   one is due ([references/explain-page.md](../references/explain-page.md)), or a short note: what
+   changed, why, the graded evidence, what is still open, and every test removed or weakened, by
+   name.
 10. **Land** through `landing`.
 
 **Reply:** what changed, the graded evidence, and what is still open.

@@ -1,13 +1,14 @@
 # Explain page
 
-A private page that explains one landing so the user can answer yes or no from a phone. The page
+A private page that explains one landing so the user can answer yes or no in a minute. The page
 explains; the yes/no question in chat decides, and carries the recommendation. The page carries
 none.
 
 ## When one is due
 
-The batch touches money, a published contract, a path the repository protects, or more than about
-300 changed lines. Otherwise three plain lines in chat are the explanation.
+The repository's rules ask for one, or the batch cannot be explained in three plain lines in chat.
+Otherwise those three lines are the explanation. This section is the only place that says when a
+page is due.
 
 ## Steps
 
