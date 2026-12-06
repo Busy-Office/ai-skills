@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.35.0 — 2026-12-06
+
+Fixes from a review of 0.34.0: two rules that contradicted each other, a disk check that did not
+measure free space, and rules written in more than one place.
+
+### Changed
+- **`review` edits nothing again.** `no-comments` is now the step you run before review on a code
+  diff (the `feature`, `bug-fix`, `refactor` and `perf-issue` playbooks say so); review's Comments
+  lens only lists what is left. `no-comments` no longer sends you back to review. Challenge mode
+  works with one model: each reviewer gets a fresh context and a different lens.
+- **Reserved decisions:** one rule. Landing or pushing to a shared branch, protected files,
+  anything irreversible and anything that widens access are always asked. A kind you reserve
+  yourself is asked too, unless a standard that was opened and quoted settles it.
+- **`containers` checks real free disk:** `df` on the filesystem holding the container storage (the
+  engine's data root, or your home directory when the runtime runs in a VM), not `system df`, which
+  shows usage. 10 GB is this skill's own default; your or the repository's limit wins.
+- **Explain page:** due when the repository's rules ask for one or the batch does not fit in three
+  lines. The money, contract and 300-line threshold is gone; one place says when a page is due.
+- **`functional-design`:** the Acceptance columns are examples; each rule's row holds the cases that
+  apply to it.
+- **When a host tool is missing:** `loop-atlas` and `progress-dashboard` leave the page in the
+  scratchpad and give its path; `automate-me` asks in a numbered list.
+- **`review`** judges a change to stored data or a contract against
+  `principle-evolve-without-breaking`.
+- **One place per rule:** which transcripts to read lives in `principle-guard-the-context-window`
+  (`retro`, `calibrate-skills`, `automate-me` point to it); "do it, then report" in
+  `principle-decide-at-the-right-level`; how to write a lint rule in `correct`. Shorter
+  `boundary-discipline`, `encode-lessons-in-structure`, `deploy-agents`, `graph-engineer` and
+  `loop-economist`.
+- **README:** `no-comments` and `retro` are listed among the skills that write; the Notion mirror
+  claim for `progress-dashboard`, which no skill does, is gone.
+
 ## 0.34.0 — 2026-12-06
 
 A cleanup release: nothing new to learn, less to read, nothing from one user's setup.
