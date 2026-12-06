@@ -1,7 +1,7 @@
 # jev — design
 
 Date: 2026-09-26 · Status: design for the `jev` skill in the busy-office plugin
-(generic; §2 Q20–Q24) · Owner: thepfmind
+(generic; §2 Q20–Q24) · Owner: the maintainers
 
 Derived from the hardened jev-skill proposal (`jev-ai-pro-mcp`
 `docs/proposal-jev-skill.md`, 51cc3d3), which was written for one machine.

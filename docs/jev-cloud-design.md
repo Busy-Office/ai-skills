@@ -1,7 +1,7 @@
 # jev in Claude Code cloud sessions — design
 
 Date: 2026-09-26 · Status: proposal, reviewed; **build waits on the spike (§9)**
-· Owner: thepfmind
+· Owner: the maintainers
 
 Extends [`jev-design.md`](jev-design.md) (the `jev` skill in the busy-office
 plugin). That design runs on the user's own machine and lists cloud access as
