@@ -1,6 +1,6 @@
 ---
 name: functional-design
-description: "Use before building behavior users or other systems see (new module, deeper flow, new rules on records, amounts, access or refusals) or for a functional spec. Writes one page of id'd rules per batch, each test-cited. Not for refactors, fixes, a vague goal (sharpen-intent) or restating a request (in-your-own-words)."
+description: "Use before building behavior users or other systems see (module, flow, amounts, access, refusals), for a functional spec, or before asking about a rule a law or standard may settle. Writes one page of id'd rules, each test-cited. Not for refactors, fixes, a vague goal (sharpen-intent) or restating a request (in-your-own-words)."
 ---
 
 # Functional design
@@ -39,7 +39,10 @@ These `## ` headings, in order; drop any the batch does not touch:
 9. **Refusals:** each one, its code, and the rule it enforces.
 10. **Non-functional:** volumes, response times, audit, retention, where they matter.
 11. **Screens:** only if the batch adds one.
-12. **Acceptance:** a scenario matrix mapping each rule to a named test.
+12. **Acceptance:** a scenario matrix, one row per rule. Columns: the normal case, the limits, undo
+    and redo in any order, past and future dates, two users at once, each role, plus the
+    repository's own columns. Every cell holds a named test, "not applicable: why", or a listed
+    gap. Expected values come from the source, never from the code under test.
 13. **Open points:** each open rule as a question with your recommended answer.
 
 ## Steps

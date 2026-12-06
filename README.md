@@ -11,7 +11,7 @@ a task that spans files, a design choice, or a bug of unknown cause
   → busy-office-mode      asks three questions and opens a playbook's steps as todos
   → how is it run?        interactive · goal-run · loop-tick
   → what kind of work?    feature · bug-fix · perf-issue · refactor · investigation · prototype
-                          grill · study-before-asking · plugin-release · authoring-a-skill
+                          grill · plugin-release · authoring-a-skill
                           figure-it-out · a repository's own playbook (its `when:` matches)
   → what closes it?       landing · milestone-close · pause-safely · session-pickup
   → tool skills           each does one job, by layer (table below)

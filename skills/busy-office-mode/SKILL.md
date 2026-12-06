@@ -13,10 +13,10 @@ naming one job ("why is X", "how does Y work", "review this") goes straight to t
 1. **How is it run?** Interactive unless told otherwise. `goal-run` when the user is away and the
    goal has milestones. `loop-tick` for one unattended, scheduled run.
 2. **What kind of work is it?** One of `feature`, `bug-fix`, `perf-issue`, `refactor`,
-   `investigation`, `prototype`, `grill`, `study-before-asking`, `plugin-release`,
-   `authoring-a-skill`, or a project playbook whose `when:` line matches the request. Add every
-   project playbook that extends the one you chose. Two fit → take the one whose deliverable the
-   user asked for. Multi-step work that none fits → `figure-it-out`.
+   `investigation`, `prototype`, `grill`, `plugin-release`, `authoring-a-skill`, or a project
+   playbook whose `when:` line matches the request. Add every project playbook that extends the one
+   you chose. Two fit → take the one whose deliverable the user asked for. Multi-step work that none
+   fits → `figure-it-out`.
 3. **What closes it?** `landing`, `milestone-close`, `pause-safely` or `session-pickup`. Do not
    choose one up front: the work playbook or the run mode calls it at a set point. Pause and pickup
    also run whenever the user asks for them.
@@ -44,7 +44,7 @@ With no todo tool, use a numbered list in the reply. A step you decide to skip s
 
 | layer | skill: what it is for |
 |---|---|
-| Plan | `in-your-own-words`: run by the user; say back goal, problem, assumptions and scope before building · `sharpen-intent`: make the project's purpose document steer · `requeue`: rank and sharpen what to work on next · `functional-design`: one page of rules with ids for new behavior, each cited by a test |
+| Plan | `in-your-own-words`: run by the user; say back goal, problem, assumptions and scope before building · `sharpen-intent`: make the project's purpose document steer · `requeue`: rank and sharpen what to work on next · `functional-design`: one page of rules with ids for new behavior, each settled from its source and cited by a test |
 | Understand | `how`: how a part works, traced to `file:line` · `why`: why it is that way, from history and decision records · `blast-radius`: what a change breaks outside its diff |
 | Check the work | `review`: fresh reviewers judge work against the goal, by lens (its comments lens reports leftovers) · `no-comments`: before review, strip comments outside a keep list and fix what they excused · `make-verify-skill`: a project skill that proves a change in the running app |
 | Learn | `correct`: make a repeated mistake impossible · `retro`: lessons from a session or a period, each tied to a moment · `calibrate-skills`: one verdict per skill across a library |

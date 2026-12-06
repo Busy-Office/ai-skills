@@ -45,7 +45,9 @@ The work is judged against its goal, the user's decisions and these principles:
    - **Design:** every behavior change against the area's functional design: a rule changed with no
      design update in the same diff; a settled or default rule no test cites by id (the
      `functional-design` skill's `check-rule-tests.mjs`); a test citing an id no design defines; a
-     state, refusal or permission the design never names.
+     state, refusal or permission the design never names. Open every source a rule cites, compare
+     its quote, re-label the rule if the source does not hold it, and judge each matrix gap and
+     each "not applicable".
    **Done when:** every reviewer's brief carries its lens line, a code diff has the Comments lens, and
    a change to a designed area has the Design lens.
 4. **Challenge mode, when chosen.** Two or more reviewers attack the work separately, each on a
