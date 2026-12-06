@@ -38,8 +38,8 @@ rounds' evidence.
 
 **Reserved kinds** always go to the user, however sure you are:
 
-- landing or pushing to a shared branch;
-- editing a protected file;
+- landing or pushing to a shared branch, tags and releases included;
+- editing a protected file (CI files and repository settings included);
 - anything irreversible;
 - anything that widens access (a new role, grant, key or permission);
 - any kind the user reserves in their own rules.

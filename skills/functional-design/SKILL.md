@@ -53,18 +53,20 @@ These `## ` headings, in order; drop any the batch does not touch:
 3. **Write the page** for the batch, plain words before ids (`principle-names-first`). **Done when:**
    every rule has an id, a label and a source.
 4. **Ask once.** The user approves the scope and the open points in one ask; settle
-   each point at the right level (`principle-decide-at-the-right-level`). **Done when:** no open point
-   blocks the batch.
+   each point at the right level (`principle-decide-at-the-right-level`). Build nothing that rests
+   on an open point until it is answered. **Done when:** no open point blocks the batch.
 5. **Build to it.** Every test title cites its rule id, for example
    `"AR-R12 a credit note cannot exceed its invoice"`. An open rule needs no test until settled.
+   Run each test against the real system, not a mock of it (`principle-prove-it-works`).
    **Done when:** each settled or default rule has one.
 6. **Run the check** from the repository root:
    `node <skill-dir>/scripts/check-rule-tests.mjs [--design <path>]... [--tests <path>]...`
    (defaults: `docs/design` and the whole repository). It flags a settled or default rule no test
    cites, a test citing an id no design defines, and an id defined twice under `## Rules`. Add it to
    the project's checks. **Done when:** it passes.
-7. **Keep it true.** A behavior change updates the page in the same batch; `review` checks the
-   diff against it. **Done when:** page and code agree.
+7. **Keep it true.** A behavior change updates the page in the same batch; a change of behavior
+   or wording with no rule behind it is an open point. `review` checks the diff against it.
+   **Done when:** page and code agree.
 
 **Reply:** the page's path, the batch it covers, the rule count by label (settled / default /
 open), each open point with your recommendation, and the check's result (Ran).

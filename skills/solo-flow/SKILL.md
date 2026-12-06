@@ -57,6 +57,8 @@ repository, a staging deploy.
 ## 4. Land a change
 
 The steps and the yes are the `landing` playbook's (`busy-office-mode`); these are its git commands.
+Before landing, the full suite has run once on the tip and one fresh review has read the whole diff
+(`principle-fresh-reviewer`).
 
 - Start: in the primary, `git fetch && git merge --ff-only origin/main`, then
   `git worktree add ../<repo>.wt/<slug> -b feat/<slug> main`.
