@@ -137,11 +137,12 @@ to the scratchpad or a private claude.ai page. Some skills go further, and say s
   `graph-engineer` (a Workflow script, run only if you say so), `correct` (code, checks and
   tests; it never pushes), and `no-comments` (deletes comments on the work branch and fixes the
   code they excused; the step before a review, never part of it).
-- **`progress-dashboard`** runs a manifest's `refresh` command only after you agree to it, and can
-  mirror its first screen to a Notion page.
+- **`progress-dashboard`** runs a manifest's `refresh` command only after you agree to it.
 - **`blast-radius`** writes a small proof script in the scratchpad and runs it against your code.
 - **`jev`** sends what you allow to an outside service. It does nothing until you give it a key and
   allow a repository.
+- **`retro`** writes outside any repository: on your yes, it appends each lesson about you to
+  `~/.claude/retro-lessons.md`, which `automate-me` reads.
 - **`automate-me`** writes outside any repository: a section in your global `~/.claude/CLAUDE.md`,
   only after you approve the diff. The rules it writes have sessions append to a local decision log
   that never leaves your machine.
