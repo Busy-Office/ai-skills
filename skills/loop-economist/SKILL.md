@@ -10,15 +10,6 @@ in a window. It reports what one shipped change cost, whether the right actor ma
 session loads before it works (the **preamble**). `loop-doctor` reads the loop's documents; this
 skill reads its runs, which is where re-reading and rework show.
 
-```mermaid
-flowchart LR
-  A["runs.mjs + weight.mjs<br/>transcripts, git, loaded files · read-only"] --> B["the economics<br/>tokens per commit · preamble"]
-  B --> C["findings<br/>Leak · Misroute · No-converge · Ill-formed"]
-  C --> D["score<br/>6 × 0–5 → verdict"]
-  D --> E["prescribe<br/>verifier · routing · subloop · gauntlet · cuts"]
-  E --> F["binding constraint<br/>actor · input · design"]
-```
-
 ## Guard-rails
 
 Follow `principle-write-nothing-unasked`. On top of it:
@@ -47,7 +38,9 @@ No `jq`: read the same fields with `node -e` on the JSON file.
 The window is at least **20 ticks or 14 days**, whichever is longer, and it goes in the review's
 first line. Write the whole review from **one** collection: a rolling window moves, so collect right
 before writing and check the figures with
-`node <plugin-dir>/evals/bar-check.mjs loop-economist <artifact> --collector <runs.json>`.
+`node <plugin-dir>/evals/bar-check.mjs loop-economist <artifact> --collector <runs.json>`
+(a single skill linked without the plugin has no `evals/`: check the figures against `runs.json`
+by hand and say so).
 
 No transcripts → the budget dimensions are `NOT MEASURED`. Score the rest from git and the records,
 say which numbers you could not see, and never infer tokens from diff sizes.
@@ -136,7 +129,8 @@ Follow `references/report-template.md` exactly. The crew diagram is drawn from t
 edges that should not exist. If an earlier review exists, lead with the movement ("296k per shipping
 commit, up from 245k"); if none does, call this one a baseline, not a verdict.
 
-**Done when:** the bar check from step 1 passes against the same `runs.json`.
+**Done when:** the bar check from step 1 passes against the same `runs.json`, or the figures
+were checked by hand.
 
 ### 9. Apply, only when asked
 

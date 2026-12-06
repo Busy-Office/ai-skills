@@ -12,7 +12,7 @@ Every criterion is measurable on the artifact alone, or on the artifact plus
 the fixture it was drawn from. A critic who has not seen the build must be
 able to grade it.
 
-Run `node scripts/graph-lint.mjs <script>` first, on the script inside the
+Run `node skills/graph-engineer/scripts/graph-lint.mjs <script>` first, on the script inside the
 artifact: it settles the mechanical rows (`G` ids — forbidden calls, unfiltered
 barriers, agent-as-plumbing, unbounded loops, dedupe against confirmed, phase
 inside a stage, silent caps) with line numbers. **A clean lint is not a pass**

@@ -186,7 +186,7 @@ export function checkPolicy(env, id, { web = false } = {}) {
   if (web && entry.web !== true) {
     throw refuse("web_not_allowed", `jev: project "${id.name}" may not use jev web (it also sends the question to a search provider). To allow it, in a Terminal window run: ${via === "all" ? `${T} allow --all --web` : `${T} allow --web (in this repo)`}`);
   }
-  // No cap unless the user set one (design Q36); spending is bounded on jev-ai.pro.
+  // No cap unless the user set one; spending is bounded on jev-ai.pro.
   const cap = Number.isInteger(entry.max_calls_per_day) ? entry.max_calls_per_day : null;
   const used = cap === null ? 0 : callsToday(env, id.name);
   if (cap !== null && used >= cap) {

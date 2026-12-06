@@ -115,8 +115,8 @@ a design problem, offer the full review in one line.
    with the lint rows found and closed.
    **Done when:** the script in the review is the script that was linted.
 
-8. **Run only on opt-in.** Say how to run it: paste it into a Workflow call, or
-   save it to `.claude/workflows/<name>.js` and run it by name. On "run it",
+8. **Say how to run it:** paste it into a Workflow call, or save it to
+   `.claude/workflows/<name>.js` and run it by name. On "run it",
    use the Workflow tool with `scriptPath`, and read the journal before
    diagnosing an empty result.
 
@@ -129,7 +129,6 @@ reviewer, and a fresh fixer while should-fix findings stay open. It stops on the
 A fixed finding that comes back stops it with `returning finding`, not `plateau`: run
 `principle-attack-the-premise` on the belief behind it next.
 
-- Run it only when the user opted in to a Workflow.
 - Fill `args` from the briefs `deploy-agents` writes. Give `reviewModel` a different model from
   `buildModel` when you can; the script logs a match.
 - Agents inside run targeted checks only. After `done`, run the full suite yourself, alone. Red
@@ -143,19 +142,6 @@ A fixed finding that comes back stops it with `returning finding`, not `plateau`
   `--self-test`.
 - `scripts/dry-run.mjs`: runs `references/batch.workflow.js` against scripted agents;
   `--self-test`.
-- `references/contracts.md`: node and edge contracts, schemas, plumbing as
-  code.
-- `references/topologies.md`: the six shapes, waves, the barrier test,
-  routing.
-- `references/verification.md`: verifier patterns, when each fits, what each
-  costs.
-- `references/cycles.md`: loops that converge and their guards.
-- `references/cost-model.md`: inheritance, tiering, caps, the formulas.
-- `references/anti-patterns.md`: the lint's `G` ids, and what the lint cannot
-  see.
-- `references/report-template.md`: the review layout.
-- `evals/`: prompts, fixtures, and `gauntlet/BAR.md`, the bar a blind critic
-  grades reviews against.
 
 Sibling skills and hand-offs: `busy-office-mode`'s `references/loop-family.md`.
 

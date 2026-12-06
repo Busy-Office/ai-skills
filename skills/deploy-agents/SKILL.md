@@ -52,7 +52,8 @@ Many workers on one job, one answer back.
 1. **Frame first.** Write the done condition and what comes back. Choose coverage (each worker
    owns one slice; the slices cover the whole) or a race (identical briefs). For a race, fix the
    winner rule now: first pass, rank all, or best of.
-2. **Launch in waves.** Each worker writes only to its own output (worktree, file or folder). Each
+2. **Launch** within `principle-guard-the-machine` (waves: `graph-engineer`'s
+   `references/topologies.md`). Each worker writes only to its own output (worktree, file or folder). Each
    brief stands alone: its slice or arm, how to check, what to report. A worker that measures names
    the exact commit and method.
 3. **Workers answer** `PASS`, `ISSUES` or `BLOCKED`, with evidence. `ISSUES` lists every defect the
@@ -61,11 +62,6 @@ Many workers on one job, one answer back.
    relaunch that worker once, then record the gap. For a race, apply the rule you fixed.
 5. **Report once:** one table of slices or arms and verdicts, one line per issue, the gaps, the
    race rule. No raw worker output.
-
-## Workflow script
-
-Every Workflow script, including the batch script that runs Build, Verify claims, Review and Fix
-rounds, is `graph-engineer`'s. Fill its `args` from the briefs above.
 
 **Reply** when checking a batch plan before launch:
 [`references/report-template.md`](references/report-template.md) exactly: each defect with its line
