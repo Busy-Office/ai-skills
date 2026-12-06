@@ -1,13 +1,12 @@
 ---
 name: functional-design
-description: "Use before building behavior users or other systems see (module, flow, amounts, access, refusals), for a functional spec, or before asking about a rule a law or standard may settle. Writes one page of id'd rules, each test-cited. Not for refactors, fixes, a vague goal (sharpen-intent) or restating a request (in-your-own-words)."
+description: "Use before building behavior users or systems see (module, flow, amounts, access, refusals), for a functional spec, or before asking about a rule a law or standard may settle. Writes one page of id'd rules, each test-cited. Not for refactors, fixes, a vague goal (sharpen-intent) or restating a request (in-your-own-words)."
 ---
 
 # Functional design
 
 **Use it** at step 3 of `feature`, and in a project's own module playbooks, when the batch adds or
-changes behavior visible outside the code. **Skip it** for a refactor, a fix back to a written rule,
-or a copy, layout or tooling change.
+changes behavior visible outside the code.
 
 The page is where a module's rules are decided, each with its source. Decision records stay for
 architecture.
@@ -39,9 +38,9 @@ These `## ` headings, in order; drop any the batch does not touch:
 9. **Refusals:** each one, its code, and the rule it enforces.
 10. **Non-functional:** volumes, response times, audit, retention, where they matter.
 11. **Screens:** only if the batch adds one.
-12. **Acceptance:** a scenario matrix, one row per rule. Columns: the normal case, the limits, undo
-    and redo in any order, past and future dates, two users at once, each role, plus the
-    repository's own columns. Every cell holds a named test, "not applicable: why", or a listed
+12. **Acceptance:** a scenario matrix, one row per rule. Columns: the cases that apply to the
+    area's rules, for example the normal case, the limits, undo and redo in any order, past and
+    future dates, two users at once, each role; plus the repository's own columns. Every cell holds a named test, "not applicable: why", or a listed
     gap. Expected values come from the source, never from the code under test.
 13. **Open points:** each open rule as a question with your recommended answer.
 
