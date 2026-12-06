@@ -33,7 +33,7 @@ Procedure: <the project's loop skill>. Beats: busy-office-mode's loop-tick.
    propose, but never start your own proposal in the same wake; then
    idle or steady-state. Run: <re-arm command>.
 
-Reserved kinds (always ask): <list>.
+Reserved kinds (asked as principle-decide-at-the-right-level says): <list>.
 Never: <never-list>.
 ```
 
