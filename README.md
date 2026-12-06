@@ -84,7 +84,7 @@ do not symlink from a clone: the link silently overrides the released copy.
 | | [why](skills/why/SKILL.md) | Why it is that way, from git history and decision records, with the sources that came up empty |
 | | [blast-radius](skills/blast-radius/SKILL.md) | What a change breaks outside its diff, with the one fact its safety rests on proven by running code |
 | Check the work | [review](skills/review/SKILL.md) | Fresh reviewers judge a diff, plan or report against the goal, by lens (comments, security, over-building, design) |
-| | [no-comments](skills/no-comments/SKILL.md) | An editing agent strips comments outside a short keep list; you fix the code each one excused |
+| | [no-comments](skills/no-comments/SKILL.md) | Before review, an editing agent strips comments outside a short keep list; you fix the code each one excused |
 | | [make-verify-skill](skills/make-verify-skill/SKILL.md) | Writes and keeps a project skill that starts the real app, drives it and reads the result |
 | Learn | [correct](skills/correct/SKILL.md) | Turns a mistake agents repeat into a check, proven to fail on a real past instance |
 | | [retro](skills/retro/SKILL.md) | Lessons from a session, milestone or date range, each tied to a moment and routed to where it belongs; proposes only |
@@ -134,8 +134,9 @@ to the scratchpad or a private claude.ai page. Some skills go further, and say s
   file), `sharpen-intent` (the intent file and the line that points at it), `loop-doctor` (its
   fixes, and the loop's rules in setup mode), `loop-economist` (its prescriptions and preamble
   cuts), `solo-flow` (git rules in `AGENTS.md` or `CLAUDE.md`, and branch protection during setup),
-  `graph-engineer` (a Workflow script, run only if you say so), and `correct` (code, checks and
-  tests; it never pushes).
+  `graph-engineer` (a Workflow script, run only if you say so), `correct` (code, checks and
+  tests; it never pushes), and `no-comments` (deletes comments on the work branch and fixes the
+  code they excused; the step before a review, never part of it).
 - **`progress-dashboard`** runs a manifest's `refresh` command only after you agree to it, and can
   mirror its first screen to a Notion page.
 - **`blast-radius`** writes a small proof script in the scratchpad and runs it against your code.

@@ -19,8 +19,9 @@ commands in a playbook that `extends` this one.
    | efficiency | slow | measured at a stated data size against a stated limit, the figure explained (`principle-explain-the-number`) |
 
 2. **Fix.** Fix without asking when behavior stays the same: dead code removed, duplicates merged,
-   tests added, speed fixed with before and after figures. Ask first before removing a feature, an
-   operation or part of a contract, or before changing behavior or who has access.
+   tests added, leftover comments stripped (`no-comments`), speed fixed with before and after
+   figures. Ask first before removing a feature, an operation or part of a contract, or before
+   changing behavior or who has access.
 3. **Verify.** A verifier who neither built nor fixed re-runs each proof and the targeted tests,
    and checks the real app (`principle-prove-it-works`).
 4. **Adjust** whatever the verifier rejects, then start a new round at step 1.

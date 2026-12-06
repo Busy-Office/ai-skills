@@ -6,8 +6,8 @@ description: "Use for \"no comments\", \"/no-comments\", \"strip the comments\",
 # No comments
 
 **Use it** on request, or when a comment narrates code, cites a decision record or excuses a
-workaround. It is a fix step: `review` runs it first on a code diff, and its Comments lens only
-reports what is left.
+workaround. It is the implementer's step before review on a code diff; `review` never runs it,
+and its Comments lens only reports what is left.
 
 **The rule.** Code carries no comments. The reason behind code lives where it cannot go stale:
 names, types and tests for the code; the commit message for its history; the project's rules and
@@ -45,7 +45,7 @@ no comment.
    (`principle-decide-at-the-right-level`). A protected path follows the project's rules.
    **Done when:** each constraint has a check and its comment is gone.
 6. **Prove nothing broke.** Run the targeted tests and show them passing
-   (`principle-prove-it-works`), then send the diff to `review`.
+   (`principle-prove-it-works`).
    **Done when:** the test output is in hand.
 
 A project's own comment check, if any, runs after this and keeps new comments out.

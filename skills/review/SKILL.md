@@ -22,8 +22,8 @@ The work is judged against its goal, the user's decisions and these principles:
 
 1. **Collect the inputs.** The diff (`git diff <base>...<tip>`) or the artifact, the goal in one
    sentence, the user's decisions word for word, and the last gate result. Leave out your own
-   verdict and the builder's summary. On a code diff, `busy-office:no-comments` runs first; a skill
-   or docs diff skips it.
+   verdict and the builder's summary. Review edits nothing: on a code diff the implementer runs
+   `busy-office:no-comments` before calling review.
    **Done when:** each input is in hand.
 2. **Choose the reviewers.** One fresh reviewer by default. Money, contracts, concurrency, security
    or a wide change: as many as `principle-fresh-reviewer` asks for a risky change. When the `jev`
@@ -33,8 +33,7 @@ The work is judged against its goal, the user's decisions and these principles:
 3. **Choose the lenses.** The **Comments** lens is mandatory on every code diff, and the **Design**
    lens whenever a functional design covers the changed area. The rest are optional: a reviewer
    can take a single lens instead of the whole diff. The `milestone-close` playbook runs them all.
-   - **Comments:** report each comment left outside the keep list of `no-comments` (which runs
-     before review) and each of its `MUST FIX` flags still open. Report only, never edit;
+   - **Comments:** report each comment left outside the keep list of `no-comments` and each of its `MUST FIX` flags still open. Report only, never edit;
      `no-comments` owns the keep list, the stripping and the fixes.
    - **Security:** call every entry point (API, tool, job, webhook) with no key, a bad key, another
      user's or tenant's key, each wrong role, bad input and a replay. Report what an outside caller
@@ -54,7 +53,8 @@ The work is judged against its goal, the user's decisions and these principles:
    a change to a designed area has the Design lens.
 4. **Challenge mode, when chosen.** Two or more reviewers attack the work separately, each on a
    different model; the spread comes from the models, not from personas. Spawn them in one message.
-   None sees another's report. Lenses still apply.
+   None sees another's report. Lenses still apply. Only one model available → each reviewer gets a
+   fresh context and a different lens, and the reply says the spread came from lenses, not models.
 5. **Brief each reviewer.** Read-only, targeted checks only, never the full suite
    (`principle-guard-the-machine`).
 
