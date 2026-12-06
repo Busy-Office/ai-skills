@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.34.0 — 2026-12-06
+
+A cleanup release: nothing new to learn, less to read, nothing from one user's setup.
+
+### Removed
+- **`study-before-asking` playbook:** merged into `functional-design`. Its scenario matrix is now
+  the Acceptance section, and the check that every cited source says what the rule claims is part
+  of `review`'s Design lens. Ask the router for `functional-design` where you used it.
+- Graded eval outputs no longer ship inside skills: they moved from `skills/*/evals/gauntlet/rounds/`
+  to `evals/history/<skill>/`. Each skill keeps its bar, fixtures and a rounds table.
+
+### Changed
+- **`containers`:** no preferred runtime. `CONTAINER_CLI` wins; otherwise the first of Docker,
+  Podman or nerdctl that answers. With no disk limit set, it stops under 10 GB free.
+- **`automate-me`:** the "How I work" candidate blocks are generic examples, not one user's rules;
+  description shorter.
+- **Script paths:** every script call is written `<skill-dir>/…` or `<plugin-dir>/…`, so it works
+  from your repository, not only from the plugin's checkout (`automate-me`, `retro`,
+  `graph-engineer`, `loop-economist`).
+- **Each rule in one place:** `review` now runs `no-comments` on a code diff, so playbooks just name
+  `review`; the reserved decision kinds are listed only in `principle-decide-at-the-right-level`;
+  the loop family's hand-offs only in `loop-family.md`; round budgets come from
+  `principle-stop-on-a-rule`; `milestone-close` names `review`'s lenses instead of restating them.
+- **Principles:** `model-the-domain` keeps one money line (smallest unit plus currency, never a
+  float); `names-first` drops its branch format and commit-id rule; `guard-the-machine` says "the
+  shell"; `boundary-discipline` and `test-behavior-not-implementation` are shorter. The router lists
+  principles by group and leaves the triggers to their descriptions.
+- **`jev` skill:** `jev judge pick` is in the judge table; setup and the image measurements live in
+  `recipes.md`; no model version is hard-coded.
+- **`progress-dashboard`** works without an Artifact tool (it leaves the page and gives its path);
+  **`loop-economist`** works without `jq`.
+
 ## 0.33.0 — 2026-12-05
 
 ### Changed
