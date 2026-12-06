@@ -6,23 +6,15 @@ description: "Use for \"no comments\", \"/no-comments\", \"strip the comments\",
 # No comments
 
 **Use it** on request, or when a comment narrates code, cites a decision record or excuses a
-workaround. It is a fix step: playbooks run it on a code diff before `review`, whose Comments lens
-only reports what is left.
+workaround. It is a fix step: `review` runs it first on a code diff, and its Comments lens only
+reports what is left.
 
 **The rule.** Code carries no comments. The reason behind code lives where it cannot go stale:
 names, types and tests for the code; the commit message for its history; the project's rules and
 skills for its decisions. So a comment citing a decision record or ticket goes too.
 
-**Keep list.** Only these stay:
-
-- license or copyright headers;
-- a non-obvious behavior forced from outside the project (a vendor, platform, protocol or a
-  dependency's bug), with the link that proves it;
-- doc comments that define a public API's contract;
-- a tool pragma (`// prettier-ignore`) for a rule that is wrong, pedantic or
-  style-only; suppressing a rule that guards correctness or safety is a finding;
-- a shortcut marker that names its ceiling and its upgrade trigger
-  (`principle-subtract-before-you-add`); the `milestone-close` playbook collects them.
+**Keep list.** Only the cases listed in the brief,
+[`references/stripper.md`](references/stripper.md), stay; that list is the one copy.
 
 A surprise in your own code is not on the list. Rename, extract, type or redesign it until it needs
 no comment.

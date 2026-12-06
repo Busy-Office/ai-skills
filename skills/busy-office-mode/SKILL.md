@@ -58,28 +58,20 @@ With no todo tool, use a numbered list in the reply. A step you decide to skip s
 
 ## Principles
 
-Load a principle when its "Apply when" fires, and name it in the reply where it changed a decision.
+Load a principle when its description's "Apply when" fires, and name it in the reply where it
+changed a decision. The triggers live in the descriptions only.
 
-- **Verifying.** `principle-prove-it-works` before saying done or citing a claim.
-  `principle-fresh-reviewer` when work is about to be judged.
-  `principle-test-behavior-not-implementation` when writing or keeping a test.
-  `principle-fix-root-causes` when fixing a defect. `principle-attack-the-premise` when two fixes
-  built on one belief failed the same check. `principle-explain-the-number` before trusting a
-  measured number.
-- **Deciding.** `principle-decide-at-the-right-level` before asking the user or acting for them.
-  `principle-standard-first` when a law, a standard or established products may settle a rule.
-  `principle-stop-on-a-rule` when work runs in rounds or retries.
-- **Machine and context.** `principle-guard-the-machine` before spawning agents or running a suite.
-  `principle-guard-the-context-window` when a task needs wide reading.
-- **Design.** `principle-subtract-before-you-add` when sizing a change or tempted to add.
-  `principle-make-operations-idempotent` when a step can be retried or interrupted.
-  `principle-evolve-without-breaking` when a change alters stored data, a contract or a version.
-  `principle-encode-lessons-in-structure` when a correction comes back a second time.
-  `principle-model-the-domain` when logic holds state or branches on a value's shape.
-  `principle-boundary-discipline` when writing validation, parsing, errors, an adapter or a call
-  into another module.
-- **Writing.** `principle-names-first` when writing anything a person reads.
-- **Auditing others.** `principle-write-nothing-unasked` when reviewing someone else's project.
+- **Verifying:** `principle-prove-it-works`, `principle-fresh-reviewer`,
+  `principle-test-behavior-not-implementation`, `principle-fix-root-causes`,
+  `principle-attack-the-premise`, `principle-explain-the-number`.
+- **Deciding:** `principle-decide-at-the-right-level`, `principle-standard-first`,
+  `principle-stop-on-a-rule`.
+- **Machine and context:** `principle-guard-the-machine`, `principle-guard-the-context-window`.
+- **Design:** `principle-subtract-before-you-add`, `principle-make-operations-idempotent`,
+  `principle-evolve-without-breaking`, `principle-encode-lessons-in-structure`,
+  `principle-model-the-domain`, `principle-boundary-discipline`.
+- **Writing:** `principle-names-first`.
+- **Auditing others:** `principle-write-nothing-unasked`.
 
 **Reply:** a first line with the three answers, e.g. "Interactive · feature + project schema-change
 · closes with landing", then the todos.

@@ -22,7 +22,8 @@ The work is judged against its goal, the user's decisions and these principles:
 
 1. **Collect the inputs.** The diff (`git diff <base>...<tip>`) or the artifact, the goal in one
    sentence, the user's decisions word for word, and the last gate result. Leave out your own
-   verdict and the builder's summary.
+   verdict and the builder's summary. On a code diff, `busy-office:no-comments` runs first; a skill
+   or docs diff skips it.
    **Done when:** each input is in hand.
 2. **Choose the reviewers.** One fresh reviewer by default. Money, contracts, concurrency, security
    or a wide change: as many as `principle-fresh-reviewer` asks for a risky change. When the `jev`

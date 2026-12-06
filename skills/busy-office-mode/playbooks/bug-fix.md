@@ -18,8 +18,7 @@
 7. The fix touches something shared (callers, a wire format, stored data) →
    `busy-office:blast-radius`.
 8. Run the new test, the targeted tests and the reproduction again, on the real app
-   (`principle-prove-it-works`). On a code diff run `busy-office:no-comments`, then
-   `busy-office:review` on the diff.
+   (`principle-prove-it-works`). Then `busy-office:review` on the diff.
 9. This mistake has happened before → `busy-office:correct`, so a third time cannot happen.
 10. Land through the `feature` playbook's Final check, Explain and Land steps.
 

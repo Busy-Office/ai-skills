@@ -11,8 +11,7 @@ be asked.
 **The rule.** Verify, justify, confirm. A question to the user is the last step, not the first.
 
 1. **Verify.** A fact you can observe is not a question: run or read it. A choice only a throwaway
-   build can show: build the throwaway. Grade each fact Ran, Read or Inferred
-   (`principle-prove-it-works`); nothing rests on an Inferred fact until it is run or read.
+   build can show: build the throwaway. Grade each fact (`principle-prove-it-works`).
 2. **Justify.** Name what differs between the options; if nothing differs, it is not a decision.
    The choice is justified when verified facts pick one option: a technical choice with a clear
    best answer, or a rule a law or standard settles (`principle-standard-first`).
@@ -26,16 +25,15 @@ be asked.
   recommendation only after it.
 - **Grill.** Split the question into the smaller questions it rests on (the `grill` playbook, with
   you answering). Most turn out to be facts: verify them.
-- **Find support.** For what is left, open a source and quote it: the standard or specification,
-  official documentation, how two established products behave, the repository's own decision
-  records (`principle-standard-first`). A cheap second opinion (`jev`, if installed) or a stronger
+- **Find support.** For what is left, open a source and quote it (`principle-standard-first`), or
+  the repository's own decision records. A cheap second opinion (`jev`, if installed) or a stronger
   model checks your reading.
 - **Verify again and decide.** Justified now, with the prediction or the second opinion agreeing
   → confirm. A second opinion that disagrees or is unsure is not a reason to ask: it names what
   the next round must find.
 
-Stop after three rounds, or sooner when a round opened no new source and changed nothing
-(`principle-stop-on-a-rule`). Whatever is still undecided goes to the user in one ask, with the
+Stop under `principle-stop-on-a-rule`; here a round that opened no new source and changed nothing
+is a plateau. Whatever is still undecided goes to the user in one ask, with the
 rounds' evidence.
 
 **Reserved kinds** always go to the user, however sure you are:

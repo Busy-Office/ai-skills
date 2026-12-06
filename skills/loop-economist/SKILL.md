@@ -16,10 +16,7 @@ flowchart LR
   B --> C["findings<br/>Leak · Misroute · No-converge · Ill-formed"]
   C --> D["score<br/>6 × 0–5 → verdict"]
   D --> E["prescribe<br/>verifier · routing · subloop · gauntlet · cuts"]
-  E --> F{"binding constraint?"}
-  F -- the actor --> G["prescriptions"]
-  F -- the input --> H["requeue"]
-  F -- the design --> I["loop-doctor"]
+  E --> F["binding constraint<br/>actor · input · design"]
 ```
 
 ## Guard-rails
@@ -124,14 +121,10 @@ states its cost.
 
 ### 7. Name the binding constraint
 
-One sentence. It decides the hand-off:
-
-- **The actor** (wrong model, no verifier, unrouted searching) → the prescriptions above, or
-  `graph-engineer` when the fix is the shape of the run.
-- **The input** (thrash and rework concentrate on items with no acceptance test, or the queue is
-  too heavy to read each tick) → `requeue`.
-- **The design** (two drivers, no stop, no gate, or one rule loaded from several files) →
-  `loop-doctor`.
+One sentence: the actor (wrong model, no verifier, unrouted searching), the input (thrash and
+rework on items with no acceptance test, or a queue too heavy to read each tick) or the design (two
+drivers, no stop, no gate, one rule loaded from several files). Its hand-off is in
+`busy-office-mode`'s `references/loop-family.md`.
 
 **Done when:** the sentence names one constraint and its hand-off.
 

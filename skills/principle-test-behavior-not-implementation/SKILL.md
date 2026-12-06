@@ -18,8 +18,7 @@ description: "Apply when writing, changing or keeping a test or check: assert wh
 - **Leave one small check behind** for non-trivial logic (a branch, a loop, a parser, a money or
   security path): the smallest test that fails if it breaks. A trivial one-liner needs none.
 - **A test you had to edit means behavior changed.** Say so; do not pass it off as a fix.
-- **Write the expected result before the run.** Never delete, weaken or skip a test to make a
-  check pass; a cut names every removed test.
+- **Never delete, weaken or skip a test to make a check pass;** a cut names every removed test.
 
 **Why.** A test tied to internals breaks on every refactor and still passes when the behavior is
 wrong. It costs work twice and protects nothing.

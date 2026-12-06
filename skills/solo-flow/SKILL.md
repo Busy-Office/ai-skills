@@ -30,8 +30,8 @@ repository, a staging deploy.
 | `release/x.y.z` | local, minutes | the version bump and notes, only if they need several commits or the user wants to read the notes first | fast-forward, then deleted |
 
 - **Do freely:** local branches and commits, checks, deleting landed local branches.
-- **Ask first, showing the exact tip,** unless the repository's instructions already allow it:
-  landing on or pushing `main`, tags and releases, CI files, repository settings.
+- **Ask first, showing the exact tip,** for the reserved kinds of
+  `principle-decide-at-the-right-level`, unless the repository's instructions already allow it.
 - **Never:** force-push or delete `main`; put a commit on `main` that the full suite has not run on.
 
 **Done when:** every branch in the repository fits a row above or is marked for removal.
@@ -56,24 +56,18 @@ repository, a staging deploy.
 
 ## 4. Land a change
 
-1. In the primary, fetch and fast-forward `main`.
-2. Open the work branch in a new worktree.
-3. While building, run only the fast checks (types, lint).
-4. Before landing, run the full suite once in the worktree and get one review of the whole diff
-   (`principle-fresh-reviewer`). No pull request drops the ceremony, not the review.
-5. Squash to one commit: `git reset --soft $(git merge-base HEAD origin/main) && git commit`. If
-   `origin/main` moved, rebase and run the suite again.
-6. After the yes, in the primary: `git merge --ff-only <branch>`, push `main` only as the
-   `landing` playbook's push rule allows (`busy-office-mode`), then remove the worktree and the
-   branch.
-7. The commit message is the record: what it closes, net lines changed, decisions, and a release
-   recommendation if one is due.
-8. Any hand-off names the exact `main` commit, not "latest main".
+The steps and the yes are the `landing` playbook's (`busy-office-mode`); these are its git commands.
 
-Squash plus fast-forward is the default; plain fast-forward or `--no-ff` also work. Pick one, keep it.
+- Start: in the primary, `git fetch && git merge --ff-only origin/main`, then
+  `git worktree add ../<repo>.wt/<slug> -b feat/<slug> main`.
+- Squash: `git reset --soft $(git merge-base HEAD origin/main) && git commit`. The commit message is
+  the record: what it closes, net lines changed, decisions.
+- Land, in the primary: `git merge --ff-only <branch>`, then
+  `git worktree remove ../<repo>.wt/<slug>` and `git branch -d <branch>`.
 
-A change that must be reviewed alone (a pure move, a deletion, one lesson class) lands as its own
-batch, never folded into another. Moves and behavior changes land separately.
+Squash plus fast-forward is the default; plain fast-forward or `--no-ff` also work. Pick one, keep
+it. A change that must be reviewed alone (a pure move, a deletion, one lesson class) lands as its own
+batch, never folded into another.
 
 **Done when:** `main` holds the commit, the worktree and branch are gone, and, once pushed, CI on
 `main` is green; until then, the landed tip passed the full suite locally.

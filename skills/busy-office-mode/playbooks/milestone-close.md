@@ -12,14 +12,10 @@ commands in a playbook that `extends` this one.
 
    | checker | finding | proof |
    |---|---|---|
-   | waste | redundant | both copies shown |
-   | | unneeded | no user, test or roadmap item needs it |
-   | | comment | one outside the keep list of `busy-office:no-comments`, shown |
-   | | over-built | a smaller version shown passing the same tests (`principle-subtract-before-you-add`) |
-   | | shortcut | every shortcut marker listed (grep for the marker word; a project with none: grep for comments that name a ceiling or "upgrade when"); each with no upgrade trigger, or whose ceiling today's data already reaches, shown |
+   | waste | redundant, unneeded, over-built, comment | as the Over-building and Comments lenses of `busy-office:review` say |
    | testability | untested | breaking the code on purpose leaves the tests green |
-   | design | off-design | a behavior change with no design update, a settled or default rule no test cites, or a state, refusal or permission the design never names, shown the way the Design lens of `busy-office:review` says |
-   | security | open door | a working call that gets in, tried the way the security lens of `busy-office:review` says |
+   | design | off-design | as the Design lens of `busy-office:review` says |
+   | security | open door | a working call that gets in, as the Security lens of `busy-office:review` says |
    | efficiency | slow | measured at a stated data size against a stated limit, the figure explained (`principle-explain-the-number`) |
 
 2. **Fix.** Fix without asking when behavior stays the same: dead code removed, duplicates merged,
@@ -30,10 +26,10 @@ commands in a playbook that `extends` this one.
 4. **Adjust** whatever the verifier rejects, then start a new round at step 1.
 
 **Stop** on a clean round: no checker finds anything provable, and nothing found earlier is still
-open. Otherwise stop under `principle-stop-on-a-rule`, with a budget of 3 rounds for the whole
-milestone (not per batch). The plateau rule here is stricter than that principle's default: a
-round that fixes fewer findings than it finds counts as a plateau.
-Stopped short of clean, the milestone stays open and the user gets the list.
+open. Otherwise stop under `principle-stop-on-a-rule`; its round budget counts for the whole
+milestone, not per batch. Local override of its plateau rule: a round that fixes fewer findings than
+it finds counts as a plateau. Stopped short of clean, the milestone stays open and the user gets the
+list.
 
 At the end, offer `retro` for the milestone.
 

@@ -73,16 +73,9 @@ Use exactly these correction kinds:
 
 ## Reserved kinds
 
-`principle-decide-at-the-right-level` owns the reserved kinds; this table is a copy that gives
-each its log slug. They never graduate, whatever their record. Log them with exactly these slugs so
-the reserve list catches them:
-
-| kind | the decision |
-|---|---|
-| `land-shared-branch` | landing or pushing to a shared branch |
-| `protected-file` | a file the repository protects: its rules, CI, permissions |
-| `irreversible` | anything that cannot be undone: deleting data, publishing, sending |
-| `widen-access` | a new role, grant, key or permission |
+The reserved kinds are listed in `principle-decide-at-the-right-level`; they never graduate,
+whatever their record. Log its first four, in its order, with exactly these slugs so the reserve
+list catches them: `land-shared-branch`, `protected-file`, `irreversible`, `widen-access`.
 
 `--reserve kindA,kindB` (or `--reserve=kindA,kindB`) adds the user's own. Nothing removes a kind.
 The script prints the list it used.

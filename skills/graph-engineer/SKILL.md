@@ -12,8 +12,8 @@ independent, merge only where the whole set is needed, put a verifier on the
 edge a wrong answer would cross, and write orchestration code that runs the
 same way every time.
 
-It covers the shape of one run's work. The loop that wakes on a schedule is
-`loop-doctor`, `loop-economist` and `loop-atlas`.
+It covers the shape of one run's work, not the loop that wakes on a schedule
+(`busy-office-mode`'s `references/loop-family.md`).
 
 The output is one artifact, a graph review: diagram first, then node, edge and
 barrier tables, the cost estimate, lint rows and the script.
@@ -97,8 +97,8 @@ a design problem, offer the full review in one line.
    the judging and the synthesis stay up. Give three numbers with formulas:
    agents, critical path, and the caps the run will meet. Concurrency follows
    the agent cap of `principle-guard-the-machine`, wider fan-outs chunked
-   into waves. At most 4096 items per `parallel()` or `pipeline()` call,
-   1000 agents per run.
+   into waves; the host's item and agent caps are in
+   `references/cost-model.md`.
    **Done when:** each number carries *estimate* and its formula.
 
 6. **Write the script, lint it, close every row.** Plain JavaScript with

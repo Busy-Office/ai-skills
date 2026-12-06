@@ -13,7 +13,7 @@
 5. **Verify claims.** Re-run each Ran claim and open each Read citation, yourself or through a
    cheap agent, and check the real app (`principle-prove-it-works`). A claim that does not hold is
    a finding.
-6. **Review.** On a code diff, run `busy-office:no-comments` first. Then a fresh reviewer reads the diff against the goal and the user's decisions
+6. **Review.** A fresh reviewer reads the diff against the goal and the user's decisions
    (`busy-office:review`), with the Design lens when the batch has a functional design.
 7. **Fix rounds.** Each round gets a new fixer, briefed with the open findings. Stop when a stop
    rule holds (`principle-stop-on-a-rule`).
@@ -23,6 +23,6 @@
 9. **Explain.** Use the repository's own explain step if it has one. If not, write a short note:
    what changed, why, the graded evidence, what is still open, and every test removed or weakened,
    by name.
-10. **Land** through `landing`: squash, rebase, ask one yes/no about that exact tip, then land it.
+10. **Land** through `landing`.
 
 **Reply:** what changed, the graded evidence, and what is still open.

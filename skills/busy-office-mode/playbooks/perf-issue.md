@@ -13,8 +13,8 @@
    parallel, do it cheaper. A change the numbers do not back does not ship.
 6. Measure again the same way, alternating before and after. Report a change only with both
    medians and both ranges. A gain inside the noise is "inconclusive".
-7. Check nothing else broke: the targeted tests, and the real app (`principle-prove-it-works`). On a
-   code diff run `busy-office:no-comments`, then `busy-office:review`.
+7. Check nothing else broke: the targeted tests, and the real app (`principle-prove-it-works`). Then
+   `busy-office:review`.
 8. Land through the `feature` playbook's Final check, Explain and Land steps.
 
 **Reply:** the claim, the limiter and how you found it, the before and after figures with their

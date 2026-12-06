@@ -113,5 +113,5 @@ scouting on the most expensive seat and makes every later width unknown.
 - A stage that throws turns that item into `null` and skips its remaining
   stages; the others continue. `parallel()` behaves the same and never
   rejects. Filter with `.filter(Boolean)`.
-- At most 4096 items per call. Concurrency follows the agent cap of
-  `principle-guard-the-machine`; the rest queue (`cost-model.md`).
+- Items per call and concurrency are capped (`cost-model.md`); the rest
+  queue.

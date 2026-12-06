@@ -18,17 +18,6 @@ This skill has two modes:
 
 Both measure the loop against `references/loop-concept.md`, the complete loop.
 
-```mermaid
-flowchart LR
-  A["inventory<br/>read-only, ≤ 2 s"] --> B["map onto<br/>the tick"]
-  B --> C["audit<br/>Invalid · Redundant · Risk"]
-  C --> D["score<br/>10 × 0–5"]
-  D --> E["prescribe"]
-  E --> F["compare with<br/>the concept"]
-  F --> G["write the review"]
-  G -. only when asked .-> H["apply"]
-```
-
 ## Reading rules
 
 Follow `principle-write-nothing-unasked`. On top of it:
@@ -91,8 +80,8 @@ Walk `references/checklist.md`. Class each miss:
 
 One row per finding: id, what, where (file:line), the exact fix. "Consider consolidating" is not a
 fix. If the loop has a queue, list the ambiguous items (no acceptance line, or judgment words such
-as *improve*, *look at*, *clean up*) by id and file:line, and hand them to `requeue`. Don't reword
-them yourself.
+as *improve*, *look at*, *clean up*) by id and file:line for the hand-off
+(`references/loop-family.md` in `busy-office-mode`). Don't reword them yourself.
 
 **Done when:** every checklist item is a row, a pass, or marked not applicable.
 
@@ -174,8 +163,7 @@ When asked to set up, design or rebuild a loop, run review steps 1 and 2, then:
 - **Continuous means never stalled, not never stopped.** A loop that reaches steady state and stops
   is healthy. One that always has work because a rule is always true is unbounded.
 - **The loop reads intent; it never writes it.** Re-planning from intent is right only as gated
-  proposals. A loop that accepts its own proposals writes its own mandate. Whether the intent is
-  clear is `sharpen-intent`'s job.
+  proposals. A loop that accepts its own proposals writes its own mandate.
 - **The doer never moves the bar.** A loop that can edit an acceptance line to pass will. Rank it
   with self-approval.
 - **Good, not just done, in proportion.** No challenge step converges on "done"; a challenge on
