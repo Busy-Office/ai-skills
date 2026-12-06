@@ -135,7 +135,7 @@ A fixed finding that comes back stops it with `returning finding`, not `plateau`
 - Agents inside run targeted checks only. After `done`, run the full suite yourself, alone. Red
   means another fix round within the rounds the workflow left; none left means stop and report
   what is red.
-- Test its stop rules for free: `node scripts/dry-run.mjs --self-test`.
+- Test its stop rules for free: `node <skill-dir>/scripts/dry-run.mjs --self-test`.
 
 ## Files
 

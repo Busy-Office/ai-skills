@@ -95,8 +95,9 @@ Graduation covers the kinds the user decides. A technical choice (tool order, a 
 wording) settles at rung 3 of `principle-decide-at-the-right-level`; log it as `mode: settled` and it counts like any other
 settled decision if the user reverses it.
 
-`node scripts/decisions.mjs [log] --reserve kindA,kindB` prints a `status` per kind. Scores come
-from the **predictions**, not the recommendations, because a settled kind acts on the prediction.
+`node <skill-dir>/scripts/decisions.mjs [log] --reserve kindA,kindB` prints a `status` per kind.
+Scores come from the **predictions**, not the recommendations, because a settled kind acts on the
+prediction.
 
 A decision is **scored** when all of these hold: it was asked and answered; its `prediction_id`
 names a prediction line that sits **earlier** in the log, has the **same kind** (case and spacing
@@ -130,10 +131,10 @@ rule in the "How I work" section, written from its notes, not from its name.
 
 ## Backfill from past sessions
 
-`node scripts/backfill.mjs <session.jsonl> [--kind <slug>]` reads one transcript and prints one
-proposed decision line per `AskUserQuestion` the user answered: question, options, the option
-marked "(Recommended)" as `recommendation`, the answer, `mode: asked`, `prediction_id: null`. With
-no prediction, these lines feed `recommendation_correct` and never graduation. `kind` is `null`
+`node <skill-dir>/scripts/backfill.mjs <session.jsonl> [--kind <slug>]` reads one transcript and
+prints one proposed decision line per `AskUserQuestion` the user answered: question, options, the
+option marked "(Recommended)" as `recommendation`, the answer, `mode: asked`, `prediction_id: null`.
+With no prediction, these lines feed `recommendation_correct` and never graduation. `kind` is `null`
 unless given; the user sets it per line, keeps what they want and appends it. `decisions.mjs` skips
 a line with no kind as malformed. Question text and typed answers pass through verbatim, private
 details included, so the user reviews them before appending.

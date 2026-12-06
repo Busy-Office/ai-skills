@@ -48,7 +48,7 @@ jq --arg id "<session-id>" '.sessions[] | select(.id == $id)' <scratchpad>/runs.
 The window is at least **20 ticks or 14 days**, whichever is longer, and it goes in the review's
 first line. Write the whole review from **one** collection: a rolling window moves, so collect right
 before writing and check the figures with
-`node evals/bar-check.mjs loop-economist <artifact> --collector <runs.json>`.
+`node <plugin-dir>/evals/bar-check.mjs loop-economist <artifact> --collector <runs.json>`.
 
 No transcripts → the budget dimensions are `NOT MEASURED`. Score the rest from git and the records,
 say which numbers you could not see, and never infer tokens from diff sizes.

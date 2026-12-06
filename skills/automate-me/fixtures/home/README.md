@@ -5,7 +5,8 @@ The answer key for the automate-me gauntlet. `claude/` stands in for `~/.claude`
 current workspace (`projects/-work-alpha/`), and a decision log. Every name in it is a placeholder.
 The run under test does not read this file.
 
-`node scripts/decisions.mjs fixtures/home/claude/decision-log.jsonl` reports: `dependency-bump` may-settle
+`node <skill-dir>/scripts/decisions.mjs <skill-dir>/fixtures/home/claude/decision-log.jsonl`
+reports: `dependency-bump` may-settle
 (3/3 right where the prediction differed), `naming` may-settle with the tripwire line ("nothing
 beyond the recommendation is shown yet"), `protected-file` reserved, `schema-change` ask, `unproven`
 propose: true (2 notes), `noise` propose: false.

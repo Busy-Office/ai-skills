@@ -30,11 +30,13 @@ written until the user approves the exact diff.
    the user accepted through `retro`, one per line. Each line is one source. A missing file is
    normal. A mistake repeated inside one repository goes to `correct`, not here.
    **Done when:** each line is counted as a source or set aside.
-4. **Score the decision log.** Run `node scripts/decisions.mjs --reserve <kinds the user also
-   keeps>`; the default log is `~/.claude/decision-log.jsonl`, and only the current repository's
-   lines are scored (a decision is specific to its context; `--all-repos` only to inspect). The reserved kinds are owned by
-   `principle-decide-at-the-right-level`; the schema, the kinds' log slugs and the graduation
-   thresholds are in [references/decision-log.md](references/decision-log.md). A missing log is normal on a first run.
+4. **Score the decision log.** Run
+   `node <skill-dir>/scripts/decisions.mjs --reserve <kinds the user also keeps>`; the default log
+   is `~/.claude/decision-log.jsonl`, and only the current repository's lines are scored (a
+   decision is specific to its context; `--all-repos` only to inspect). The reserved kinds are
+   owned by `principle-decide-at-the-right-level`; the schema, the kinds' log slugs and the
+   graduation thresholds are in [references/decision-log.md](references/decision-log.md). A missing
+   log is normal on a first run.
    Use the statuses the script prints, as they are:
    - `may-settle`: propose "settle and report afterwards". Read the kind's `tripwire` line first;
      if the prediction never differed from the recommendation, say so or hold the kind back.
@@ -42,17 +44,18 @@ written until the user approves the exact diff.
    - `reserved`: never proposed, whatever its record.
    - A correction kind with `propose: true`: one operational rule, written from its notes.
 
-   A thin log the user wants filled: offer `node scripts/backfill.mjs <session.jsonl>` on sessions
-   they name. It prints unscored lines for them to review, label and append.
+   A thin log the user wants filled: offer `node <skill-dir>/scripts/backfill.mjs <session.jsonl>`
+   on sessions they name. It prints unscored lines for them to review, label and append.
    **Done when:** every kind has its printed status and a proposal or none.
-5. **Read how the user decides.** Answers show what they chose; the questions they refused show
-   how they think. Run `node scripts/asks.mjs` for the count: questions per day, and the share met
-   with the user's own words, a skip or a denial. Then `node scripts/asks.mjs --pairs` and read
-   every question not met with a listed option. For each, name the move the user made instead of
-   choosing (asked for the evidence, questioned the premise, asked for less, asked for a loop,
-   handed the decision back) and what the agent should have done before asking. That text stays
-   on this machine. The moves go to the repository's own skill for how the user decides, if they
-   keep one (such as `<prefix>-automate-me`), shown as a diff; never to `~/.claude/CLAUDE.md`.
+5. **Read how the user decides.** Answers show what they chose; the questions they refused show how
+   they think. Run `node <skill-dir>/scripts/asks.mjs` for the count: questions per day, and the
+   share met with the user's own words, a skip or a denial. Then
+   `node <skill-dir>/scripts/asks.mjs --pairs` and read every question not met with a listed option.
+   For each, name the move the user made instead of choosing (asked for the evidence, questioned the
+   premise, asked for less, asked for a loop, handed the decision back) and what the agent should
+   have done before asking. That text stays on this machine. The moves go to the repository's own
+   skill for how the user decides, if they keep one, shown as a diff; never to
+   `~/.claude/CLAUDE.md`.
    **Done when:** the two numbers are shown, and each move kept is seen on **two or more days**.
 6. **Mine recent sessions for repeats.** Transcripts live in
    `~/.claude/projects/<encoded-cwd>/*.jsonl` (every non-alphanumeric character of the working
