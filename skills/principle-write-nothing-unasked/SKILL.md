@@ -15,8 +15,8 @@ description: "Apply when reviewing or auditing someone else's project or loop (\
   they want it in the repo, they name the path. Fixes only when asked, diff shown first.
 - **Run nothing of the project's:** no install, build, tests or project scripts. Only read-only git
   (`git log`, `git show`, `git status`) and the skill's own collector.
-- **Read bounded.** Start from the collector's digest; open a file only to confirm a citation. Read
-  state and log files by header, first and last screen, never end to end.
+- **Read bounded.** Start from the collector's digest; open a file only to confirm a citation. The
+  rest as `principle-guard-the-context-window` says.
 - **One context, one pass.** No subagents unless the skill says so.
 - **Leave a receipt** in the footer: what was read, what was skipped, that the repo is untouched.
 

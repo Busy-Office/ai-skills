@@ -15,7 +15,7 @@ every verdict waits for the user's yes.
 
    | input | how |
    |---|---|
-   | **uses** | this project's transcripts only: `~/.claude/projects/<project path, every non-alphanumeric character replaced by ->/`. Count Skill calls and slash commands (below); report uses and sessions |
+   | **uses** | this project's transcripts only (`principle-guard-the-context-window`). Count Skill calls and slash commands (below); report uses and sessions |
    | **description length** | words and characters per description, and the total. The skill listing has a budget; long descriptions push others out |
    | **trigger collisions** | at most 3 should-fire and should-not-fire prompts per skill per round, kept with its evals. Run each in a fresh headless session from a scratch directory; note which skill fires first. Two firing, or the wrong one, is a collision |
    | **load cost** | what the library adds to every session's start (`loop-economist`, its preamble step) |
@@ -47,7 +47,7 @@ every verdict waits for the user's yes.
    them after and compares. A trigger that moves is a finding: name the prompt and both skills.
    **Done when:** the results are in the reply.
 
-Measure only the user's own library; never read another project's transcripts. Trigger prompts
+Measure only the user's own library. Trigger prompts
 never run inside the project, so they add no transcripts to the count.
 
 **Reply:** a table of skill · uses (in N sessions) · description words · collisions · verdict ·

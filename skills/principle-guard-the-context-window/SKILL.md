@@ -15,6 +15,10 @@ compared, or the session runs long.
 - **Read only what you need:** a header, the first and last screen, a range.
 - **Batch reads:** several ranges per command. Cost is context times turns.
 - **Brief helpers with paths**, not pasted contents.
+- **Transcripts: this project's only.** Session transcripts live in
+  `~/.claude/projects/<working directory, every non-alphanumeric character replaced by ->/*.jsonl`,
+  plus the same folder for each of the project's worktrees. Read the current project's unless the
+  user asks for more; never another project's, which holds unrelated private work.
 - **Before a long session runs out,** save its state to a file (the `pause-safely` playbook).
 
 **Why.** Every token in the main context is paid again on each later turn, and attention thins as

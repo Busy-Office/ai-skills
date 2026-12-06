@@ -16,10 +16,8 @@ corrects you twice in one session.
 - **Period** (`/retro milestone` or a date range): every session and commit in that window. Take
   the costs from `loop-economist` (its `runs.mjs --since`).
 
-Read transcripts only from this project's folder: `~/.claude/projects/<project path, every
-non-alphanumeric character replaced by ->/`, plus the same folder for each of its worktrees. Never
-read another project's. The current session is the newest `*.jsonl` there, or the one matching this
-session's id. Bulk reading goes to subagents (`principle-guard-the-context-window`).
+Which transcripts to read, and how: `principle-guard-the-context-window`. The current session is
+the newest `*.jsonl` in this project's folder, or the one matching this session's id.
 
 A lesson for a shared skill uses generic words: no project names, no quoted transcript text, "the
 user" for the person.

@@ -57,10 +57,8 @@ written until the user approves the exact diff.
    skill for how the user decides, if they keep one, shown as a diff; never to
    `~/.claude/CLAUDE.md`.
    **Done when:** the two numbers are shown, and each move kept is seen on **two or more days**.
-6. **Mine recent sessions for repeats.** Transcripts live in
-   `~/.claude/projects/<encoded-cwd>/*.jsonl` (every non-alphanumeric character of the working
-   directory becomes `-`). Read the current workspace only, unless the user asks for more: other
-   workspaces hold unrelated private work. For many sessions, split them across cheaper subagents
+6. **Mine recent sessions for repeats.** Which transcripts to read:
+   `principle-guard-the-context-window`. For many sessions, split them across cheaper subagents
    within `principle-guard-the-machine`. Look for response style, what the user lets an agent do
    unasked, what proof "done" needs, delegation, the git and release flow, and recurring
    corrections.
