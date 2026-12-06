@@ -1,8 +1,8 @@
 # The bar — loop-atlas page
 
 The gauntlet grades **one artifact**: the page loop-atlas publishes for a real
-project — the flow and the crew deck. The reference is the owner's brief
-(2026-09-09): *visualize the complete loop flow, and introduce each agent like
+project — the flow and the crew deck. The reference is the brief: *visualize
+the complete loop flow, and introduce each agent like
 a collectible card — key abilities, what they are good at.*
 
 The artifact is normally an HTML page. Grade the page; where the critic needs

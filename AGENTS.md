@@ -27,7 +27,7 @@ GitHub `Busy-Office/ai-skills`). A change here reaches every project that instal
 
 Load the working copy for one session; it replaces the installed plugin for that session only:
 
-    claude --plugin-dir ~/Projects/busy-office-skills
+    claude --plugin-dir <this checkout>
 
 On a machine where the plugin is installed, do not symlink a skill from this repo into
 `~/.claude/skills`. The link silently overrides the released copy, and the two drift apart. (The

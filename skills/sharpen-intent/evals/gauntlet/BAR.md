@@ -1,8 +1,8 @@
 # The bar — sharpen-intent review and draft
 
 The gauntlet grades **one artifact**: the intent review plus draft that
-sharpen-intent writes for a real project. The reference is the owner's brief
-(2026-09-09): *sharpen intent.md, the objectives and the key focus, so the
+sharpen-intent writes for a real project. The reference is the brief:
+*sharpen intent.md, the objectives and the key focus, so the
 thing the loop is ranked against can actually decide an argument.*
 
 Run `node evals/bar-check.mjs sharpen-intent <artifact>` first for M1–M9. A

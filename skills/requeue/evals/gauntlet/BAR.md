@@ -1,7 +1,7 @@
 # The bar — requeue proposal
 
 The gauntlet grades **one artifact**: the reprioritization proposal requeue
-writes for a real project. The reference is the owner's brief (2026-09-09):
+writes for a real project. The reference is the brief:
 *review and adjust the roadmap so the loop is fed the right priorities —
 re-rank, split what only a human can do, and sharpen items that are not tasks
 yet. Propose; do not rewrite the repo.*

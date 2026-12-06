@@ -1,7 +1,7 @@
 # The bar — loop-economist run review
 
 The gauntlet grades **one artifact**: the run review loop-economist writes for
-a real project. The reference is the owner's brief (2026-09-09): *analyze the
+a real project. The reference is the brief: *analyze the
 engineering loop — efficiency, effectiveness, budget, whether it was well
 planned, and whether a suitable agent ran it. Score it. Recommend how to make
 the cycle better, including sub-loops or gauntlets for work one run cannot

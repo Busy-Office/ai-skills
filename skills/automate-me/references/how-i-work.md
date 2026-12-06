@@ -25,37 +25,22 @@ with a confidence. Never decide on an Inferred fact; run or read it first.
 
 ## Candidate blocks, only on evidence
 
+Each block goes in only when its evidence is there; the line under it is an example of the shape,
+to be rewritten in the user's own words from what the sources show.
+
 **Keep working while a question is open**, when sessions show the user nudging idle turns:
 
-- Ask without waiting: put the question where I will see it and carry on with everything that does
-  not depend on it.
-- Never end a turn idle while an independent next item is ready.
-- Try a read, test or build command once before handing it to me; if denied, give me the exact
-  command.
+- <e.g. "Ask without waiting; carry on with everything that does not depend on the answer.">
 
 **Noise filter**, when `noise`, `false-alarm` or `unproven` corrections recur:
 
-- Say a thing only if it is needed, graded, current and confirmed.
-- Report an alarm only once it is reproduced or confirmed by a second source.
-- Split a question that holds several independent choices.
-- Anything over two lines: one line first, the detail under it.
+- <e.g. "Report an alarm only once it is reproduced.">
 
-**Decision log**, when the user keeps one or picks it in the questions step. These lines keep the
-log fed; the when-to-ask rule itself stays in `principle-decide-at-the-right-level`:
+**Decision log**, when the user keeps one or picks it in the questions step. When to ask stays in
+`principle-decide-at-the-right-level`; fields and kinds are in `references/decision-log.md`:
 
-- Predict first, except for an Always-ask kind. Before forming a recommendation for a decision you
-  might put to me, spawn a fresh, cheap agent with only: the kind, the question, the options, this
-  section, and my past answers for that kind in this repository (`grep -iE '"kind": ?"<kind>"'
-  ~/.claude/decision-log.jsonl | grep -E '"type": ?"decision"' | grep -E '"repo": ?"<repo>"' | tail -20`). Append its answer as
-  a prediction line, then form your recommendation.
-- Decide where to take it by `principle-decide-at-the-right-level`.
-- After I answer, or after you settle and report, append the decision line; if I overturn a settled
-  one, append a reversal; when I correct you, append the correction with its kind. Every line names
-  its `repo`: a decision belongs to its project and is never reused in another. Fields and kinds:
-  `automate-me`'s `references/decision-log.md`. The log stays on this machine: never commit,
-  publish or send it.
-- Settle and report afterwards: the kinds each repository's own skill lists, never a list here.
-- Always ask: land-shared-branch, protected-file, irreversible, widen-access, <kinds I reserve>
+- <e.g. "Append each decision I answer to the log, naming its repository; the log never leaves
+  this machine.">
 
 ## Writing it
 

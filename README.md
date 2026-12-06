@@ -98,7 +98,7 @@ do not symlink from a clone: the link silently overrides the released copy.
 | | [loop-economist](skills/loop-economist/SKILL.md) | What a loop's runs cost and shipped, from transcripts and git, and what every session loads at start |
 | | [loop-atlas](skills/loop-atlas/SKILL.md) | The loop as one animated page, and its agents as a deck of cards |
 | Runtime | [jev](skills/jev/SKILL.md) | Optional: a fast typed second opinion (PASS / REVIEW / FAIL) from jev-ai.pro at a decision point |
-| | [containers](skills/containers/SKILL.md) | Starts and cleans up development and test containers on Kiri, Docker or Podman; checks disk first |
+| | [containers](skills/containers/SKILL.md) | Starts and cleans up development and test containers on the installed runtime (Docker, Podman or one you name); checks disk first |
 | Setup | [automate-me](skills/automate-me/SKILL.md) | You run it: drafts a "How I work" section for your global `CLAUDE.md` from how you decide |
 
 ### Principles

@@ -1,6 +1,6 @@
 ---
 name: containers
-description: "Use when you start, stop or clean up a development or test container (a database, a cache, a service), or a script hard-codes docker. Picks Kiri, Docker, then Podman unless CONTAINER_CLI says otherwise, checks disk first, removes only what it started. Not for production deploys or Kubernetes."
+description: "Use when you start, stop or clean up a development or test container (a database, a cache, a service), or a script hard-codes docker. Uses the runtime CONTAINER_CLI names, else the first installed one that answers, checks disk first, removes only what it started. Not for production deploys or Kubernetes."
 ---
 
 # Containers
@@ -9,22 +9,21 @@ Run local services the same way on any machine; leave behind nothing you did not
 
 ## 1. Find the runtime
 
-First installed runtime that answers wins: Kiri, Docker, Podman. `CONTAINER_CLI` set → use only
-that. Works in zsh and bash:
+`CONTAINER_CLI` set → use only that (any Docker-compatible CLI). Otherwise probe what is
+installed; the first that answers wins. Works in any POSIX shell:
 
 ```sh
 CLI=
 if [ -n "${CONTAINER_CLI:-}" ]; then CLI=$CONTAINER_CLI
 else
-  for c in kiri docker podman; do
+  for c in docker podman nerdctl; do
     if command -v "$c" >/dev/null 2>&1 && "$c" ps >/dev/null 2>&1; then CLI=$c; break; fi
   done
 fi
 ```
 
-All three take the same subcommands (`run`, `ps`, `logs`, `exec`, `stop`, `rm`, `pull`, `build`,
-`compose`). A Docker-only tool reaches Kiri via `docker --context kiri`. Scripts call `"$CLI"`,
-never a literal `docker`.
+These take the same subcommands (`run`, `ps`, `logs`, `exec`, `stop`, `rm`, `pull`, `build`).
+Scripts call `"$CLI"`, never a literal `docker`.
 
 `CLI` empty: report which runtimes are installed and how each failed. Starting a daemon or
 installing one waits for the user.

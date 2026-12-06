@@ -1,5 +1,5 @@
 {
-  "repoPath": "~/Projects/ai-skills/skills/loop-atlas/fixtures/crew",
+  "repoPath": "<plugin-dir>/skills/loop-atlas/fixtures/crew",
   "collectedAt": "2026-09-10T12:50:23.461Z",
   "window": {
     "since": "2026-08-11T12:50:23.445Z",
@@ -10,7 +10,7 @@
     {
       "name": "builder",
       "origin": "project",
-      "file": "~/Projects/ai-skills/skills/loop-atlas/fixtures/crew/.claude/agents/builder.md",
+      "file": "<plugin-dir>/skills/loop-atlas/fixtures/crew/.claude/agents/builder.md",
       "description": "Implements one task with the minimum diff, keeps the existing tests green, and stops at the stated bound. Refuses to widen scope.",
       "model": "sonnet",
       "tools": [
@@ -30,7 +30,7 @@
     {
       "name": "scout",
       "origin": "project",
-      "file": "~/Projects/ai-skills/skills/loop-atlas/fixtures/crew/.claude/agents/scout.md",
+      "file": "<plugin-dir>/skills/loop-atlas/fixtures/crew/.claude/agents/scout.md",
       "description": "Read-only search agent for broad fan-out searches — locates code across many files and returns only the conclusion.",
       "model": null,
       "tools": [
@@ -47,7 +47,7 @@
     {
       "name": "planner",
       "origin": "project",
-      "file": "~/Projects/ai-skills/skills/loop-atlas/fixtures/crew/.claude/agents/planner.md",
+      "file": "<plugin-dir>/skills/loop-atlas/fixtures/crew/.claude/agents/planner.md",
       "description": "Turns a backlog item into a task — writes the acceptance test and the file list before any code is written. Refuses to edit code.",
       "model": "opus",
       "tools": [
@@ -65,7 +65,7 @@
     {
       "name": "verifier",
       "origin": "project",
-      "file": "~/Projects/ai-skills/skills/loop-atlas/fixtures/crew/.claude/agents/verifier.md",
+      "file": "<plugin-dir>/skills/loop-atlas/fixtures/crew/.claude/agents/verifier.md",
       "description": "Pre-commit audit specialist. Reads the staged diff and reviews it against the repo standards; returns findings in tiers.",
       "model": "sonnet",
       "tools": [
@@ -83,7 +83,7 @@
     {
       "name": "scribe",
       "origin": "project",
-      "file": "~/Projects/ai-skills/skills/loop-atlas/fixtures/crew/.claude/agents/scribe.md",
+      "file": "<plugin-dir>/skills/loop-atlas/fixtures/crew/.claude/agents/scribe.md",
       "description": "Records the tick — writes one status line per run, updates the gate log, and publishes the progress dashboard. Never changes code.",
       "model": "haiku",
       "tools": [

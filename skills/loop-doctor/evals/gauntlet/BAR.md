@@ -1,7 +1,7 @@
 # The bar — loop-doctor review
 
 The gauntlet grades **one artifact**: the review loop-doctor writes for a real
-project. The reference is the owner's brief (2026-09-08): *help the user
+project. The reference is the brief: *help the user
 understand their current autonomous loop setup, benchmark it, and recommend
 improvements — remove redundant, sharpen the loop, replace ambiguous tasks,
 optimize the run. Explain with diagrams. Score it. Add no overhead to the
