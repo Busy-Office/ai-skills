@@ -33,11 +33,24 @@ installing one waits for the user.
 
 ## 2. Check disk
 
-Before a pull or build, check free space on the host (`df -h .`) and in the runtime's VM disk,
-which fills separately (`"$CLI" system df`). Stop and say so below the limit the user or repository
-sets, or below 10 GB free on either when none is set (`principle-guard-the-machine`).
+Before a pull or build, read the free space of the filesystem that holds the container storage:
+the engine's data root, or the home directory when that path is not on this machine (a runtime in
+a VM, as on macOS or Windows, keeps it inside the VM; its disk image lives under the home
+directory). `"$CLI" system df` shows what images and volumes use, not what is free.
 
-**Done when:** both numbers are read and above the limit.
+```sh
+case "$CLI" in
+  podman) ROOT=$("$CLI" info --format '{{.Store.GraphRoot}}' 2>/dev/null) ;;
+  *)      ROOT=$("$CLI" info --format '{{.DockerRootDir}}' 2>/dev/null) ;;
+esac
+[ -d "$ROOT" ] || ROOT=$HOME
+FREE_GB=$(df -Pk "$ROOT" | awk 'NR==2 {print int($4 / 1048576)}')
+```
+
+Stop and say so when `FREE_GB` is below the limit the user or repository sets, or below this
+skill's default of 10 GB when none is set.
+
+**Done when:** the free space and the path it was read on are reported, above the limit.
 
 ## 3. Start
 
@@ -58,4 +71,4 @@ Name every container after the project, prefer `--rm`, and bind ports to localho
 **Done when:** the listing shows none of your containers.
 
 **Reply:** the runtime and why, each container started or removed by name, ports bound, free
-disk on host and VM (Ran).
+disk and the path it was read on (Ran).
