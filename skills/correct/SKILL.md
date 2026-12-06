@@ -34,6 +34,9 @@ The ladder (architecture, type, check, test, prose) and why it beats a rule in p
    - Architecture includes hiding internals so the wrong import fails to resolve, and replacing a
      hand-synced list with one source.
    - A check's error names what to use instead.
+   - A lint rule flags the shapes it can see; review catches the rest, and the rule says which is
+     which. Each message ends with the fix (`path:line: what — fix`). Prove it red first on a real
+     violation, with a set of look-alikes that must pass. Keep the lint within its speed budget.
    - If the bad pattern is already common, fail only when a change adds a new instance.
    - A test that passes when the behavior breaks, or fails when only internals change, gets fixed
      or deleted (`principle-test-behavior-not-implementation`).
