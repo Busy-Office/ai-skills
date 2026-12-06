@@ -47,8 +47,8 @@ esac
 FREE_GB=$(df -Pk "$ROOT" | awk 'NR==2 {print int($4 / 1048576)}')
 ```
 
-Stop and say so when `FREE_GB` is below the limit the user or repository sets, or below this
-skill's default of 10 GB when none is set.
+`FREE_GB` empty means the probe failed: report it and stop. Stop and say so when it is below the
+limit the user or repository sets, or below this skill's default of 10 GB when none is set.
 
 **Done when:** the free space and the path it was read on are reported, above the limit.
 

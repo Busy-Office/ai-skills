@@ -34,8 +34,8 @@ The work is judged against its goal, the user's decisions and these principles:
 3. **Choose the lenses.** The **Comments** lens is mandatory on every code diff, and the **Design**
    lens whenever a functional design covers the changed area. The rest are optional: a reviewer
    can take a single lens instead of the whole diff. The `milestone-close` playbook runs them all.
-   - **Comments:** report each comment left outside the keep list of `no-comments` and each of its `MUST FIX` flags still open. Report only, never edit;
-     `no-comments` owns the keep list, the stripping and the fixes.
+   - **Comments:** report each comment left outside the keep list of `no-comments` and each of its
+     `MUST FIX` flags still open. Report only, never edit; `no-comments` owns the keep list, the stripping and the fixes.
    - **Security:** call every entry point (API, tool, job, webhook) with no key, a bad key, another
      user's or tenant's key, each wrong role, bad input and a replay. Report what an outside caller
      can change.

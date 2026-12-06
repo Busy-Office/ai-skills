@@ -6,7 +6,7 @@ description: "Use before building behavior users or systems see (module, flow, a
 # Functional design
 
 **Use it** at step 3 of `feature`, and in a project's own module playbooks, when the batch adds or
-changes behavior visible outside the code.
+changes behavior visible outside the code. Skip it for a copy, layout or tooling change.
 
 The page is where a module's rules are decided, each with its source. Decision records stay for
 architecture.
@@ -40,8 +40,9 @@ These `## ` headings, in order; drop any the batch does not touch:
 11. **Screens:** only if the batch adds one.
 12. **Acceptance:** a scenario matrix, one row per rule. Columns: the cases that apply to the
     area's rules, for example the normal case, the limits, undo and redo in any order, past and
-    future dates, two users at once, each role; plus the repository's own columns. Every cell holds a named test, "not applicable: why", or a listed
-    gap. Expected values come from the source, never from the code under test.
+    future dates, two users at once, each role; plus the repository's own columns. Every cell
+    holds a named test, "not applicable: why", or a listed gap. Expected values come from the
+    source, never from the code under test.
 13. **Open points:** each open rule as a question with your recommended answer.
 
 ## Steps

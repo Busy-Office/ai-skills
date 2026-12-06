@@ -53,9 +53,9 @@ Many workers on one job, one answer back.
    owns one slice; the slices cover the whole) or a race (identical briefs). For a race, fix the
    winner rule now: first pass, rank all, or best of.
 2. **Launch** within `principle-guard-the-machine` (waves: `graph-engineer`'s
-   `references/topologies.md`). Each worker writes only to its own output (worktree, file or folder). Each
-   brief stands alone: its slice or arm, how to check, what to report. A worker that measures names
-   the exact commit and method.
+   `references/topologies.md`). Each worker writes only to its own output (worktree, file or
+   folder). Each brief stands alone: its slice or arm, how to check, what to report. A worker that
+   measures names the exact commit and method.
 3. **Workers answer** `PASS`, `ISSUES` or `BLOCKED`, with evidence. `ISSUES` lists every defect the
    worker can prove, not just the first.
 4. **Merge.** Every slice needs an answer. A missing or malformed one is a gap, never a pass:

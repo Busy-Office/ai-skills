@@ -29,6 +29,10 @@ measure free space, and rules written in more than one place.
   `principle-decide-at-the-right-level`; how to write a lint rule in `correct`. Shorter
   `boundary-discipline`, `encode-lessons-in-structure`, `deploy-agents`, `graph-engineer` and
   `loop-economist`.
+- **`principle-boundary-discipline`** keeps to boundaries: "write the interface and its tests
+  first" and "what another implementation could replace sits behind an interface" are no longer
+  part of it. `principle-guard-the-machine`'s description now covers writing an agent's shell
+  commands. `loop-economist` says how to check its figures when installed as a single skill.
 - **README:** `no-comments` and `retro` are listed among the skills that write; the Notion mirror
   claim for `progress-dashboard`, which no skill does, is gone.
 
