@@ -16,7 +16,8 @@ on "review this". Use challenge mode for a contested design or a high-stakes dif
 The work is judged against its goal, the user's decisions and these principles:
 `principle-boundary-discipline`, `principle-model-the-domain`,
 `principle-make-operations-idempotent`, `principle-test-behavior-not-implementation`,
-`principle-subtract-before-you-add`, `principle-prove-it-works`.
+`principle-subtract-before-you-add`, `principle-prove-it-works`, and
+`principle-evolve-without-breaking` when the diff changes stored data or a contract.
 
 ## Steps
 
