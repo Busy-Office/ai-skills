@@ -1,8 +1,8 @@
 # The "How I work" section
 
-What `automate-me` drafts for `~/.claude/CLAUDE.md`. About 40 lines at most: the file loads in every session, so a line that a skill or a check
-can hold does not go here, and an update leaves the section no longer than it found it unless the
-user asks for more.
+What `automate-me` drafts for `~/.claude/CLAUDE.md`. About 40 lines at most: the file loads in every
+session, so a line that a skill or a check can hold does not go here, and an update leaves the
+section no longer than it found it unless the user asks for more.
 
 The self-check is the only default block. Every other line is a proposal that goes in only on
 evidence: two or more sources (feedback memories, sessions, decision-log corrections, retro

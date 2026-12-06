@@ -67,6 +67,7 @@ Many workers on one job, one answer back.
 Every Workflow script, including the batch script that runs Build, Verify claims, Review and Fix
 rounds, is `graph-engineer`'s. Fill its `args` from the briefs above.
 
-**Reply** when checking a batch plan before launch: [`references/report-template.md`](references/report-template.md)
-exactly: each defect with its line and the rule it breaks, the fixed briefs under the plan's job
-headings, the launch in waves, and a receipt that nothing was spawned.
+**Reply** when checking a batch plan before launch:
+[`references/report-template.md`](references/report-template.md) exactly: each defect with its line
+and the rule it breaks, the fixed briefs under the plan's job headings, the launch in waves, and a
+receipt that nothing was spawned.

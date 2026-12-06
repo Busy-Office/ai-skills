@@ -1,6 +1,6 @@
 ---
 name: jev
-description: "Use for a quick typed second opinion before acting: before claiming done, on a framed choice, trusting research or an answer's sources, retrying a failure, releasing, or running a risky command. Runs the jev command (jev-ai.pro); you decide. Not for choosing a model (deploy-agents) or writing text."
+description: "Use for a quick typed second opinion before acting: before claiming done, on a framed choice, trusting research or an answer's sources, retrying a failure, releasing, or running a risky command. Runs the jev command (jev-ai.pro); you decide. Not for writing text or briefing agents (deploy-agents)."
 ---
 
 # jev
@@ -30,6 +30,7 @@ Make up your own mind first, then ask Jev and compare the two.
 | Is this yes/no claim true on the web | `jev web --question "…"` |
 | Does this diff keep the project's rules | `jev rules-check --attach-cmd diff="git diff HEAD"` |
 | Outside text (an issue, a web page, tool output) is about to reach an agent | `jev judge injection` |
+| A loop picks its next queue item (options in `state.candidates`) | `jev judge pick` |
 | A question only this project asks | `jev judge local/<name>`, or `jev ask` |
 
 When the project's instructions name another way to reach Jev (a script, a relay), use theirs.
@@ -60,15 +61,11 @@ JSON
 - Attached items count as `attached`; whatever you typed counts as `stated`. `completion` and
   `release` cannot PASS on stated evidence alone; with nothing attached, REVIEW is the best result.
 - **Images go through `--image name=file`** (PNG or JPEG; `--attach` stays text only and refuses
-  binaries). Refer to the image by name in the state or the question ("the left half of
-  `photo`"). The vendor calls it experimental: measure it on your own images before a loop
-  depends on it. Measured: plain visual facts (colours, which band carries a label, an absent
-  object) came back 0.98 or surer, the right way, on every run; a `box` question
-  (`{"type":"box"}`, the answer is `top/bottom/left/right` fractions from the top-left) lands at
-  IoU 0.78–0.93, and its `confidence` does not track that. Each side 256–1,568 pixels, at most
-  16 MiB an image and 32 MiB a request. Use it for a fact you can name; a reviewer who can see the
-  image is still the check for design, layout quality or anything you could not state as a
-  question. A PDF or other file: attach a text account of it.
+  binaries). Refer to the image by name in the state or the question. The vendor calls it
+  experimental; what was measured, `box` questions and the size limits are in
+  [recipes](references/recipes.md#image-questions). Use it for a fact you can name; a reviewer who
+  can see the image is still the check for design or layout. A PDF or other file: attach a text
+  account of it.
 - Keep each item raw and short, around 1,500 characters: the real test output and diff stat, not a
   summary of them and not earlier scores. One call per state of the evidence.
 - Do the arithmetic yourself. Jev misjudges sums and totals: send the computed figure and ask
@@ -140,12 +137,13 @@ Fix these yourself and call again: `secret_detected` (remove the flagged value; 
 names the pattern, not the value), `too_large` (cut the evidence down), `binary_attachment` (attach
 a text account instead, section 2), `image_refused` (the message names the format, size or model
 problem) and `missing_state_fields` (add the listed fields). `model_unresolved` means the models
-list could not say what `jev-latest` points to: pass `--model jev-1.14.0` or try again.
+list could not say what `jev-latest` points to: pass `--model` with the concrete name from `model`
+in an earlier result, or try again.
 
 If `jev` is not found, the plugin is off or the host is not Claude Code (claude.ai and Cowork do
 not install plugin commands). Say so and go on without the check.
 
-**Done when:** the user has the message as printed, or you fixed one of the four and the call went
+**Done when:** the user has the message as printed, or you fixed one of these and the call went
 through.
 
 ## 6. Project judges
@@ -162,27 +160,17 @@ JSON
 ```
 
 Only one of `--questions` and `--state` can read stdin; put the other in a file. `--model` takes
-`jev-latest` or a full name (`jev-1.14.0`); a short name such as `jev-1.14` is refused.
+`jev-latest` or a full name (the concrete name from `model` in a result); a shortened name is
+refused.
 
 When `jev-latest` moves to a new model, or you pin a judge to another one, rerun each judge's
 known-good and known-bad states first ([recipes](references/recipes.md#changing-the-model)).
 
 **Done when:** the project judge or the inline questions return a decision.
 
-## 7. Setup (the user's job, not yours)
+## 7. Setup
 
-- Installing or enabling the plugin asks for the key, whether to add `jev` to the Terminal (on by
-  default) and whether to allow every repository (off by default). `/plugin configure busy-office`
-  changes them. Commands cannot read plugin settings, so a startup hook applies them and copies the
-  key to `~/.config/jev/secrets.env`.
-- A repository is allowed once with `jev allow` in a Terminal there (`--web` for `jev web`,
-  `--cap n` for a daily cap, `--keep-cases` to keep sent states locally for calibration), or all
-  at once with `jev allow --all`. `jev deny` blocks one repository either way.
-- `jev doctor` checks the whole setup. `jev report` totals calls per project and judge, joined to
-  the recorded outcomes.
-- Each call is logged under `~/.local/state/jev/audit/<project>/`, without the state and without
-  the key.
-
-**Done when:** `jev doctor` reports the setup is complete.
+Setup is the user's job, not yours: [recipes](references/recipes.md#setup) says how, and
+`jev doctor` checks it.
 
 **Reply:** one line: Jev's decision and action, and what you are doing about it.

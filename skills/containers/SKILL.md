@@ -23,6 +23,7 @@ fi
 ```
 
 These take the same subcommands (`run`, `ps`, `logs`, `exec`, `stop`, `rm`, `pull`, `build`).
+`compose` is built into Docker; Podman needs a compose provider (podman-compose or docker-compose) installed.
 Scripts call `"$CLI"`, never a literal `docker`.
 
 `CLI` empty: report which runtimes are installed and how each failed. Starting a daemon or
@@ -33,8 +34,8 @@ installing one waits for the user.
 ## 2. Check disk
 
 Before a pull or build, check free space on the host (`df -h .`) and in the runtime's VM disk,
-which fills separately (`"$CLI" system df`). Below the limit the user or repository sets, stop and
-say so (`principle-guard-the-machine`).
+which fills separately (`"$CLI" system df`). Stop and say so below the limit the user or repository
+sets, or below 10 GB free on either when none is set (`principle-guard-the-machine`).
 
 **Done when:** both numbers are read and above the limit.
 

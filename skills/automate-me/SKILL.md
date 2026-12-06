@@ -1,6 +1,6 @@
 ---
 name: automate-me
-description: "Run only when the user types \"automate me\", \"learn how I work\" or \"learn how I decide\". Reads feedback memories, the decision log, retro lessons, the questions the user refused and repeated session patterns, then drafts a \"How I work\" section for ~/.claude/CLAUDE.md, written only once the user approves the diff. Not for project goals or one repository's rules."
+description: "Run only when the user types \"automate me\", \"learn how I work\" or \"learn how I decide\". Drafts a \"How I work\" section for ~/.claude/CLAUDE.md from how the user works and decides, written only once the user approves the diff. Not for project goals or one repository's rules."
 disable-model-invocation: true
 ---
 

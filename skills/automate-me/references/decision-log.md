@@ -83,9 +83,9 @@ The script prints the list it used.
 ## What the script counts
 
 This section is the only place the graduation thresholds are written down.
-
 Graduation covers the kinds the user decides. A technical choice (tool order, a script patch,
-wording) settles at rung 3 of `principle-decide-at-the-right-level`; log it as `mode: settled` and it counts like any other
+wording) settles at rung 3 of `principle-decide-at-the-right-level`; log it as `mode: settled` and
+it counts like any other
 settled decision if the user reverses it.
 
 `node <skill-dir>/scripts/decisions.mjs [log] --reserve kindA,kindB` prints a `status` per kind.

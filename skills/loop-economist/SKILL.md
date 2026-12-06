@@ -42,6 +42,8 @@ jq '{derived, warnings, records, git: {commits: (.git.commits | length), rework:
 jq --arg id "<session-id>" '.sessions[] | select(.id == $id)' <scratchpad>/runs.json   # one session, when cited
 ```
 
+No `jq`: read the same fields with `node -e` on the JSON file.
+
 The window is at least **20 ticks or 14 days**, whichever is longer, and it goes in the review's
 first line. Write the whole review from **one** collection: a rolling window moves, so collect right
 before writing and check the figures with

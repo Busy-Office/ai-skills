@@ -21,7 +21,8 @@ unanchored.
    read all of it: each open item with `file:line` and section, whether it states an acceptance
    test, blocked and human-only markers, first-seen date, duplicates, contradictions between files,
    and the intent documents found. If there is no queue file, say so in three lines and stop; do not
-   invent a backlog.   **Done when:** you know the item count and the intent document, or that none exists.
+   invent a backlog.
+   **Done when:** you know the item count and the intent document, or that none exists.
 2. **Clean before ranking** (`references/ranking.md`, Hygiene). One item listed twice gets two
    ranks, so merge duplicates first. Settle a contradiction from the repository (the commit, the
    code, the test), never from whichever file changed last, and say which evidence decided it.
@@ -39,7 +40,8 @@ unanchored.
    person, a bounded spike, or deletion. Never hand the loop an item it cannot test.
    **Done when:** the top items are tasks or have left the loop's lane.
 6. **Write the proposal** (`references/report-template.md`) and a terminal summary of 8 lines or
-   fewer.   **Done when:** the footer counts the items considered.
+   fewer.
+   **Done when:** the footer counts the items considered.
 7. **Apply only when asked.** Write the accepted order into the file the loop reads, in one commit,
    keeping the sharpened wording and the file's format. A deletion is its own decision: a separate
    landing (its own batch), never with a reorder.

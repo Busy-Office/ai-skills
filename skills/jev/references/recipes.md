@@ -176,3 +176,21 @@ another model, and for every judge when `jev-latest` moves to a new release
    in the same edit, or stay on the old model.
 4. For a pinned judge, change `model`. Raise `revision`, and confirm with
    `jev judge <name> --state <example>`.
+
+## Setup
+
+The user's job, not the agent's.
+
+- Installing or enabling the plugin asks for the key, whether to add `jev` to the Terminal (on by
+  default) and whether to allow every repository (off by default). `/plugin configure busy-office`
+  changes them. Commands cannot read plugin settings, so a startup hook applies them and copies the
+  key to `~/.config/jev/secrets.env`.
+- A repository is allowed once with `jev allow` in a Terminal there (`--web` for `jev web`,
+  `--cap n` for a daily cap, `--keep-cases` to keep sent states locally for calibration), or all
+  at once with `jev allow --all`. `jev deny` blocks one repository either way.
+- `jev doctor` checks the whole setup. `jev report` totals calls per project and judge, joined to
+  the recorded outcomes.
+- Each call is logged under `~/.local/state/jev/audit/<project>/`, without the state and without
+  the key.
+
+**Done when:** `jev doctor` reports the setup is complete.

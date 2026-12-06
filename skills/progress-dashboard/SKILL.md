@@ -21,9 +21,8 @@ waiting on a person, and whether work has stalled. A script gathers the facts; y
   under Decisions, never under gaps.
 - **A generated file is only as fresh as its generation.** When the collector marks a source as
   generated, show its generation date and claim nothing newer.
-- **Keep the link stable.** Write to `<scratchpad>/<project>-progress.html`. If this project already
-  has a dashboard, find it with the Artifact tool (`action: "list"`), read it, and publish to its
-  `url`.
+- **Keep the link stable.** Write to `<scratchpad>/<project>-progress.html`; step 5 publishes it to
+  the same link each time.
 
 ## Steps
 
@@ -87,8 +86,11 @@ waiting on a person, and whether work has stalled. A script gathers the facts; y
 
    Use color for state (good, warning, critical) and keep it apart from the accent color. **Done when:**
    every first-screen block is filled or dropped by the empty-section rule.
-5. **Publish.** Load `artifact-design`, then publish with the Artifact tool under the stable-link
-   rule. **Done when:** the page opens at its link.
+5. **Publish.** If this project already has a dashboard, find it with the Artifact tool
+   (`action: "list"`), read it, and publish to its `url`; otherwise publish a new one. Load
+   `artifact-design` first when the host has it. No Artifact tool: leave the page at
+   `<scratchpad>/<project>-progress.html` and reply with its path.
+   **Done when:** the page opens at its link, or its path is given.
 
 ## Stakeholder page
 
@@ -132,10 +134,11 @@ why in the terminal.
 
 ## Fixtures
 
-`fixtures/` holds one small repo per record format the collector detects, plus stakeholder repos with
-a valid exit-criteria file, an invalid one and a folder in its place. `"$now"` in an `expect.json` pins the clock in
-local time; those fixtures also run at UTC+14 and UTC-12. `--self-test` runs them all and checks in a
-scratch git repo that no file name reaches a shell. Add a fixture before you add a detector.
+`fixtures/` holds one small repo per record format the collector detects, plus stakeholder repos
+with a valid exit-criteria file, an invalid one and a folder in its place. `"$now"` in an
+`expect.json` pins the clock in local time; those fixtures also run at UTC+14 and UTC-12.
+`--self-test` runs them all and checks in a scratch git repo that no file name reaches a shell. Add
+a fixture before you add a detector.
 
 **Reply:** the page link; the headline; in stakeholder mode, the wording-pending list; then the
 terminal notes (`notes.config`, and whether the roadmap was refreshed).

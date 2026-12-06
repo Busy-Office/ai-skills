@@ -1,6 +1,6 @@
 ---
 name: principle-decide-at-the-right-level
-description: "Apply before asking the user (\"should I…?\") or acting without asking (\"can I just push?\"): verify, justify, confirm; when not justified, loop (predict the answer, grill, find a source, verify again) instead of asking, also when a second opinion disagrees; ask only what stays undecided or a reserved kind (landing or pushing to a shared branch, irreversible, access, protected file), yes/no with a recommendation. Not for learning the user's answers (automate-me)."
+description: "Apply before asking the user (\"should I…?\") or acting without asking (\"can I just push?\"): verify, justify, confirm; loop instead of asking; ask only what stays undecided or a reserved kind, yes/no with a recommendation. Not for learning the user's answers (automate-me)."
 ---
 
 # Decide at the right level

@@ -1,6 +1,6 @@
 ---
 name: blast-radius
-description: "Use for \"blast radius of X\", \"what could this break\", a diff you do not trust, or a brief claiming something about existing code. Finds what a change breaks outside its diff; proves by running code the one fact its safety rests on. Not for a workflow's shape (graph-engineer)."
+description: "Use for \"blast radius of X\", \"what could this break\", an untrusted diff, or a brief's claim about existing code. Finds what a change breaks outside its diff; proves by running code the one fact its safety rests on. Not for judging a diff against its goal (review)."
 ---
 
 # Blast radius

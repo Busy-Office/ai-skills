@@ -17,12 +17,11 @@ every verdict waits for the user's yes.
    |---|---|
    | **uses** | this project's transcripts only: `~/.claude/projects/<project path, every non-alphanumeric character replaced by ->/`. Count Skill calls and slash commands (below); report uses and sessions |
    | **description length** | words and characters per description, and the total. The skill listing has a budget; long descriptions push others out |
-   | **trigger collisions** | a few should-fire and should-not-fire prompts per skill, kept with its evals. Run each in a fresh headless session from a scratch directory; note which skill fires first. Two firing, or the wrong one, is a collision |
+   | **trigger collisions** | at most 3 should-fire and should-not-fire prompts per skill per round, kept with its evals. Run each in a fresh headless session from a scratch directory; note which skill fires first. Two firing, or the wrong one, is a collision |
    | **load cost** | what the library adds to every session's start (`loop-economist`, its preamble step) |
    | **duplicate rules** | the same rule in two skills, found as `loop-doctor` finds redundant rules; quote both |
-   | **layer fit** | against the library's index (the router's skills table, or the project's own): one layer, the right one |
+   | **layer fit** | `grep -n '<name>' <index>` on the library's index (the router's skills table, or the project's own): it sits in exactly one layer, and that layer matches what its body does |
    | **churn** | commits or `retro` proposals touching it: `git log --oneline -- <skills dir>/<name>` |
-   | **stale lessons** | checks and rules an earlier `retro` added that never fired since; propose pruning them |
 
    ```bash
    grep -rohE '"name":"Skill","input":\{"skill":"[^"]+"|<command-name>/[^<]+' <dir> | sort | uniq -c | sort -rn   # uses, subagents included

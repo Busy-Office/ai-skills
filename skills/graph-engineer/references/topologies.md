@@ -20,11 +20,12 @@ three shapes in one graph. Draw it and name each barrier.
 
 ## Waves
 
-Keep agents in flight within the cap of `principle-guard-the-machine`. Run any wider fan-out in waves: chunk the items, then one
-`parallel()` or `pipeline()` per chunk. The lint flags a wider fan-out with no
-visible chunking (**G16**). Nested fan-outs multiply: 3 findings each checked
-by 3 lenses at once is 9 in flight. Run the inner fan-out one item at a time,
-or flatten first into one set of waves.
+Keep agents in flight within the cap of `principle-guard-the-machine`. Run any
+wider fan-out in waves: chunk the items, then one `parallel()` or `pipeline()`
+per chunk. The lint flags a wider fan-out with no visible chunking (**G16**).
+Nested fan-outs multiply: 3 findings each checked by 3 lenses at once is 9 in
+flight. Run the inner fan-out one item at a time, or flatten first into one
+set of waves.
 
 ```js
 const waves = (xs, n = 3) => Array.from({ length: Math.ceil(xs.length / n) }, (_, k) => xs.slice(k * n, k * n + n))

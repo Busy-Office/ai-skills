@@ -11,7 +11,7 @@ instruction a second time.
 **The rule.** A mistake made twice becomes structure, at the highest rung that works:
 
 1. **Architecture:** one owner per piece of state, one supported way. Delete the old way an agent
-   would copy.
+   would copy. A generated file is owned by its source: edit the source and regenerate.
 2. **A type** that cannot hold bad state.
 3. **A check** in the gate, with an error that names the fix.
 4. **A test** of the behavior.
