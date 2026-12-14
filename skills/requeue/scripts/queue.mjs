@@ -10,7 +10,7 @@
 import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const IGNORE = new Set(["node_modules", ".git", "dist", "build", "__archived", "graphify-out", ".next", "coverage", "vendor", "worktrees"]);
@@ -95,7 +95,7 @@ function ageProbe(repoPath, items, max) {
     const needle = it.text.replace(/["`$\\]/g, "").slice(0, 60).trim();
     if (needle.length < 12) continue;
     try {
-      const d = execSync(`git log -S"${needle}" --date=short --format=%ad -1 -- "${it.file}"`,
+      const d = execFileSync("git", ["--literal-pathspecs", "log", "--no-textconv", `-S${needle}`, "--date=short", "--format=%ad", "-1", "--", it.file],
         { cwd: repoPath, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 8e6 }).trim();
       if (d) out.set(`${it.file}:${it.line}`, d);
     } catch { /* not in history */ }

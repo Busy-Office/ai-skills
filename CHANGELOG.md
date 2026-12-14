@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.35.1 — 2026-12-14
+
+A security fix. Update before you run a collector on a repository you did not write. Copied or
+unpacked folders can also carry their own `.git/config`, which git itself obeys: clone instead.
+
+### Fixed
+- **A file name, heading or setting in a repository can no longer run a command.** The collectors in
+  `loop-doctor`, `loop-economist`, `requeue` and `sharpen-intent` put names from the repository they
+  read into a shell command, and `progress-dashboard` did the same with the `github` setting in
+  `.claude/progress.json`. A crafted name or setting could run a command on your machine. They now
+  call `git` and `gh` with an argument list and no shell. The one shell command left is the
+  dashboard's `refresh` setting, which still runs only with `--run-refresh`, after your yes.
+- **An odd folder name no longer changes which history a collector reads:** git takes the names
+  literally.
+- `evals/shell-safety.test.mjs` runs the collectors on crafted repositories and fails if a command runs.
+
 ## 0.35.0 — 2026-12-06
 
 Fixes from a review of 0.34.0: two rules that contradicted each other, a disk check that did not

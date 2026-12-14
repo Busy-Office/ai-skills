@@ -203,9 +203,8 @@ export function collect(repoPath, opts = {}) {
     for (const re of patterns.map(globToRe)) for (const f of [...allFiles].sort()) if (re.test(f) && !seen.has(f)) { seen.add(f); out.push(f); }
     return out;
   };
-  const sh = (cmd, cwd = repoPath) => execSync(cmd, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
   // git with an argument list, no shell: a file name such as "ADR-1-$(cmd).md" stays a file name.
-  const gitOut = (args) => execFileSync("git", args, { cwd: repoPath, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  const gitOut = (args) => execFileSync("git", ["--literal-pathspecs", ...args], { cwd: repoPath, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
 
   const manifest = (() => { try { return JSON.parse(read(".claude/progress.json") ?? "null") ?? {}; } catch (e) { return { __error: String(e) }; } })();
   const vocab = { ...MAP, ...Object.fromEntries(Object.entries(manifest.vocabulary ?? {}).map(([k, v]) => [k.toLowerCase(), v])) };
@@ -277,9 +276,9 @@ export function collect(repoPath, opts = {}) {
   // ------------------------------------------------------------ git
   if (git) {
     try {
-      const [sha, iso, subject, author] = sh("git log -1 --format=%h%x00%cI%x00%s%x00%an").split("\0");
-      let branch = null; try { branch = sh("git rev-parse --abbrev-ref HEAD"); } catch { /* detached */ }
-      const since = (d) => Number(sh(`git rev-list --count --since="${d} days ago" HEAD`));
+      const [sha, iso, subject, author] = gitOut(["log", "-1", "--format=%h%x00%cI%x00%s%x00%an"]).split("\0");
+      let branch = null; try { branch = gitOut(["rev-parse", "--abbrev-ref", "HEAD"]); } catch { /* detached */ }
+      const since = (d) => Number(gitOut(["rev-list", "--count", `--since=${d} days ago`, "HEAD"]));
       const last14 = since(14), last28 = since(28);
       mark("git");
       out.git = {
@@ -498,7 +497,7 @@ export function collect(repoPath, opts = {}) {
     out.roadmap = { file: roadmapFile, generated, generatedAt, shape: null, refresh: manifest.refresh ?? null };
     // The manifest's refresh is a shell command from the target repo: run it only when asked (--run-refresh).
     if (manifest.refresh && opts.runRefresh && !opts.selfTest && !fast) {
-      try { sh(manifest.refresh); out.roadmap.refreshed = true; } catch { out.warnings.push(`refresh command failed: ${manifest.refresh}`); }
+      try { execSync(manifest.refresh, { cwd: repoPath, stdio: "ignore" }); out.roadmap.refreshed = true; } catch { out.warnings.push(`refresh command failed: ${manifest.refresh}`); }
     } else if (manifest.refresh) {
       out.roadmap.refreshed = false;
       out.notes.config.push(`refresh command declared, not run (pass --run-refresh to run it): ${manifest.refresh}`);
@@ -648,13 +647,14 @@ export function collect(repoPath, opts = {}) {
   if (!skipGh) {
     let repos = manifest.github ? [manifest.github] : [];
     if (!repos.length && git) {
-      try { const o = sh("git remote get-url origin"); const slug = o.replace(/^git@github\.com:/, "").replace(/^https:\/\/github\.com\//, "").replace(/\.git$/, ""); if (slug.includes("/")) repos = [slug]; } catch { /* none */ }
+      try { const o = gitOut(["remote", "get-url", "origin"]); const slug = o.replace(/^git@github\.com:/, "").replace(/^https:\/\/github\.com\//, "").replace(/\.git$/, ""); if (slug.includes("/")) repos = [slug]; } catch { /* none */ }
     }
+    const gh = (...args) => execFileSync("gh", args, { cwd: repoPath, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
     for (const slug of repos) {
       const entry = { slug, issues: [], prs: [], error: null };
       try {
-        entry.issues = JSON.parse(sh(`gh issue list --repo ${slug} --state open --limit 50 --json number,title,labels,assignees,createdAt`)).map((i) => ({ number: i.number, title: i.title, labels: i.labels.map((l) => l.name), assignees: i.assignees.map((a) => a.login), createdAt: i.createdAt }));
-        entry.prs = JSON.parse(sh(`gh pr list --repo ${slug} --state open --limit 50 --json number,title,isDraft,createdAt,updatedAt,author,reviewRequests,statusCheckRollup`)).map((p) => ({
+        entry.issues = JSON.parse(gh("issue", "list", "--repo", slug, "--state", "open", "--limit", "50", "--json", "number,title,labels,assignees,createdAt")).map((i) => ({ number: i.number, title: i.title, labels: i.labels.map((l) => l.name), assignees: i.assignees.map((a) => a.login), createdAt: i.createdAt }));
+        entry.prs = JSON.parse(gh("pr", "list", "--repo", slug, "--state", "open", "--limit", "50", "--json", "number,title,isDraft,createdAt,updatedAt,author,reviewRequests,statusCheckRollup")).map((p) => ({
           number: p.number, title: p.title, isDraft: p.isDraft, createdAt: p.createdAt, updatedAt: p.updatedAt, author: p.author?.login ?? null,
           reviewers: (p.reviewRequests ?? []).map((r) => r.login ?? r.name).filter(Boolean),
           checks: summarizeChecks(p.statusCheckRollup),
@@ -670,7 +670,7 @@ export function collect(repoPath, opts = {}) {
     const agents = glob([".claude/agents/*.md"]), skills = glob([".claude/skills/*/SKILL.md"]), agentsMd = glob(["AGENTS.md", "**/AGENTS.md"]);
     const lastRelease = out.releases.find((r) => r.date)?.date ?? null;
     let added = new Set();
-    if (git && !fast && lastRelease) { try { added = new Set(sh(`git log --since="${lastRelease}" --diff-filter=A --name-only --format=`).split("\n").filter(Boolean)); } catch { /* ignore */ } }
+    if (git && !fast && lastRelease) { try { added = new Set(gitOut(["log", `--since=${lastRelease}`, "--diff-filter=A", "--name-only", "--format="]).split("\n").filter(Boolean)); } catch { /* ignore */ } }
     const item = (f, name) => ({ name, path: f, new: added.has(f) });
     out.capabilities = {
       sinceRelease: lastRelease,
@@ -687,7 +687,7 @@ export function collect(repoPath, opts = {}) {
   const ev = (when, what, src, kind) => { const d = toDate(when); if (d && d >= windowStart) out.momentum.events.push({ when: d.toISOString(), what, source: src, kind }); };
   if (git && out.git) {
     try {
-      for (const l of sh('git log --since="14 days ago" --format=%cI%x00%s%x00%an --no-merges').split("\n").filter(Boolean).slice(0, 30)) { const [iso, s, a] = l.split("\0"); ev(iso, s, "git", "commit"); }
+      for (const l of gitOut(["log", "--since=14 days ago", "--format=%cI%x00%s%x00%an", "--no-merges"]).split("\n").filter(Boolean).slice(0, 30)) { const [iso, s, a] = l.split("\0"); ev(iso, s, "git", "commit"); }
     } catch { /* ignore */ }
   }
   for (const r of out.releases) ev(r.date, `${r.version}${r.summary ? " — " + r.summary : ""}`, "changelog", "release");

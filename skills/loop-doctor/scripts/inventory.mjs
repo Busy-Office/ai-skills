@@ -10,7 +10,7 @@
 import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from "node:fs";
 import { join, relative, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { homedir } from "node:os";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -37,10 +37,11 @@ export function inventory(repoPath, opts = {}) {
   let { git = true, system = true } = opts;
   const t0 = Date.now();
   const read = (p) => { try { return readFileSync(join(repoPath, p), "utf8"); } catch { return null; } };
-  const sh = (cmd, cwd = repoPath) => execSync(cmd, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64e6 }).trim();
+  // Names and headings from the repository go to git as arguments, never through a shell.
+  const gitOut = (...args) => execFileSync("git", ["--literal-pathspecs", ...args], { cwd: repoPath, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64e6 }).trim();
   // History belongs to the target only if it is its own repository; a folder
   // inside another repo would otherwise report that repo's commits as its own.
-  if (git) { try { git = realpathSync(sh("git rev-parse --show-toplevel")) === realpathSync(repoPath); } catch { git = false; } }
+  if (git) { try { git = realpathSync(gitOut("rev-parse", "--show-toplevel")) === realpathSync(repoPath); } catch { git = false; } }
   const files = walk(repoPath);
   const abs = (p) => join(repoPath, p);
 
@@ -57,7 +58,7 @@ export function inventory(repoPath, opts = {}) {
     if (m) out.triggers.push({ kind: "github-schedule", file: f, cadence: [...t.matchAll(/-\s*cron:\s*['"]?([^'"\n]+)/g)].map((x) => x[1].trim()) });
   }
   if (system) {
-    try { for (const l of sh("crontab -l").split("\n")) if (l.includes(basename(repoPath)) || l.includes(repoPath)) out.triggers.push({ kind: "crontab", line: l.trim() }); } catch { /* none */ }
+    try { for (const l of execFileSync("crontab", ["-l"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim().split("\n")) if (l.includes(basename(repoPath)) || l.includes(repoPath)) out.triggers.push({ kind: "crontab", line: l.trim() }); } catch { /* none */ }
     const la = join(homedir(), "Library/LaunchAgents");
     if (existsSync(la)) for (const p of readdirSync(la)) { const t = read.call(null, "") ?? ""; try { const body = readFileSync(join(la, p), "utf8"); if (body.includes(repoPath) || body.includes(basename(repoPath))) out.triggers.push({ kind: "launchd", file: join(la, p), interval: body.match(/StartInterval<\/key>\s*<integer>(\d+)/)?.[1] ?? (body.includes("StartCalendarInterval") ? "calendar" : null) }); } catch { /* ignore */ } }
   }
@@ -130,8 +131,8 @@ export function inventory(repoPath, opts = {}) {
       try {
         const [file, section] = intentFile.split("#");
         // A section's history, not the whole file's: git log -L over the heading's next 40 lines.
-        const cmd = section ? `git log -s --format=%an -L "/^##* *${section.replace(/["\\/]/g, "")}/,+40:${file}"` : `git log --format=%an -- "${file}"`;
-        const authors = sh(cmd).split("\n").filter((x) => x && !/^(diff|---|\+\+\+|@@)/.test(x));
+        const args = section ? ["-s", "--no-textconv", "--format=%an", "-L", `/^##* *${section.replace(/["\\/]/g, "")}/,+40:${file}`] : ["--format=%an", "--", file];
+        const authors = gitOut("log", ...args).split("\n").filter((x) => x && !/^(diff|---|\+\+\+|@@)/.test(x));
         agentWrites = { commits: authors.length, authors: [...new Set(authors)].slice(0, 5) };
       } catch { /* none */ }
     }
@@ -182,7 +183,7 @@ export function inventory(repoPath, opts = {}) {
     const t = read(p); if (t == null) continue;
     const lines = lineCount(t);
     const entry = { file: p, lines, bytes: Buffer.byteLength(t), readFirst: readOrder.has(basename(p)) || /read(s)?\s+(this|it|[`'"]?[\w./-]*\/?[\w.-]*[`'"]?)\s+first|read first/i.test(govText) && new RegExp(escapeRe(basename(p)) + "[^\\n]{0,80}first|first[^\\n]{0,80}\\n?[^\\n]{0,80}" + escapeRe(basename(p)), "i").test(govText), growth: null, sentinels: [] };
-    if (git && !HISTORY_RE.test(p)) { try { const shas = sh(`git log --format=%h -n 8 -- "${p}"`).split("\n").filter(Boolean); const pts = []; for (const s of shas.reverse()) { try { pts.push({ sha: s, lines: sh(`git show ${s}:"${p}"`).split("\n").length }); } catch { /* skip */ } } if (pts.length > 1) entry.growth = { first: pts[0], last: pts.at(-1), delta: pts.at(-1).lines - pts[0].lines, points: pts.length }; } catch { /* no history */ } }
+    if (git && !HISTORY_RE.test(p)) { try { const shas = gitOut("log", "--format=%h", "-n", "8", "--", p).split("\n").filter(Boolean); const pts = []; for (const s of shas.reverse()) { try { pts.push({ sha: s, lines: gitOut("show", "--no-textconv", `${s}:${p}`).split("\n").length }); } catch { /* skip */ } } if (pts.length > 1) entry.growth = { first: pts[0], last: pts.at(-1), delta: pts.at(-1).lines - pts[0].lines, points: pts.length }; } catch { /* no history */ } }
     // sentinels: terminal markers followed by more content
     const sent = [...t.matchAll(/^(?:#+\s*)?(?:\*\*)?STATUS:\s*([A-Z][A-Z-]+)/gm)].map((m) => ({ line: lineOf(t, m.index), value: m[1] }));
     if (sent.length) {
@@ -411,8 +412,8 @@ export function inventory(repoPath, opts = {}) {
     let recentTicks = [];
     if (git && out.stateFiles.length) {
       try {
-        const paths = out.stateFiles.slice(0, 6).map((s) => `"${s.file}"`).join(" ");
-        recentTicks = sh(`git log -n 20 --format=%h%x09%cI%x09%s -- ${paths}`).split("\n").filter(Boolean).map((l) => { const [sha, date, subject] = l.split("\t"); return { sha, date, subject: subject.slice(0, 120) }; });
+        const paths = out.stateFiles.slice(0, 6).map((s) => s.file);
+        recentTicks = gitOut("log", "-n", "20", "--format=%h%x09%cI%x09%s", "--", ...paths).split("\n").filter(Boolean).map((l) => { const [sha, date, subject] = l.split("\t"); return { sha, date, subject: subject.slice(0, 120) }; });
       } catch { /* no history */ }
     }
     // A handover that still points at work the roadmap has closed: the next wake starts from a lie.
@@ -440,7 +441,7 @@ export function inventory(repoPath, opts = {}) {
       oldestOpenGates: gateEntries.slice(0, 5),
       openItems: out.sharpness?.openItems ?? null,
       staleHandover,
-      sharedIdentity: (() => { try { return git ? new Set(sh("git log -n 50 --format=%ae").split("\n").filter(Boolean)).size === 1 : null; } catch { return null; } })(),
+      sharedIdentity: (() => { try { return git ? new Set(gitOut("log", "-n", "50", "--format=%ae").split("\n").filter(Boolean)).size === 1 : null; } catch { return null; } })(),
       recentTicks,
     };
   }

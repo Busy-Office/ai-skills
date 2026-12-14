@@ -12,7 +12,6 @@
 import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from "node:fs";
 import { join, relative, dirname, basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { execSync } from "node:child_process";
 import { homedir } from "node:os";
 
 const HERE = dirname(fileURLToPath(import.meta.url));

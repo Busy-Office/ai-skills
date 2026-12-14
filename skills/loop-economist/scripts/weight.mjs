@@ -14,7 +14,7 @@
 import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from "node:fs";
 import { join, relative, dirname, basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const IGNORE = new Set(["node_modules", ".git", "dist", "build", "__archived", "graphify-out", ".next", "coverage", "vendor", "worktrees"]);
@@ -75,7 +75,7 @@ function growth(repoPath, rel, sinceMs, git) {
   if (git === false) return null;
   try {
     const since = new Date(sinceMs).toISOString();
-    const raw = execSync(`git log --since="${since}" --numstat --format="" -- "${rel}"`,
+    const raw = execFileSync("git", ["--literal-pathspecs", "log", `--since=${since}`, "--numstat", "--format=", "--", rel],
       { cwd: repoPath, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 32e6 });
     let added = 0, removed = 0, commits = 0;
     for (const line of raw.split("\n")) {

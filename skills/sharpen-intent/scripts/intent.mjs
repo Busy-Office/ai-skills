@@ -11,7 +11,7 @@
 import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from "node:fs";
 import { join, relative, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const IGNORE = new Set(["node_modules", ".git", "dist", "build", "__archived", "graphify-out", ".next", "coverage", "vendor", "worktrees"]);
@@ -86,7 +86,7 @@ function statements(text) {
 
 function lastChanged(repoPath, file) {
   try {
-    return execSync(`git log --date=short --format=%ad -1 -- "${file}"`, { cwd: repoPath, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null;
+    return execFileSync("git", ["--literal-pathspecs", "log", "--date=short", "--format=%ad", "-1", "--", file], { cwd: repoPath, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null;
   } catch { return null; }
 }
 

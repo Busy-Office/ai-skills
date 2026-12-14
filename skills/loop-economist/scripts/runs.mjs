@@ -11,7 +11,7 @@
 import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from "node:fs";
 import { join, dirname, basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { homedir } from "node:os";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -176,11 +176,11 @@ function collectSessions(dir, sinceMs) {
 
 // --------------------------------------------------------------------- git
 function collectGit(repoPath, sinceMs) {
-  const sh = (cmd) => execSync(cmd, { cwd: repoPath, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64e6 });
+  const git = (...args) => execFileSync("git", args, { cwd: repoPath, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64e6 });
   const since = new Date(sinceMs).toISOString();
   const g = { commits: [], rework: { reworkCommits: [], churnFiles: [] }, error: null };
   let raw;
-  try { raw = sh(`git log --since="${since}" --date=iso-strict --numstat --format="__C__%H|%ad|%an|%s|%b__E__"`); }
+  try { raw = git("log", `--since=${since}`, "--date=iso-strict", "--numstat", "--format=__C__%H|%ad|%an|%s|%b__E__"); }
   catch (e) { g.error = "git log failed"; return g; }
   const fileCommits = new Map();
   for (const chunk of raw.split("__C__").slice(1)) {
