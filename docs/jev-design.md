@@ -78,7 +78,7 @@ Images (vendor model page, 2026-12-05: "experimental", "measure it before you de
 `assets: {<name>: {type: "image", format: "png"|"jpg", data_base64}}`, referenced
 by name from the state, instructions or criteria; PNG or JPEG, still only; each
 side 256–1,568 pixels, 78,400–2,458,624 pixels in all, 16 MiB an image, 32 MiB a
-request; `jev-1.14.0` or `jev-1.13.0` only, never a moving alias. Jev AI adds the
+request; `jev-1.16.0`, `jev-1.14.0` or `jev-1.13.0` only, never a moving alias. Jev AI adds the
 `TypeSafe-Danger-Zone-Images` header itself. Input tokens grow with pixels
 (400x300 ≈ 1,300; 1300x900 ≈ 9,600; 1568x1568 ≈ 12,800).
 
@@ -274,8 +274,8 @@ and the message points a PNG or JPEG to `--image`.
 known by its magic bytes, takes width and height from the PNG IHDR or the
 JPEG SOF, checks them and the byte size against the vendor limits, and puts
 it base64-encoded in `assets.<name>`. The model must read images
-(`jev-1.14.0`, `jev-1.13.0`, or `jev-latest` resolving to one); a `box`
-question needs an image and `jev-1.14.0`. Any of these failing is
+(`jev-1.16.0`, `jev-1.14.0`, `jev-1.13.0`, or an alias resolving to one); a
+`box` question needs an image and `jev-1.16.0` or `jev-1.14.0`. Any of these failing is
 `image_refused` before anything is sent. Image data is not secret-scanned
 (base64 matches nothing real) and never written to the audit or a kept case;
 the audit records `images: [{name, format, bytes, width, height, sha256}]`.

@@ -919,9 +919,13 @@ test("--image refuses an alias or non-image model, a non-image file and out-of-r
   const ok = jev(yes);
   writeFileSync(join(sb.repo, "edge.png"), pngOf(1568, 1568));
   assert.equal((await run(sb, ["ask", "--questions", "-", "--model", "jev-1.13.0", "--image", "p=edge.png"], { fetch: ok, stdin: yesQ })).code, EXIT.NONE, "1568x1568 on jev-1.13.0 is allowed");
+  const newest = jev(yes, { model: "jev-1.16.0" });
+  assert.equal((await run(sb, ["ask", "--questions", "-", "--model", "jev-1.16.0", "--image", "p=ok.png"], { fetch: newest, stdin: yesQ })).code, EXIT.NONE, "jev-1.16.0 reads images");
+  assert.equal(newest.calls[0].body.model, "jev-1.16.0");
+  assert.ok(newest.calls[0].body.assets.p, "the image is sent");
 });
 
-test("box questions: need an image and jev-1.14.0; the answer is the region and its confidence; no condition names one", async () => {
+test("box questions: need an image and jev-1.14.0 or jev-1.16.0; the answer is the region and its confidence; no condition names one", async () => {
   const sb = sandbox();
   writeFileSync(join(sb.repo, "p.png"), pngOf(400, 300));
   const q = JSON.stringify({ mug: { type: "box", instructions: "the black rectangle in `photo`" } });
@@ -932,6 +936,10 @@ test("box questions: need an image and jev-1.14.0; the answer is the region and 
   assert.deepEqual(r.json.answers.mug, { type: "box", value: box, confidence: 0.92 });
   assert.deepEqual(r.json.result.mug, box);
   assert.deepEqual(f.calls[0].body.questions.mug, { type: "box", instructions: "the black rectangle in `photo`" });
+  const n16 = jev({ mug: { type: "box", box, confidence: 0.92 } }, { model: "jev-1.16.0" });
+  const on16 = await run(sb, ["ask", "--questions", "-", "--model", "jev-1.16.0", "--image", "photo=p.png"], { fetch: n16, stdin: q });
+  assert.equal(on16.code, EXIT.NONE, on16.out + on16.err);
+  assert.deepEqual(on16.json.answers.mug.value, box);
   for (const extra of [[], ["--model", "jev-1.13.0", "--image", "photo=p.png"]]) {
     const n = jev({});
     const x = await run(sb, ["ask", "--questions", "-", ...extra], { fetch: n, stdin: q });

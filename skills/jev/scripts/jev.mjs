@@ -563,14 +563,14 @@ export function looksBinary(buf) {
   const ctrl = (text.match(/[\x00-\x08\x0E-\x1F]/g) ?? []).length;
   return text.length > 0 && (bad + ctrl) / text.length > 0.05;
 }
-const BINARY_HINT = "--attach takes text only. For a PNG or JPEG, send it with --image name=file instead (a pinned model, jev-1.14.0 or jev-1.13.0). For anything else attach a text description: an accessibility or layout scan, OCR output, or a reviewer's notes.";
+const BINARY_HINT = "--attach takes text only. For a PNG or JPEG, send it with --image name=file instead (a pinned model: jev-1.16.0, jev-1.14.0 or jev-1.13.0). For anything else attach a text description: an accessibility or layout scan, OCR output, or a reviewer's notes.";
 
 // ------------------------------------------------------------------ images --
 // --image name=file sends a still PNG or JPEG in the request's top-level
 // `assets` map (vendor: experimental, pinned models only, never an alias).
 // Format comes from the magic bytes, size from the PNG IHDR or JPEG SOF.
-export const IMAGE_MODELS = ["jev-1.14.0", "jev-1.13.0"];
-export const BOX_MODELS = ["jev-1.14.0"];
+export const IMAGE_MODELS = ["jev-1.16.0", "jev-1.14.0", "jev-1.13.0"];
+export const BOX_MODELS = ["jev-1.16.0", "jev-1.14.0"];
 const IMG = { maxBytes: 16 * 1024 * 1024, minSide: 256, maxSide: 1568, minPixels: 78_400, maxPixels: 2_458_624 };
 
 export function imageInfo(buf) {
@@ -595,7 +595,7 @@ export function imageInfo(buf) {
 }
 
 // Checked after a moving alias is resolved: the vendor takes images only on a
-// concrete model, and boxes only on jev-1.14.0.
+// concrete model, and boxes only on those in BOX_MODELS.
 export function checkImageModel(model, images, questions) {
   if (images.length && !IMAGE_MODELS.includes(model)) {
     throw refuse("image_refused", `jev: --image needs a model that reads images (${IMAGE_MODELS.join(" or ")}, or jev-latest while it points to one); this call uses ${model}. Nothing was sent.`);
@@ -1472,7 +1472,7 @@ const HELP = `jev — typed second opinions from jev-ai.pro. Jev recommends; you
   jev judges                              list judges
   jev judge <name> --state <file|->       run a judge (PASS / REVIEW / FAIL)
       --attach name=file  --attach-cmd name="command"   evidence jev reads itself
-      --image name=file   a PNG or JPEG in assets.<name> (experimental; jev-latest, jev-1.14.0 or jev-1.13.0)
+      --image name=file   a PNG or JPEG in assets.<name> (experimental; jev-latest, jev-1.16.0, jev-1.14.0 or jev-1.13.0)
   jev judge <name> --help                 state fields and an example
   jev rules-check [--rules CLAUDE.md] [--section "…"] --attach-cmd diff="git diff HEAD"   one question per project rule (reads evidence.diff)
   jev hook pre-tool-use                   Claude Code PreToolUse hook: tool-guard on consequential Bash commands

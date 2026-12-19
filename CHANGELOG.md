@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.35.2 — 2026-12-20
+
+### Fixed
+- **`jev` sends images to `jev-1.16.0`.** `--image` and `box` questions were refused there
+  (`image_refused`), because the list of models that read images ended at `jev-1.14.0`. Measured
+  first on three drawn screens, each run twice on both models: every visual fact right (24 of 24 on
+  each), and the marked regions overlapped the truth at IoU 0.84-0.94 (`jev-1.14.0`: 0.77-0.93). On
+  `jev-1.16.0` the confidence of a region was higher (0.73-0.96 against 0.16-0.78).
+- `jev-latest` is unchanged: it resolves to whatever jev-ai.pro calls stable, `jev-1.14.0` today;
+  `jev-preview` gives `jev-1.16.0`. The judges' thresholds are still those measured on
+  `jev-1.14.0`: rerun their known states before pinning one to `jev-1.16.0` (`recipes.md`,
+  *Changing the model*).
+
 ## 0.35.1 — 2026-12-14
 
 A security fix. Update before you run a collector on a repository you did not write. Copied or

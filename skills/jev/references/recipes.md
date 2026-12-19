@@ -74,7 +74,7 @@ Swap `pass`/`fail` for `pick`:
 - 1 to 64 questions. Ids and option names match `[A-Za-z0-9_-]{1,64}`, so no
   dots. `pick` and `fallback` are reserved ids.
 - `noul` is the probability of yes, `criteria` optional. A `box` question
-  (needs an `--image` and jev-1.14.0) answers a region; no condition can name
+  (needs an `--image` and jev-1.16.0 or jev-1.14.0) answers a region; no condition can name
   it. `choice` needs 2 to
   255 options written `option → description`. `score` needs 2 to 10 levels,
   listed low to high; its value is the weighted level (0 … n−1).
