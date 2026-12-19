@@ -54,9 +54,12 @@ The `plugin-release` playbook is the general shape; these are this repository's 
 3. Commit as `<version>: <what changed>`, rebased onto `main`. The rebase moved the tip → run
    the checks again on it.
 4. Ask the owner one yes/no naming the version and the tip: a release publishes to everyone who has
-   the plugin.
-5. On the yes, for that tip: fast-forward `main`, tag `busy-office--v<version>`, push `main` and the
-   tag.
+   the plugin. Not asked (owner, 2026-12-20) when `automate-me` predicts yes at 0.8 or more and the
+   release is a fix, a measurement, a document or an addition the next release can undo; report the
+   prediction and why. Always asked: removing or breaking what users rely on, widening what a tool
+   may do or send, keys, licenses, pricing, a new direction.
+5. On the yes or that prediction, for that tip: fast-forward `main`, tag `busy-office--v<version>`,
+   push `main` and the tag.
 6. Update the installed copy and restart the session:
 
        claude plugin marketplace update busy-office-ai-skills
