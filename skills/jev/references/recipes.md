@@ -74,9 +74,9 @@ Swap `pass`/`fail` for `pick`:
 - 1 to 64 questions. Ids and option names match `[A-Za-z0-9_-]{1,64}`, so no
   dots. `pick` and `fallback` are reserved ids.
 - `noul` is the probability of yes, `criteria` optional. A `box` question
-  (needs an `--image` and jev-1.16.0 or jev-1.14.0) answers a region; no condition can name
-  it. `choice` needs 2 to
-  255 options written `option → description`. `score` needs 2 to 10 levels,
+  (needs an `--image` and jev-1.16.0 or jev-1.14.0) answers a region; no
+  condition can name it. `choice` needs 2 to 255 options
+  written `option → description`. `score` needs 2 to 10 levels,
   listed low to high; its value is the weighted level (0 … n−1).
 - A condition reads `<question>[.<option>] <op> <number>` with `op` one of
   `>= <= > <`. Only a choice condition names an option.
@@ -123,9 +123,11 @@ or, for where something is,
 `` {"button": {"type": "box", "instructions": "the Export button in `photo`"}} ``.
 A box comes back as `answers.button.value = {top, bottom, left, right}`
 (fractions of the image, origin top-left) with a `confidence`. Measured on
-drawn shapes and a diagram, boxes overlapped the truth at IoU 0.78–0.93 and
-ran slightly tight; `confidence` (0.57–0.91) did not follow the overlap, so
-compare the box with what you expected instead of trusting the number.
+drawn shapes and a diagram (jev-1.14.0), boxes overlapped the truth at IoU
+0.78–0.93 and ran slightly tight; on three drawn screens (jev-1.16.0),
+0.84–0.94. `confidence` (0.57–0.91 and 0.73–0.96) did not follow the overlap
+on either, so compare the box with what you expected instead of trusting the
+number.
 Limits, checked before sending: each side 256–1,568 pixels, 78,400–2,458,624
 pixels in all, 16 MiB an image, 32 MiB a request (`sips -Z 1568 file` shrinks
 one on a Mac). A larger image costs more input tokens (400x300: about 1,300;

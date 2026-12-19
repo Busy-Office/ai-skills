@@ -68,9 +68,9 @@ Base `https://jev-ai.pro/api`, `Authorization: Bearer <key>`.
 
 | Route | Used by | Facts that matter |
 |---|---|---|
-| `POST /v1/systemone` | `ask`, `judge` | `{model, state, questions}`, plus optional top-level `assets` (images, below). 1–64 questions per call. `noul` → probability of yes; `choice` → `probabilities` over 2–255 options; `score` → weighted `score` over 2–10 levels; `box` (jev-1.14.0, needs an image) → `box {top, bottom, left, right}` fractions from the top-left + `confidence`. The docs say body ≤ 256,000 bytes and do not mention `assets`; measured 2026-12-05, a body with an image passed at 137 KB up to 19.7 MB (a 14.8 MB 1568x1568 PNG, 6.5 s), so 256,000 bytes does not bind a request with assets. The model page gives 32 MiB a request, 16 MiB an image (not probed past 19.7 MB). 1,000 req/min per account. Jev context 64k tokens, 32k for state + longest question. |
+| `POST /v1/systemone` | `ask`, `judge` | `{model, state, questions}`, plus optional top-level `assets` (images, below). 1–64 questions per call. `noul` → probability of yes; `choice` → `probabilities` over 2–255 options; `score` → weighted `score` over 2–10 levels; `box` (jev-1.16.0 or jev-1.14.0, needs an image) → `box {top, bottom, left, right}` fractions from the top-left + `confidence`. The docs say body ≤ 256,000 bytes and do not mention `assets`; measured 2026-12-05, a body with an image passed at 137 KB up to 19.7 MB (a 14.8 MB 1568x1568 PNG, 6.5 s), so 256,000 bytes does not bind a request with assets. The model page gives 32 MiB a request, 16 MiB an image (not probed past 19.7 MB). 1,000 req/min per account. Jev context 64k tokens, 32k for state + longest question. |
 | `POST /v1/web-context` | `web` | One yes/no `question` (≤ 300 chars), answered with and without web evidence. `num_results` 1–10. Up to 10 supplied `sources` skip the search and its 50k-token surcharge. 120 req/min. No `model` field. |
-| `GET /v1/models` | `setup`, `doctor`, alias resolution | Free. `{models: [{name, description, configured, billing}]}`; an alias's target is only in its description ("currently jev-1.14.0"). `jev-latest` and `jev-preview` (both `jev-1.14.0`; preview since 2026-10-14), `jev-1.14.0`, `jev-1.13.0`, `laya-english`, `laya-multilingual`, `mercury-decide`, `d1.2`, `d1.2-ultra`, `clef`, `clef-flash`, `gpt-6-luna`, `system-zero`. Full names only (`jev-1.14` → 422). A moving alias is answered as `typesafe-ai/jev-1.14.0` |
+| `GET /v1/models` | `setup`, `doctor`, alias resolution | Free. `{models: [{name, description, configured, billing}]}`; an alias's target is only in its description ("currently jev-1.14.0"). `jev-latest` (`jev-1.14.0`) and `jev-preview` (`jev-1.16.0` since 2026-12-16), `jev-1.16.0`, `jev-1.14.0`, `jev-1.13.0`, `laya-english`, `laya-multilingual`, `mercury-decide`, `d1.2`, `d1.2-ultra`, `clef`, `clef-flash`, `gpt-6-luna`, `system-zero`. Full names only (`jev-1.14` → 422). A moving alias is answered as `typesafe-ai/jev-1.14.0` |
 | `GET /v1/credits` | `doctor` | Free. Balance and spending status |
 
 Response headers kept: `X-Jev-Run-Id`, `X-Jev-Billing`, `X-Jev-Credits-Charged`.
@@ -78,9 +78,10 @@ Images (vendor model page, 2026-12-05: "experimental", "measure it before you de
 `assets: {<name>: {type: "image", format: "png"|"jpg", data_base64}}`, referenced
 by name from the state, instructions or criteria; PNG or JPEG, still only; each
 side 256–1,568 pixels, 78,400–2,458,624 pixels in all, 16 MiB an image, 32 MiB a
-request; `jev-1.16.0`, `jev-1.14.0` or `jev-1.13.0` only, never a moving alias. Jev AI adds the
-`TypeSafe-Danger-Zone-Images` header itself. Input tokens grow with pixels
-(400x300 ≈ 1,300; 1300x900 ≈ 9,600; 1568x1568 ≈ 12,800).
+request; `jev-1.16.0` (docs page, 2026-12-20), `jev-1.14.0` or `jev-1.13.0` only,
+never a moving alias. Jev AI adds the `TypeSafe-Danger-Zone-Images` header
+itself. Input tokens grow with pixels (400x300 ≈ 1,300; 1300x900 ≈ 9,600;
+1568x1568 ≈ 12,800).
 
 Errors: 401 bad key, 402 balance, 404/409/422 request problems, 429 with
 `Retry-After`, 502/503 upstream down, 504 outcome uncertain (no idempotency key).
@@ -275,9 +276,9 @@ known by its magic bytes, takes width and height from the PNG IHDR or the
 JPEG SOF, checks them and the byte size against the vendor limits, and puts
 it base64-encoded in `assets.<name>`. The model must read images
 (`jev-1.16.0`, `jev-1.14.0`, `jev-1.13.0`, or an alias resolving to one); a
-`box` question needs an image and `jev-1.16.0` or `jev-1.14.0`. Any of these failing is
-`image_refused` before anything is sent. Image data is not secret-scanned
-(base64 matches nothing real) and never written to the audit or a kept case;
+`box` question needs an image and `jev-1.16.0` or `jev-1.14.0`. Any of these
+failing is `image_refused` before anything is sent. Image data is not
+secret-scanned (base64 matches nothing real) and never written to the audit or a kept case;
 the audit records `images: [{name, format, bytes, width, height, sha256}]`.
 
 **Model resolution:** `jev-latest` and `jev-preview` are resolved before
