@@ -20,7 +20,8 @@ formatted, who may do what), or you are about to ask the user one.
   - **default:** the sources agree on the outcome but differ in strictness. Build the protective
     choice, with a setting that relaxes it.
   - **open:** the sources are silent or split, or the point is an always-asked reserved kind
-    (`principle-decide-at-the-right-level`). Only open points go to the user.
+    (`principle-decide-at-the-right-level`). Only open points go to the user, a consequential one
+    after that skill's blind panel.
   - **unverified:** the source exists but could not be opened (a paywall, a refusal, only a
     snippet). It stays unverified until an expert in the domain confirms it.
 - **Name the source inside the rule itself.** A rule that is not settled names what was opened and

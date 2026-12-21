@@ -31,7 +31,7 @@ repository, a staging deploy.
 
 - **Do freely:** local branches and commits, checks, deleting landed local branches.
 - **Ask first, showing the exact tip,** for the reserved kinds of
-  `principle-decide-at-the-right-level`, unless the repository's instructions already allow it.
+  `principle-decide-at-the-right-level`, unless that skill's standing yes covers the act.
 - **Never:** force-push or delete `main`; put a commit on `main` that the full suite has not run on.
 
 **Done when:** every branch in the repository fits a row above or is marked for removal.

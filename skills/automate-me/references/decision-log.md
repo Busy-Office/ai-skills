@@ -78,7 +78,13 @@ whatever their record. Log its always-asked kinds, in its order, with exactly th
 the reserve list catches them: `land-shared-branch`, `protected-file`, `irreversible`, `widen-access`.
 
 `--reserve kindA,kindB` (or `--reserve=kindA,kindB`) adds the user's own. Nothing removes a kind.
+Always add the principle's other every-case kinds: `remove-access`, `contract-change`,
+`remove-core-operation`, `keys`, `license`, `pricing`, `new-direction`.
 The script prints the list it used.
+
+A user's own written standing yes (`principle-decide-at-the-right-level`) is not graduation: the
+kind keeps its slug and stays on the reserve list, and each use is logged `mode: settled` with its
+prediction.
 
 ## What the script counts
 
@@ -121,6 +127,21 @@ better.
 
 A correction kind gets `propose: true` once seen two or more times. Each becomes one operational
 rule in the "How I work" section, written from its notes, not from its name.
+
+## A scored example
+
+From this plugin's own history, not from your user's log. 2026-12-22: three money-behaviour
+questions went to the plugin's owner although two blind reviewers on different models had agreed and
+named an opened standard. All three were predicted (3 of 3): the owner chose the recommended option
+each time. The owner then decided that such a case is applied and reported, not asked (the blind
+panel in `principle-decide-at-the-right-level`).
+
+What it shows: the questions were not needed. What it does not show: it is far short of
+`may-settle`, and a prediction that matched the recommendation every time is what the tripwire above
+warns about. The panel rule rests on the owner's decision, not on this score.
+
+A question the panel settles is logged `mode: settled`, so a reversal by the user counts against
+its kind.
 
 ## Backfill from past sessions
 

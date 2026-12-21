@@ -19,6 +19,8 @@ step, a last check before the user sees it.
   judged again.
 - **Wide or risky change:** two judges on different models. Each catches real bugs the other
   misses. Merge their findings; never average them.
+- **Before a consequential design or domain question reaches the user:** the blind panel of
+  `principle-decide-at-the-right-level`.
 
 **Why.** The builder remembers every reason the work should be right. A fresh reader sees only the
 page, which is all the next reader gets.

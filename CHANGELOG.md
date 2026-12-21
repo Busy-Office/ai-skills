@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.36.0 — 2026-12-22
+
+### Changed
+- **Fewer questions about settled behaviour.** Before a consequential design or domain question
+  (money, posting, closing, access) reaches you, two fresh reviewers on different model families
+  now answer it without seeing the proposed answer or each other's. When they agree and an opened
+  standard backs them, the agent applies it and tells you afterwards. When they differ only on
+  timing, the coordinator decides and says so.
+- **Still asked:** disagreement on behaviour, no opened standard, a departure from the standard,
+  wider or removed access, a contract change, removal of a core operation, and everything that was
+  already reserved.
+- Questions that block no work now reach you once, at the next checkpoint, and each asked question
+  is scored against its prediction where you keep a decision log.
+- **A standing yes you wrote down** for a named act in a repository (a kind of release, say) is
+  followed within its words and reported. It never covers irreversible acts, access, keys, licenses,
+  pricing, a new direction, or removing or breaking things. It replaces `solo-flow`'s looser
+  "unless the repository's instructions already allow it".
+
 ## 0.35.2 — 2026-12-20
 
 ### Fixed
