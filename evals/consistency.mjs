@@ -152,6 +152,7 @@ const NOT_SKILLS = new Set(["extends", "jev-latest", "may-settle", "notion-fetch
 const RETIRED = new Set([
   "how", "why", "sharpen-intent", "requeue", "deploy-agents", "graph-engineer", "no-comments",
   "loop-doctor", "loop-economist", "loop-atlas",
+  "automate-me", "calibrate-skills", "solo-flow", "make-verify-skill", "queue-and-intent",
   ...["attack-the-premise", "boundary-discipline", "decide-at-the-right-level", "encode-lessons-in-structure",
     "evolve-without-breaking", "explain-the-number", "fix-root-causes", "fresh-reviewer",
     "guard-the-context-window", "guard-the-machine", "make-operations-idempotent", "model-the-domain",

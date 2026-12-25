@@ -1,7 +1,7 @@
 # Write nothing unasked
 
 **Apply when** you review or audit a project or loop you were not asked to change: `loop-audit#doctor`,
-`loop-audit#economist`, `loop-audit#atlas`, `queue-and-intent#queue`, `queue-and-intent#intent`, or `orchestrate#graph` in review mode.
+`loop-audit#economist`, `loop-audit#atlas`, `backlog#queue`, `backlog#intent`, or `orchestrate#graph` in review mode.
 `understand#how`, `understand#why`, `review` and `blast-radius` set their own rules.
 
 **The rule.** The asker is not adopting a tool; the review costs their project nothing.

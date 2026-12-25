@@ -7,7 +7,7 @@
    `loop-audit#economist` measures what a wake costs.
 2. Pick one item (a second opinion's pick judgment, when one is installed:
    `decision#second-opinion`). An item that is not yet a task goes back to the queue with its
-   question (`queue-and-intent#queue`).
+   question (`backlog#queue`).
 3. Do it through its playbook (`feature`, `bug-fix`, …), trying and adjusting until a stop rule
    holds (`decision#stop-on-a-rule`).
 4. Verify with a verifier that did none of the work (`principles-verify#fresh-reviewer`), and grade the

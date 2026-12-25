@@ -14,7 +14,7 @@ runs show.
 | design, trade-off, a plan of unknown shape | judgment | the strongest model, once, with a written output | pay for reasoning where the reasoning is the output |
 | review of code the loop just wrote | adversarial | a separate context (`principles-verify#fresh-reviewer`) | a context confirms its own choices |
 | research an outside API or library | wide read, many citations | a research subagent writing to a file | keeps the citations, drops the pages |
-| anything with no acceptance test | not yet work | `queue-and-intent#queue` | no actor converges on an unstated target |
+| anything with no acceptance test | not yet work | `backlog#queue` | no actor converges on an unstated target |
 
 ## Personas
 

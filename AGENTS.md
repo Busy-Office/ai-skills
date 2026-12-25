@@ -20,7 +20,7 @@ GitHub `Busy-Office/ai-skills`). A change here reaches every project that instal
   `.agents/playbooks/plugin-release.md`.
 - Five layers: entry (`busy-office-mode`, `understand`, `blast-radius`, `review`, `retro`),
   playbooks, tool skills plus four principle packs, reflect (`retro`, `correct`,
-  `calibrate-skills`, `automate-me`), and `decision` across all of them. Optional: `loop-audit`
+  `tidy-skills`, `user-prefs`), and `decision` across all of them. Optional: `loop-audit`
   (opt-in, inside this plugin) and a second opinion through the adapter contract
   (`decision#second-opinion`).
 - The marketplace ships two plugins. `busy-office` (this root) never depends on the second:
@@ -77,7 +77,7 @@ repository's steps.
 3. Commit as `<version>: <what changed>`, rebased onto `main`. The rebase moved the tip → run
    the checks again on it.
 4. Ask the owner one yes/no naming the version and the tip: a release publishes to everyone who has
-   the plugin. Not asked (owner, 2026-12-20) when `automate-me` predicts yes at 0.8 or more and the
+   the plugin. Not asked (owner, 2026-12-20) when `user-prefs` predicts yes at 0.8 or more and the
    release is a fix, a measurement, a document or an addition the next release can undo; report the
    prediction and why. Always asked: removing or breaking what users rely on, widening what a tool
    may do or send, keys, licenses, pricing, a new direction.

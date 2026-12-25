@@ -17,7 +17,7 @@ hand the user evidence.
 - **Decide only on Ran or Read.** If a decision rests on an Inferred fact, run or read it first, or
   report the fact as **unproven**.
 - **Check the real output.** Run the feature path and read the actual value, not "it compiles"
-  or a self-report. If the project has a verify skill (`make-verify-skill` builds one), run it on
+  or a self-report. If the project has a verify skill (`app-verify` builds one), run it on
   the real app. A green suite alone is not done.
 
 **Why.** A report reads the same whether it is true or not. The grade shows how much weight each

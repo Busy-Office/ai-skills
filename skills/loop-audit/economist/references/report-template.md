@@ -79,7 +79,7 @@ Leave out a class with no findings rather than writing "none".
 |---|---|---|---|
 | 1 | | F1, F3 | one ordering change in the driver |
 
-**Binding constraint:** <one sentence> → <the actor | queue-and-intent#queue | loop-audit#doctor>.
+**Binding constraint:** <one sentence> → <the actor | backlog#queue | loop-audit#doctor>.
 
 ## Do next (≤ 5)
 

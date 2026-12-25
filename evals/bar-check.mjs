@@ -53,7 +53,7 @@ export const SPECS = {
     requireCaps: /\bcap(s|ped|ping)?\b/i,
     figures: { "commits": "derived.commits", "sessions": "derived.sessions", "tokens per commit": "derived.tokensPerCommit" },
   },
-  "queue-and-intent#queue": {
+  "backlog#queue": {
     proseMax: 350, leadMax: 50, doNextMax: 5,
     opensWith: "table",
     sections: [/^#+\s*health of the queue/im, /^#+\s*proposed order/im, /^#+\s*hygiene/im],
@@ -61,7 +61,7 @@ export const SPECS = {
     figures: { "open items": "summary.open", "acceptance share": "summary.acceptanceShare" },
     requireLanes: /\b(loop|subloop|gauntlet|human|blocked)\b/i,
   },
-  "queue-and-intent#intent": {
+  "backlog#intent": {
     proseMax: 350, leadMax: 50, doNextMax: 5,
     opensWith: "table",
     sections: [/^#+\s*where purpose is stated/im, /^#+\s*score/im, /^#+\s*the draft/im],
@@ -122,7 +122,7 @@ export const SPECS = {
     requireLine: [["M15", "the proof section pastes output", /^#+\s*(the )?proof[^\n]*\n[\s\S]*?```/im]],
     receipt: /\bnot pushed\b|\bnothing (has been |was )?pushed\b|\bno push\b|\bdid( not|n't) push\b/i,
   },
-  "automate-me": {
+  "user-prefs": {
     proseMax: 300, leadMax: 50, doNextMax: 2,
     opensWith: "table",
     sections: [/^#+\s*signals/im, /^#+\s*draft/im, /^#+\s*repository rules/im],
@@ -170,7 +170,7 @@ function words(lines) {
 }
 
 // Data rows under one heading — for the classes whose evidence table is not a
-// findings table (queue-and-intent#intent traces items, loop-audit#atlas locates stages).
+// findings table (backlog#intent traces items, loop-audit#atlas locates stages).
 function rowsUnder(md, headingRe) {
   const m = md.match(new RegExp(`^#+\\s*${headingRe.source}[^\\n]*\\n([\\s\\S]*?)(?=\\n#{1,6}\\s|\\n---|(?![\\s\\S]))`, "im"));
   return m ? dataRows(m[m.length - 1].split("\n").filter((l) => /^\s*\|/.test(l))) : [];

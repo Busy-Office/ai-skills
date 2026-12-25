@@ -42,7 +42,7 @@ still say nothing true. The criteria below are what the critic adds.
    pattern recommended that closes nothing is a FAIL — including a subloop or
    a gauntlet proposed without thrash, rework or churn evidence behind it.
 7. **The binding constraint is named** in one sentence, and it routes: the
-   actor (fix here), the input (`queue-and-intent#queue`), or the design (`loop-audit#doctor`).
+   actor (fix here), the input (`backlog#queue`), or the design (`loop-audit#doctor`).
 8. **No transcript content.** Sessions are cited by id and by number. Any
    quoted user or assistant text is an immediate FAIL — this is a privacy
    rule, not a style one.

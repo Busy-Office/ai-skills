@@ -23,5 +23,5 @@ on.
 
 **Batch and keep score.** A question that blocks no work waits, and reaches the user once, with the
 others, at the next milestone close or natural checkpoint. For every question asked, where the user
-keeps a decision log, log the predicted answer beside their actual one; `automate-me` retires a
+keeps a decision log, log the predicted answer beside their actual one; `user-prefs` retires a
 kind of question only by its evidence rule.

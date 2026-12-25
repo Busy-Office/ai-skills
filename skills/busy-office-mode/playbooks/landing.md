@@ -5,7 +5,7 @@
 Wherever a step says "run the full suite again", run it alone, on that tip
 (`principles-control#guard-the-machine`).
 
-1. Squash, then rebase onto the main branch (`solo-flow`, or the repository's own step if it has
+1. Squash, then rebase onto the main branch (`branch-and-land`, or the repository's own step if it has
    one), so the tip the user sees is the tip that lands. A conflict → resolve it on the work branch
    so both sides keep their intent, run the targeted tests, and say in the explanation what you
    resolved.

@@ -110,17 +110,18 @@ node .agents/vendor/check-sync.mjs                     # inside the repository, 
 |---|---|---|
 | Tools | [in-your-own-words](skills/in-your-own-words/SKILL.md) | You run it: says back your goal, the problem, its assumptions and what is out of scope, before anything is built |
 | | [functional-design](skills/functional-design/SKILL.md) | One page per batch of new behavior: rules with ids, each settled, default or open, each cited by a test |
-| | [queue-and-intent](skills/queue-and-intent/SKILL.md) | `intent`: scores the project's purpose document and drafts a sharper one · `queue`: ranks the queue against written intent, splits lanes, sharpens the top |
+| | [backlog](skills/backlog/SKILL.md) | `intent`: scores the project's purpose document and drafts a sharper one · `queue`: ranks the queue against written intent, splits lanes, sharpens the top |
 | | [orchestrate](skills/orchestrate/SKILL.md) | `agents`: model, effort and brief per job · `graph`: a multi-agent workflow as a graph, with a Workflow-script lint · `arena`: builders on different model families race, blind judges pick, the winner may take a graft |
-| | [solo-flow](skills/solo-flow/SKILL.md) | Trunk-based branches, worktrees and release tags for a repository with one writer |
+| | [branch-and-land](skills/branch-and-land/SKILL.md) | Trunk-based branches, worktrees and release tags for a repository with one writer |
 | | [containers](skills/containers/SKILL.md) | Starts and cleans up development and test containers on the installed runtime (Docker, Podman or one you name); checks disk first |
 | | [write-docs](skills/write-docs/SKILL.md) | Docs, decision records and diagrams: one truth per fact, records superseded not deleted, every drawn box cites its source |
 | | [progress-dashboard](skills/progress-dashboard/SKILL.md) | One page on where a project stands and what waits on people, from the records it already keeps |
-| | [make-verify-skill](skills/make-verify-skill/SKILL.md) | Writes and keeps a project skill that starts the real app, drives it and reads the result |
+| | [app-verify](skills/app-verify/SKILL.md) | Writes and keeps a project skill that starts the real app, drives it and reads the result |
+| | [harness](skills/harness/SKILL.md) | Designs or audits the agent harness: agent-friendly commands, two-tier gate budgets, isolation, real-app verify, rules that hold, and planted bugs every gate must catch |
 | | [security](skills/security/SKILL.md) | A one-page threat model, then each control proved by a refusal test or probe: auth and AI agents, database and tenants, crypto and post-quantum readiness, infrastructure |
 | Reflect | [correct](skills/correct/SKILL.md) | Turns a mistake agents repeat into a check, proven to fail on a real past instance |
-| | [calibrate-skills](skills/calibrate-skills/SKILL.md) | Reviews a skill library as a whole (usage, trigger collisions, duplicate rules) and gives one verdict per skill |
-| | [automate-me](skills/automate-me/SKILL.md) | You run it: drafts a "How I work" section for your global `CLAUDE.md` from how you decide |
+| | [tidy-skills](skills/tidy-skills/SKILL.md) | Reviews a skill library as a whole (usage, trigger collisions, duplicate rules) and gives one verdict per skill |
+| | [user-prefs](skills/user-prefs/SKILL.md) | You run it: drafts a "How I work" section for your global `CLAUDE.md` from how you decide |
 | Decision | [decision](skills/decision/SKILL.md) | Who decides what, how a disagreement is settled, an append-only `decisions.tsv` and lean decision records, which scope wins, and when rounds stop |
 | Optional | [loop-audit](skills/loop-audit/SKILL.md) | `doctor`: reviews, scores and (on request) sets up a scheduled loop's design · `economist`: what its runs cost and shipped, and what every session loads at start · `atlas`: the loop as one animated page, its agents as cards |
 | | second opinion | Optional: any adapter that answers the [second-opinion contract](skills/decision/references/second-opinion.md); the companion plugin `busy-office-jev` is one |
@@ -142,10 +143,10 @@ stop-on-a-rule.
 A review is read-only: it reads your repository, runs none of its commands, and writes its report
 to the scratchpad or a private claude.ai page. Some skills go further, and say so first:
 
-- **Write to your repository, only when you ask, with the diff shown first:** `queue-and-intent#queue` (the queue
-  file), `queue-and-intent#intent` (the intent file and the line that points at it), `loop-audit#doctor` (its
+- **Write to your repository, only when you ask, with the diff shown first:** `backlog#queue` (the queue
+  file), `backlog#intent` (the intent file and the line that points at it), `loop-audit#doctor` (its
   fixes, and the loop's rules in setup mode), `loop-audit#economist` (its prescriptions and preamble
-  cuts), `solo-flow` (git rules in `AGENTS.md` or `CLAUDE.md`, and branch protection during setup),
+  cuts), `branch-and-land` (git rules in `AGENTS.md` or `CLAUDE.md`, and branch protection during setup),
   `orchestrate#graph` (a Workflow script, run only if you say so), `correct` (code, checks and
   tests; it never pushes), and `review#no-comments` (deletes comments on the work branch and fixes the
   code they excused; the step before a review, never part of it).
@@ -154,14 +155,14 @@ to the scratchpad or a private claude.ai page. Some skills go further, and say s
 - **A second-opinion adapter** such as `busy-office-jev` sends what you allow to an outside service.
   It is a separate plugin and does nothing until you install it, give it a key and allow a repository.
 - **`retro`** writes outside any repository: on your yes, it appends each lesson about you to
-  `~/.claude/retro-lessons.md`, which `automate-me` reads.
-- **`automate-me`** writes outside any repository: a section in your global `~/.claude/CLAUDE.md`,
+  `~/.claude/retro-lessons.md`, which `user-prefs` reads.
+- **`user-prefs`** writes outside any repository: a section in your global `~/.claude/CLAUDE.md`,
   only after you approve the diff. The rules it writes have sessions append to a local decision log
   that never leaves your machine.
 
 ## Loops: where to start
 
-Three `loop-audit` modes audit an autonomous loop, and `queue-and-intent#queue` and `queue-and-intent#intent` serve any project as well
+Three `loop-audit` modes audit an autonomous loop, and `backlog#queue` and `backlog#intent` serve any project as well
 as a loop. Their hand-offs live in one map:
 [`references/loop-family.md`](skills/busy-office-mode/references/loop-family.md).
 `orchestrate#graph` looks inside one run rather than at the loop around runs, and a second opinion
@@ -170,7 +171,7 @@ as a loop. Their hand-offs live in one map:
 **A loop with a couple of weeks of history:** start with `/busy-office:loop-audit economist`. It names
 the binding constraint and the skill to run next.
 
-**A new loop, or no transcripts yet:** start on the input side with `queue-and-intent#intent`, `queue-and-intent#queue`,
+**A new loop, or no transcripts yet:** start on the input side with `backlog#intent`, `backlog#queue`,
 then `loop-audit#doctor`.
 
 | skill | needs | without it |
@@ -190,8 +191,8 @@ Generated from illustrative data, never a real project.
 ![loop-audit#doctor: one-tick diagram, files by role, health score](docs/showcase/loop-doctor.png)
 ![loop-audit#economist: tokens per commit, the crew with a vacant verifier, six scored dimensions](docs/showcase/loop-economist.png)
 ![Preamble report: per-tick and per-window cost, every loaded file, the cuts](docs/showcase/preamble.png)
-![queue-and-intent#queue: ranked lane with reasons, items leaving the queue, sharpened rewrites](docs/showcase/requeue.png)
-![queue-and-intent#intent: where purpose is stated, six scores, untraced items, a draft intent](docs/showcase/sharpen-intent.png)
+![backlog#queue: ranked lane with reasons, items leaving the queue, sharpened rewrites](docs/showcase/requeue.png)
+![backlog#intent: where purpose is stated, six scores, untraced items, a draft intent](docs/showcase/sharpen-intent.png)
 ![loop-audit#atlas: the flow with its evidence, then the crew as cards](docs/showcase/loop-atlas.png)
 ![loop-audit#atlas animation: one item travels through the loop](docs/showcase/loop-atlas.gif)
 
@@ -241,6 +242,6 @@ them. Query a code graph for *where*; ask the notebook for *why*.
 
 ## License
 
-[MIT](LICENSE) © 2026 Busy Office. `automate-me`, `correct` and `blast-radius` are adapted from
+[MIT](LICENSE) © 2026 Busy Office. `user-prefs`, `correct` and `blast-radius` are adapted from
 MIT-licensed pstack, and the mode, playbook and principle structure follows it; credits and the
 upstream license are in [NOTICE.md](NOTICE.md).

@@ -55,7 +55,7 @@ number and a cap on the verdict, not a scored dimension.
 From the records, not the tokens: the share of open items with a stated acceptance test;
 `vagueItems` (open items worded only as judgment, such as *improve*, *review*, *clean up*); and
 whether the sessions that thrashed were on vague items. If they were, the run failed because the
-item was not yet a task, and that routes to `queue-and-intent#queue`, not to a bigger model.
+item was not yet a task, and that routes to `backlog#queue`, not to a bigger model.
 
 ## Agent fit
 

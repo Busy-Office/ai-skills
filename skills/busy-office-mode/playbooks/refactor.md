@@ -11,7 +11,7 @@
 5. Move in small steps, each ending green. Migrate the callers and delete the old path in the same
    batch.
 6. `@verify` Parity: the same tests, unedited, still green. A test you had to edit marks a behavior change;
-   name it and land it separately (its own batch, `solo-flow`). Check the real app before and after
+   name it and land it separately (its own batch, `branch-and-land`). Check the real app before and after
    (`principles-verify#prove-it-works`).
 7. `@review-extra` `busy-office:review#no-comments`, then `busy-office:review` on the diff, judged against "no behavior change".
 8. Land through the `feature` playbook's Final check, Explain and Land steps.

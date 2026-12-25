@@ -43,7 +43,7 @@ not seen the build must be able to grade it.
 10. **Ambiguous tasks named and handed off.** If the loop has a queue, the
     review lists the items whose acceptance is unstated or judgment-worded
     ("improve", "look at", "consider") by id and file:line, and hands them
-    to `queue-and-intent#queue`. It does not reword them itself.
+    to `backlog#queue`. It does not reword them itself.
 11. **Compared against the loop concept, concretely.** Every slot `c1`–`c26`
     of `references/loop-concept.md` that is missing or contradicted has a
     row (today · file:line · target); a human-input-points table (each row:

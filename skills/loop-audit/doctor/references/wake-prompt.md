@@ -18,7 +18,7 @@ Procedure: <the project's loop skill>. Beats: busy-office-mode's loop-tick.
    repo is not clean → hold. Otherwise work. Run: <guard command>.
 2. PICK: from <queue>, ranked against <purpose>. Batch up to 3 items with
    no overlapping paths. An item with no pass/fail check goes back to be
-   sharpened (queue-and-intent#queue), not built. Run: <pick command>.
+   sharpened (backlog#queue), not built. Run: <pick command>.
 3. DO: each item in its own worktree, one builder per item, through
    <playbook>. Stop on a rule (decision#stop-on-a-rule). Run: <do command>.
 4. VERIFY: an agent that did none of the work (principles-verify#fresh-reviewer);

@@ -1,6 +1,6 @@
 ---
 name: functional-design
-description: "Use before building behavior users or systems see (module, flow, amounts, access, refusals), for a functional spec, or before asking about a rule a law or standard may settle. Writes one page of id'd rules, each test-cited. Not for refactors, fixes, a vague goal (queue-and-intent#intent) or restating a request (in-your-own-words)."
+description: "Use before building behavior users or systems see (module, flow, amounts, access, refusals), for a functional spec, or before asking about a rule a law or standard may settle. Writes one page of id'd rules, each test-cited. Not for refactors, fixes, a vague goal (backlog#intent) or restating a request (in-your-own-words)."
 disable-model-invocation: true
 ---
 

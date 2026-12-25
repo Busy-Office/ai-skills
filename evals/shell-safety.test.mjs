@@ -12,9 +12,9 @@ const P = "$(touch MARK)";
 const LOOP = "run /loop every hour\n";
 
 const CASES = {
-  "queue-and-intent#queue: queue file name": ["queue-and-intent/queue/scripts/queue.mjs", {
+  "backlog#queue: queue file name": ["backlog/queue/scripts/queue.mjs", {
     [`docs/backlog-${P}.md`]: "# Backlog\n\n- [ ] Export the monthly invoice list as a file for accountants\n" }],
-  "queue-and-intent#intent: intent file name": ["queue-and-intent/intent/scripts/intent.mjs", {
+  "backlog#intent: intent file name": ["backlog/intent/scripts/intent.mjs", {
     [`docs/vision-${P}.md`]: "# Vision\n\n## Purpose\n\nHelp small firms close their books every month.\n" }],
   "loop-audit#economist: loop skill folder name": ["loop-audit/economist/scripts/weight.mjs", {
     [`.claude/skills/loop-${P}/SKILL.md`]: "---\nname: loop\ndescription: loop\n---\nEvery tick read this.\n", "CLAUDE.md": LOOP }],

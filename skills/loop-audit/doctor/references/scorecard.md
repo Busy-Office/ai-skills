@@ -46,7 +46,7 @@ escalation channel is not fit because its documents are tidy.
 
 ## Queue sharpness
 
-Only when the loop has a queue. Report two numbers and a list, and hand the list to `queue-and-intent#queue`;
+Only when the loop has a queue. Report two numbers and a list, and hand the list to `backlog#queue`;
 rewording items is its job.
 
 - **Stated acceptance:** the share of open items with an explicit acceptance line or exit test.

@@ -71,7 +71,7 @@ ADRs and decision notes, intent documents, research output, design rationale.
 
 **Keep out** what must be current: the queue, the loop's status file, anything
 the loop writes each tick. A notebook is a snapshot — a stale backlog answered
-confidently is worse than no answer, and `queue-and-intent#queue` reads the real file anyway.
+confidently is worse than no answer, and `backlog#queue` reads the real file anyway.
 
 **The rule of thumb:** if re-reading it next month would still be right, it
 belongs here. If it changes every tick, it does not.

@@ -6,7 +6,7 @@ are adapted from MIT-licensed upstream work. Their copyright and permission noti
 
 | skill in this plugin | upstream | copyright | license |
 |---|---|---|---|
-| `skills/automate-me/` | `automate-me` from pstack ([cursor/plugins](https://github.com/cursor/plugins)), as ported to Claude Code by [pstack-claude](https://github.com/michael-denyer/pstack-claude) v0.9.90 | © 2026 Lauren Tan (pstack); © 2026 Michael Denyer (the port's changes) | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
+| `skills/user-prefs/` (named `skills/automate-me/` before 0.40.0) | `automate-me` from pstack ([cursor/plugins](https://github.com/cursor/plugins)), as ported to Claude Code by [pstack-claude](https://github.com/michael-denyer/pstack-claude) v0.9.90 | © 2026 Lauren Tan (pstack); © 2026 Michael Denyer (the port's changes) | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
 | `skills/correct/` | `correct` from the same source | © 2026 Lauren Tan; © 2026 Michael Denyer | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
 | `skills/blast-radius/` | `blast-radius` from the same source | © 2026 Lauren Tan; © 2026 Michael Denyer | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
 
@@ -45,6 +45,11 @@ Layout since 0.40.0: the principle skills are rule files in `skills/principles-*
 `skills/review/references/stripper.md`; the `deploy-agents` text is `skills/orchestrate/agents/`.
 The credits above follow that text to its new place. The plugin's own `jev` skill named above now
 ships as the optional companion plugin in `plugins/busy-office-jev/`.
+In 0.40.0 five skills were renamed for what they do, credits unchanged: `automate-me` is now
+`skills/user-prefs/` (upstream pstack's `automate-me`, MIT, as credited above), `make-verify-skill` is
+`skills/app-verify/` (adapted from pstack's `create-verification-skill` and
+`maintain-verification-skill`), `calibrate-skills` is `skills/tidy-skills/`, `solo-flow` is
+`skills/branch-and-land/`; `queue-and-intent` is `skills/backlog/`.
 
 ## Ideas credited, no text copied (0.23.0)
 

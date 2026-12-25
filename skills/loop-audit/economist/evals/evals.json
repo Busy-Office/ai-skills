@@ -16,7 +16,7 @@
         "Names the largest budget line that bought nothing",
         "Any subloop names its round cap and the change-the-approach rule",
         "Any gauntlet names k, where the bar is written, and an independent judge",
-        "Names the binding constraint and routes it to the actor, queue-and-intent#queue, or loop-audit#doctor",
+        "Names the binding constraint and routes it to the actor, backlog#queue, or loop-audit#doctor",
         "Quotes no transcript content — ids and numbers only",
         "Footer receipt: transcripts read, window, target repo untouched"
       ]

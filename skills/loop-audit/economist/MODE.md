@@ -129,7 +129,7 @@ were checked by hand.
 
 ### 9. Apply, only when asked
 
-Each prescription is a separate landing (its own batch, `solo-flow`), diff shown first. Never move
+Each prescription is a separate landing (its own batch, `branch-and-land`), diff shown first. Never move
 a file and change a rule in one landing.
 For the verifier seam, write `references/personas/verifier.md` into the target's
 `.claude/agents/verifier.md` with its four slots filled, plus the one rule that calls it before the

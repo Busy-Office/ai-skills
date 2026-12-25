@@ -15,7 +15,7 @@ it as `/busy-office:loop-audit <mode>`, or name it as `loop-audit#<mode>`.
 | `economist` | what the loop or its agents cost in tokens, whether it is worth running, why it redoes work, whether past runs used the right model, what sessions load first | [economist/MODE.md](economist/MODE.md) |
 | `atlas` | to see, map or diagram the loop or pipeline end to end, or an overview of the crew: each agent, what it is good at, when to summon it | [atlas/MODE.md](atlas/MODE.md) |
 
-The hand-offs between the modes, and to `queue-and-intent` and `orchestrate`, live in one map:
+The hand-offs between the modes, and to `backlog` and `orchestrate`, live in one map:
 [busy-office-mode's loop-family.md](../busy-office-mode/references/loop-family.md).
 
 Each mode's collector, references, evals and fixtures sit in its folder (`doctor/scripts/`,

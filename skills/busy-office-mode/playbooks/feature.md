@@ -2,7 +2,7 @@
 
 **The design is yours. Hand off the build, then check every claim it makes.**
 
-1. **Worktree.** Open a worktree and a branch for the batch (`solo-flow`). Write down the gate and
+1. **Worktree.** Open a worktree and a branch for the batch (`branch-and-land`). Write down the gate and
    the budget before any work (`decision#stop-on-a-rule`).
 2. **How.** Unsure how the part you will change works today → `busy-office:understand#how` first.
 3. `@pre-build` **Design.** The batch adds behavior a user or another system can see → `functional-design`.

@@ -26,7 +26,7 @@ user" for the person.
 
 1. **Pre-screen.** Count the user's corrections, overturned decisions, refused questions (met with
    the user's own words, a skip or a denial:
-   `node <plugin-dir>/skills/automate-me/scripts/asks.mjs`) and retries (the same command or edit
+   `node <plugin-dir>/skills/user-prefs/scripts/asks.mjs`) and retries (the same command or edit
    repeated after a failure). If all are zero and nothing in the period failed, say so in one line
    and stop. **Done when:** the four counts are shown.
 2. **Read with three fresh readers** in parallel (`principles-verify#fresh-reviewer`). Give each the
@@ -45,7 +45,7 @@ user" for the person.
 5. **Route.** What the lesson is about decides its owner:
    - work in general → an edit to a shared skill;
    - this project → the project's own skill or `AGENTS.md`;
-   - the user → one line in `~/.claude/retro-lessons.md` (one lesson per line; `automate-me` reads
+   - the user → one line in `~/.claude/retro-lessons.md` (one lesson per line; `user-prefs` reads
      it);
    - a mistake seen twice → `busy-office:correct`.
 

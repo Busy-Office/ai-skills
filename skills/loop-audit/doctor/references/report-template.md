@@ -57,7 +57,7 @@ flowchart LR
 | improvement | n | |
 | proportionality | n | |
 
-<If there is a queue:> **Sharpness:** stated acceptance <p>% · ambiguous <n> items → `queue-and-intent#queue`: <ids, file:line>.
+<If there is a queue:> **Sharpness:** stated acceptance <p>% · ambiguous <n> items → `backlog#queue`: <ids, file:line>.
 
 ## Findings
 

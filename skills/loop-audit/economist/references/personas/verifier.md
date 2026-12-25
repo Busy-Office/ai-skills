@@ -14,7 +14,7 @@ because its reviewer had only `Read, Grep, Glob` and could not run the test it r
 |---|---|---|
 | `{{CHECK_COMMAND}}` | the project's task file: `package.json` scripts, `Makefile`, `justfile`, `pyproject.toml`, `tox.ini`, `go.mod`, `Cargo.toml`, Gradle or Maven, `Gemfile`, `composer.json` | **stop: do not install the agent** |
 | `{{SCOPE_RULE}}` | how to narrow the run to the change: the touched workspace's suite, or the tests for the touched files when the change crosses workspaces or the workspace has no suite. The full suite is the coordinator's | run the tests for the touched files by name or path, and say so |
-| `{{ACCEPTANCE_SOURCE}}` | the queue file and field where the item's acceptance test is written | say the item states none, and send it back to `queue-and-intent#queue` |
+| `{{ACCEPTANCE_SOURCE}}` | the queue file and field where the item's acceptance test is written | say the item states none, and send it back to `backlog#queue` |
 | `{{RECORD_TARGET}}` | the file the loop already appends its tick record to | leave the record step out |
 
 No check command → report the gap as a finding instead. The project's first task is a runnable

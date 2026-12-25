@@ -110,5 +110,5 @@ a project that needs one is its own waste.
 
 **When:** thrash or rework concentrates on items with no acceptance test (`vagueItems`).
 
-**Shape:** stop prescribing for the actor and hand off to `queue-and-intent#queue` to re-rank and sharpen the top
+**Shape:** stop prescribing for the actor and hand off to `backlog#queue` to re-rank and sharpen the top
 items. A bigger model on an unstated target spends more to converge on nothing.

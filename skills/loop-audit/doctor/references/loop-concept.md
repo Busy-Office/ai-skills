@@ -49,7 +49,7 @@ Five jobs. One agent may hold several, but the verifier never shares the doer's 
 | role | job | default tier | rule |
 |---|---|---|---|
 | **picker** | choose the next item and its level | a second opinion's `pick` + `item-check` if present, else code (first unblocked in order) | never the strongest model |
-| **clarifier** | give an unclear item an object and a test | main | writes an **assumption** beside the item, never over an acceptance line a person wrote; an item with none gets a `proposed` one, and only reversible work proceeds on it (`queue-and-intent#queue` does this well) |
+| **clarifier** | give an unclear item an object and a test | main | writes an **assumption** beside the item, never over an acceptance line a person wrote; an item with none gets a `proposed` one, and only reversible work proceeds on it (`backlog#queue` does this well) |
 | **doer** | the work, with the skills it needs | main | may not change the acceptance test or the bar |
 | **verifier** | fresh context, default FAIL, PASS only on evidence it ran or read itself | small for mechanical checks, else main | always runs; a second opinion only tells it where to look hardest |
 | **planner** | propose the next slice from intent; run the milestone review | strongest | rare and high-leverage |
