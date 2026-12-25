@@ -18,13 +18,13 @@ applies it.
    | input | how |
    |---|---|
    | **uses** | this project's transcripts only (`rules#guard-the-context-window`). Count Skill calls, slash commands, and Read calls that open a file under `skills/<name>/` or `.agents/vendor/` (below): a run-by-hand skill is used by being read, so Skill calls alone report it as 0 |
-   | **size** | description words and characters (the startup budget), `SKILL.md` lines, and what the library adds to every session's start (`audit-harness#cost`, its `weight.mjs`) |
+   | **size** | description words and characters (the startup budget), `SKILL.md` lines, and what the library adds to every session's start (`check-tooling#cost`, its `weight.mjs`) |
    | **shape** | whether it states when it applies, a Done when per step, its hard stops, and a refusal or bar test |
    | **trigger collisions** | at most 3 should-fire and should-not-fire prompts per skill per round, kept with its evals, each in a fresh headless session from a scratch directory; two skills firing, or the wrong one, is a collision |
    | **duplicate rules** | the same rule in two skills or in two loaded files; quote both |
    | **layer fit** | `grep -n '<name>' <index>` on the router's skills table: one layer, matching what its body does |
-   | **global vs local** | a rule in `.agents/local/` that repeats one in `.agents/vendor/working-rules.md`, two local or vendored playbooks whose `when:` lines overlap, and promoted rows in `.agents/local/feedback.jsonl` with `recurred: true` (`reflect#feedback-ledger`) |
-   | **churn** | `git log --oneline -- <skills dir>/<name>` and the `reflect` proposals touching it |
+   | **global vs local** | a rule in `.agents/local/` that repeats one in `.agents/vendor/working-rules.md`, two local or vendored playbooks whose `when:` lines overlap, and promoted rows in `.agents/local/feedback.jsonl` with `recurred: true` (`lessons-learned#feedback-ledger`) |
+   | **churn** | `git log --oneline -- <skills dir>/<name>` and the `lessons-learned` proposals touching it |
 
    ```bash
    grep -rohE '"name":"Skill","input":\{"skill":"[^"]+"|<command-name>/[^<]+|"name":"Read","input":\{"file_path":"[^"]*/(skills/[^/"]+/|\.agents/vendor/[^"]+)' <dir> \
@@ -41,7 +41,7 @@ applies it.
    | **tighten description** | its length, or the prompts that fire it wrongly |
    | **firm up** | the missing part quoted: no Apply when, no Done when, no hard stop, or no refusal or bar test |
    | **split to references** | `SKILL.md` over about 80 lines, with the detail that belongs in `references/` named |
-   | **dissolve into check** | a prose rule a lint, type or gate can enforce outright, and that check sketched (`prevent-repeats`) |
+   | **dissolve into check** | a prose rule a lint, type or gate can enforce outright, and that check sketched (`fix-for-good`) |
    | **move layer** | the index row it sits in and the one it belongs in |
    | **merge into X** | both copies quoted, or the prompts that fire both |
    | **split** | two unrelated trigger sets in one description, both used |

@@ -2,7 +2,7 @@
 
 Detail for the `decide` skill. Two records, one fact each: `decisions.tsv` lists every decision;
 a decision record explains the few that are costly to reverse. The user's own answer log, if they
-keep one, is `learn-prefs`'s and is separate.
+keep one, is `how-i-work`'s and is separate.
 
 ## decisions.tsv
 

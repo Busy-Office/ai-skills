@@ -45,10 +45,10 @@ namespaced as `busy-office:<skill>`, so nothing collides with other skills of th
 /plugin install busy-office@busy-office-ai-skills
 ```
 
-Only `start` and its shortcuts (`explain`, `check-impact`, `review`, `reflect`) load
+Only `start` and its shortcuts (`explain`, `check-impact`, `review`, `lessons-learned`) load
 from their descriptions; they name every other skill, which Claude then reads. To run one
 yourself, type it: `/busy-office:show-status`, or with a mode: `/busy-office:prioritize next`.
-Every command is a verb, or a verb and its object, except `in-your-own-words`.
+Every command is named in plain words for the job it does.
 
 **Update.** The marketplace listing is cached; refresh it first:
 
@@ -88,7 +88,7 @@ node .agents/vendor/check-sync.mjs                     # inside the repository, 
   edit to it is caught). `check-sync` fails on a hand edit, a stray
   file, a raw `busy-office:` link anywhere under `.agents/`, or a local slot no playbook has.
 - `.agents/local/` is the repository's own and never touched: `playbooks/` (extending the vendored
-  ones by slot), `feedback.jsonl` (the `reflect` and `prevent-repeats` ledger) and `privacy-deny.txt` (names
+  ones by slot), `feedback.jsonl` (the `lessons-learned` and `fix-for-good` ledger) and `privacy-deny.txt` (names
   and table prefixes that must never leave it).
 - `promote` reads one confirmed, generic ledger row, runs `evals/privacy-scan.mjs` on it and prints
   a candidate report; it writes nothing into the plugin.
@@ -103,7 +103,7 @@ node .agents/vendor/check-sync.mjs                     # inside the repository, 
 | [explain](skills/explain/SKILL.md) | How part of a codebase works (overview, key parts, flow, locations, gotchas, traced to `file:line`), and why it is that way (git history and decision records, with the sources that came up empty) |
 | [check-impact](skills/check-impact/SKILL.md) | What a change breaks outside its diff, with the one fact its safety rests on proven by running code |
 | [review](skills/review/SKILL.md) | Fresh reviewers on another model family judge a diff, plan or report against the goal, by lens; sealed tests stay sealed; its no-comments pre-pass strips comments and fixes what they excused |
-| [reflect](skills/reflect/SKILL.md) | Lessons from a session, milestone or date range, each tied to a moment and routed to where it belongs; proposes only |
+| [lessons-learned](skills/lessons-learned/SKILL.md) | Lessons from a session, milestone or date range, each tied to a moment and routed to where it belongs; proposes only |
 
 ### Run by hand, by layer
 
@@ -112,17 +112,17 @@ node .agents/vendor/check-sync.mjs                     # inside the repository, 
 | Tools | [in-your-own-words](skills/in-your-own-words/SKILL.md) | You run it: says back your goal, the problem, its assumptions and what is out of scope, before anything is built |
 | | [write-spec](skills/write-spec/SKILL.md) | One page per batch of new behavior: rules with ids, each settled, default or open, each cited by a test |
 | | [prioritize](skills/prioritize/SKILL.md) | `purpose`: scores the project's purpose document and drafts a sharper one · `next`: ranks the queue against written intent, splits lanes, sharpens the top |
-| | [delegate](skills/delegate/SKILL.md) | `brief`: model, effort and brief per job · `workflow`: a multi-agent workflow as a graph, with a Workflow-script lint · `bakeoff`: builders on different model families race, blind judges pick, the winner may take a graft |
+| | [run-agents](skills/run-agents/SKILL.md) | `brief`: model, effort and brief per job · `workflow`: a multi-agent workflow as a graph, with a Workflow-script lint · `bakeoff`: builders on different model families race, blind judges pick, the winner may take a graft |
 | | [manage-git](skills/manage-git/SKILL.md) | Trunk-based branches, worktrees and release tags, for one worktree or several in parallel landing one at a time |
-| | [run-services](skills/run-services/SKILL.md) | Starts and cleans up development and test containers on the installed runtime (Docker, Podman or one you name); checks disk first |
+| | [run-containers](skills/run-containers/SKILL.md) | Starts and cleans up development and test containers on the installed runtime (Docker, Podman or one you name); checks disk first |
 | | [write-docs](skills/write-docs/SKILL.md) | Docs, decision records and diagrams: one truth per fact, records superseded not deleted, every drawn box cites its source |
 | | [show-status](skills/show-status/SKILL.md) | One page on where a project stands and what waits on people, from the records it already keeps |
 | | [verify-app](skills/verify-app/SKILL.md) | Writes and keeps a project skill that starts the real app, drives it and reads the result |
-| | [audit-harness](skills/audit-harness/SKILL.md) | Designs or audits the agent harness: agent-friendly commands, two-tier gate budgets, isolation, real-app verify, rules that hold, planted bugs every gate must catch, and what runs cost (tokens per commit, startup weight) |
+| | [check-tooling](skills/check-tooling/SKILL.md) | Designs or audits the agent harness: agent-friendly commands, two-tier gate budgets, isolation, real-app verify, rules that hold, planted bugs every gate must catch, and what runs cost (tokens per commit, startup weight) |
 | | [check-security](skills/check-security/SKILL.md) | A one-page threat model, then each control proved by a refusal test or probe: auth and AI agents, database and tenants, crypto and post-quantum readiness, infrastructure |
-| Reflect | [prevent-repeats](skills/prevent-repeats/SKILL.md) | Turns a mistake agents repeat into a check, proven to fail on a real past instance |
+| Reflect | [fix-for-good](skills/fix-for-good/SKILL.md) | Turns a mistake agents repeat into a check, proven to fail on a real past instance |
 | | [tidy-skills](skills/tidy-skills/SKILL.md) | Reviews a skill library as a whole (usage, trigger collisions, duplicate rules) and gives one verdict per skill |
-| | [learn-prefs](skills/learn-prefs/SKILL.md) | You run it: drafts a "How I work" section for your global `CLAUDE.md` from how you decide |
+| | [how-i-work](skills/how-i-work/SKILL.md) | You run it: drafts a "How I work" section for your global `CLAUDE.md` from how you decide |
 | Decision | [decide](skills/decide/SKILL.md) | Who decides what, how a disagreement is settled, an append-only `decisions.tsv` and lean decision records, which scope wins, and when rounds stop |
 | Optional | second opinion | Optional: any adapter that answers the [second-opinion contract](skills/decide/references/second-opinion.md); the companion plugin `busy-office-jev` is one |
 
@@ -143,16 +143,16 @@ to the scratchpad or a private claude.ai page. Some skills go further, and say s
 
 - **Write to your repository, only when you ask, with the diff shown first:** `prioritize#next` (the queue
   file), `prioritize#purpose` (the intent file and the line that points at it), `manage-git` (git rules in `AGENTS.md` or `CLAUDE.md`, and branch protection during setup),
-  `delegate#workflow` (a Workflow script, run only if you say so), `prevent-repeats` (code, checks and
+  `run-agents#workflow` (a Workflow script, run only if you say so), `fix-for-good` (code, checks and
   tests; it never pushes), and `review#no-comments` (deletes comments on the work branch and fixes the
   code they excused; the step before a review, never part of it).
 - **`show-status`** runs a manifest's `refresh` command only after you agree to it.
 - **`check-impact`** writes a small proof script in the scratchpad and runs it against your code.
 - **A second-opinion adapter** such as `busy-office-jev` sends what you allow to an outside service.
   It is a separate plugin and does nothing until you install it, give it a key and allow a repository.
-- **`reflect`** writes outside any repository: on your yes, it appends each lesson about you to
-  `~/.claude/retro-lessons.md`, which `learn-prefs` reads.
-- **`learn-prefs`** writes outside any repository: a section in your global `~/.claude/CLAUDE.md`,
+- **`lessons-learned`** writes outside any repository: on your yes, it appends each lesson about you to
+  `~/.claude/retro-lessons.md`, which `how-i-work` reads.
+- **`how-i-work`** writes outside any repository: a section in your global `~/.claude/CLAUDE.md`,
   only after you approve the diff. The rules it writes have sessions append to a local decision log
   that never leaves your machine.
 
@@ -211,6 +211,6 @@ them. Query a code graph for *where*; ask the notebook for *why*.
 
 ## License
 
-[MIT](LICENSE) © 2026 Busy Office. `learn-prefs`, `prevent-repeats` and `check-impact` are adapted from
+[MIT](LICENSE) © 2026 Busy Office. `how-i-work`, `fix-for-good` and `check-impact` are adapted from
 MIT-licensed pstack, and the mode, playbook and principle structure follows it; credits and the
 upstream license are in [NOTICE.md](NOTICE.md).

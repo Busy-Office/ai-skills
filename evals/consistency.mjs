@@ -156,6 +156,7 @@ const RETIRED = new Set([
   "busy-office-mode", "understand", "blast-radius", "retro", "functional-design",
   "backlog", "orchestrate", "branch-and-land", "containers", "app-verify", "security", "harness",
   "progress-dashboard", "correct", "user-prefs", "decision", "loop-audit",
+  "restate-goal", "learn-prefs", "prevent-repeats", "audit-harness", "reflect", "delegate", "run-services",
   "principles-verify", "principles-design", "principles-control", "principles-output",
   ...["attack-the-premise", "boundary-discipline", "decide-at-the-right-level", "encode-lessons-in-structure",
     "evolve-without-breaking", "explain-the-number", "fix-root-causes", "fresh-reviewer",

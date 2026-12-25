@@ -71,7 +71,7 @@ Pass requires, in addition to the shared list:
 ## Properties with no instrument yet
 
 - Whether the proposed order actually produces more shipped work (needs a
-  window of runs after adoption — that is `audit-harness#cost`'s measurement, not
+  window of runs after adoption — that is `check-tooling#cost`'s measurement, not
   this one).
 - Whether an item's value estimate is correct; the bar checks precedence and
   reasoning, not business judgment.

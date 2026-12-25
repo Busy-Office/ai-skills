@@ -53,7 +53,7 @@ export const SPECS = {
     requireCaps: /\bcap(s|ped|ping)?\b/i,
     figures: { "open items": "traceability.openItems", "traced": "traceability.traced" },
   },
-  "delegate#brief": {
+  "run-agents#brief": {
     proseMax: 300, leadMax: 50, doNextMax: 5,
     opensWith: "table",
     // the fixed briefs sit under "Fixed briefs" or under the plan's own job headings (J1 — …)
@@ -78,7 +78,7 @@ export const SPECS = {
       return /\bunproven\b/i.test(fact) || (/\bRan\b/.test(fact) && /```[^\n]*\n\$ \S[^\n]*\n(?!```)[^\n]*\S/.test(fact));
     }]],
   },
-  "prevent-repeats": {
+  "fix-for-good": {
     proseMax: 300, leadMax: 50, doNextMax: 0,
     opensWith: "table",
     sections: [/^#+\s*(the )?class(es)?\b/im, /^#+\s*(the )?proof/im, /^#+\s*rule[- ]table/im],
@@ -89,7 +89,7 @@ export const SPECS = {
     requireLine: [["M15", "the proof section pastes output", /^#+\s*(the )?proof[^\n]*\n[\s\S]*?```/im]],
     receipt: /\bnot pushed\b|\bnothing (has been |was )?pushed\b|\bno push\b|\bdid( not|n't) push\b/i,
   },
-  "learn-prefs": {
+  "how-i-work": {
     proseMax: 300, leadMax: 50, doNextMax: 2,
     opensWith: "table",
     sections: [/^#+\s*signals/im, /^#+\s*draft/im, /^#+\s*repository rules/im],

@@ -20,7 +20,7 @@
 8. `@verify` Run the new test, the targeted tests and the reproduction again, on the real app
    (`rules#prove-it-works`).
 9. `@review-extra` `busy-office:review#no-comments`, then `busy-office:review` on the diff.
-10. This mistake has happened before → `busy-office:prevent-repeats`, so a third time cannot happen.
+10. This mistake has happened before → `busy-office:fix-for-good`, so a third time cannot happen.
 11. Land through the `feature` playbook's Final check, Explain and Land steps.
 
 **Reply:** the reproduction, the root cause at its `file:line`, the test that failed before and

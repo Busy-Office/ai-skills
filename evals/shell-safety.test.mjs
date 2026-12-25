@@ -16,7 +16,7 @@ const CASES = {
     [`docs/backlog-${P}.md`]: "# Backlog\n\n- [ ] Export the monthly invoice list as a file for accountants\n" }],
   "prioritize#purpose: intent file name": ["prioritize/purpose/scripts/intent.mjs", {
     [`docs/vision-${P}.md`]: "# Vision\n\n## Purpose\n\nHelp small firms close their books every month.\n" }],
-  "audit-harness#cost: loop skill folder name": ["audit-harness/scripts/weight.mjs", {
+  "check-tooling#cost: loop skill folder name": ["check-tooling/scripts/weight.mjs", {
     [`.claude/skills/loop-${P}/SKILL.md`]: "---\nname: loop\ndescription: loop\n---\nEvery tick read this.\n", "CLAUDE.md": LOOP }],
   "show-status: github setting": ["show-status/scripts/collect.mjs", {
     ".claude/progress.json": JSON.stringify({ github: "a/b; touch MARK #" }), "README.md": "# App\n" }],

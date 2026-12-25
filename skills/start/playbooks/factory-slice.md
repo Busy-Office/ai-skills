@@ -5,11 +5,11 @@
 A coordinator hands this run a slice of larger work. It runs non-interactively: a question it
 cannot settle from the brief, the repository or `decide` is a `BLOCKED` result, not a pause.
 
-1. **Read the brief.** It has all six fields of `delegate#brief`: Goal, Where, Do not touch,
+1. **Read the brief.** It has all six fields of `run-agents#brief`: Goal, Where, Do not touch,
    Decisions (verbatim), Test, Report. A field missing or vague → return `BLOCKED` naming the field;
    never fill it with a guess.
 2. **Isolate.** Work only in the worktree and branch the brief names, with your own database name,
-   port and temp folder (`run-services`' per-worker twin, `rules#separate-before-serializing`).
+   port and temp folder (`run-containers`' per-worker twin, `rules#separate-before-serializing`).
    Touch nothing in Do not touch.
 3. **Gate and budget.** Write the gate (the brief's Test commands) and the budget before any work
    (`decide#stop-on-a-rule`).
@@ -30,9 +30,9 @@ cannot settle from the brief, the repository or `decide` is a `BLOCKED` result, 
    artifacts before trusting the slice.
 
 **After the slice: the coordinator.** Once the slice lands, or stops on a rule, the coordinator runs
-`reflect` on it. A clean first-pass slice ends at its pre-screen in one line; otherwise `reflect` appends
+`lessons-learned` on it. A clean first-pass slice ends at its pre-screen in one line; otherwise `lessons-learned` appends
 each finding tied to a moment as a candidate to `.agents/local/feedback.jsonl` and runs any due
-28-day rechecks (`reflect#feedback-ledger`).
+28-day rechecks (`lessons-learned#feedback-ledger`).
 
 **Reply:** `PASS`, `ISSUES` or `BLOCKED`; the commit SHA; the gate results (Ran); the review
 verdict, its model and the writer's family; what is still open; and what the coordinator must

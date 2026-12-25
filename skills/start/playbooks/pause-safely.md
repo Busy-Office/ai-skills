@@ -11,7 +11,7 @@ pause.
 4. Write the resume note to a file: the goal, what is done with its evidence, what is in flight,
    the next step, key files, gotchas, and open questions for the user. Point at the goal file or
    decision log instead of copying them.
-5. Offer `reflect` for the session.
+5. Offer `lessons-learned` for the session.
 
 **Reply:** where you stopped, the commits and whether the tree is clean, where the note is, and the
 first action on resume.

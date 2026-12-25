@@ -4,7 +4,7 @@ Enter the `busy-office:start` skill when a task touches more than one file, chan
 
 Otherwise work directly: a contained one-file change, a lookup or a question.
 
-When the intent is already specific, enter that skill directly: `busy-office:explain` (how X works, or why it is this way), `busy-office:review`, `busy-office:check-impact`, `busy-office:reflect`.
+When the intent is already specific, enter that skill directly: `busy-office:explain` (how X works, or why it is this way), `busy-office:review`, `busy-office:check-impact`, `busy-office:lessons-learned`.
 
 The other busy-office skills and the shared `rules` are run by hand, so they are not in your skill list. When a busy-office skill names one, read it from `../<name>/SKILL.md` next to that skill's folder; a name `<skill>#<part>` is one part of that skill, listed in its table.
 

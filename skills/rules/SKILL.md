@@ -37,7 +37,7 @@ live in `decide`.
 
 | rule | apply when |
 |---|---|
-| [guard-the-machine](references/guard-the-machine.md) | Apply before spawning agents, fanning out a workflow script, running a full suite or long command, or writing an agent's shell commands: at most 3 agents unless the user opts into more, one full suite at a time, short local commands that cannot hang. Not for picking a model (delegate#brief). |
+| [guard-the-machine](references/guard-the-machine.md) | Apply before spawning agents, fanning out a workflow script, running a full suite or long command, or writing an agent's shell commands: at most 3 agents unless the user opts into more, one full suite at a time, short local commands that cannot hang. Not for picking a model (run-agents#brief). |
 | [guard-the-context-window](references/guard-the-context-window.md) | Apply when a task means reading a lot (a search across many files, long logs, transcripts, a big diff) or the session runs long: bulk reading goes to a subagent or script; keep the summary. Not for reading one known short file. |
 | [standard-first](references/standard-first.md) | Apply before writing a domain rule, or asking the user one, that an outside authority may settle (rounding, retention, corrections, formats; a law, a standard, how established products behave): open sources by authority, quote them, label each point settled, default or open. Not for technical choices. |
 
@@ -47,4 +47,4 @@ live in `decide`.
 |---|---|
 | [names-first](references/names-first.md) | Apply when writing anything a person will read (a reply, summary, question, page or approval request): say what a thing is in plain words first, then its code, id or path. Not for machine files, configs or command lines. |
 | [write-nothing-unasked](references/write-nothing-unasked.md) | Apply when reviewing or auditing someone else's project or loop ("look at my repo", "audit my loop"): write nothing into it, run none of its code unless asked, read bounded, and leave a receipt. Not for changing a project the user asked you to change (start). |
-| [encode-lessons-in-structure](references/encode-lessons-in-structure.md) | Apply when the same mistake or correction happens twice ("I already told you", "again"), or you would write an instruction that already exists: make it a type, a check or a test; prose only for judgment calls. Not for running the repair (prevent-repeats) or finding lessons in a session (reflect). |
+| [encode-lessons-in-structure](references/encode-lessons-in-structure.md) | Apply when the same mistake or correction happens twice ("I already told you", "again"), or you would write an instruction that already exists: make it a type, a check or a test; prose only for judgment calls. Not for running the repair (fix-for-good) or finding lessons in a session (lessons-learned). |

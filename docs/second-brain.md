@@ -4,7 +4,7 @@ Nothing in this plugin requires it. Every skill works with no second brain at
 all, and none of them will nag you for one. This is for the case where you have
 run these skills a few times and noticed the same gap:
 
-> A cost review (`audit-harness#cost`) ends with *"re-run on the next window and compare
+> A cost review (`check-tooling#cost`) ends with *"re-run on the next window and compare
 > tokens per commit"* — and there is nowhere the previous review lives.
 
 The artifacts these skills produce are a **time series**. A run review, a weight

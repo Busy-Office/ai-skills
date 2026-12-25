@@ -6,7 +6,7 @@
    the budget before any work (`decide#stop-on-a-rule`).
 2. **How.** Unsure how the part you will change works today → `busy-office:explain#how` first.
 3. `@pre-build` **Design.** The batch adds behavior a user or another system can see → `write-spec`.
-4. **Build.** Brief one builder with `delegate#brief`: the goal, the worktree, the user's decisions
+4. **Build.** Brief one builder with `run-agents#brief`: the goal, the worktree, the user's decisions
    word for word, the targeted tests, and a report with every claim graded.
 5. `@verify` **Verify claims.** Re-run each Ran claim and open each Read citation, yourself or through a
    cheap agent, and check the real app (`rules#prove-it-works`). A claim that does not hold is

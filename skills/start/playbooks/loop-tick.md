@@ -3,7 +3,7 @@
 **One unattended run: pick, do, verify, record, stop. No one is watching.**
 
 1. Load the loop's rules (the repository's loop file) and the resume state. Load nothing else at
-   wake; `audit-harness#cost` measures what a wake costs.
+   wake; `check-tooling#cost` measures what a wake costs.
 2. Pick one item (a second opinion's pick judgment, when one is installed:
    `decide#second-opinion`). An item that is not yet a task goes back to the queue with its
    question (`prioritize#next`).

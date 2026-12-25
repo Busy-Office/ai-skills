@@ -1,6 +1,6 @@
 ---
 name: show-status
-description: "Load when someone asks how a git project is going: \"where are we\", \"what's blocked\", \"what's waiting on me\", \"what's left\", a status update or a refreshed status page. Builds one page from the project's records. Not for lessons learned (reflect), loop cost or loop design reviews."
+description: "Load when someone asks how a git project is going: \"where are we\", \"what's blocked\", \"what's waiting on me\", \"what's left\", a status update or a refreshed status page. Builds one page from the project's records. Not for lessons learned (lessons-learned), loop cost or loop design reviews."
 disable-model-invocation: true
 ---
 

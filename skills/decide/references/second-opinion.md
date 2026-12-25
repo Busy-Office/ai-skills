@@ -12,7 +12,7 @@ each with a typed answer, its reasons, and the model that answered:
 | judgment | asked by | given | answers |
 |---|---|---|---|
 | `health` | a loop setup, before relying on it | nothing | set up, or what is missing |
-| `completion` | `review`, `prevent-repeats`, a stop rule's "done?" | the goal, the gate output, the diff summary | PASS, REVIEW or FAIL; claim outruns evidence |
+| `completion` | `review`, `fix-for-good`, a stop rule's "done?" | the goal, the gate output, the diff summary | PASS, REVIEW or FAIL; claim outruns evidence |
 | `rules-check` | `review`, a loop after the doer | the diff summary, the key files, one rule per question | complies, violates, not enough evidence |
 | `choice` | the decide loop, a goal run | a framed question with its options | an option and its confidence |
 | `pick`, `item-check` | a loop tick | the queue items and the intent | the next item; clear, needs clarifying or needs a person |

@@ -18,13 +18,13 @@ GitHub `Busy-Office/ai-skills`). A change here reaches every project that instal
   (e.g. …)". A step a repository may override carries a named slot (`@pre-build`, `@verify`,
   `@review-extra`, `@pre-land`, `@land`). This repository's own release playbook is
   `.agents/playbooks/plugin-release.md`.
-- Naming: every skill is an imperative verb, or a verb and its object, in the words a user would
-  say (`start`, `explain`, `check-impact`, `write-spec`, `manage-git`). Mode names are plain words
-  too (`prioritize#next`, `delegate#brief`). Two exceptions: `in-your-own-words`, kept because the
-  phrase says what it does, and `rules`, a reference pack that is never a command.
-- Five layers: entry (`start`, `explain`, `check-impact`, `review`, `reflect`), playbooks, tool
-  skills plus the `rules` pack, reflect (`reflect`, `prevent-repeats`, `tidy-skills`,
-  `learn-prefs`), and `decide` across all of them. Optional: a second opinion through the adapter
+- Naming: every skill is named in plain words a user would say for the job, most of them a verb
+  and its object (`check-impact`, `write-spec`, `run-agents`, `fix-for-good`), some a phrase
+  (`in-your-own-words`, `how-i-work`, `lessons-learned`). Mode names are plain words too
+  (`prioritize#next`, `run-agents#brief`). `rules` is a reference pack, never a command.
+- Five layers: entry (`start`, `explain`, `check-impact`, `review`, `lessons-learned`), playbooks, tool
+  skills plus the `rules` pack, reflect (`lessons-learned`, `fix-for-good`, `tidy-skills`,
+  `how-i-work`), and `decide` across all of them. Optional: a second opinion through the adapter
   contract (`decide#second-opinion`).
 - The marketplace ships two plugins. `busy-office` (this root) never depends on the second:
   `busy-office-jev` (`plugins/busy-office-jev/`, its own manifest, hook, settings and `bin/jev`)
@@ -79,7 +79,7 @@ repository's steps.
 3. Commit as `<version>: <what changed>`, rebased onto `main`. The rebase moved the tip → run
    the checks again on it.
 4. Ask the owner one yes/no naming the version and the tip: a release publishes to everyone who has
-   the plugin. Not asked (owner, 2026-12-20) when `learn-prefs` predicts yes at 0.8 or more and the
+   the plugin. Not asked (owner, 2026-12-20) when `how-i-work` predicts yes at 0.8 or more and the
    release is a fix, a measurement, a document or an addition the next release can undo; report the
    prediction and why. Always asked: removing or breaking what users rely on, widening what a tool
    may do or send, keys, licenses, pricing, a new direction.

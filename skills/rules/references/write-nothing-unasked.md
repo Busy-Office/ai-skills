@@ -1,7 +1,7 @@
 # Write nothing unasked
 
-**Apply when** you review or audit a project or loop you were not asked to change: `audit-harness`,
-`prioritize#next`, `prioritize#purpose`, or `delegate#workflow` in review mode.
+**Apply when** you review or audit a project or loop you were not asked to change: `check-tooling`,
+`prioritize#next`, `prioritize#purpose`, or `run-agents#workflow` in review mode.
 `explain#how`, `explain#why`, `review` and `check-impact` set their own rules.
 
 **The rule.** The asker is not adopting a tool; the review costs their project nothing.

@@ -5,7 +5,7 @@ Module of the `check-security` skill. Each rule ends in the probe or test that p
 ## Network exposure
 
 - **Databases, caches and admin consoles bind to localhost or a private network, never a public
-  address** (`run-services` binds ports to `127.0.0.1`). *Probe:* a connection from outside the
+  address** (`run-containers` binds ports to `127.0.0.1`). *Probe:* a connection from outside the
   private network to the database port fails.
 
 ## Containers

@@ -9,7 +9,7 @@ worktree, a database, a port, a cache, a temp folder) and the first idea is a lo
 - **Ask whether they need to share it at all.** Most collisions come from sharing by accident: one
   checkout for two agents, one test database for two suites, one fixed port, one scratch file.
 - **Give each worker its own copy first:** a worktree or branch each, a database or schema each, a
-  port picked per worker, a temp folder each (the `run-services` skill's per-worker twin). Merge the
+  port picked per worker, a temp folder each (the `run-containers` skill's per-worker twin). Merge the
   results at one named point.
 - **Serialize only what is truly one thing:** the main branch, a production record, an outside
   account, a rate-limited service. Then one owner holds it, and the lock or queue says who waits

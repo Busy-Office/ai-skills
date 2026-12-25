@@ -6,8 +6,8 @@ are adapted from MIT-licensed upstream work. Their copyright and permission noti
 
 | skill in this plugin | upstream | copyright | license |
 |---|---|---|---|
-| `skills/learn-prefs/` (named `skills/automate-me/` before 0.40.0) | `automate-me` from pstack ([cursor/plugins](https://github.com/cursor/plugins)), as ported to Claude Code by [pstack-claude](https://github.com/michael-denyer/pstack-claude) v0.9.90 | © 2026 Lauren Tan (pstack); © 2026 Michael Denyer (the port's changes) | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
-| `skills/prevent-repeats/` (named `skills/correct/` before 0.40.0) | `correct` from the same source | © 2026 Lauren Tan; © 2026 Michael Denyer | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
+| `skills/how-i-work/` (named `skills/automate-me/` before 0.40.0) | `automate-me` from pstack ([cursor/plugins](https://github.com/cursor/plugins)), as ported to Claude Code by [pstack-claude](https://github.com/michael-denyer/pstack-claude) v0.9.90 | © 2026 Lauren Tan (pstack); © 2026 Michael Denyer (the port's changes) | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
+| `skills/fix-for-good/` (named `skills/correct/` before 0.40.0) | `correct` from the same source | © 2026 Lauren Tan; © 2026 Michael Denyer | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
 | `skills/check-impact/` (named `skills/blast-radius/` before 0.40.0) | `blast-radius` from the same source | © 2026 Lauren Tan; © 2026 Michael Denyer | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
 
 The three skills were rewritten for this plugin rather than copied: dependencies on other pstack
@@ -48,13 +48,13 @@ each text to its new place:
 | the `principle-*` skills | rule files in `skills/rules/references/` (deciding rules in `skills/decide/references/`) |
 | the `how` and `why` skills | the two modes of `skills/explain/` |
 | `skills/no-comments/` and its keep list | `skills/review/references/no-comments.md` and `stripper.md` |
-| the `deploy-agents` fan-out rules | `skills/delegate/brief/` |
-| `automate-me` | `skills/learn-prefs/` |
-| `correct` | `skills/prevent-repeats/` |
+| the `deploy-agents` fan-out rules | `skills/run-agents/brief/` |
+| `automate-me` | `skills/how-i-work/` |
+| `correct` | `skills/fix-for-good/` |
 | `blast-radius` | `skills/check-impact/` |
 | `skills/make-verify-skill/` | `skills/verify-app/` |
 | the `review` challenge mode | `skills/review/` (unchanged) |
-| `skills/retro/` (idea credit below) | `skills/reflect/` |
+| `skills/retro/` (idea credit below) | `skills/lessons-learned/` |
 | this plugin's own `jev` skill | the optional companion plugin in `plugins/busy-office-jev/` |
 
 ## Ideas credited, no text copied (0.23.0)

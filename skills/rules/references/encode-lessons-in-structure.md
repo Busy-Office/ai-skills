@@ -18,9 +18,9 @@ instruction a second time.
   `CLAUDE.md` or the skill that held it.
 - **Prove the new check bites** (`rules#test-behavior-not-implementation`).
 - **A lint rule is a tripwire.** Adding or tightening one is yours; loosening one is the user's
-  call. How to write one: `prevent-repeats`.
+  call. How to write one: `fix-for-good`.
 
-`prevent-repeats` runs the full procedure on a repository.
+`fix-for-good` runs the full procedure on a repository.
 
 **Why.** A line in an instruction file enforces nothing. Nothing fails when an agent skips it, and
 the next agent sees only the files it opened.
