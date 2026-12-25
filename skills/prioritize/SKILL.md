@@ -1,6 +1,6 @@
 ---
 name: prioritize
-description: "Use when a project's purpose, vision or objectives need sharpening or a loop needs a north star (purpose), or when someone asks what to work on next, wants the backlog or roadmap re-ranked, or a loop keeps picking work it cannot finish (next). Not for one task's goal (restate-goal)."
+description: "Use when a project's purpose, vision or objectives need sharpening or a loop needs a north star (purpose), or when someone asks what to work on next, wants the backlog or roadmap re-ranked, or a loop keeps picking work it cannot finish (next). Not for one task's goal (in-your-own-words)."
 disable-model-invocation: true
 ---
 

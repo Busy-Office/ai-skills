@@ -153,7 +153,7 @@ const RETIRED = new Set([
   "how", "why", "sharpen-intent", "requeue", "deploy-agents", "graph-engineer", "no-comments",
   "loop-doctor", "loop-economist", "loop-atlas",
   "automate-me", "calibrate-skills", "solo-flow", "make-verify-skill", "queue-and-intent",
-  "busy-office-mode", "understand", "blast-radius", "retro", "in-your-own-words", "functional-design",
+  "busy-office-mode", "understand", "blast-radius", "retro", "functional-design",
   "backlog", "orchestrate", "branch-and-land", "containers", "app-verify", "security", "harness",
   "progress-dashboard", "correct", "user-prefs", "decision", "loop-audit",
   "principles-verify", "principles-design", "principles-control", "principles-output",

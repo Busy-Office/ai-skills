@@ -20,8 +20,8 @@ GitHub `Busy-Office/ai-skills`). A change here reaches every project that instal
   `.agents/playbooks/plugin-release.md`.
 - Naming: every skill is an imperative verb, or a verb and its object, in the words a user would
   say (`start`, `explain`, `check-impact`, `write-spec`, `manage-git`). Mode names are plain words
-  too (`prioritize#next`, `delegate#brief`). `rules` is the one exception: a reference pack, never
-  a command.
+  too (`prioritize#next`, `delegate#brief`). Two exceptions: `in-your-own-words`, kept because the
+  phrase says what it does, and `rules`, a reference pack that is never a command.
 - Five layers: entry (`start`, `explain`, `check-impact`, `review`, `reflect`), playbooks, tool
   skills plus the `rules` pack, reflect (`reflect`, `prevent-repeats`, `tidy-skills`,
   `learn-prefs`), and `decide` across all of them. Optional: a second opinion through the adapter

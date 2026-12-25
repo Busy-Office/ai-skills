@@ -48,7 +48,7 @@ namespaced as `busy-office:<skill>`, so nothing collides with other skills of th
 Only `start` and its shortcuts (`explain`, `check-impact`, `review`, `reflect`) load
 from their descriptions; they name every other skill, which Claude then reads. To run one
 yourself, type it: `/busy-office:show-status`, or with a mode: `/busy-office:prioritize next`.
-Every command is a verb, or a verb and its object.
+Every command is a verb, or a verb and its object, except `in-your-own-words`.
 
 **Update.** The marketplace listing is cached; refresh it first:
 
@@ -109,7 +109,7 @@ node .agents/vendor/check-sync.mjs                     # inside the repository, 
 
 | layer | skill | what it is for |
 |---|---|---|
-| Tools | [restate-goal](skills/restate-goal/SKILL.md) | You run it: says back your goal, the problem, its assumptions and what is out of scope, before anything is built |
+| Tools | [in-your-own-words](skills/in-your-own-words/SKILL.md) | You run it: says back your goal, the problem, its assumptions and what is out of scope, before anything is built |
 | | [write-spec](skills/write-spec/SKILL.md) | One page per batch of new behavior: rules with ids, each settled, default or open, each cited by a test |
 | | [prioritize](skills/prioritize/SKILL.md) | `purpose`: scores the project's purpose document and drafts a sharper one · `next`: ranks the queue against written intent, splits lanes, sharpens the top |
 | | [delegate](skills/delegate/SKILL.md) | `brief`: model, effort and brief per job · `workflow`: a multi-agent workflow as a graph, with a Workflow-script lint · `bakeoff`: builders on different model families race, blind judges pick, the winner may take a graft |

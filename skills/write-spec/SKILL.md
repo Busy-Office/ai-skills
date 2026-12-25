@@ -1,6 +1,6 @@
 ---
 name: write-spec
-description: "Use before building behavior users or systems see (module, flow, amounts, access, refusals), for a functional spec, or before asking about a rule a law or standard may settle. Writes one page of id'd rules, each test-cited. Not for refactors, fixes, a vague goal (prioritize#purpose) or restating a request (restate-goal)."
+description: "Use before building behavior users or systems see (module, flow, amounts, access, refusals), for a functional spec, or before asking about a rule a law or standard may settle. Writes one page of id'd rules, each test-cited. Not for refactors, fixes, a vague goal (prioritize#purpose) or restating a request (in-your-own-words)."
 disable-model-invocation: true
 ---
 

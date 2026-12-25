@@ -3,7 +3,7 @@
 **Work through a decision tree with the user, one round at a time.**
 
 1. Before the first round's questions, say back what the user wants in the four parts of
-   `restate-goal`. Do not stop for an answer; the user corrects it only where it is wrong.
+   `in-your-own-words`. Do not stop for an answer; the user corrects it only where it is wrong.
 2. Draw the tree: the decision and the questions it depends on, ordered so each answer unlocks the
    next.
 3. Settle yourself whatever evidence can settle (`decide#decide-at-the-right-level`). Only what
