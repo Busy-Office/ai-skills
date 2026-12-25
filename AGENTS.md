@@ -54,6 +54,9 @@ single-skill symlink in the README is for people who do not install the plugin.)
     node evals/consistency.mjs       # the collectors agree; every named skill exists (its header says where it looks)
     node evals/visibility-check.mjs  # only the five entry skills load at startup, within 2,000 description chars
     node evals/visibility-check.mjs --self-test  # the visibility check fails when it should
+    node --test scripts/sync.test.mjs    # sync, check-sync and promote on throwaway repositories
+    node evals/privacy-scan.mjs --self-test  # the privacy scan catches paths, secrets, deny-listed names
+    node evals/privacy-scan.mjs --skip-tests skills evals scripts hooks bin .agents .claude-plugin README.md AGENTS.md NOTICE.md  # nothing private ships
 
 Run them one at a time (`principles-control#guard-the-machine`).
 

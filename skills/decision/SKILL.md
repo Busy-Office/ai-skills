@@ -45,15 +45,21 @@ whoever spoke last.
 
 ## Scope: which rule wins
 
-1. The user's request in this session.
-2. The user's own instructions (their CLAUDE.md or AGENTS.md).
-3. The repository's own rules, playbooks and skills (local).
-4. This plugin's skills (global).
-5. Defaults.
+1. **Hard safety walls and invariants:** what the repository or the user marks as never to be
+   weakened (protected paths, sealed tests, money and access rules, the reserved kinds). Never
+   weakened silently: a request in this session changes one only when it names the wall it changes
+   and the user confirms it.
+2. **The repository's own rules, playbooks and skills (local)**, such as its AGENTS.md and
+   `.agents/local/`.
+3. **The user's personal instructions (user-global)**, such as `~/.claude/CLAUDE.md`.
+4. **This plugin's skills (global).**
+5. **Defaults.**
 
-A local rule that changes a global one names the rule it replaces. A local decision stays local; it
-becomes global only when it names no project and passes review. A global skill never names a
-project's paths, tables or people.
+A direct request in this session steers the task within 2 to 5. A personal preference never silently
+overrides a repository's rule; when they conflict, follow the repository and say so. A local rule
+that changes a global one names the rule it replaces. A local decision stays local; it becomes
+global only when it names no project and passes review. A global skill never names a project's
+paths, tables or people.
 
 ## Stop on a rule
 

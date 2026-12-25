@@ -31,16 +31,31 @@ One append-only file per repository, at the path its rules name (for example
 Only for a decision someone would later undo without knowing why: a contract, stored data, a
 dependency, an architecture choice, a reserved kind. Everything else is one row in the file above.
 
-At most 15 lines, numbered in the folder the repository keeps them in:
+About 25 to 40 lines, numbered in the folder the repository keeps them in:
 
 ```
 # <number>. <the decision, as a statement>
 Status: proposed | accepted | superseded by <number>
-Context: <the forces, two or three lines>
-Decision: <what we do, one or two lines>
-Consequences: <what gets easier, what gets harder>
-Evidence: <links or file:line, each graded>
+Date: YYYY-MM-DD    Row: D-<n>
+
+## Problem
+<the forces and the constraint that made a choice necessary, a few lines>
+
+## Decision
+<what we do, and the evidence that settled it, each item graded>
+
+## Rejected options
+- <option>: <why not, one line each>
+
+## How to undo
+<what reversing it would take: the data, callers or contracts it touches, and the cost>
 ```
 
-An accepted record is never rewritten: change only its status line and name what supersedes it
-(`write-docs`). Its `decisions.tsv` row points to it.
+Keep it short enough to read in a minute; detail lives in the code, the tests and the `decisions.tsv`
+row.
+
+**When it changes.** An accepted record is never rewritten. Replaced by a newer decision → change
+only its status line to `superseded by <number>` and name the new record (`write-docs`). Obsolete,
+with nothing left that depends on it (the code, data or contract is gone) → delete the file; git
+history is the archive, and a new `decisions.tsv` row records the deletion. Its `decisions.tsv` row
+points to it while it exists.

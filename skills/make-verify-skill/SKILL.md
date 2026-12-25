@@ -78,5 +78,33 @@ the project lands.
   not reach and the prerequisite that blocked it. Say whether the outcome is clean, changed or
   blocked.
 
+## Daily drift check
+
+A read-only run the project schedules once a day (its own scheduler, routine or loop), so drift is
+found before a change needs the skill.
+
+1. **Source check, read-only:** for each feature entry, open the files its handles point at (routes,
+   labels, command names, ports, seed data) and note each handle that no longer matches.
+2. **Live pass:** start, check, drive every feature and observe, exactly as the skill says, on a
+   copy it started; then stop and keep the evidence.
+3. **Verdict, one of three:**
+   - `clean`: every handle matched and every feature passed.
+   - `changed`: a handle moved or a feature failed for a cause outside the app (a renamed command, a
+     new port). It opens a maintenance pass above; the daily run itself edits nothing.
+   - `blocked`: the app did not start or a prerequisite is missing; name it.
+   A feature that failed because the app is wrong is a bug report, never `changed`.
+
+It never edits product code or the skill, never pushes, and writes only its evidence and one line
+per run: date, verdict, features passed of total, the first blocker.
+
+**Done when:** the day's line and evidence exist, with one verdict.
+
+## Formal models, opt in
+
+For a high-cost invariant only (concurrency, locking, or money that must balance), a small formal
+model can check what no run will reach: [references/formal-verify.md](references/formal-verify.md).
+It adds to the verify skill; it never replaces driving the real app.
+
 **Reply:** the verify skill's path, the surface it drives, the known-good and known-broken runs
-(Ran), what stays unproven, and the branch it is on.
+(Ran), what stays unproven, and the branch it is on. For a daily drift check: the verdict, features
+passed of total, and the first blocker.

@@ -68,6 +68,11 @@ Before landing, the full suite has run once on the tip and one fresh review has 
 - Land, in the primary: `git merge --ff-only <branch>`, then
   `git worktree remove ../<repo>.wt/<slug>` and `git branch -d <branch>`.
 
+- A stack (the `landing` playbook's contiguous prefix), bottom branch first: in its worktree,
+  `git rebase main`; run the full suite on that tip and record `git rev-parse HEAD` beside the
+  pass and the reviewer's verdict; in the primary, `git merge --ff-only <branch>`. Stop at the first
+  branch that fails; the branches above it are not rebased onto a broken base.
+
 Squash plus fast-forward is the default; plain fast-forward or `--no-ff` also work. Pick one, keep
 it. A change that must be reviewed alone (a pure move, a deletion, one lesson class) lands as its own
 batch, never folded into another.

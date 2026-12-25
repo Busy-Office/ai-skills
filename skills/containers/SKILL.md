@@ -63,6 +63,32 @@ Name every container after the project, prefer `--rm`, and bind ports to localho
 
 **Done when:** `"$CLI" ps` shows it running.
 
+## 3b. One twin per parallel worker
+
+Parallel workers (agents, worktrees, test shards) never share a database, port or volume
+(`principles-design#separate-before-serializing`). Each worker `W` gets its own twin:
+
+```sh
+W=<worker id, e.g. the worktree slug>
+NAME="myproj-$W-db"
+"$CLI" run --rm -d --name "$NAME" --label "myproj.worker=$W" \
+  -e POSTGRES_DB="myproj_test_$W" -p 127.0.0.1::5432 postgres:16
+PORT=$("$CLI" port "$NAME" 5432 | sed 's/.*://')
+export DATABASE_URL="postgres://postgres@127.0.0.1:$PORT/myproj_test_$W"
+```
+
+- **Unique name, database and port:** the worker id is in the container name, the database name
+  and the label; the runtime picks a free host port (`127.0.0.1::5432`), read back with `port`.
+  Never a fixed port shared by two workers.
+- **Hand the address over, not the defaults:** the worker's tests read `DATABASE_URL` (or the
+  project's equivalent); nothing points at the default port.
+- **Clean up per worker, even on failure:** `trap '"$CLI" rm -f "$NAME"' EXIT` in the worker's
+  script, then list by its label (`"$CLI" ps -a --filter label=myproj.worker=$W`) to confirm it is
+  gone. Remove only your own worker's label.
+
+**Done when:** each worker's tests ran against its own twin, and no twin with that worker's label is
+left.
+
 ## 4. Clean up
 
 - List first: `"$CLI" ps -a --filter name=myproj-`. Remove exactly the names you started.
@@ -71,5 +97,5 @@ Name every container after the project, prefer `--rm`, and bind ports to localho
 
 **Done when:** the listing shows none of your containers.
 
-**Reply:** the runtime and why, each container started or removed by name, ports bound, free
-disk and the path it was read on (Ran).
+**Reply:** the runtime and why, each container started or removed by name (per worker, for
+twins), ports bound, free disk and the path it was read on (Ran).

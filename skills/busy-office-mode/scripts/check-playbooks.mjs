@@ -27,13 +27,13 @@ export function checkBundledSlots(bundled = BUNDLED) {
   return problems;
 }
 
-export function checkPlaybooks(root, bundled = BUNDLED) {
-  const dir = join(root, ".agents/playbooks");
+export function checkPlaybooks(root, bundled = BUNDLED, rel = ".agents/playbooks") {
+  const dir = join(root, rel);
   if (!existsSync(dir)) return [];
   const problems = [];
   const names = readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && e.name.endsWith(".md"));
   for (const name of names.map((e) => e.name).sort()) {
-    const path = `.agents/playbooks/${name}`;
+    const path = `${rel}/${name}`;
     const text = readFileSync(join(dir, name), "utf8").replaceAll("\r\n", "\n");
     const front = text.match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? "";
     if (!front.match(/^when:[ \t]*(\S.*)$/m)) problems.push(`${path}: no \`when:\` frontmatter naming the requests it serves`);

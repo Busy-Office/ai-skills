@@ -1,6 +1,9 @@
 # Project playbooks
 
-A repository keeps its own playbooks in `.agents/playbooks/`, one Markdown file per playbook.
+A repository keeps its own playbooks in `.agents/playbooks/`, one Markdown file per playbook. A
+repository synced with the plugin's `scripts/sync.mjs` keeps them in `.agents/local/playbooks/`
+instead, beside a read-only `.agents/vendor/` copy of the bundled ones; `sync.mjs check-sync`
+runs the checks below on them.
 
 ## Frontmatter
 

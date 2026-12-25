@@ -10,7 +10,7 @@ of its own (`skills/<name>/<mode>/MODE.md` with its scripts beside it). MIT lice
 ```
 a task that spans files, a design choice, or a bug of unknown cause
   → busy-office-mode      asks three questions and opens a playbook's steps as todos
-  → how is it run?        interactive · goal-run · loop-tick
+  → how is it run?        interactive · goal-run · loop-tick · factory-slice
   → what kind of work?    feature · bug-fix · perf-issue · refactor · investigation · prototype
                           grill · authoring-a-skill
                           figure-it-out · a repository's own playbook (its `when:` matches)
@@ -66,6 +66,28 @@ ln -s ~/Projects/ai-skills/skills/progress-dashboard ~/.claude/skills/progress-d
 Skills point at the principle packs and `decision` they rely on and at `busy-office-mode` for
 playbooks and the loop hand-off map; symlink those as well, or the pointers lead nowhere. Where the plugin is installed,
 do not symlink from a clone: the link silently overrides the released copy.
+
+## Global and local: a repository without the plugin
+
+A sandboxed or factory repository may not have the plugin installed. `scripts/sync.mjs` gives it a
+pinned, read-only copy and keeps its own rules apart:
+
+```
+node scripts/sync.mjs sync <repo> --profile factory    # or interactive
+node scripts/sync.mjs check-sync <repo>                # in the repository's own gate
+node scripts/sync.mjs promote <repo> <lesson-id>       # stage a local lesson for the shared skills
+```
+
+- `.agents/skill-lock.json` pins the plugin version, the profile, the playbooks and a SHA-256 per
+  vendored file.
+- `.agents/vendor/` is generated and read-only: `working-rules.md` (every shared rule in a few
+  lines, no plugin links) and the profile's playbooks. `check-sync` fails on a hand edit, a stray
+  file, a raw `busy-office:` link anywhere under `.agents/`, or a local slot no playbook has.
+- `.agents/local/` is the repository's own and never touched: `playbooks/` (extending the vendored
+  ones by slot), `feedback.jsonl` (the `retro` and `correct` ledger) and `privacy-deny.txt` (names
+  and table prefixes that must never leave it).
+- `promote` reads one confirmed, generic ledger row, runs `evals/privacy-scan.mjs` on it and prints
+  a candidate report; it writes nothing into the plugin.
 
 ## Skills
 

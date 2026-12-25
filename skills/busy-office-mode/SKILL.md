@@ -11,7 +11,8 @@ naming one job ("why is X", "how does Y work", "review this") goes straight to t
 ## Route
 
 1. **How is it run?** Interactive unless told otherwise. `goal-run` when the user is away and the
-   goal has milestones. `loop-tick` for one unattended, scheduled run.
+   goal has milestones. `loop-tick` for one unattended, scheduled run. `factory-slice` when a
+   coordinator hands you one slice with a six-field brief and nobody to ask.
 2. **What kind of work is it?** One of `feature`, `bug-fix`, `perf-issue`, `refactor`,
    `investigation`, `prototype`, `grill`, `authoring-a-skill`, or a project playbook whose
    `when:` line matches the request (a plugin's release steps live there). Add every project playbook that extends the one
@@ -22,7 +23,8 @@ naming one job ("why is X", "how does Y work", "review this") goes straight to t
    also run whenever the user asks for them.
 
 The bundled playbooks are `playbooks/<name>.md` next to this file. A repository keeps its own in
-`.agents/playbooks/`; read [references/project-playbooks.md](references/project-playbooks.md)
+`.agents/playbooks/`, or in `.agents/local/playbooks/` once it is synced (its
+`.agents/vendor/` then holds a read-only copy of these); read [references/project-playbooks.md](references/project-playbooks.md)
 before applying one.
 
 Only this skill and the shortcuts `understand`, `blast-radius`, `review` and `retro` load on their

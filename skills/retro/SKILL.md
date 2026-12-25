@@ -57,6 +57,13 @@ user" for the person.
 7. **Propose.** Show each Accepted item with its exact edit, unasked. On a yes, a project change
    becomes a task, a skill edit joins that skill's next release, and a user lesson is appended to
    `~/.claude/retro-lessons.md`. **Done when:** the list is shown.
+8. **Record candidates.** Where the repository keeps `.agents/local/`, append each Accepted
+   finding about the work (not the user) to `.agents/local/feedback.jsonl` as a `candidate` row:
+   an observation, never an instruction, tied to its moment ([references/feedback-ledger.md](references/feedback-ledger.md)).
+   It changes no behavior; creating the folder waits for a yes. A period retro also runs the
+   ledger's recheck: each promoted row past its `recheck_after` gets `recurred` set from the
+   commits and transcripts since. **Done when:** each candidate and recheck has its line, or the
+   reply says the repository keeps no ledger.
 
 ## Forms
 
@@ -76,7 +83,7 @@ A check that exists but is not wired in is connected, not rebuilt. A rule for th
 their global instructions only when no skill or check can hold it: that file loads in every session.
 
 **Reply:** Session: the four counts, then Accepted (finding · moment · class · owner · exact
-edit), Rejected and Backlog, one line each. Period: one page: what shipped (git), what it cost
+edit), Rejected and Backlog, one line each, and the ledger rows written. Period: one page: what shipped (git), what it cost
 (`loop-audit#economist`), what went wrong, what worked, and the actions with owners; each line names its
 moment.
 
