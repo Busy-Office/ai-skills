@@ -29,6 +29,11 @@ cannot settle from the brief, the repository or `decision` is a `BLOCKED` result
    Inferred (`principles-verify#prove-it-works`). The coordinator re-runs the gate from these
    artifacts before trusting the slice.
 
+**After the slice: the coordinator.** Once the slice lands, or stops on a rule, the coordinator runs
+`retro` on it. A clean first-pass slice ends at its pre-screen in one line; otherwise `retro` appends
+each finding tied to a moment as a candidate to `.agents/local/feedback.jsonl` and runs any due
+28-day rechecks (`retro#feedback-ledger`).
+
 **Reply:** `PASS`, `ISSUES` or `BLOCKED`; the commit SHA; the gate results (Ran); the review
 verdict, its model and the writer's family; what is still open; and what the coordinator must
 re-run.

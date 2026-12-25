@@ -7,8 +7,10 @@ description: "Use for /retro, \"what did we learn\", \"retro this session\", or 
 
 Learns from finished work and proposes changes. It applies none until the user says yes.
 
-**Run it** on `/retro`. Offer it when a goal run, milestone or pause ends, and after the user
-corrects you twice in one session.
+**Run it** on `/retro`, at every milestone close (`milestone-close`) and at every slice close (a
+`factory-slice` that landed or stopped on a rule). The pre-screen (step 1) ends a clean one in one
+line, so a slice with no corrections, retries or failures costs almost nothing. **Offer it** after
+the user corrects you twice in one session, and on `pause-safely`.
 
 ## Scope
 

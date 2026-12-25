@@ -32,7 +32,7 @@ milestone, not per batch. Local override of its plateau rule: a round that fixes
 it finds counts as a plateau. Stopped short of clean, the milestone stays open and the user gets the
 list.
 
-At the end, offer `retro` for the milestone.
+At the end, run `retro` for the milestone; its pre-screen ends in one line when nothing went wrong.
 
 **Reply:** the findings with their proofs, what was fixed, what is asked, what is open, and every
 way in that an outside caller has.
