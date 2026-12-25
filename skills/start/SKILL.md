@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Use when a task touches more than one file, changes something others call or stored data, involves a design choice, or is a bug of unknown cause. Opens the matching playbook's steps as todos and indexes every skill. Not for a task one skill already fits (explain, check-impact, review)."
+description: "Use when a task touches more than one file; touches auth, permissions, money, secrets, crypto or tenant data; changes something others call or stored data; involves a design choice; or is a bug of unknown cause. Opens the matching playbook's steps as todos and indexes every skill. Not for a task one skill already fits (explain, check-impact, review, lessons-learned)."
 ---
 
 # Start
@@ -10,10 +10,18 @@ naming one job ("why is X", "how does Y work", "review this") goes straight to t
 
 ## Route
 
+**First, is the goal clear?** If the goal or its done check is unclear, run `in-your-own-words` and
+wait for the correction before routing.
+
 1. **How is it run?** Interactive unless told otherwise. `goal-run` when the user is away and the
    goal has milestones. `loop-tick` for one unattended, scheduled run. `factory-slice` when a
-   coordinator hands you one slice with a six-field brief and nobody to ask.
-2. **What kind of work is it?** One of `feature`, `bug-fix`, `perf-issue`, `refactor`,
+   coordinator hands you one slice with a six-field brief and nobody to ask. Several independent
+   items → fan out with `run-agents#workflow`, one `factory-slice` per worker, then stack
+   `landing`; competing designs for one costly pick → `run-agents#bakeoff`.
+2. **What kind of work is it?** One focused tool job goes straight to its skill, with no work
+   playbook: `check-security`, `check-tooling`, `prioritize`, `show-status`, `manage-git`,
+   `run-containers`, `verify-app`, `fix-for-good`, `tidy-skills`, `how-i-work` or `decide`.
+   Otherwise one of `feature`, `bug-fix`, `perf-issue`, `refactor`,
    `investigation`, `prototype`, `grill`, `authoring-a-skill`, or a project playbook whose
    `when:` line matches the request (a plugin's release steps live there). Add every project playbook that extends the one
    you chose. Two fit → take the one whose deliverable the user asked for. Multi-step work that none
@@ -25,7 +33,8 @@ naming one job ("why is X", "how does Y work", "review this") goes straight to t
 The bundled playbooks are `playbooks/<name>.md` next to this file. A repository keeps its own in
 `.agents/playbooks/`, or in `.agents/local/playbooks/` once it is synced (its
 `.agents/vendor/` then holds a read-only copy of these); read [references/project-playbooks.md](references/project-playbooks.md)
-before applying one.
+before applying one. In a synced repository, compare `.agents/skill-lock.json`'s version with this
+plugin's and, only when it is behind, say so in one quiet line (`scripts/sync.mjs sync` updates it).
 
 Only this skill and the shortcuts `explain`, `check-impact`, `review` and `lessons-learned` load on their
 own. Every other skill named here is run by hand (disable-model-invocation): read it from
@@ -59,7 +68,7 @@ With no todo tool, use a numbered list in the reply. A step you decide to skip s
 | 5 Decision | `decide`: who decides what, how a disagreement is settled, `decisions.tsv` and lean decision records, which scope wins, and when rounds stop |
 | Optional | a second opinion, if one is installed: a cheap typed verdict at a decision point (`decide#second-opinion`; the companion plugin busy-office-jev provides one) |
 
-## Principles
+## Shared rules
 
 Read a rule when its "Apply when" fires (the `rules` table lists them), and name it in the reply
 where it changed a decision.
