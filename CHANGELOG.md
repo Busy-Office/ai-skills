@@ -1,5 +1,70 @@
 # Changelog
 
+## 0.40.0 — 2026-12-25
+
+Five layers, plain names, and a repository that works without the plugin.
+
+### Changed
+- **Only five skills load on their own:** `start`, `explain`, `check-impact`, `review` and
+  `lessons-learned`, 1,473 of 2,000 startup description characters (11,806 before). Every other
+  skill is run by hand, or read when a skill names it.
+- **Plain names for every skill.** Entry: `start`, `explain` (modes how, why), `check-impact`,
+  `review`, `lessons-learned`. Run by hand: `in-your-own-words`, `how-i-work`, `write-spec`,
+  `write-docs`, `prioritize` (purpose, next), `run-agents` (brief, workflow, bakeoff),
+  `manage-git`, `run-containers`, `check-tooling`, `verify-app`, `check-security`, `show-status`,
+  `fix-for-good`, `tidy-skills`, `decide`. The shared rules live in one pack, `rules`, named
+  `rules#<rule>`; a part of a skill is named `<skill>#<part>`.
+- **`start` routes better:** auth, permissions, money, secrets, crypto or tenant data enter it even
+  in one file; an unclear goal runs `in-your-own-words` first; one focused tool job goes straight to
+  its skill; several independent items fan out with `run-agents#workflow`, a `factory-slice` per
+  worker and a stack landing.
+- **`decide`** (new layer): who decides what, six ways to settle a disagreement, an append-only
+  `decisions.tsv`, decision records of 25 to 40 lines, and which rule wins (safety walls, then the
+  repository, then your personal instructions, then the plugin).
+- **`review`** absorbs the no-comments pre-pass, keeps sealed tests sealed, and wants a reviewer on
+  another model family than the writer.
+- **`lessons-learned`** runs at every milestone close and slice close; a clean one ends in one line.
+  With `fix-for-good` it keeps an observation-only ledger in `.agents/local/feedback.jsonl`:
+  confirmed by 2 strikes, 1 owner fix or any money error, checks proved red first, one prose rule
+  retired per check, and a 4-week recheck.
+
+### Added
+- **`check-security`:** a one-page threat model, then every control proved by a refusal test or
+  probe: auth and AI agents, database and tenants, crypto with post-quantum readiness, and
+  infrastructure.
+- **`check-tooling`:** agent-friendly commands, gate budgets, isolated workers, real-app verify,
+  rules that hold, planted bugs every gate must catch, and what runs cost (tokens per commit,
+  startup weight).
+- **`tidy-skills`** counts reads of run-by-hand skills, adds the verdicts firm up, split to
+  references and dissolve into check, never deletes a rarely used security, migration or recovery
+  skill on usage alone, and ships a safe-refactor checklist.
+- **Playbooks:** named slots (`@pre-build`, `@verify`, `@review-extra`, `@pre-land`, `@land`) that a
+  repository overrides by name; the `factory-slice` run mode; landing refuses a tip without a fresh
+  suite pass and a reviewer verdict pinned to its SHA, and lands a stack's passing prefix bottom up.
+- **Global and local:** `scripts/sync.mjs` (sync, check-sync, promote) gives a repository a pinned,
+  read-only `.agents/vendor/` copy with a standalone `check-sync.mjs` it runs without the plugin,
+  and never touches `.agents/local/`. `evals/privacy-scan.mjs` keeps private paths, names, table
+  prefixes and secrets out of shared skills.
+- `run-containers`' per-worker twin, `verify-app`'s daily drift check and opt-in formal models, the
+  separate-before-serializing rule.
+- New checks: `evals/visibility-check.mjs`, `evals/privacy-scan.mjs`, `scripts/sync.test.mjs`;
+  `evals/consistency.mjs` validates every `<skill>#<part>`.
+
+### Removed
+- `loop-audit` (loop-doctor, loop-economist, loop-atlas). Its cost collectors live on in
+  `check-tooling`.
+- `jev` from the core plugin: it is now the optional companion plugin `busy-office-jev`, and skills
+  ask any second-opinion adapter through one contract. The core plugin asks for no API key.
+
+### Breaking
+- Every 0.36 skill name except `review` and `write-docs` changed, merged or was removed. Saved
+  `/busy-office:<old name>` commands need the new names; the old trigger phrases ("automate me",
+  `/retro`, `/correct`) still work.
+- jev users: install `busy-office-jev` and enter the key again with
+  `/plugin configure busy-office-jev`.
+- Project playbooks that quote a changed step are reported by `check-playbooks.mjs`; switch them to
+  slots.
+
 ## 0.36.0 — 2026-12-22
 
 ### Changed
