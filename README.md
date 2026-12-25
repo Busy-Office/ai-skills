@@ -117,6 +117,7 @@ node .agents/vendor/check-sync.mjs                     # inside the repository, 
 | | [write-docs](skills/write-docs/SKILL.md) | Docs, decision records and diagrams: one truth per fact, records superseded not deleted, every drawn box cites its source |
 | | [progress-dashboard](skills/progress-dashboard/SKILL.md) | One page on where a project stands and what waits on people, from the records it already keeps |
 | | [make-verify-skill](skills/make-verify-skill/SKILL.md) | Writes and keeps a project skill that starts the real app, drives it and reads the result |
+| | [security](skills/security/SKILL.md) | A one-page threat model, then each control proved by a refusal test or probe: auth and AI agents, database and tenants, crypto and post-quantum readiness, infrastructure |
 | Reflect | [correct](skills/correct/SKILL.md) | Turns a mistake agents repeat into a check, proven to fail on a real past instance |
 | | [calibrate-skills](skills/calibrate-skills/SKILL.md) | Reviews a skill library as a whole (usage, trigger collisions, duplicate rules) and gives one verdict per skill |
 | | [automate-me](skills/automate-me/SKILL.md) | You run it: drafts a "How I work" section for your global `CLAUDE.md` from how you decide |

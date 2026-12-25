@@ -64,7 +64,11 @@ The work is judged against its goal, the user's decisions and these principles:
      only, never edit; the no-comments pre-pass owns the keep list, the stripping and the fixes.
    - **Security:** call every entry point (API, tool, job, webhook) with no key, a bad key, another
      user's or tenant's key, each wrong role, bad input and a replay. Report what an outside caller
-     can change.
+     can change. Brief the reviewer with the `security` modules the diff touches: sign-in, roles,
+     webhooks or AI agents → `security#app-and-auth`; SQL, tenants, roles or audit tables →
+     `security#database`; encryption, tokens or signatures → `security#crypto-and-pqc`; ports,
+     containers, secrets, outbound fetches or backups → `security#infrastructure`; a new boundary →
+     `security#threat-model-and-verify`. A control with no refusal test is a should-fix.
    - **Over-building:** every part no user, test or roadmap item needs, every duplicate, every layer
      a smaller version would pass the same tests without (`principles-design#subtract-before-you-add`). Tag
      each `delete`, `stdlib`, `native`, `yagni` or `shrink`, name its replacement, and close with

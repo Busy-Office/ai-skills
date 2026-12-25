@@ -33,7 +33,10 @@ test("sync --profile factory writes the lock, read-only vendor files and no plug
     assert.doesNotMatch(text, /busy-office:/, rel);
     assert.equal(statSync(join(r, rel)).mode & 0o222, 0, `${rel} is writable`);
   }
-  const rules = readFileSync(join(r, ".agents/vendor/working-rules.md"), "utf8").split("\n").length;
+  const rulesText = readFileSync(join(r, ".agents/vendor/working-rules.md"), "utf8");
+  assert.match(rulesText, /## Security hard stop\n\nA security control counts only when a negative test or probe shows it refusing\./);
+  assert.match(rulesText.replace(/\s+/g, " "), /tenant's data is reachable from another's session/);
+  const rules = rulesText.split("\n").length;
   assert.ok(rules >= 60 && rules <= 140, `working-rules.md has ${rules} lines`);
   assert.equal(readFileSync(join(r, ".agents/local/notes.md"), "utf8"), "mine\n");
   assert.equal(statSync(join(r, ".agents/local/notes.md")).mtimeMs, before);

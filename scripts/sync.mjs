@@ -94,6 +94,23 @@ function summarizeRule({ name, text }, ruleNames) {
   return lines;
 }
 
+// The security skill's hard stops, as one rule: generated from its "## Hard stops" list.
+function securityStop(plugin, ruleNames) {
+  const file = join(plugin, "skills/security/SKILL.md");
+  if (!existsSync(file)) return [];
+  const block = read(file).split("## Hard stops")[1]?.split("\n## ")[0] ?? "";
+  const stops = [];
+  for (const line of block.split("\n")) {
+    if (line.startsWith("- ")) stops.push(line.slice(2));
+    else if (/^\s+\S/.test(line) && stops.length) stops[stops.length - 1] += " " + line.trim();
+    else if (stops.length && !line.trim()) break;
+  }
+  for (let i = 0; i < stops.length; i++) stops[i] = stops[i].replace(/\s+/g, " ").replace(/[;.]$/, "").trim();
+  if (!stops.length) return [];
+  return ["## Security hard stop", "",
+    ...wrap(unlink(`A security control counts only when a negative test or probe shows it refusing. Stop and ask when ${stops.join("; ")}.`, ruleNames)), ""];
+}
+
 export function workingRules(plugin, version, profile) {
   const rules = ruleFiles(plugin);
   const names = new Set(rules.map((r) => r.name));
@@ -110,6 +127,7 @@ export function workingRules(plugin, version, profile) {
     "",
     ...order,
     "",
+    ...securityStop(plugin, names),
     "## Rules",
     "",
   ];
