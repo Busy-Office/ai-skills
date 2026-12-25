@@ -8,8 +8,8 @@
 2. Rebuild the picture: the goal, what is done with its evidence, what is in flight, and what waits
    on the user.
 3. Re-check what the note says is done before building on it: a handoff's claim is Inferred until
-   re-run (`principle-prove-it-works`).
-4. A decision the note gives no reason for → `busy-office:why`.
+   re-run (`principles-verify#prove-it-works`).
+4. A decision the note gives no reason for → `busy-office:understand#why`.
 5. Choose the next step and its playbook.
 
 **Reply:** where things stand in five lines or fewer, what you re-checked and its grade, and the

@@ -1,0 +1,28 @@
+# Model the domain
+
+**Apply when** you write stateful logic, add another case to an if/else chain, add a flag that must
+stay in step with another, or check the same value's shape in more than one place.
+
+**The rule.**
+
+- **Name the shape before writing code:** the states, the moves between them, what must never
+  happen, and how the data will be read.
+- **Put it in one structure** where wrong states cannot be written:
+  - a state machine, not scattered booleans and lifecycle checks;
+  - a typed model, not loose parameters and shape guesses;
+  - a table, map or registry, not branches spread across files;
+  - a tagged union for "exactly one of these";
+  - the collection the access pattern needs: an index, a queue, a set, a tree.
+- **A value with a unit is a type.** Money is a whole number of the currency's smallest unit plus
+  the currency, never a float. The project's own rules say the rest.
+- **Group code by what it knows, not by step.** One module owns one body of rules. Modules named
+  load, validate, transform and save each repeat the same rules.
+- **Do not force it.** Clear local code that will not grow stays as it is. An abstraction that adds
+  a layer without removing a branch, a duplicated rule or an impossible state is cost.
+
+**Why.** A structure that matches the domain deletes branches and makes bad states impossible to
+represent. Picking it while writing is cheap; recovering it later is a refactor that keeps slipping.
+
+**The sign you skipped it.** A feature that grows an if/else chain by one case; two booleans
+kept in sync by hand; the same field check in three files; modules named after processing steps;
+`parseFloat` or `toFixed(2)` on an amount.

@@ -11,23 +11,29 @@
 //
 // It exists because the record-file pattern was widened in one collector and
 // left stale in three others within the hour, which is the exact defect
-// loop-doctor was written to find in other people's projects.
+// loop-audit's doctor mode was written to find in other people's projects.
 //
 // Second check: every skill the repo names exists. It reads the files
 // `git ls-files` lists (tracked only, symlinks skipped), takes the skill,
 // playbook and reference names from that same list, and counts as a name:
 // `busy-office:<x>` and a backticked `principle-<x>` anywhere; a backticked
-// hyphenated name in a SKILL.md; any backticked lowercase name in the mode's
-// SKILL.md and playbooks; and, in README.md, AGENTS.md, CHANGELOG.md and
-// skills/*/references/, a backticked hyphenated name within edit distance 2
-// of a real skill (a typo such as `loop-docter`).
+// `<skill>#<part>` anywhere, whose part must be the skill's references/<part>.*,
+// <part>/MODE.md or a `## <part>` heading in its SKILL.md; a backticked
+// hyphenated name in a SKILL.md or a mode's MODE.md; any backticked lowercase
+// name in the mode's SKILL.md and playbooks; and, in README.md, AGENTS.md,
+// CHANGELOG.md and skills/*/references/, a backticked hyphenated name within
+// edit distance 2 of a real skill (a typo such as `loop-docter`). A name
+// retired in 0.40.0 (RETIRED) still counts in history: CHANGELOG.md,
+// evals/history/, fixtures and gauntlet ROUNDS.md files.
 //
-// Third check: every skills/<x>/evals/gauntlet/ has BAR.md, ROUNDS.md,
-// evals/evals.json and an instrument (a bar-check spec or its own CRITIC.md).
+// Third check: every skills/<x>/evals/gauntlet/ and skills/<x>/<mode>/evals/gauntlet/
+// has BAR.md, ROUNDS.md, evals/evals.json and an instrument (a bar-check spec
+// under its id, <x> or <x>#<mode>, or its own CRITIC.md).
 //
 // Fourth check: this repository's own playbooks (.agents/playbooks/, e.g. its
 // plugin-release steps) pass the mode's check-playbooks: each has `when:`, and
-// any `extends:` quotes steps the bundled playbooks still contain. Bundled
+// any `extends:` quotes steps or names slots the bundled playbooks still have;
+// and the bundled playbooks' slot tags are known slots, each used once. Bundled
 // playbooks never name a repo-local one: a user's install does not ship it.
 
 import { readFileSync, readdirSync, existsSync, lstatSync } from "node:fs";
@@ -35,7 +41,7 @@ import { execFileSync } from "node:child_process";
 import { join, dirname, basename, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SPECS } from "./bar-check.mjs";
-import { checkPlaybooks } from "../skills/busy-office-mode/scripts/check-playbooks.mjs";
+import { checkPlaybooks, checkBundledSlots } from "../skills/busy-office-mode/scripts/check-playbooks.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SKILLS = join(HERE, "..", "skills");
@@ -83,13 +89,22 @@ const RULES = [
   },
 ];
 
+// A collector is any .mjs in a skill's scripts/, or in a mode folder's scripts/.
 const collectors = [];
-for (const skill of readdirSync(SKILLS).sort()) {
-  const dir = join(SKILLS, skill, "scripts");
-  if (!existsSync(dir)) continue;
-  for (const f of readdirSync(dir).filter((x) => x.endsWith(".mjs"))) {
-    collectors.push({ skill, file: join(dir, f), name: `${skill}/${basename(f)}` });
+const SKIP_DIRS = new Set(["fixtures", "node_modules", "evals", "references", "test", "playbooks"]);
+const findScripts = (dir, owner) => {
+  for (const e of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (!e.isDirectory() || SKIP_DIRS.has(e.name)) continue;
+    const sub = join(dir, e.name);
+    if (e.name === "scripts") {
+      for (const f of readdirSync(sub).filter((x) => x.endsWith(".mjs")).sort()) {
+        collectors.push({ skill: owner, file: join(sub, f), name: `${owner}/${basename(f)}` });
+      }
+    } else findScripts(sub, `${owner}/${e.name}`);
   }
+};
+for (const skill of readdirSync(SKILLS).sort()) {
+  if (lstatSync(join(SKILLS, skill)).isDirectory()) findScripts(join(SKILLS, skill), skill);
 }
 
 let failed = 0, checked = 0;
@@ -127,6 +142,17 @@ const EXTERNAL_SKILLS = new Set([
 ]);
 // Backticked hyphenated words that are not skills at all.
 const NOT_SKILLS = new Set(["extends", "jev-latest", "may-settle", "notion-fetch", "notion-update-page"]);
+// Skills merged in 0.40.0. Their old names stay true in history, nowhere else.
+const RETIRED = new Set([
+  "how", "why", "sharpen-intent", "requeue", "deploy-agents", "graph-engineer", "no-comments",
+  "loop-doctor", "loop-economist", "loop-atlas",
+  ...["attack-the-premise", "boundary-discipline", "decide-at-the-right-level", "encode-lessons-in-structure",
+    "evolve-without-breaking", "explain-the-number", "fix-root-causes", "fresh-reviewer",
+    "guard-the-context-window", "guard-the-machine", "make-operations-idempotent", "model-the-domain",
+    "names-first", "prove-it-works", "standard-first", "stop-on-a-rule", "subtract-before-you-add",
+    "test-behavior-not-implementation", "write-nothing-unasked"].map((p) => `principle-${p}`),
+]);
+const HISTORY = /^(CHANGELOG\.md|evals\/history\/|evals\/fixtures\/)|\/fixtures\/|\/evals\/gauntlet\/ROUNDS\.md$/;
 const BINARY = /\.(png|gif|jpe?g|webp|ico|pdf|woff2?)$/;
 
 const isFile = (f) => { try { return lstatSync(f).isFile(); } catch { return false; } };
@@ -137,7 +163,22 @@ const files = tracked.map((p) => join(ROOT, ...p)).filter((f) => !BINARY.test(f)
 const skillNames = new Set(tracked.filter((p) => p.length === 3 && p[0] === "skills" && p[2] === "SKILL.md").map((p) => p[1]));
 const MODE = join(SKILLS, "busy-office-mode");
 const playbookNames = new Set(tracked.filter((p) => p.length === 4 && p[1] === "busy-office-mode" && p[2] === "playbooks" && p[3].endsWith(".md")).map((p) => p[3].slice(0, -3)));
-const refNames = (skill) => new Set(tracked.filter((p) => p[0] === "skills" && p[1] === skill && p[2] === "references" && p.length === 4).map((p) => p[3].replace(/\.[^.]+$/, "")));
+const refNames = (skill, mode) => new Set(tracked.filter((p) => p[0] === "skills" && p[1] === skill && (mode
+  ? p[2] === mode && p[3] === "references" && p.length === 5
+  : p[2] === "references" && p.length === 4)).map((p) => p.at(-1).replace(/\.[^.]+$/, "")));
+// The parts a `<skill>#<part>` may name: its references, its mode folders, its SKILL.md's ## headings.
+const slug = (h) => h.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const partsCache = new Map();
+const partsOf = (skill) => {
+  if (!partsCache.has(skill)) {
+    const parts = new Set(refNames(skill));
+    for (const p of tracked) if (p[0] === "skills" && p[1] === skill && p.length === 4 && p[3] === "MODE.md") parts.add(p[2]);
+    const md = join(SKILLS, skill, "SKILL.md");
+    if (existsSync(md)) for (const m of readFileSync(md, "utf8").matchAll(/^#{2,3} (.+)$/gm)) parts.add(slug(m[1]));
+    partsCache.set(skill, parts);
+  }
+  return partsCache.get(skill);
+};
 const PROSE = new Set(["README.md", "AGENTS.md", "CHANGELOG.md"]);
 const distance = (a, b) => {
   let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -155,10 +196,13 @@ let refs = 0;
 for (const file of files) {
   const rel = relative(ROOT, file);
   const skill = rel.split(sep)[1];
-  const isSkill = rel === join("skills", skill ?? "", "SKILL.md");
+  const posix = rel.split(sep).join("/");
+  const modeOf = posix.match(/^skills\/[^/]+\/([^/]+)\/MODE\.md$/)?.[1];
+  const isSkill = rel === join("skills", skill ?? "", "SKILL.md") || Boolean(modeOf);
+  const history = HISTORY.test(posix);
   const closed = file.startsWith(MODE + sep) && file.endsWith(".md");
   const prose = PROSE.has(rel) || (rel.split(sep)[2] === "references" && rel.endsWith(".md"));
-  const ownRefs = isSkill ? refNames(skill) : new Set();
+  const ownRefs = isSkill ? refNames(skill, modeOf) : new Set();
   readFileSync(file, "utf8").split("\n").forEach((line, i) => {
     const hyphenated = [...line.matchAll(/`([a-z][a-z0-9]*(?:-[a-z0-9]+)+)`/g)].map((m) => m[1]);
     const found = [
@@ -168,11 +212,18 @@ for (const file of files) {
       ...(prose && !isSkill && !closed ? hyphenated.filter((n) => skillNames.has(n) || nearMiss(n)).map((n) => [n, false]) : []),
       ...(closed ? [...line.matchAll(/`([a-z][a-z0-9]*)`/g)].map((m) => [m[1], false]) : []),
     ];
+    for (const m of line.matchAll(/`(?:busy-office:)?([a-z][a-z0-9-]*)#([a-z0-9-]+)`|busy-office:([a-z][a-z0-9-]*)#([a-z0-9-]+)/g)) {
+      const [owner, part] = m[1] ? [m[1], m[2]] : [m[3], m[4]];
+      refs++;
+      if (!skillNames.has(owner)) dangling.push(`${rel}:${i + 1} names \`${owner}#${part}\`, and \`${owner}\` is not a skill`);
+      else if (!partsOf(owner).has(part)) dangling.push(`${rel}:${i + 1} names \`${owner}#${part}\`, which \`${owner}\` has no part for`);
+    }
     const named = new Map();   // one report per name per line; strict wins
     for (const [name, strict] of found) named.set(name, named.get(name) || strict);
     for (const [name, strict] of named) {
       refs++;
       if (skillNames.has(name) || EXTERNAL_SKILLS.has(name)) continue;
+      if (history && RETIRED.has(name)) continue;
       if (!strict && (playbookNames.has(name) || ownRefs.has(name) || NOT_SKILLS.has(name))) continue;
       dangling.push(`${rel}:${i + 1} names \`${name}\``);
     }
@@ -188,17 +239,26 @@ if (!dangling.length) {
 // bar, its rounds table and evals.json, and an instrument: a bar-check spec, or
 // a CRITIC.md naming its own (graph-engineer's lint).
 const has = (...p) => tracked.some((t) => t.join("/") === ["skills", ...p].join("/"));
-const gauntlets = [...new Set(tracked.filter((p) => p[0] === "skills" && p[2] === "evals" && p[3] === "gauntlet").map((p) => p[1]))];
-const unwired = gauntlets.flatMap((g) => [
-  ...["BAR.md", "ROUNDS.md"].filter((f) => !has(g, "evals", "gauntlet", f)).map((f) => `${g}: no evals/gauntlet/${f}`),
-  ...(has(g, "evals", "evals.json") ? [] : [`${g}: no evals/evals.json`]),
-  ...(SPECS[g] || has(g, "evals", "gauntlet", "CRITIC.md") ? [] : [`${g}: no spec in evals/bar-check.mjs and no CRITIC.md naming its instrument`]),
-]);
+// A gauntlet sits in a skill (id <x>) or in one of its mode folders (id <x>#<mode>).
+const gauntletDirs = [...new Set(tracked.filter((p) => p[0] === "skills").flatMap((p) => {
+  const i = p.findIndex((s, j) => s === "evals" && p[j + 1] === "gauntlet");
+  return i === 2 || i === 3 ? [p.slice(1, i).join("/")] : [];
+}))];
+const unwired = gauntletDirs.flatMap((dir) => {
+  const g = dir.replace("/", "#"), d = dir.split("/");
+  return [
+    ...["BAR.md", "ROUNDS.md"].filter((f) => !has(...d, "evals", "gauntlet", f)).map((f) => `${g}: no evals/gauntlet/${f}`),
+    ...(has(...d, "evals", "evals.json") ? [] : [`${g}: no evals/evals.json`]),
+    ...(SPECS[g] || has(...d, "evals", "gauntlet", "CRITIC.md") ? [] : [`${g}: no spec in evals/bar-check.mjs and no CRITIC.md naming its instrument`]),
+  ];
+});
+const gauntlets = gauntletDirs;
 console.log(unwired.length ? `✗ ${unwired.length} gauntlet gaps\n${unwired.map((u) => `    · ${u}`).join("\n")}` : `✓ every gauntlet is wired — ${gauntlets.length} with a bar, rounds, evals and an instrument`);
 // Fourth check: the repository's own playbooks are well-formed and are not
 // bundled names a user's install would also need.
 const localPlaybooks = tracked.filter((p) => p.length === 3 && p[0] === ".agents" && p[1] === "playbooks" && p[2].endsWith(".md")).map((p) => p[2].slice(0, -3));
 const localProblems = [
+  ...checkBundledSlots(),
   ...checkPlaybooks(ROOT),
   ...localPlaybooks.filter((n) => playbookNames.has(n)).map((n) => `.agents/playbooks/${n}.md: also a bundled playbook, so it silently replaces it here (use extends:)`),
 ];

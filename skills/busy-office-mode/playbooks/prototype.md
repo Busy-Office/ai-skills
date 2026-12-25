@@ -5,7 +5,7 @@ decide.**
 
 1. Name the single decision the prototype settles: a behavior, a timing, a layout or an approach.
    No decision → no prototype; use `feature`.
-2. Confirm it is a fact, not a preference (`principle-decide-at-the-right-level`): an outcome a run
+2. Confirm it is a fact, not a preference (`decision#decide-at-the-right-level`): an outcome a run
    would show. A matter of taste or product judgment that no run settles goes to the user as a
    question with a recommendation.
 3. Build it in a scratch folder outside the source tree: the smallest script, page or query that

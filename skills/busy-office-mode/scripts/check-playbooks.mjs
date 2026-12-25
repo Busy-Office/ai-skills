@@ -7,7 +7,25 @@ import { fileURLToPath } from "node:url";
 const BUNDLED = resolve(dirname(fileURLToPath(import.meta.url)), "../playbooks");
 const VERB = /^\s*(?:[-*]|\d+\.)\s+\*\*(?:After|Before|Replace|In)\*\*/;
 const CHANGE = /^\s*(?:[-*]|\d+\.)\s+\*\*(?:After|Before|Replace|In)\*\*\s+"([^"]+)"/;
+const SLOT_CHANGE = /^\s*(?:[-*]|\d+\.)\s+\*\*(?:After|Before|Replace|In)\*\*\s+slot:\s*(@[a-z][a-z-]*)/;
+// The named slots a bundled step may carry, written `@name` right after its number.
+export const SLOTS = ["@pre-build", "@verify", "@review-extra", "@pre-land", "@land"];
+const SLOT_TAG = /`(@[a-z][a-z-]*)`/g;
 const flat = (t) => t.replace(/\s+/g, " ");
+const slotsIn = (text) => [...text.matchAll(SLOT_TAG)].map((m) => m[1]);
+
+// Every slot tag in a bundled playbook is a known slot, used once in that playbook.
+export function checkBundledSlots(bundled = BUNDLED) {
+  const problems = [];
+  for (const name of readdirSync(bundled).filter((f) => f.endsWith(".md")).sort()) {
+    const tags = slotsIn(readFileSync(join(bundled, name), "utf8"));
+    for (const tag of new Set(tags)) {
+      if (!SLOTS.includes(tag)) problems.push(`playbooks/${name}: \`${tag}\` is not a known slot (${SLOTS.join(", ")})`);
+      if (tags.filter((x) => x === tag).length > 1) problems.push(`playbooks/${name}: \`${tag}\` marks more than one step`);
+    }
+  }
+  return problems;
+}
 
 export function checkPlaybooks(root, bundled = BUNDLED) {
   const dir = join(root, ".agents/playbooks");
@@ -32,10 +50,14 @@ export function checkPlaybooks(root, bundled = BUNDLED) {
       if (!ok) problems.push(`${path}: extends \`${stem}\`, which this plugin has no playbook for`);
       return ok ? flat(readFileSync(file, "utf8")) : null;
     }).filter(Boolean);
+    const baseSlots = new Set(bases.flatMap(slotsIn));
     for (const line of text.split("\n")) {
-      if (VERB.test(line) && !CHANGE.test(line)) {
-        problems.push(`${path}: a change has no straight-quoted step text: ${line.trim().slice(0, 80)}`);
+      if (VERB.test(line) && !CHANGE.test(line) && !SLOT_CHANGE.test(line)) {
+        problems.push(`${path}: a change has no straight-quoted step text or slot: ${line.trim().slice(0, 80)}`);
       }
+      const slot = line.match(SLOT_CHANGE)?.[1];
+      if (slot && !SLOTS.includes(slot)) problems.push(`${path}: slot ${slot} is not a known slot (${SLOTS.join(", ")})`);
+      else if (slot && !baseSlots.has(slot)) problems.push(`${path}: slot ${slot} is not in any playbook it extends`);
       const anchor = line.match(CHANGE)?.[1];
       if (anchor && !bases.some((b) => b.includes(flat(anchor)))) {
         problems.push(`${path}: "${anchor}" is not in any playbook it extends`);
@@ -48,7 +70,7 @@ export function checkPlaybooks(root, bundled = BUNDLED) {
 let direct = false;
 try { direct = realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]); } catch {}
 if (direct) {
-  const problems = checkPlaybooks(resolve(process.argv[2] ?? "."));
+  const problems = [...checkBundledSlots(), ...checkPlaybooks(resolve(process.argv[2] ?? "."))];
   if (problems.length) { console.error(problems.join("\n")); process.exitCode = 1; }
-  else console.log("Every project playbook has `when:`, and every extending one matches this plugin's playbooks.");
+  else console.log("Every project playbook has `when:`, and every extending one matches this plugin's playbooks and slots.");
 }

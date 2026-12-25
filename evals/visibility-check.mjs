@@ -13,21 +13,22 @@
 //   - a skill outside ENTRY lacks `disable-model-invocation: true`;
 //   - a skill in ENTRY is missing or carries it (the way in would vanish);
 //   - the descriptions that load at startup exceed BUDGET characters, counted
-//     on the unquoted description value.
+//     on the unquoted description value;
+//   - a frontmatter value cannot be read (a broken quoted string, say).
 
 import { readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 
-export const ENTRY = ["busy-office-mode", "how", "why", "blast-radius", "review", "retro"];
+export const ENTRY = ["busy-office-mode", "understand", "blast-radius", "review", "retro"];
 export const BUDGET = 2000;
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 // The YAML subset skill frontmatter uses: a double-quoted string (JSON escapes),
 // a single-quoted string, a plain scalar, or a folded/literal block.
-export function readFrontmatter(text) {
+export function readFrontmatter(text, errors = []) {
   const block = text.replaceAll("\r\n", "\n").match(/^---\n([\s\S]*?)\n---(?:\n|$)/)?.[1];
   if (block === undefined) return null;
   const lines = block.split("\n");
@@ -43,7 +44,8 @@ export function readFrontmatter(text) {
       while (i + 1 < lines.length && (/^\s/.test(lines[i + 1]) || lines[i + 1] === "")) body.push(lines[++i].trim());
       value = raw.startsWith(">") ? body.join(" ").replace(/\s+/g, " ").trim() : body.join("\n").trim();
     } else if (raw.startsWith('"')) {
-      value = JSON.parse(raw);
+      try { value = JSON.parse(raw); }
+      catch { errors.push(`${key}: the quoted value does not parse`); value = undefined; }
     } else if (raw.startsWith("'")) {
       value = raw.slice(1, -1).replaceAll("''", "'");
     } else {
@@ -62,8 +64,10 @@ export function checkVisibility(skillsDir, { entry = ENTRY, budget = BUDGET } = 
   for (const name of dirs) {
     const file = join(skillsDir, name, "SKILL.md");
     if (!existsSync(file)) continue;
-    const fm = readFrontmatter(readFileSync(file, "utf8"));
+    const errors = [];
+    const fm = readFrontmatter(readFileSync(file, "utf8"), errors);
     if (!fm) { problems.push(`skills/${name}/SKILL.md: no frontmatter`); continue; }
+    for (const e of errors) problems.push(`skills/${name}/SKILL.md: frontmatter ${e}`);
     if (typeof fm.description !== "string" || !fm.description) problems.push(`skills/${name}/SKILL.md: no description`);
     const off = String(fm["disable-model-invocation"]).toLowerCase() === "true";
     const chars = (fm.description ?? "").length;
@@ -120,6 +124,12 @@ function selfTest() {
 
     r = checkVisibility(root, { entry: ["entry", "gone"], budget: 1000 });
     expect("a missing entry skill fails", r.problems.some((p) => p.includes("skills/gone: entry skill is missing")), true);
+
+    skill("entry", 'description: "x"');
+    skill("broken", 'description: "an unclosed \\q string\ndisable-model-invocation: true');
+    let threw = false;
+    try { r = checkVisibility(root, { entry, budget: 100 }); } catch { threw = true; }
+    expect("a malformed quoted description is a problem row, not a crash", !threw && r.problems.some((p) => p.includes("skills/broken/SKILL.md: frontmatter description: the quoted value does not parse")), true);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

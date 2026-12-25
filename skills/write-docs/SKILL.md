@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 **Use it** before you create or edit a document people or agents read for facts about the project,
 or draw a diagram of it. A skill or playbook follows `authoring-a-skill` instead; code comments
-follow `no-comments`.
+follow `review#no-comments`.
 
 **The rule.** One truth per fact. Every other place points at it and never restates it. A diagram
 is a picture of facts the repository already holds.
@@ -20,7 +20,7 @@ is a picture of facts the repository already holds.
    accepted decision record, then the purpose document, then spec or schema (the schema wins over
    prose), then design docs, then everything else. Fix the lower document, never the higher.
    **Done when:** each fact has one owner, and you write it there or link to it.
-2. **Write it.** Plain words first (`principle-names-first`):
+2. **Write it.** Plain words first (`principles-output#names-first`):
    - the decision, then the reason;
    - numbers over adjectives ("at most 3 retries", not "a few");
    - an example over a description: a snippet beats a paragraph about it;
@@ -39,7 +39,7 @@ is a picture of facts the repository already holds.
    not on every commit.
    **Done when:** every element has a source and a status, and the counts match.
 5. **Check it.** Links resolve, section references still exist, and the repository's docs checks
-   pass (`principle-prove-it-works`).
+   pass (`principles-verify#prove-it-works`).
    **Done when:** the checks have run and pass.
 
 **Reply:** the documents written or changed, the facts linked rather than copied, any lower document

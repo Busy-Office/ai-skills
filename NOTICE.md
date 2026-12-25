@@ -39,6 +39,12 @@ after `interrogate`; and the `deploy-agents` fan-out rules, after `swarm`. The t
 playbooks and principles were written for this plugin; `pause-safely` follows pstack's steps most
 closely. The mode's rule that a skipped step stays listed as `skip: <reason>` follows `poteto-mode` too.
 
+Layout since 0.40.0: the principle skills are rule files in `skills/principles-*/references/` and
+`skills/decision/references/`; `how` and `why` are the two modes of `skills/understand/`; the
+`no-comments` text is `skills/review/references/no-comments.md` and its keep list
+`skills/review/references/stripper.md`; the `deploy-agents` text is `skills/orchestrate/agents/`.
+The credits above follow that text to its new place.
+
 ## Ideas credited, no text copied (0.23.0)
 
 `skills/retro/` takes its idea, a `/retro` command that learns from the work just done, from

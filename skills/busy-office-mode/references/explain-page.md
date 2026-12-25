@@ -16,12 +16,12 @@ page is due.
    against the main branch; the full-suite result; every review finding with its outcome (fixed,
    held, decided); the user's decisions that shaped the batch, with dates; the verbatim diff of
    every contract and protected file. Record anything absent as absent.
-2. **Draft with a cheap model** (`deploy-agents`). Hand it the evidence as files and the layout
+2. **Draft with a cheap model** (`orchestrate#agents`). Hand it the evidence as files and the layout
    below. It quotes only what the evidence says, and the page speaks about the batch, never about
    how the page was made.
 3. **Verify every sentence yourself.** Each claim traces to a commit, a test result or a review
-   line, and carries its grade (`principle-prove-it-works`). Names come before codes
-   (`principle-names-first`). Fix the page in place.
+   line, and carries its grade (`principles-verify#prove-it-works`). Names come before codes
+   (`principles-output#names-first`). Fix the page in place.
 4. **Publish one page per landing.** A page the user approved stays as it was; a changed tip gets a
    new page. Bind the yes to that tip (`landing`).
 

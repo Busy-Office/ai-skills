@@ -1,6 +1,6 @@
 ---
 name: busy-office-mode
-description: "Use when a task touches more than one file, changes something others call or stored data, involves a design choice, or is a bug of unknown cause. Opens the matching playbook's steps as todos and indexes every skill. Not for a task one skill already fits (how, why, review)."
+description: "Use when a task touches more than one file, changes something others call or stored data, involves a design choice, or is a bug of unknown cause. Opens the matching playbook's steps as todos and indexes every skill. Not for a task one skill already fits (understand, blast-radius, review)."
 ---
 
 # Busy Office mode
@@ -25,10 +25,11 @@ The bundled playbooks are `playbooks/<name>.md` next to this file. A repository 
 `.agents/playbooks/`; read [references/project-playbooks.md](references/project-playbooks.md)
 before applying one.
 
-Only this skill and the shortcuts `how`, `why`, `blast-radius`, `review` and `retro` load on their
-own. Every other skill and principle named here is marked run-by-hand (disable-model-invocation):
-read it from `../<name>/SKILL.md` next to this skill's folder, or the user types
-`/busy-office:<name>`.
+Only this skill and the shortcuts `understand`, `blast-radius`, `review` and `retro` load on their
+own. Every other skill named here is run by hand (disable-model-invocation): read it from
+`../<name>/SKILL.md` next to this skill's folder, or the user types `/busy-office:<name>`. A name
+`<skill>#<part>` is one part of a skill: its file is listed in that skill's table
+(`../<skill>/references/<part>.md`, `../<skill>/<part>/MODE.md`, or a `## <part>` section).
 
 Open todos whose first items are the playbooks' steps, in order, each naming the skill it calls.
 With no todo tool, use a numbered list in the reply. A step you decide to skip stays on the list as
@@ -36,46 +37,44 @@ With no todo tool, use a numbered list in the reply. A step you decide to skip s
 
 ## How to work
 
-- **Deciding:** `principle-decide-at-the-right-level`.
-- **Agents:** brief and tier each one through `deploy-agents`. Every round, fix or retry, gets a
+- **Deciding:** `decision#decide-at-the-right-level`.
+- **Agents:** brief and tier each one through `orchestrate#agents`. Every round, fix or retry, gets a
   new agent with the whole brief; stop an abandoned agent before starting its replacement. No
-  independent reviewer could run → the review gate stays closed (`principle-fresh-reviewer`).
-- **The reply:** the answer first, in one line (`principle-names-first`). Grade each claim in the
+  independent reviewer could run → the review gate stays closed (`principles-verify#fresh-reviewer`).
+- **The reply:** the answer first, in one line (`principles-output#names-first`). Grade each claim in the
   sentence that makes it, and never hand the user a check you could run yourself
-  (`principle-prove-it-works`). Link only what you made or read in this session.
+  (`principles-verify#prove-it-works`). Link only what you made or read in this session.
 
 ## Skills
 
 | layer | skill: what it is for |
 |---|---|
-| Plan | `in-your-own-words`: run by the user; say back goal, problem, assumptions and scope before building · `sharpen-intent`: make the project's purpose document steer · `requeue`: rank and sharpen what to work on next · `functional-design`: one page of rules with ids for new behavior, each settled from its source and cited by a test |
-| Understand | `how`: how a part works, traced to `file:line` · `why`: why it is that way, from history and decision records · `blast-radius`: what a change breaks outside its diff |
-| Check the work | `review`: fresh reviewers judge work against the goal, by lens (its comments lens reports leftovers) · `no-comments`: before review, strip comments outside a keep list and fix what they excused · `make-verify-skill`: a project skill that proves a change in the running app |
-| Learn | `correct`: make a repeated mistake impossible · `retro`: lessons from a session or a period, each tied to a moment · `calibrate-skills`: one verdict per skill across a library |
-| Delegate | `deploy-agents`: model, effort and brief for every spawn · `graph-engineer`: the shape of one multi-agent run |
-| Delivery | `solo-flow`: branches, worktrees and releases for a single-writer repository |
-| Write | `write-docs`: docs, decision records and diagrams, one truth per fact, drawn from repository facts |
-| Status | `progress-dashboard`: one page answering "where are we" |
-| Loop audits, on request | `loop-doctor`: the loop's design · `loop-economist`: what its runs cost · `loop-atlas`: the loop and its crew, drawn; their hand-offs are in [references/loop-family.md](references/loop-family.md) |
-| Runtime | `jev`, if installed: a cheap typed second opinion at a decision point · `containers`: databases and services for development and tests |
-| Setup, run by the user | `automate-me`: a "How I work" section for the user's global instructions |
+| 1 Entry | `busy-office-mode`: this router · `understand`: how a part works (`understand#how`) and why it is that way (`understand#why`), traced to `file:line` and history · `blast-radius`: what a change breaks outside its diff · `review`: fresh reviewers judge work against the goal, by lens; its no-comments pre-pass strips comments and fixes what they excused (`review#no-comments`) · `retro`: lessons from a session or a period, each tied to a moment |
+| 2 Playbooks | `playbooks/<name>.md` next to this file: run modes, work playbooks and close playbooks (Route above), with named slots a repository can override ([references/project-playbooks.md](references/project-playbooks.md)) |
+| 3a Tools | `in-your-own-words`: say back goal, problem, assumptions and scope before building · `functional-design`: one page of rules with ids, each settled from its source and cited by a test · `queue-and-intent`: the project's purpose (`queue-and-intent#intent`) and what to work on next (`queue-and-intent#queue`) · `orchestrate`: staff and brief agents (`orchestrate#agents`), the shape of a multi-agent run (`orchestrate#graph`), a multi-model bake-off (`orchestrate#arena`) · `solo-flow`: branches, worktrees and releases for a single-writer repository · `containers`: databases and services for development and tests · `write-docs`: docs, decision records and diagrams, one truth per fact · `progress-dashboard`: one page answering "where are we" · `make-verify-skill`: a project skill that proves a change in the running app |
+| 3b Principles | `principles-verify`, `principles-design`, `principles-control`, `principles-output`: the shared rules, one short file each (below) |
+| 4 Reflect | `retro` (above) · `correct`: make a repeated mistake impossible · `calibrate-skills`: one verdict per skill across a library · `automate-me`: run by the user; a "How I work" section for their global instructions |
+| 5 Decision | `decision`: who decides what, how a disagreement is settled, `decisions.tsv` and lean decision records, which scope wins, and when rounds stop |
+| Optional | `loop-audit`, on request: a loop's design (`loop-audit#doctor`), its cost (`loop-audit#economist`), its map (`loop-audit#atlas`); hand-offs in [references/loop-family.md](references/loop-family.md) · `jev`, if installed: a cheap typed second opinion at a decision point |
 
 ## Principles
 
-Load a principle when its description's "Apply when" fires, and name it in the reply where it
-changed a decision. The triggers live in the descriptions only.
+Read a rule when its "Apply when" fires (each pack's table lists them), and name it in the reply
+where it changed a decision.
 
-- **Verifying:** `principle-prove-it-works`, `principle-fresh-reviewer`,
-  `principle-test-behavior-not-implementation`, `principle-fix-root-causes`,
-  `principle-attack-the-premise`, `principle-explain-the-number`.
-- **Deciding:** `principle-decide-at-the-right-level`, `principle-standard-first`,
-  `principle-stop-on-a-rule`.
-- **Machine and context:** `principle-guard-the-machine`, `principle-guard-the-context-window`.
-- **Design:** `principle-subtract-before-you-add`, `principle-make-operations-idempotent`,
-  `principle-evolve-without-breaking`, `principle-encode-lessons-in-structure`,
-  `principle-model-the-domain`, `principle-boundary-discipline`.
-- **Writing:** `principle-names-first`.
-- **Auditing others:** `principle-write-nothing-unasked`.
+- **Verify** (`principles-verify`): `principles-verify#prove-it-works`,
+  `principles-verify#fresh-reviewer`, `principles-verify#test-behavior-not-implementation`,
+  `principles-verify#fix-root-causes`, `principles-verify#attack-the-premise`,
+  `principles-verify#explain-the-number`.
+- **Design** (`principles-design`): `principles-design#subtract-before-you-add`,
+  `principles-design#model-the-domain`, `principles-design#boundary-discipline`,
+  `principles-design#make-operations-idempotent`, `principles-design#evolve-without-breaking`,
+  `principles-design#separate-before-serializing`.
+- **Control** (`principles-control`): `principles-control#guard-the-machine`,
+  `principles-control#guard-the-context-window`, `principles-control#standard-first`.
+- **Output** (`principles-output`): `principles-output#names-first`,
+  `principles-output#write-nothing-unasked`, `principles-output#encode-lessons-in-structure`.
+- **Deciding** (`decision`): `decision#decide-at-the-right-level`, `decision#stop-on-a-rule`.
 
 **Reply:** a first line with the three answers, e.g. "Interactive · feature + project schema-change
 · closes with landing", then the todos.

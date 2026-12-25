@@ -35,7 +35,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 // the shape the skill is told to write, this file is the instrument. A spec
 // checks nothing the template does not state.
 export const SPECS = {
-  "loop-doctor": {
+  "loop-audit#doctor": {
     proseMax: 450, leadMax: 60, doNextMax: 5,
     opensWith: "diagram",
     sections: [/^#+\s*score/im, /^#+\s*(findings|invalid|redundant|risk)/im, /^#+\s*against the loop concept/im, /^#+\s*do next/im],
@@ -43,7 +43,7 @@ export const SPECS = {
     requireLine: [["M15", "runway line in the score block", /^\*\*Runway:\*\*\s*\S/m]],
     scoreReasons: /^(correctness|safety|reliability|cost|maintainability|understandability|observability|purpose|improvement|proportionality)$/i,
   },
-  "loop-economist": {
+  "loop-audit#economist": {
     proseMax: 400, leadMax: 60, doNextMax: 5,
     opensWith: "table",
     sections: [/^#+\s*the economics/im, /^#+\s*score/im, /^#+\s*findings/im],
@@ -53,7 +53,7 @@ export const SPECS = {
     requireCaps: /\bcap(s|ped|ping)?\b/i,
     figures: { "commits": "derived.commits", "sessions": "derived.sessions", "tokens per commit": "derived.tokensPerCommit" },
   },
-  "requeue": {
+  "queue-and-intent#queue": {
     proseMax: 350, leadMax: 50, doNextMax: 5,
     opensWith: "table",
     sections: [/^#+\s*health of the queue/im, /^#+\s*proposed order/im, /^#+\s*hygiene/im],
@@ -61,7 +61,7 @@ export const SPECS = {
     figures: { "open items": "summary.open", "acceptance share": "summary.acceptanceShare" },
     requireLanes: /\b(loop|subloop|gauntlet|human|blocked)\b/i,
   },
-  "sharpen-intent": {
+  "queue-and-intent#intent": {
     proseMax: 350, leadMax: 50, doNextMax: 5,
     opensWith: "table",
     sections: [/^#+\s*where purpose is stated/im, /^#+\s*score/im, /^#+\s*the draft/im],
@@ -71,7 +71,7 @@ export const SPECS = {
     requireCaps: /\bcap(s|ped|ping)?\b/i,
     figures: { "open items": "traceability.openItems", "traced": "traceability.traced" },
   },
-  "loop-economist-preamble": {
+  "loop-audit#economist-preamble": {
     proseMax: 300, leadMax: 40, doNextMax: 3,
     opensWith: "table",
     sections: [/^#+\s*what is loaded/im, /^#+\s*the cuts/im, /^#+\s*what not to cut/im],
@@ -79,14 +79,14 @@ export const SPECS = {
     locatedSection: /what is loaded/,
     figures: { "per-tick tokens": "summary.provenTokensEst", "window cost": "summary.windowCostEst", "90-day projection": "summary.projectedIn90d" },
   },
-  "loop-atlas": {
+  "loop-audit#atlas": {
     proseMax: 400, leadMax: 60, doNextMax: 5,
     opensWith: "diagram",
     sections: [/^#+\s*the flow/im, /^#+\s*the crew/im],
     citedTables: [],
     locatedSection: /the flow/,
   },
-  "deploy-agents": {
+  "orchestrate#agents": {
     proseMax: 300, leadMax: 50, doNextMax: 5,
     opensWith: "table",
     // the fixed briefs sit under "Fixed briefs" or under the plan's own job headings (J1 — …)
@@ -170,7 +170,7 @@ function words(lines) {
 }
 
 // Data rows under one heading — for the classes whose evidence table is not a
-// findings table (sharpen-intent traces items, loop-atlas locates stages).
+// findings table (queue-and-intent#intent traces items, loop-audit#atlas locates stages).
 function rowsUnder(md, headingRe) {
   const m = md.match(new RegExp(`^#+\\s*${headingRe.source}[^\\n]*\\n([\\s\\S]*?)(?=\\n#{1,6}\\s|\\n---|(?![\\s\\S]))`, "im"));
   return m ? dataRows(m[m.length - 1].split("\n").filter((l) => /^\s*\|/.test(l))) : [];
@@ -277,7 +277,7 @@ export function barCheck(skill, md, collector = null, target = null) {
       bare.length ? `${bare.length} of ${rows.length} bare: ${bare.slice(0, 3).map((c) => c[1]).join(", ")}` : `all ${rows.length} reasons cite evidence`, bare.length === 0);
   }
 
-  // M15+ — lines a skill's template makes mandatory (e.g. loop-doctor's runway)
+  // M15+ — lines a skill's template makes mandatory (e.g. loop-audit#doctor's runway)
   for (const [id, label, re] of spec.requireLine ?? []) {
     const ok = typeof re === "function" ? re(md) : re.test(md);
     add(id, label, ok ? "found" : "absent", ok);
@@ -411,6 +411,15 @@ function render(res) {
   return `MECHANICAL: ${res.verdict} (${res.rows.length - res.failed}/${res.rows.length})\n${lines.join("\n")}`;
 }
 
+// A gauntlet id is a skill, or <skill>#<mode> for a mode kept in its own folder;
+// a "-preamble" mode id reads that mode's BAR-preamble.md.
+export function barPath(id) {
+  const [skill, part] = id.split("#");
+  if (!part) return [skill, "evals", "gauntlet", "BAR.md"];
+  const [mode, extra] = part.split(/-(?=preamble$)/);
+  return [skill, mode, "evals", "gauntlet", extra ? `BAR-${extra}.md` : "BAR.md"];
+}
+
 // --------------------------------------------------------------- self-test
 function selfTest() {
   const dir = join(HERE, "fixtures");
@@ -439,7 +448,7 @@ if (isMain) {
   function buildPack(skill, artifactPath, md, res, collector, target) {
   const spec = SPECS[skill];
   const bar = (() => {
-    try { return readFileSync(join(HERE, "..", "skills", skill, "evals", "gauntlet", "BAR.md"), "utf8"); }
+    try { return readFileSync(join(HERE, "..", "skills", ...barPath(skill)), "utf8"); }
     catch { return "(bar not found)"; }
   })();
   // Only the collector fields the bar actually cross-checks — not the whole
@@ -507,7 +516,7 @@ const args = process.argv.slice(2);
   if (args.includes("--self-test")) selfTest();
   else {
     const [skill, path] = args;
-    if (!skill || !path) { console.error("usage: bar-check.mjs <skill> <artifact.md> [--collector run.json]"); process.exit(2); }
+    if (!skill || !path) { console.error("usage: bar-check.mjs <skill | skill#mode> <artifact.md> [--collector run.json]"); process.exit(2); }
     const ci = args.indexOf("--collector");
     const collector = ci >= 0 && args[ci + 1] ? JSON.parse(readFileSync(args[ci + 1], "utf8")) : null;
     const ti = args.indexOf("--target");

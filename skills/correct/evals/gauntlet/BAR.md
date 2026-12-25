@@ -3,8 +3,8 @@
 The gauntlet grades **one artifact**: the reply correct writes after changing a repository so a
 repeated mistake cannot happen again: each class with its evidence, the level picked and why no
 higher one worked, the proof that the check fails on a real past mistake, and the rule-table rows.
-The reference is the skill's ladder (`principle-encode-lessons-in-structure`) and
-`principle-prove-it-works`.
+The reference is the skill's ladder (`principles-output#encode-lessons-in-structure`) and
+`principles-verify#prove-it-works`.
 
 Run `node evals/bar-check.mjs correct <artifact> --target <out-dir>` first for the mechanical rows
 (`<out-dir>` is what `build.mjs` was given: `repo/` and `memory/` sit side by side in it). A green pre-check is not a pass. The answer key is the fixture's

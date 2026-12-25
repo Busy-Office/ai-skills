@@ -73,7 +73,7 @@ Use exactly these correction kinds:
 
 ## Reserved kinds
 
-The reserved kinds are listed in `principle-decide-at-the-right-level`; they never graduate,
+The reserved kinds are listed in `decision#decide-at-the-right-level`; they never graduate,
 whatever their record. Log its always-asked kinds, in its order, with exactly these slugs so
 the reserve list catches them: `land-shared-branch`, `protected-file`, `irreversible`, `widen-access`.
 
@@ -82,7 +82,7 @@ Always add the principle's other every-case kinds: `remove-access`, `contract-ch
 `remove-core-operation`, `keys`, `license`, `pricing`, `new-direction`.
 The script prints the list it used.
 
-A user's own written standing yes (`principle-decide-at-the-right-level`) is not graduation: the
+A user's own written standing yes (`decision#decide-at-the-right-level`) is not graduation: the
 kind keeps its slug and stays on the reserve list, and each use is logged `mode: settled` with its
 prediction.
 
@@ -90,7 +90,7 @@ prediction.
 
 This section is the only place the graduation thresholds are written down.
 Graduation covers the kinds the user decides. A technical choice (tool order, a script patch,
-wording) settles at rung 3 of `principle-decide-at-the-right-level`; log it as `mode: settled` and
+wording) settles at rung 3 of `decision#decide-at-the-right-level`; log it as `mode: settled` and
 it counts like any other
 settled decision if the user reverses it.
 
@@ -134,7 +134,7 @@ From this plugin's own history, not from your user's log. 2026-12-22: three mone
 questions went to the plugin's owner although two blind reviewers on different models had agreed and
 named an opened standard. All three were predicted (3 of 3): the owner chose the recommended option
 each time. The owner then decided that such a case is applied and reported, not asked (the blind
-panel in `principle-decide-at-the-right-level`).
+panel in `decision#decide-at-the-right-level`).
 
 What it shows: the questions were not needed. What it does not show: it is far short of
 `may-settle`, and a prediction that matched the recommendation every time is what the tripwire above

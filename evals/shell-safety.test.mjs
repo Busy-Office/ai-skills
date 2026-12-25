@@ -12,17 +12,17 @@ const P = "$(touch MARK)";
 const LOOP = "run /loop every hour\n";
 
 const CASES = {
-  "requeue: queue file name": ["requeue/scripts/queue.mjs", {
+  "queue-and-intent#queue: queue file name": ["queue-and-intent/queue/scripts/queue.mjs", {
     [`docs/backlog-${P}.md`]: "# Backlog\n\n- [ ] Export the monthly invoice list as a file for accountants\n" }],
-  "sharpen-intent: intent file name": ["sharpen-intent/scripts/intent.mjs", {
+  "queue-and-intent#intent: intent file name": ["queue-and-intent/intent/scripts/intent.mjs", {
     [`docs/vision-${P}.md`]: "# Vision\n\n## Purpose\n\nHelp small firms close their books every month.\n" }],
-  "loop-economist: loop skill folder name": ["loop-economist/scripts/weight.mjs", {
+  "loop-audit#economist: loop skill folder name": ["loop-audit/economist/scripts/weight.mjs", {
     [`.claude/skills/loop-${P}/SKILL.md`]: "---\nname: loop\ndescription: loop\n---\nEvery tick read this.\n", "CLAUDE.md": LOOP }],
-  "loop-doctor: intent file name": ["loop-doctor/scripts/inventory.mjs", {
+  "loop-audit#doctor: intent file name": ["loop-audit/doctor/scripts/inventory.mjs", {
     ".claude/loop-doctor.json": JSON.stringify({ intent: `docs/${P}.md` }), [`docs/${P}.md`]: "# Intent\n", "CLAUDE.md": LOOP }],
-  "loop-doctor: intent heading": ["loop-doctor/scripts/inventory.mjs", {
+  "loop-audit#doctor: intent heading": ["loop-audit/doctor/scripts/inventory.mjs", {
     ".claude/loop-doctor.json": JSON.stringify({ intent: `CLAUDE.md#Objective ${P}` }), "CLAUDE.md": `## Objective ${P}\n\n${LOOP}` }],
-  "loop-doctor: state file folder name": ["loop-doctor/scripts/inventory.mjs", {
+  "loop-audit#doctor: state file folder name": ["loop-audit/doctor/scripts/inventory.mjs", {
     ".claude/skills/loop/SKILL.md": "---\nname: loop\ndescription: loop\n---\nAt wake, read first STATUS.md\n",
     [`${P}/STATUS.md`]: "# Status\n\nSTATUS: OPEN\n", "CLAUDE.md": LOOP }],
   "progress-dashboard: github setting": ["progress-dashboard/scripts/collect.mjs", {

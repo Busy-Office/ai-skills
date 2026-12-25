@@ -2,7 +2,8 @@
 
 Skills for agentic coding in [Claude Code](https://claude.com/claude-code), written for any
 project. Each skill sits in `skills/<name>/`: a `SKILL.md`, the scripts it runs, its reference
-pages, and fixtures that double as regression tests. MIT licensed.
+pages, and fixtures that double as regression tests. A skill with modes keeps each mode in a folder
+of its own (`skills/<name>/<mode>/MODE.md` with its scripts beside it). MIT licensed.
 
 ## How the pieces fit
 
@@ -15,7 +16,8 @@ a task that spans files, a design choice, or a bug of unknown cause
                           figure-it-out · a repository's own playbook (its `when:` matches)
   → what closes it?       landing · milestone-close · pause-safely · session-pickup
   → tool skills           each does one job, by layer (table below)
-  → principles            principle-*: each shared rule, written once
+  → principle packs       principles-verify · -design · -control · -output: each shared rule, once
+  → decision              who decides, how it is settled, where it is recorded, when rounds stop
 ```
 
 - **Playbooks** are plain files in
@@ -25,11 +27,11 @@ a task that spans files, a design choice, or a bug of unknown cause
   "the repository's own step, if it has one".
 - **A repository extends a playbook** with a file in its own `.agents/playbooks/`. The file's
   frontmatter has `when:` (the requests it serves) and, optionally, `extends: <playbook>`; each
-  change quotes the bundled step it changes. `scripts/check-playbooks.mjs` in the mode reports a
+  change names a slot (`slot: @verify`) or quotes the bundled step it changes. `scripts/check-playbooks.mjs` in the mode reports a
   quote that a newer plugin version no longer contains. The rules are in
   [`references/project-playbooks.md`](skills/busy-office-mode/references/project-playbooks.md).
-- **Principles** are short skills: when to apply, the rule, why, and the sign you skipped it. A
-  skill that relies on one names it instead of repeating it.
+- **Principles** are short rule files in four packs: when to apply, the rule, why, and the sign
+  you skipped it. A skill that relies on one names it as `<pack>#<rule>` instead of repeating it.
 
 Changes per version: [CHANGELOG.md](CHANGELOG.md).
 
@@ -43,9 +45,9 @@ namespaced as `busy-office:<skill>`, so nothing collides with other skills of th
 /plugin install busy-office@busy-office-ai-skills
 ```
 
-Only `busy-office-mode` and its shortcuts (`how`, `why`, `blast-radius`, `review`, `retro`) load
+Only `busy-office-mode` and its shortcuts (`understand`, `blast-radius`, `review`, `retro`) load
 from their descriptions; they name every other skill, which Claude then reads. To run one
-yourself, type it: `/busy-office:progress-dashboard`.
+yourself, type it: `/busy-office:progress-dashboard`, or with a mode: `/busy-office:loop-audit doctor`.
 
 **Update.** The marketplace listing is cached; refresh it first:
 
@@ -61,82 +63,65 @@ git clone https://github.com/Busy-Office/ai-skills.git ~/Projects/ai-skills
 ln -s ~/Projects/ai-skills/skills/progress-dashboard ~/.claude/skills/progress-dashboard
 ```
 
-Skills point at the principles they rely on and at `busy-office-mode` for playbooks and the loop
-hand-off map; symlink those as well, or the pointers lead nowhere. Where the plugin is installed,
+Skills point at the principle packs and `decision` they rely on and at `busy-office-mode` for
+playbooks and the loop hand-off map; symlink those as well, or the pointers lead nowhere. Where the plugin is installed,
 do not symlink from a clone: the link silently overrides the released copy.
 
 ## Skills
 
-### Router
+### Entry (load on their own)
 
 | skill | what it is for |
 |---|---|
 | [busy-office-mode](skills/busy-office-mode/SKILL.md) | Routes a multi-file task, a design choice or a bug of unknown cause to a playbook, opens its steps as todos, and indexes every skill |
+| [understand](skills/understand/SKILL.md) | How part of a codebase works (overview, key parts, flow, locations, gotchas, traced to `file:line`), and why it is that way (git history and decision records, with the sources that came up empty) |
+| [blast-radius](skills/blast-radius/SKILL.md) | What a change breaks outside its diff, with the one fact its safety rests on proven by running code |
+| [review](skills/review/SKILL.md) | Fresh reviewers on another model family judge a diff, plan or report against the goal, by lens; sealed tests stay sealed; its no-comments pre-pass strips comments and fixes what they excused |
+| [retro](skills/retro/SKILL.md) | Lessons from a session, milestone or date range, each tied to a moment and routed to where it belongs; proposes only |
 
-### Tool skills, by layer
+### Run by hand, by layer
 
 | layer | skill | what it is for |
 |---|---|---|
-| Plan | [in-your-own-words](skills/in-your-own-words/SKILL.md) | You run it: says back your goal, the problem, its assumptions and what is out of scope, before anything is built |
-| | [sharpen-intent](skills/sharpen-intent/SKILL.md) | Scores the project's purpose document, checks the backlog traces to it, drafts a sharper one |
-| | [requeue](skills/requeue/SKILL.md) | Ranks the queue against written intent, splits lanes, and sharpens the items at the top |
+| Tools | [in-your-own-words](skills/in-your-own-words/SKILL.md) | You run it: says back your goal, the problem, its assumptions and what is out of scope, before anything is built |
 | | [functional-design](skills/functional-design/SKILL.md) | One page per batch of new behavior: rules with ids, each settled, default or open, each cited by a test |
-| Understand | [how](skills/how/SKILL.md) | How part of a codebase works: overview, key parts, flow, locations and gotchas, traced to `file:line` |
-| | [why](skills/why/SKILL.md) | Why it is that way, from git history and decision records, with the sources that came up empty |
-| | [blast-radius](skills/blast-radius/SKILL.md) | What a change breaks outside its diff, with the one fact its safety rests on proven by running code |
-| Check the work | [review](skills/review/SKILL.md) | Fresh reviewers judge a diff, plan or report against the goal, by lens (comments, security, over-building, design) |
-| | [no-comments](skills/no-comments/SKILL.md) | Before review, an editing agent strips comments outside a short keep list; you fix the code each one excused |
-| | [make-verify-skill](skills/make-verify-skill/SKILL.md) | Writes and keeps a project skill that starts the real app, drives it and reads the result |
-| Learn | [correct](skills/correct/SKILL.md) | Turns a mistake agents repeat into a check, proven to fail on a real past instance |
-| | [retro](skills/retro/SKILL.md) | Lessons from a session, milestone or date range, each tied to a moment and routed to where it belongs; proposes only |
-| | [calibrate-skills](skills/calibrate-skills/SKILL.md) | Reviews a skill library as a whole (usage, trigger collisions, duplicate rules) and gives one verdict per skill |
-| Delegate | [deploy-agents](skills/deploy-agents/SKILL.md) | Model and effort per job, the brief every agent gets, and a Workflow script for fix rounds |
-| | [graph-engineer](skills/graph-engineer/SKILL.md) | Redraws a multi-agent workflow as a graph: fan-out, verifiers, stopping, cost; lints Workflow scripts |
-| Delivery | [solo-flow](skills/solo-flow/SKILL.md) | Trunk-based branches, worktrees and release tags for a repository with one writer |
-| Write | [write-docs](skills/write-docs/SKILL.md) | Docs, decision records and diagrams: one truth per fact, records superseded not deleted, every drawn box cites its source |
-| Status | [progress-dashboard](skills/progress-dashboard/SKILL.md) | One page on where a project stands and what waits on people, from the records it already keeps |
-| Loop audits | [loop-doctor](skills/loop-doctor/SKILL.md) | Reviews, scores and (on request) sets up a scheduled autonomous loop's design |
-| | [loop-economist](skills/loop-economist/SKILL.md) | What a loop's runs cost and shipped, from transcripts and git, and what every session loads at start |
-| | [loop-atlas](skills/loop-atlas/SKILL.md) | The loop as one animated page, and its agents as a deck of cards |
-| Runtime | [jev](skills/jev/SKILL.md) | Optional: a fast typed second opinion (PASS / REVIEW / FAIL) from jev-ai.pro at a decision point |
+| | [queue-and-intent](skills/queue-and-intent/SKILL.md) | `intent`: scores the project's purpose document and drafts a sharper one · `queue`: ranks the queue against written intent, splits lanes, sharpens the top |
+| | [orchestrate](skills/orchestrate/SKILL.md) | `agents`: model, effort and brief per job · `graph`: a multi-agent workflow as a graph, with a Workflow-script lint · `arena`: builders on different model families race, blind judges pick, the winner may take a graft |
+| | [solo-flow](skills/solo-flow/SKILL.md) | Trunk-based branches, worktrees and release tags for a repository with one writer |
 | | [containers](skills/containers/SKILL.md) | Starts and cleans up development and test containers on the installed runtime (Docker, Podman or one you name); checks disk first |
-| Setup | [automate-me](skills/automate-me/SKILL.md) | You run it: drafts a "How I work" section for your global `CLAUDE.md` from how you decide |
+| | [write-docs](skills/write-docs/SKILL.md) | Docs, decision records and diagrams: one truth per fact, records superseded not deleted, every drawn box cites its source |
+| | [progress-dashboard](skills/progress-dashboard/SKILL.md) | One page on where a project stands and what waits on people, from the records it already keeps |
+| | [make-verify-skill](skills/make-verify-skill/SKILL.md) | Writes and keeps a project skill that starts the real app, drives it and reads the result |
+| Reflect | [correct](skills/correct/SKILL.md) | Turns a mistake agents repeat into a check, proven to fail on a real past instance |
+| | [calibrate-skills](skills/calibrate-skills/SKILL.md) | Reviews a skill library as a whole (usage, trigger collisions, duplicate rules) and gives one verdict per skill |
+| | [automate-me](skills/automate-me/SKILL.md) | You run it: drafts a "How I work" section for your global `CLAUDE.md` from how you decide |
+| Decision | [decision](skills/decision/SKILL.md) | Who decides what, how a disagreement is settled, an append-only `decisions.tsv` and lean decision records, which scope wins, and when rounds stop |
+| Optional | [loop-audit](skills/loop-audit/SKILL.md) | `doctor`: reviews, scores and (on request) sets up a scheduled loop's design · `economist`: what its runs cost and shipped, and what every session loads at start · `atlas`: the loop as one animated page, its agents as cards |
+| | [jev](skills/jev/SKILL.md) | Optional: a fast typed second opinion (PASS / REVIEW / FAIL) from jev-ai.pro at a decision point |
 
-### Principles
+### Principle packs
 
-| principle | apply when |
+| pack | rules |
 |---|---|
-| [principle-prove-it-works](skills/principle-prove-it-works/SKILL.md) | before saying done or passing on a claim: grade it Ran, Read or Inferred |
-| [principle-fresh-reviewer](skills/principle-fresh-reviewer/SKILL.md) | work is about to be judged: the judge is not the builder |
-| [principle-test-behavior-not-implementation](skills/principle-test-behavior-not-implementation/SKILL.md) | writing or keeping a test |
-| [principle-fix-root-causes](skills/principle-fix-root-causes/SKILL.md) | fixing a bug, a failing check or a wrong number |
-| [principle-attack-the-premise](skills/principle-attack-the-premise/SKILL.md) | a second fix fails the same check |
-| [principle-explain-the-number](skills/principle-explain-the-number/SKILL.md) | before trusting or reporting a measured number |
-| [principle-decide-at-the-right-level](skills/principle-decide-at-the-right-level/SKILL.md) | before asking the user, or acting without asking |
-| [principle-standard-first](skills/principle-standard-first/SKILL.md) | a law, a standard or established products may settle a rule |
-| [principle-stop-on-a-rule](skills/principle-stop-on-a-rule/SKILL.md) | work runs in rounds or retries |
-| [principle-guard-the-machine](skills/principle-guard-the-machine/SKILL.md) | before spawning agents or running a full suite |
-| [principle-guard-the-context-window](skills/principle-guard-the-context-window/SKILL.md) | a task means reading a lot |
-| [principle-subtract-before-you-add](skills/principle-subtract-before-you-add/SKILL.md) | sizing a change, or tempted to add a layer, option or file |
-| [principle-make-operations-idempotent](skills/principle-make-operations-idempotent/SKILL.md) | a step may be retried, replayed or interrupted |
-| [principle-evolve-without-breaking](skills/principle-evolve-without-breaking/SKILL.md) | a change alters stored data, a published contract or a version number |
-| [principle-encode-lessons-in-structure](skills/principle-encode-lessons-in-structure/SKILL.md) | the same correction happens twice |
-| [principle-model-the-domain](skills/principle-model-the-domain/SKILL.md) | logic holds state or branches on a value's shape |
-| [principle-boundary-discipline](skills/principle-boundary-discipline/SKILL.md) | writing validation, parsing, error handling, an adapter or a call into another module |
-| [principle-names-first](skills/principle-names-first/SKILL.md) | writing anything a person reads |
-| [principle-write-nothing-unasked](skills/principle-write-nothing-unasked/SKILL.md) | reviewing or auditing someone else's project |
+| [principles-verify](skills/principles-verify/SKILL.md) | prove-it-works · fresh-reviewer · test-behavior-not-implementation · fix-root-causes · attack-the-premise · explain-the-number |
+| [principles-design](skills/principles-design/SKILL.md) | subtract-before-you-add · model-the-domain · boundary-discipline · make-operations-idempotent · evolve-without-breaking · separate-before-serializing |
+| [principles-control](skills/principles-control/SKILL.md) | guard-the-machine · guard-the-context-window · standard-first |
+| [principles-output](skills/principles-output/SKILL.md) | names-first · write-nothing-unasked · encode-lessons-in-structure |
+
+Each pack's `SKILL.md` lists when each rule applies; `decision` holds decide-at-the-right-level and
+stop-on-a-rule.
 
 ## What the skills touch
 
 A review is read-only: it reads your repository, runs none of its commands, and writes its report
 to the scratchpad or a private claude.ai page. Some skills go further, and say so first:
 
-- **Write to your repository, only when you ask, with the diff shown first:** `requeue` (the queue
-  file), `sharpen-intent` (the intent file and the line that points at it), `loop-doctor` (its
-  fixes, and the loop's rules in setup mode), `loop-economist` (its prescriptions and preamble
+- **Write to your repository, only when you ask, with the diff shown first:** `queue-and-intent#queue` (the queue
+  file), `queue-and-intent#intent` (the intent file and the line that points at it), `loop-audit#doctor` (its
+  fixes, and the loop's rules in setup mode), `loop-audit#economist` (its prescriptions and preamble
   cuts), `solo-flow` (git rules in `AGENTS.md` or `CLAUDE.md`, and branch protection during setup),
-  `graph-engineer` (a Workflow script, run only if you say so), `correct` (code, checks and
-  tests; it never pushes), and `no-comments` (deletes comments on the work branch and fixes the
+  `orchestrate#graph` (a Workflow script, run only if you say so), `correct` (code, checks and
+  tests; it never pushes), and `review#no-comments` (deletes comments on the work branch and fixes the
   code they excused; the step before a review, never part of it).
 - **`progress-dashboard`** runs a manifest's `refresh` command only after you agree to it.
 - **`blast-radius`** writes a small proof script in the scratchpad and runs it against your code.
@@ -150,23 +135,23 @@ to the scratchpad or a private claude.ai page. Some skills go further, and say s
 
 ## Loops: where to start
 
-Three skills audit an autonomous loop, and `requeue` and `sharpen-intent` serve any project as well
+Three `loop-audit` modes audit an autonomous loop, and `queue-and-intent#queue` and `queue-and-intent#intent` serve any project as well
 as a loop. Their hand-offs live in one map:
 [`references/loop-family.md`](skills/busy-office-mode/references/loop-family.md).
-`graph-engineer` looks inside one run rather than at the loop around runs, and `jev` works in any
+`orchestrate#graph` looks inside one run rather than at the loop around runs, and `jev` works in any
 session.
 
-**A loop with a couple of weeks of history:** start with `/busy-office:loop-economist`. It names
+**A loop with a couple of weeks of history:** start with `/busy-office:loop-audit economist`. It names
 the binding constraint and the skill to run next.
 
-**A new loop, or no transcripts yet:** start on the input side with `sharpen-intent`, `requeue`,
-then `loop-doctor`.
+**A new loop, or no transcripts yet:** start on the input side with `queue-and-intent#intent`, `queue-and-intent#queue`,
+then `loop-audit#doctor`.
 
 | skill | needs | without it |
 |---|---|---|
-| loop-economist | session transcripts, about 20 ticks or 14 days | budget dimensions read `NOT MEASURED`; effectiveness and convergence still come from git |
-| loop-economist, preamble step | a tick count | reports per tick only and says the window total is unknown |
-| loop-atlas | transcripts | the deck draws from agent definitions; every card reads `not observed` |
+| loop-audit#economist | session transcripts, about 20 ticks or 14 days | budget dimensions read `NOT MEASURED`; effectiveness and convergence still come from git |
+| loop-audit#economist, preamble step | a tick count | reports per tick only and says the window total is unknown |
+| loop-audit#atlas | transcripts | the deck draws from agent definitions; every card reads `not observed` |
 | the other skills | files only | — |
 
 Nothing degrades silently: each skill says which numbers it could not see.
@@ -176,13 +161,13 @@ Nothing degrades silently: each skill says which numbers it could not see.
 Generated from illustrative data, never a real project.
 
 ![Progress dashboard: headline verdict, waiting on humans by owner, phase rows](docs/showcase/progress-dashboard.png)
-![loop-doctor: one-tick diagram, files by role, health score](docs/showcase/loop-doctor.png)
-![loop-economist: tokens per commit, the crew with a vacant verifier, six scored dimensions](docs/showcase/loop-economist.png)
+![loop-audit#doctor: one-tick diagram, files by role, health score](docs/showcase/loop-doctor.png)
+![loop-audit#economist: tokens per commit, the crew with a vacant verifier, six scored dimensions](docs/showcase/loop-economist.png)
 ![Preamble report: per-tick and per-window cost, every loaded file, the cuts](docs/showcase/preamble.png)
-![requeue: ranked lane with reasons, items leaving the queue, sharpened rewrites](docs/showcase/requeue.png)
-![sharpen-intent: where purpose is stated, six scores, untraced items, a draft intent](docs/showcase/sharpen-intent.png)
-![loop-atlas: the flow with its evidence, then the crew as cards](docs/showcase/loop-atlas.png)
-![loop-atlas animation: one item travels through the loop](docs/showcase/loop-atlas.gif)
+![queue-and-intent#queue: ranked lane with reasons, items leaving the queue, sharpened rewrites](docs/showcase/requeue.png)
+![queue-and-intent#intent: where purpose is stated, six scores, untraced items, a draft intent](docs/showcase/sharpen-intent.png)
+![loop-audit#atlas: the flow with its evidence, then the crew as cards](docs/showcase/loop-atlas.png)
+![loop-audit#atlas animation: one item travels through the loop](docs/showcase/loop-atlas.gif)
 
 ## jev setup
 
@@ -236,13 +221,13 @@ them. Query a code graph for *where*; ask the notebook for *why*.
   lives in copies. `node evals/consistency.mjs` checks the copies still agree (worktree and
   `node_modules` exclusion, a loop's own record files), that every skill a file names exists, and
   that every gauntlet is wired.
-- Prose rules are the opposite: a rule two skills need lives once, in a principle, and the others
-  name it.
+- Prose rules are the opposite: a rule two skills need lives once, in a principle pack, and the
+  others name it as `<pack>#<rule>`.
 - A skill that cannot reliably produce a correct artifact does not ship, however sound its design.
   The record of one removed skill is in [`docs/decommissioned/`](docs/decommissioned/).
 - Every skill that writes a report is graded by a gauntlet: a bar of measurable criteria
-  (`skills/<skill>/evals/gauntlet/BAR.md`), a mechanical pre-check
-  (`node evals/bar-check.mjs <skill> <artifact.md>`, self-tested on pass and fail fixtures), planted
+  (`skills/<skill>/evals/gauntlet/BAR.md`, or `skills/<skill>/<mode>/evals/gauntlet/BAR.md`), a
+  mechanical pre-check (`node evals/bar-check.mjs <skill or skill#mode> <artifact.md>`, self-tested on pass and fail fixtures), planted
   cases where it runs on a fixture, and one shared blind critic ([`evals/CRITIC.md`](evals/CRITIC.md))
   in a fresh context. Rounds go in each skill's `ROUNDS.md`, failures included; three rounds is the
   budget, and fixes go into the skill, never into the artifact by hand.

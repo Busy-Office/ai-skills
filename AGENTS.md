@@ -15,15 +15,25 @@ GitHub `Busy-Office/ai-skills`). A change here reaches every project that instal
 - `busy-office-mode` routes a task to a playbook in `skills/busy-office-mode/playbooks/` (plain
   files: a stance line, numbered steps naming skills, a **Reply:** line). Playbooks stay
   project-neutral; a repository's own step is written "the repository's own step, if it has one
-  (e.g. …)". This repository's own release playbook is `.agents/playbooks/plugin-release.md`.
-- A rule two skills need lives once, in a `principle-*` skill (about 25 lines: Apply when, the rule,
-  why, the sign you skipped it). Other skills name it in one line and keep only what is particular
-  to them.
+  (e.g. …)". A step a repository may override carries a named slot (`@pre-build`, `@verify`,
+  `@review-extra`, `@pre-land`, `@land`). This repository's own release playbook is
+  `.agents/playbooks/plugin-release.md`.
+- Five layers: entry (`busy-office-mode`, `understand`, `blast-radius`, `review`, `retro`),
+  playbooks, tool skills plus four principle packs, reflect (`retro`, `correct`,
+  `calibrate-skills`, `automate-me`), and `decision` across all of them. Optional: `loop-audit`,
+  `jev`.
+- A rule two skills need lives once, as a file in a principle pack's `references/` (about 25 lines:
+  Apply when, the rule, why, the sign you skipped it), listed in the pack's `SKILL.md`. Other
+  skills name it in one line as `<pack>#<rule>` and keep only what is particular to them.
+- A skill with modes keeps each in its own folder, `skills/<skill>/<mode>/MODE.md`, with that mode's
+  scripts, references, evals and fixtures beside it; its `SKILL.md` is a short table of modes.
+  Anything named `<skill>#<part>` resolves to a `references/<part>.md`, a `<part>/MODE.md` or a
+  `## <part>` section, and `evals/consistency.mjs` checks that it does.
 - The loop family's hand-offs live in one map, `skills/busy-office-mode/references/loop-family.md`.
 - Frontmatter is `name` and `description`, plus `disable-model-invocation: true` on every skill
-  except the entry skill and its shortcuts (`busy-office-mode`, `how`, `why`, `blast-radius`,
-  `review`, `retro`). Those six descriptions are all that loads at startup and stay within 2,000
-  characters; `evals/visibility-check.mjs` enforces both.
+  except the five entry skills. Those five descriptions are all that loads at startup and stay
+  within 2,000 characters; `evals/visibility-check.mjs` enforces both. `MODE.md` and rule files
+  have no frontmatter.
 
 ## Trying a change
 
@@ -42,10 +52,10 @@ single-skill symlink in the README is for people who do not install the plugin.)
     node --test skills/functional-design/scripts/  # the rule-to-test check
     node --test evals/shell-safety.test.mjs  # a repository's names and settings never run a command
     node evals/consistency.mjs       # the collectors agree; every named skill exists (its header says where it looks)
-    node evals/visibility-check.mjs  # only the six entry skills load at startup, within 2,000 description chars
+    node evals/visibility-check.mjs  # only the five entry skills load at startup, within 2,000 description chars
     node evals/visibility-check.mjs --self-test  # the visibility check fails when it should
 
-Run them one at a time (`principle-guard-the-machine`).
+Run them one at a time (`principles-control#guard-the-machine`).
 
 ## Releasing
 

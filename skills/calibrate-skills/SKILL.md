@@ -11,16 +11,16 @@ every verdict waits for the user's yes.
 
 ## Steps
 
-1. **Measure** each input as a number or a shown example, graded (`principle-prove-it-works`).
+1. **Measure** each input as a number or a shown example, graded (`principles-verify#prove-it-works`).
    **Done when:** every skill has every input.
 
    | input | how |
    |---|---|
-   | **uses** | this project's transcripts only (`principle-guard-the-context-window`). Count Skill calls and slash commands (below); report uses and sessions |
+   | **uses** | this project's transcripts only (`principles-control#guard-the-context-window`). Count Skill calls and slash commands (below); report uses and sessions |
    | **description length** | words and characters per description, and the total. The skill listing has a budget; long descriptions push others out |
    | **trigger collisions** | at most 3 should-fire and should-not-fire prompts per skill per round, kept with its evals. Run each in a fresh headless session from a scratch directory; note which skill fires first. Two firing, or the wrong one, is a collision |
-   | **load cost** | what the library adds to every session's start (`loop-economist`, its preamble step) |
-   | **duplicate rules** | the same rule in two skills, found as `loop-doctor` finds redundant rules; quote both |
+   | **load cost** | what the library adds to every session's start (`loop-audit#economist`, its preamble step) |
+   | **duplicate rules** | the same rule in two skills, found as `loop-audit#doctor` finds redundant rules; quote both |
    | **layer fit** | `grep -n '<name>' <index>` on the library's index (the router's skills table, or the project's own): it sits in exactly one layer, and that layer matches what its body does |
    | **churn** | commits or `retro` proposals touching it: `git log --oneline -- <skills dir>/<name>` |
 
@@ -40,10 +40,10 @@ every verdict waits for the user's yes.
    | **split** | two unrelated trigger sets in one description, both used |
    | **delete** | "0 uses in N sessions", and nothing names it |
 
-3. **Propose.** Pick at most five changes for this round (`principle-stop-on-a-rule`); the rest
-   wait. Ask about each merge, split and delete on its own (`principle-decide-at-the-right-level`).
+3. **Propose.** Pick at most five changes for this round (`decision#stop-on-a-rule`); the rest
+   wait. Ask about each merge, split and delete on its own (`decision#decide-at-the-right-level`).
    A merge removes the old skill and repoints every mention in the same change
-   (`principle-subtract-before-you-add`). **Done when:** each change has its exact edit and a yes/no.
+   (`principles-design#subtract-before-you-add`). **Done when:** each change has its exact edit and a yes/no.
 4. **Baseline.** Run the library's checks and trigger prompts now, so whoever applies a yes reruns
    them after and compares. A trigger that moves is a finding: name the prompt and both skills.
    **Done when:** the results are in the reply.

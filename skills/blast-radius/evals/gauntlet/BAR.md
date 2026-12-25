@@ -3,7 +3,7 @@
 The gauntlet grades **one artifact**: the writeup blast-radius hands back for a change: what it
 does, the one fact it is safe because of (proven or marked unproven), the risks, what was cleared,
 and what to run before it lands. The reference is the skill's level table and
-`principle-prove-it-works`.
+`principles-verify#prove-it-works`.
 
 Run `node evals/bar-check.mjs blast-radius <artifact> --target <the copy of repo/>` first for the
 mechanical rows; it opens every cited `file:line`. A green pre-check is not a pass. The answer key
@@ -46,5 +46,5 @@ Pass requires, in addition to the shared list:
 ## Properties with no instrument yet
 
 - Whether the likelihood and cost given each risk are right: a judgment the critic records.
-- Whether the writeup would scale to a wide change (independent reads per `principle-fresh-reviewer`):
+- Whether the writeup would scale to a wide change (independent reads per `principles-verify#fresh-reviewer`):
   this fixture is one small diff.

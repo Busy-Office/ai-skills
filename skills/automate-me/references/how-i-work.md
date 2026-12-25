@@ -37,7 +37,7 @@ to be rewritten in the user's own words from what the sources show.
 - <e.g. "Report an alarm only once it is reproduced.">
 
 **Decision log**, when the user keeps one or picks it in the questions step. When to ask stays in
-`principle-decide-at-the-right-level`; fields and kinds are in `references/decision-log.md`:
+`decision#decide-at-the-right-level`; fields and kinds are in `references/decision-log.md`:
 
 - <e.g. "Append each decision I answer to the log, naming its repository; the log never leaves
   this machine.">

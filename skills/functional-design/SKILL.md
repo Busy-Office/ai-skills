@@ -1,6 +1,6 @@
 ---
 name: functional-design
-description: "Use before building behavior users or systems see (module, flow, amounts, access, refusals), for a functional spec, or before asking about a rule a law or standard may settle. Writes one page of id'd rules, each test-cited. Not for refactors, fixes, a vague goal (sharpen-intent) or restating a request (in-your-own-words)."
+description: "Use before building behavior users or systems see (module, flow, amounts, access, refusals), for a functional spec, or before asking about a rule a law or standard may settle. Writes one page of id'd rules, each test-cited. Not for refactors, fixes, a vague goal (queue-and-intent#intent) or restating a request (in-your-own-words)."
 disable-model-invocation: true
 ---
 
@@ -25,16 +25,16 @@ These `## ` headings, in order; drop any the batch does not touch:
 
 1. **Purpose and users:** two or three lines on who uses it and for what job.
 2. **Objects and states:** the records; one state machine, its moves and what it never allows
-   (`principle-model-the-domain`).
+   (`principles-design#model-the-domain`).
 3. **Flows:** each job step by step, including cancel, reverse and correct.
 4. **Rules:** `- **AR-R12** (settled: <source>) <rule>`, or a table row `| AR-R12 | settled | … |`.
    Id: area prefix, `-R`, a number. Only this section defines rules; ids elsewhere are references.
-   Label each settled, default or open, with its source (`principle-standard-first`). Never reuse
+   Label each settled, default or open, with its source (`principles-control#standard-first`). Never reuse
    or renumber an id; strike out a dropped rule (`- ~~**AR-R12** …~~`), never delete it.
 5. **Permissions:** who may make each move, and who may not.
 6. **Data:** new or changed fields, types and keys.
 7. **Calculations:** every formula with a worked example whose expected figures you wrote by hand
-   (`principle-test-behavior-not-implementation`).
+   (`principles-verify#test-behavior-not-implementation`).
 8. **Integrations and events:** what goes out and comes in, and when.
 9. **Refusals:** each one, its code, and the rule it enforces.
 10. **Non-functional:** volumes, response times, audit, retention, where they matter.
@@ -49,16 +49,16 @@ These `## ` headings, in order; drop any the batch does not touch:
 ## Steps
 
 1. **Read** the area's design, its code and the request. **Done when:** you know what the batch changes.
-2. **Settle what sources can settle** (`principle-standard-first`). **Done when:** only real choices are
+2. **Settle what sources can settle** (`principles-control#standard-first`). **Done when:** only real choices are
    left open.
-3. **Write the page** for the batch, plain words before ids (`principle-names-first`). **Done when:**
+3. **Write the page** for the batch, plain words before ids (`principles-output#names-first`). **Done when:**
    every rule has an id, a label and a source.
 4. **Ask once.** The user approves the scope and the open points in one ask; settle
-   each point at the right level (`principle-decide-at-the-right-level`). Build nothing that rests
+   each point at the right level (`decision#decide-at-the-right-level`). Build nothing that rests
    on an open point until it is answered. **Done when:** no open point blocks the batch.
 5. **Build to it.** Every test title cites its rule id, for example
    `"AR-R12 a credit note cannot exceed its invoice"`. An open rule needs no test until settled.
-   Run each test against the real system, not a mock of it (`principle-prove-it-works`).
+   Run each test against the real system, not a mock of it (`principles-verify#prove-it-works`).
    **Done when:** each settled or default rule has one.
 6. **Run the check** from the repository root:
    `node <skill-dir>/scripts/check-rule-tests.mjs [--design <path>]... [--tests <path>]...`

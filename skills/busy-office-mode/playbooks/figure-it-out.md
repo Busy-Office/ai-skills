@@ -8,6 +8,6 @@
    closest playbooks before inventing any.
 3. Open it as the todo list and work through it.
 4. The same kind of task comes back → propose it as a permanent playbook
-   (`principle-encode-lessons-in-structure`).
+   (`principles-output#encode-lessons-in-structure`).
 
 **Reply:** the playbook you wrote, what it produced, and whether it should become permanent.

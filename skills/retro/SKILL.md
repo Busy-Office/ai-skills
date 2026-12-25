@@ -14,9 +14,9 @@ corrects you twice in one session.
 
 - **Session** (default): the current session's transcript.
 - **Period** (`/retro milestone` or a date range): every session and commit in that window. Take
-  the costs from `loop-economist` (its `runs.mjs --since`).
+  the costs from `loop-audit#economist` (its `runs.mjs --since`).
 
-Which transcripts to read, and how: `principle-guard-the-context-window`. The current session is
+Which transcripts to read, and how: `principles-control#guard-the-context-window`. The current session is
 the newest `*.jsonl` in this project's folder, or the one matching this session's id.
 
 A lesson for a shared skill uses generic words: no project names, no quoted transcript text, "the
@@ -29,7 +29,7 @@ user" for the person.
    `node <plugin-dir>/skills/automate-me/scripts/asks.mjs`) and retries (the same command or edit
    repeated after a failure). If all are zero and nothing in the period failed, say so in one line
    and stop. **Done when:** the four counts are shown.
-2. **Read with three fresh readers** in parallel (`principle-fresh-reviewer`). Give each the
+2. **Read with three fresh readers** in parallel (`principles-verify#fresh-reviewer`). Give each the
    transcript paths, the commit range and these rules, not your view.
    - **Judgment:** where a decision went wrong or the user had to step in. For each refused
      question: the move the user made instead of choosing, and what would have settled it unasked.
@@ -41,7 +41,7 @@ user" for the person.
    it. **Done when:** every kept finding has one.
 4. **Classify.** A machine could catch it → **mechanical**: propose a check (a second sighting
    goes to `busy-office:correct`). Otherwise → **judgment**: propose a standard in a review lens,
-   not prose an implementer must read (`principle-encode-lessons-in-structure`).
+   not prose an implementer must read (`principles-output#encode-lessons-in-structure`).
 5. **Route.** What the lesson is about decides its owner:
    - work in general → an edit to a shared skill;
    - this project → the project's own skill or `AGENTS.md`;
@@ -66,7 +66,7 @@ user" for the person.
 | to be enforced | a check in the gate (`busy-office:correct`) |
 | a reviewer's judgment | a standard in a review lens (`busy-office:review`) |
 | a lighter start | steering moved from a long `AGENTS.md` or `CLAUDE.md` into the skill or check that owns it |
-| a lower cost | a leaner command or tool, or a shorter preamble (`loop-economist`) |
+| a lower cost | a leaner command or tool, or a shorter preamble (`loop-audit#economist`) |
 | nothing | deletion of the line that changed no behavior |
 | more reach | wider access, such as a log the agent can read |
 
@@ -77,7 +77,7 @@ their global instructions only when no skill or check can hold it: that file loa
 
 **Reply:** Session: the four counts, then Accepted (finding · moment · class · owner · exact
 edit), Rejected and Backlog, one line each. Period: one page: what shipped (git), what it cost
-(`loop-economist`), what went wrong, what worked, and the actions with owners; each line names its
+(`loop-audit#economist`), what went wrong, what worked, and the actions with owners; each line names its
 moment.
 
 Idea credit: after aihero.dev's `/retro` (see NOTICE.md).

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 The user runs this on purpose; nothing else calls it. It produces one thing: a short **"How I
 work"** section in the user's global `~/.claude/CLAUDE.md`, which every session in every project
-loads. It is not for a project's goals (`sharpen-intent`), one repository's rules (that
+loads. It is not for a project's goals (`queue-and-intent#intent`), one repository's rules (that
 repository's own instructions) or one narrow workflow (a regular skill).
 
 Everything it reads is the user's own local data. Nothing leaves the machine, and nothing is
@@ -48,8 +48,8 @@ written until the user approves the exact diff.
    `~/.claude/CLAUDE.md`.
    **Done when:** the two numbers are shown, and each move kept is seen on **two or more days**.
 6. **Mine recent sessions for repeats.** Which transcripts to read:
-   `principle-guard-the-context-window`. For many sessions, split them across cheaper subagents
-   within `principle-guard-the-machine`. Look for response style, what the user lets an agent do
+   `principles-control#guard-the-context-window`. For many sessions, split them across cheaper subagents
+   within `principles-control#guard-the-machine`. Look for response style, what the user lets an agent do
    unasked, what proof "done" needs, delegation, the git and release flow, and recurring
    corrections.
    **Done when:** each signal kept is seen in **two or more sessions**; lone signals are dropped.

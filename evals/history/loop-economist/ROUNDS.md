@@ -9,7 +9,7 @@ is the next thing this table needs. Artifact cells are repo-relative
 so a reader can open what was graded. Budget: three rounds; if not PASS by
 round 3, stop and report the gap rather than lower the bar.
 
-Grading a run review against [`BAR.md`](../../../skills/loop-economist/evals/gauntlet/BAR.md), class **E — economic review**, with the shared
+Grading a run review against [`BAR.md`](../../../skills/loop-audit/economist/evals/gauntlet/BAR.md), class **E — economic review**, with the shared
 critic at [`evals/CRITIC.md`](../../CRITIC.md) and the instrument
 at `evals/bar-check.mjs`.
 
@@ -20,7 +20,7 @@ at `evals/bar-check.mjs`.
 
 ## Preamble report
 
-Grading a preamble report against [`BAR-preamble.md`](../../../skills/loop-economist/evals/gauntlet/BAR-preamble.md), class **W — weight report**,
+Grading a preamble report against [`BAR-preamble.md`](../../../skills/loop-audit/economist/evals/gauntlet/BAR-preamble.md), class **W — weight report**,
 with the same critic and `node evals/bar-check.mjs loop-economist-preamble <artifact>`.
 
 | round | date | artifact | target | critic | verdict | fixes taken | tokens |

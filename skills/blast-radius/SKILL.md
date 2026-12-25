@@ -11,7 +11,7 @@ handles Y"), treat the claim as a hypothesis, and let the list of real consumers
 
 Grep lists callers in a second. Your job is the breakage grep cannot see. Do not trust your own
 writeup either: find the one or two facts everything rests on, and run code to prove them
-(`principle-prove-it-works`).
+(`principles-verify#prove-it-works`).
 
 ## How far a fact got
 
@@ -53,7 +53,7 @@ exact function in question. Below level 4, the fact is **unproven**.
 5. **Prove the one fact.** Write a script or test that runs the real code, run it, and paste what it
    printed. Work on a copy or in the scratchpad unless the user wants the test kept.
    **Done when:** the printed output is in the writeup, or the fact is marked unproven.
-6. **For a large or wide change**, get independent reads (`principle-fresh-reviewer`) and merge
+6. **For a large or wide change**, get independent reads (`principles-verify#fresh-reviewer`) and merge
    their findings. `jev`, if installed and allowed for the repository, can answer a narrow
    question quickly.
    **Done when:** every independent read is merged, or the change was small enough for one.

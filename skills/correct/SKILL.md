@@ -1,6 +1,6 @@
 ---
 name: correct
-description: "Use for /correct, \"agents keep doing X\", \"I already told you\", or a repeated mistake that retro hands over. Changes the repository so agents cannot repeat it; each new check fails on a real past instance. Not for finding lessons in a session (retro), loop design (loop-doctor) or preferences (automate-me)."
+description: "Use for /correct, \"agents keep doing X\", \"I already told you\", or a repeated mistake that retro hands over. Changes the repository so agents cannot repeat it; each new check fails on a real past instance. Not for finding lessons in a session (retro), loop design (loop-audit#doctor) or preferences (automate-me)."
 disable-model-invocation: true
 ---
 
@@ -13,7 +13,7 @@ example and takes the shortest path that compiles. A change that looks right fro
 right for the whole repository.
 
 The ladder (architecture, type, check, test, prose) and why it beats a rule in prose live in
-`principle-encode-lessons-in-structure`. This skill is the procedure that applies it.
+`principles-output#encode-lessons-in-structure`. This skill is the procedure that applies it.
 
 ## Steps
 
@@ -40,7 +40,7 @@ The ladder (architecture, type, check, test, prose) and why it beats a rule in p
      violation, with a set of look-alikes that must pass. Keep the lint within its speed budget.
    - If the bad pattern is already common, fail only when a change adds a new instance.
    - A test that passes when the behavior breaks, or fails when only internals change, gets fixed
-     or deleted (`principle-test-behavior-not-implementation`).
+     or deleted (`principles-verify#test-behavior-not-implementation`).
    **Done when:** each class has a level and a reason for every rung above it.
 5. **Fix the most frequent class first**, each class a separate landing (its own batch), on a work
    branch. **Done when:** each fix is committed on its branch.
