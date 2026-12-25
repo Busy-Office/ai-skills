@@ -1,0 +1,39 @@
+{
+  "name": "busy-office-jev",
+  "version": "0.36.0",
+  "description": "Optional companion to busy-office: the jev skill and command, a fast typed second opinion (PASS / REVIEW / FAIL) from jev-ai.pro at a decision point. It answers busy-office's second-opinion judgments; busy-office works fully without it. Skipped while the API key is empty.",
+  "author": {
+    "name": "Busy Office",
+    "url": "https://github.com/Busy-Office"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Busy-Office/ai-skills",
+  "repository": "https://github.com/Busy-Office/ai-skills",
+  "keywords": [
+    "jev",
+    "second-opinion",
+    "llm-judge",
+    "verification",
+    "busy-office"
+  ],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "jev-ai.pro API key",
+      "description": "For the jev skill. Create one at jev-ai.pro → API Keys. Leave empty to skip; set it later with /plugin configure busy-office-jev.",
+      "sensitive": true
+    },
+    "add_to_path": {
+      "type": "boolean",
+      "title": "Add jev to your Terminal",
+      "description": "For the jev skill: link ~/.local/bin/jev to this plugin so plain `jev` works in a Terminal, kept pointing at the current version after updates. Never replaces a file it didn't make.",
+      "default": true
+    },
+    "allow_all_repos": {
+      "type": "boolean",
+      "title": "Allow all repos to send to Jev",
+      "description": "For the jev skill: let every repo on this machine send to jev-ai.pro, except repos you block with `jev deny` — the same as `jev allow --all`. Off: allow repos one by one with `jev allow` in a Terminal.",
+      "default": false
+    }
+  }
+}

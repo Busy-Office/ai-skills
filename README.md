@@ -76,12 +76,15 @@ pinned, read-only copy and keeps its own rules apart:
 node scripts/sync.mjs sync <repo> --profile factory    # or interactive
 node scripts/sync.mjs check-sync <repo>                # in the repository's own gate
 node scripts/sync.mjs promote <repo> <lesson-id>       # stage a local lesson for the shared skills
+node .agents/vendor/check-sync.mjs                     # inside the repository, with no plugin at all
 ```
 
 - `.agents/skill-lock.json` pins the plugin version, the profile, the playbooks and a SHA-256 per
   vendored file.
 - `.agents/vendor/` is generated and read-only: `working-rules.md` (every shared rule in a few
-  lines, no plugin links) and the profile's playbooks. `check-sync` fails on a hand edit, a stray
+  lines, no plugin links), the profile's playbooks, and `check-sync.mjs`, a zero-dependency copy of
+  the checker the repository runs in its own gate without the plugin (it is in the lock too, so an
+  edit to it is caught). `check-sync` fails on a hand edit, a stray
   file, a raw `busy-office:` link anywhere under `.agents/`, or a local slot no playbook has.
 - `.agents/local/` is the repository's own and never touched: `playbooks/` (extending the vendored
   ones by slot), `feedback.jsonl` (the `retro` and `correct` ledger) and `privacy-deny.txt` (names
@@ -119,7 +122,7 @@ node scripts/sync.mjs promote <repo> <lesson-id>       # stage a local lesson fo
 | | [automate-me](skills/automate-me/SKILL.md) | You run it: drafts a "How I work" section for your global `CLAUDE.md` from how you decide |
 | Decision | [decision](skills/decision/SKILL.md) | Who decides what, how a disagreement is settled, an append-only `decisions.tsv` and lean decision records, which scope wins, and when rounds stop |
 | Optional | [loop-audit](skills/loop-audit/SKILL.md) | `doctor`: reviews, scores and (on request) sets up a scheduled loop's design · `economist`: what its runs cost and shipped, and what every session loads at start · `atlas`: the loop as one animated page, its agents as cards |
-| | [jev](skills/jev/SKILL.md) | Optional: a fast typed second opinion (PASS / REVIEW / FAIL) from jev-ai.pro at a decision point |
+| | second opinion | Optional: any adapter that answers the [second-opinion contract](skills/decision/references/second-opinion.md); the companion plugin `busy-office-jev` is one |
 
 ### Principle packs
 
@@ -147,8 +150,8 @@ to the scratchpad or a private claude.ai page. Some skills go further, and say s
   code they excused; the step before a review, never part of it).
 - **`progress-dashboard`** runs a manifest's `refresh` command only after you agree to it.
 - **`blast-radius`** writes a small proof script in the scratchpad and runs it against your code.
-- **`jev`** sends what you allow to an outside service. It does nothing until you give it a key and
-  allow a repository.
+- **A second-opinion adapter** such as `busy-office-jev` sends what you allow to an outside service.
+  It is a separate plugin and does nothing until you install it, give it a key and allow a repository.
 - **`retro`** writes outside any repository: on your yes, it appends each lesson about you to
   `~/.claude/retro-lessons.md`, which `automate-me` reads.
 - **`automate-me`** writes outside any repository: a section in your global `~/.claude/CLAUDE.md`,
@@ -160,8 +163,8 @@ to the scratchpad or a private claude.ai page. Some skills go further, and say s
 Three `loop-audit` modes audit an autonomous loop, and `queue-and-intent#queue` and `queue-and-intent#intent` serve any project as well
 as a loop. Their hand-offs live in one map:
 [`references/loop-family.md`](skills/busy-office-mode/references/loop-family.md).
-`orchestrate#graph` looks inside one run rather than at the loop around runs, and `jev` works in any
-session.
+`orchestrate#graph` looks inside one run rather than at the loop around runs, and a second opinion
+(`decision#second-opinion`) can answer at a loop's fixed points when one is installed.
 
 **A loop with a couple of weeks of history:** start with `/busy-office:loop-audit economist`. It names
 the binding constraint and the skill to run next.
@@ -191,39 +194,17 @@ Generated from illustrative data, never a real project.
 ![loop-audit#atlas: the flow with its evidence, then the crew as cards](docs/showcase/loop-atlas.png)
 ![loop-audit#atlas animation: one item travels through the loop](docs/showcase/loop-atlas.gif)
 
-## jev setup
+## Optional companion: busy-office-jev
 
-`jev` asks a fast outside model typed questions (yes/no, a choice, a score) and turns the answers
-into PASS, REVIEW or FAIL with an action. It recommends; the agent decides. The commands and judges
-are in [the skill](skills/jev/SKILL.md); the design and file formats are in
-[`docs/jev-design.md`](docs/jev-design.md).
+Skills may ask a cheap, typed second opinion at a decision point through one adapter contract
+([`second-opinion`](skills/decision/references/second-opinion.md)); every skill works without one.
+The marketplace's second plugin, `busy-office-jev`, provides one through jev-ai.pro. Its install,
+settings, what leaves your machine and the files it keeps are in
+[its README](plugins/busy-office-jev/README.md):
 
-Installing the plugin asks three questions. Change them later with
-`/plugin configure busy-office`, then start a new session.
-
-| setting | default | effect |
-|---|---|---|
-| jev-ai.pro API key | empty | Kept in the system credential store; a startup hook copies it to `~/.config/jev/secrets.env`. Empty: the rest of the plugin works, and the session says jev is not set up. |
-| Add jev to your Terminal | on | Links `~/.local/bin/jev` to the plugin and keeps it current after updates. Never replaces a file it did not make. |
-| Allow all repos to send to Jev | off | Every repository may send, except those blocked with `jev deny`. Same as `jev allow --all`. |
-
-Unless you allowed all repositories, run `jev allow` in a Terminal inside each repository that may
-send. It refuses to run from an agent, shows what goes where, and asks. `jev deny` takes it back;
-`jev doctor` checks the setup. Needs Node 22+, macOS or Linux, and Claude Code.
-
-**What leaves your machine:** the state, evidence and questions of the calls you allow, sent to
-jev-ai.pro (an independent reseller of TypeSafe's Jev, which may fall back to OpenRouter and keep
-run history). `jev web` also sends its question to a search provider. The guards stop mistakes,
-not a determined agent: anything running as you can read the key file.
-
-**Files**, all in your home folder (folders 0700, files 0600), so they survive plugin updates:
-
-| file | holds |
-|---|---|
-| `~/.config/jev/secrets.env` | the API key (`jev forget` deletes it) |
-| `~/.config/jev/projects.json` | which repositories may send, and how |
-| `~/.local/state/jev/audit/<project>/<YYYY-MM>.jsonl` | one line per call and per outcome; never the state or the key |
-| `~/.local/state/jev/cases/<project>/<YYYY-MM>.jsonl` | full sent states, only for repositories allowed with `--keep-cases` |
+```
+/plugin install busy-office-jev@busy-office-ai-skills
+```
 
 ## Optional: a second brain
 

@@ -16,6 +16,7 @@ the cheapest way that holds, write it down once.
 | [loop-and-panel](references/loop-and-panel.md) | a choice is not justified yet, or a consequential domain question needs a blind panel |
 | [asking](references/asking.md) | a kind the user reserves, a standing yes, or batching questions |
 | [records](references/records.md) | writing a `decisions.tsv` row or a decision record |
+| [second-opinion](references/second-opinion.md) | an optional adapter could give a cheap typed verdict at a decision point |
 
 ## Who decides
 

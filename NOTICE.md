@@ -43,7 +43,8 @@ Layout since 0.40.0: the principle skills are rule files in `skills/principles-*
 `skills/decision/references/`; `how` and `why` are the two modes of `skills/understand/`; the
 `no-comments` text is `skills/review/references/no-comments.md` and its keep list
 `skills/review/references/stripper.md`; the `deploy-agents` text is `skills/orchestrate/agents/`.
-The credits above follow that text to its new place.
+The credits above follow that text to its new place. The plugin's own `jev` skill named above now
+ships as the optional companion plugin in `plugins/busy-office-jev/`.
 
 ## Ideas credited, no text copied (0.23.0)
 

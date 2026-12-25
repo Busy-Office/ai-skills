@@ -54,8 +54,8 @@ exact function in question. Below level 4, the fact is **unproven**.
    printed. Work on a copy or in the scratchpad unless the user wants the test kept.
    **Done when:** the printed output is in the writeup, or the fact is marked unproven.
 6. **For a large or wide change**, get independent reads (`principles-verify#fresh-reviewer`) and merge
-   their findings. `jev`, if installed and allowed for the repository, can answer a narrow
-   question quickly.
+   their findings. A second opinion, if one is installed and allowed for the repository
+   (`decision#second-opinion`), can answer a narrow question quickly.
    **Done when:** every independent read is merged, or the change was small enough for one.
 
 Keep the writeup short, cite real code, and remove anything private before it goes anywhere public.

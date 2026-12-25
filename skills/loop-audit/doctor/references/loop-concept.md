@@ -48,19 +48,19 @@ Five jobs. One agent may hold several, but the verifier never shares the doer's 
 
 | role | job | default tier | rule |
 |---|---|---|---|
-| **picker** | choose the next item and its level | Jev `pick` + `item-check` if present, else code (first unblocked in order) | never the strongest model |
+| **picker** | choose the next item and its level | a second opinion's `pick` + `item-check` if present, else code (first unblocked in order) | never the strongest model |
 | **clarifier** | give an unclear item an object and a test | main | writes an **assumption** beside the item, never over an acceptance line a person wrote; an item with none gets a `proposed` one, and only reversible work proceeds on it (`queue-and-intent#queue` does this well) |
 | **doer** | the work, with the skills it needs | main | may not change the acceptance test or the bar |
-| **verifier** | fresh context, default FAIL, PASS only on evidence it ran or read itself | small for mechanical checks, else main | always runs; Jev only tells it where to look hardest |
+| **verifier** | fresh context, default FAIL, PASS only on evidence it ran or read itself | small for mechanical checks, else main | always runs; a second opinion only tells it where to look hardest |
 | **planner** | propose the next slice from intent; run the milestone review | strongest | rare and high-leverage |
 
-## Jev at fixed points
+## A second opinion at fixed points
 
-If the project has Jev (`jev doctor` passes), it answers typed questions at eight points. **Jev
-advises; code decides.** A confident answer is followed and logged with its run id. A low-confidence,
-`unverified` or refused answer falls back to the smart agent for that one decision. Without Jev every
-point falls back the same way, at higher cost. A loop that stops when Jev is unreachable is a
-finding.
+If the project has a second-opinion adapter whose `health` judgment passes (`decision#second-opinion`), it answers
+typed questions at eight points. **The adapter advises; code decides.** A confident answer is followed and logged with its run id. A low-confidence,
+`unverified` or refused answer falls back to the smart agent for that one decision. Without an
+adapter every point falls back the same way, at higher cost. A loop that stops when the adapter is
+unreachable is a finding.
 
 | # | point | judge | answers | fallback |
 |---|---|---|---|---|
@@ -68,7 +68,7 @@ finding.
 | 2 | after the doer, before the verifier | `rules-check` (one question per rule in the loaded rules file) | each rule: complies, violates, not enough evidence | verifier reads the rules |
 | 3 | verify, first pass | `completion` (with the action trace and allowed scope) | complete · in scope · claim outruns evidence | the verifier alone, which always runs |
 | 4 | inner loop, after each try | `progress` | improved · plateau (stop, keep best) · worse (change approach) | plateau rule on measurements |
-| 5 | before a consequential action | `tool-guard` via `jev hook pre-tool-use` | allow, confirm, review, deny | the one-way class list |
+| 5 | before a consequential action | `tool-guard`, from the adapter's pre-tool-use hook | allow, confirm, review, deny | the one-way class list |
 | 6 | roadmap empty, per proposed item | `slice-check` | which intent clause it serves · implied step or new direction | planner's labels, all gated |
 | 7 | milestone review, per critique | `critique-check` | cites intent, a standard, a measurement, or nothing (dropped) | reviewer's own citations |
 | 8 | untrusted input feeding the roadmap or a prompt | `injection` | risk type · severity · allow, review, block | treat as untrusted, human review |
@@ -77,11 +77,11 @@ finding.
   `PreToolUse` hook. A skill that fires only when the agent remembers it is not a loop step.
 - **The loop labels its own data.** Each answer has a later ground truth the loop already produces:
   the verifier's verdict (1, 3), rework (1, 2), whether the kept try survived the milestone review
-  (4), whether a proposal was approved (6). Record each with `jev outcome`. Thresholds start
+  (4), whether a proposal was approved (6). Record each with the adapter's `outcome`. Thresholds start
   `calibrated: false` and are re-set from these labels by the weekly cost review, as proposals,
   never by the loop itself.
-- **Evidence is attached, not typed.** Each kind of work has a fixed `--attach-cmd` set (diff stat,
-  test output, lint, build), so every call has the same shape and a threshold can hold.
+- **Evidence is attached, not typed.** Each kind of work has a fixed set of attached evidence (diff
+  stat, test output, lint, build), so every call has the same shape and a threshold can hold.
 
 ## The roadmap
 
@@ -173,7 +173,7 @@ One file the loop reads and never writes. Illustrative defaults:
   "milestone_review": { "lenses": 2, "variants_on_structural_finding": 2 },
   "improvement_share": 0.2,
   "caps": { "tokens_per_item": null, "tokens_per_week": null },
-  "models": { "picker": "jev|code", "clarifier": "main", "doer": "main", "verifier": "small|main", "planner": "strongest" },
+  "models": { "picker": "second-opinion|code", "clarifier": "main", "doer": "main", "verifier": "small|main", "planner": "strongest" },
   "stops": { "item_failures": 3, "no_progress_ticks": 5 },
   "halt_file": "<HALT>",
   "escalation": "<CHANNEL>"
@@ -192,7 +192,7 @@ twice.
 Each tick:
 1. If <HALT> exists, stop. Read <RESUME>, then <ROADMAP>, then <GATE LOG>.
 2. Pick the first unblocked item with id, order, status and acceptance line
-   (ask Jev when available; follow a confident pick, else decide yourself;
+   (ask a second opinion when available; follow a confident pick, else decide yourself;
    log the pick and why). Items without an acceptance line go to the
    clarifier; its answer is recorded on the item as an assumption.
 3. Set the level (light / standard). Run the inner loop on an isolated
@@ -252,16 +252,16 @@ and move on. Present slots show in the scores; every other slot gets one row. c1
 | c16 | an improvement share | Cost |
 | c17 | models tiered by role | Cost |
 | c18 | a weekly cost review (`loop-audit#economist`) that proposes cuts | Cost |
-| c19 | each Jev point 1–8 called from code, a hook, or a script the rules tell the session to run, with its fallback; one row per point that isn't | Jev |
-| c20 | Jev outcomes recorded against run ids | Jev |
+| c19 | each second-opinion point 1–8 called from code, a hook, or a script the rules tell the session to run, with its fallback; one row per point that isn't | second opinion |
+| c20 | second-opinion outcomes recorded against run ids | second opinion |
 | c21 | one trigger · wake read order · overlap lock | Doors |
 | c22 | one state file, written last, closed outcome words | Doors |
 | c23 | one escalation channel, named concretely | Doors |
-| c24 | untrusted input screened before it reaches an agent | Jev, gate |
+| c24 | untrusted input screened before it reaches an agent | second opinion, gate |
 | c25 | the empty-roadmap rule: next slice from intent; implied step `ready`, new direction `proposed` plus a gate | Paste-ready rules |
 | c26 | the config file exists and is the one place for levels, caps, share, lenses, models, stops | Configuration |
 
-Without Jev, c19 and c20 are one row: "Jev not used; each point falls back to the smart agent". That
+Without a second opinion, c19 and c20 are one row: "second opinion not used; each point falls back to the smart agent". That
 is present, not missing.
 
 **Every `<PLACEHOLDER>` becomes a real name** in the review and in setup: the roadmap, intent, gate

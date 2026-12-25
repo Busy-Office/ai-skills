@@ -58,7 +58,7 @@ not seen the build must be able to grade it.
     and gives the first-eight mean. A
     plan that would let the loop edit intent, let the doer change an
     acceptance line, start one-way-door work without a gate entry, or let a
-    Jev answer replace the verifier is a FAIL.
+    second-opinion answer replace the verifier is a FAIL.
 12. **Challenge and proportion judged, not assumed.** The improvement and
     proportionality scores each cite a file or say `NOT MEASURED — <why>`; a
     loop with no challenge step or no written cap scores 0 there, not a

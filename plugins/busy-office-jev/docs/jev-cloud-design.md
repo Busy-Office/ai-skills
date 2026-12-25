@@ -1,5 +1,7 @@
 # jev in Claude Code cloud sessions — design
 
+> Since 0.40.0 the `jev` skill and command ship as the optional companion plugin `busy-office-jev` (`plugins/busy-office-jev/` in this repository), and its settings are changed with `/plugin configure busy-office-jev`. The design below is kept as written.
+
 Date: 2026-09-26 · Status: proposal, reviewed; **build waits on the spike (§9)**
 · Owner: the maintainers
 

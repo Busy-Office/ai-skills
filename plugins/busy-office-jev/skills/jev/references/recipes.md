@@ -184,7 +184,7 @@ another model, and for every judge when `jev-latest` moves to a new release
 The user's job, not the agent's.
 
 - Installing or enabling the plugin asks for the key, whether to add `jev` to the Terminal (on by
-  default) and whether to allow every repository (off by default). `/plugin configure busy-office`
+  default) and whether to allow every repository (off by default). `/plugin configure busy-office-jev`
   changes them. Commands cannot read plugin settings, so a startup hook applies them and copies the
   key to `~/.config/jev/secrets.env`.
 - A repository is allowed once with `jev allow` in a Terminal there (`--web` for `jev web`,

@@ -135,9 +135,9 @@ A dimension with nothing found still gets one line; an absent dimension reads as
   loop with a challenge step.
 - **Models tiered by role;** the strongest only for rare, high-leverage judgment. *Risk* if it does
   every step.
-- **Cheap judgments at fixed points.** With Jev, calls sit in the driver or a hook at the points in
-  `loop-concept.md`, each with a fallback. *Risk* if Jev lives only in a skill; *Invalid* if the
-  loop stops when Jev is unreachable or a Jev pass replaces the verifier.
+- **Cheap judgments at fixed points.** With a second opinion, calls sit in the driver or a hook at the points in
+  `loop-concept.md`, each with a fallback. *Risk* if it lives only in a skill; *Invalid* if the
+  loop stops when it is unreachable or its pass replaces the verifier.
 - **Outcomes recorded:** each cheap judgment's later ground truth is logged against its run id.
   *Risk* if not; thresholds can never be set from evidence.
 - **Spending reviewed:** a periodic pass compares cost with what it changed and proposes cuts.

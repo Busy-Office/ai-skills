@@ -106,6 +106,12 @@ const findScripts = (dir, owner) => {
 for (const skill of readdirSync(SKILLS).sort()) {
   if (lstatSync(join(SKILLS, skill)).isDirectory()) findScripts(join(SKILLS, skill), skill);
 }
+// Companion plugins in this repository (plugins/<name>/skills/) ship collectors too.
+const PLUGINS = join(HERE, "..", "plugins");
+if (existsSync(PLUGINS)) for (const plugin of readdirSync(PLUGINS).sort()) {
+  const dir = join(PLUGINS, plugin, "skills");
+  if (existsSync(dir)) for (const skill of readdirSync(dir).sort()) findScripts(join(dir, skill), `${plugin}:${skill}`);
+}
 
 let failed = 0, checked = 0;
 const rows = [];

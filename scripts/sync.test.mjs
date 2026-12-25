@@ -4,7 +4,11 @@ import assert from "node:assert/strict";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync, appendFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { sync, checkSync, promote, PROFILES } from "./sync.mjs";
+import { cpSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { sync, checkSync, promote, PROFILES, PLUGIN } from "./sync.mjs";
+import { checkLocalPlaybooks } from "./check-sync-standalone.mjs";
+import { checkPlaybooks } from "../skills/busy-office-mode/scripts/check-playbooks.mjs";
 
 const repo = () => mkdtempSync(join(tmpdir(), "sync-"));
 const put = (root, rel, text) => { mkdirSync(join(root, rel, ".."), { recursive: true }); writeFileSync(join(root, rel), text); };
@@ -22,7 +26,7 @@ test("sync --profile factory writes the lock, read-only vendor files and no plug
   assert.equal(lock.profile, "factory");
   assert.deepEqual(lock.playbooks, PROFILES.factory);
   assert.match(lock.version, /^\d+\.\d+\.\d+$/);
-  assert.equal(Object.keys(lock.files).length, PROFILES.factory.length + 1);
+  assert.equal(Object.keys(lock.files).length, PROFILES.factory.length + 2, "working rules, playbooks and check-sync.mjs");
   for (const [rel, sum] of Object.entries(lock.files)) {
     assert.match(sum, /^sha256:[0-9a-f]{64}$/);
     const text = readFileSync(join(r, rel), "utf8");
@@ -104,4 +108,60 @@ test("promote stages a confirmed generic lesson and refuses private, unconfirmed
   assert.doesNotMatch(q.report, /always push/);
   assert.equal(promote(r, "L-7").ok, true, "the newest line for an id is its state");
   assert.match(promote(r, "L-9").problems[0], /no such lesson/);
+}));
+
+test("sync vendors check-sync.mjs: a read-only copy of the standalone checker, in the lock, importing only node: modules", () => withRepo((r) => {
+  sync(r, { profile: "factory" });
+  const rel = ".agents/vendor/check-sync.mjs";
+  const text = readFileSync(join(r, rel), "utf8");
+  assert.equal(text, readFileSync(join(PLUGIN, "scripts/check-sync-standalone.mjs"), "utf8"));
+  assert.equal(statSync(join(r, rel)).mode & 0o222, 0);
+  assert.match(JSON.parse(readFileSync(join(r, ".agents/skill-lock.json"), "utf8")).files[rel], /^sha256:/);
+  const imports = [...text.matchAll(/^import .* from "([^"]+)";$/gm)].map((m) => m[1]);
+  assert.ok(imports.length > 0 && imports.every((m) => m.startsWith("node:")), imports.join(", "));
+  assert.doesNotMatch(text, /child_process/);
+  assert.equal(text.includes(PLUGIN), false, "the checker names no plugin path");
+  chmodSync(join(r, rel), 0o644); appendFileSync(join(r, rel), "// edited\n");
+  assert.match(checkSync(r).problems.join("\n"), /check-sync\.mjs: checksum differs from the lock/);
+}));
+
+test("node .agents/vendor/check-sync.mjs runs standalone in a copy with no plugin and catches each break", () => withRepo((r) => {
+  sync(r, { profile: "factory" });
+  const iso = mkdtempSync(join(tmpdir(), "sandboxed-"));
+  try {
+    cpSync(r, iso, { recursive: true });
+    const run = () => spawnSync(process.execPath, [".agents/vendor/check-sync.mjs"], { cwd: iso, encoding: "utf8", env: { PATH: process.env.PATH } });
+    let out = run();
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    assert.match(out.stdout, /✓ in sync with busy-office \d+\.\d+\.\d+ \(factory\)/);
+    const rules = join(iso, ".agents/vendor/working-rules.md");
+    const saved = readFileSync(rules, "utf8");
+    chmodSync(rules, 0o644); appendFileSync(rules, "- my own rule\n");
+    out = run(); assert.equal(out.status, 1); assert.match(out.stdout, /working-rules\.md: checksum differs/);
+    writeFileSync(rules, saved);
+    put(iso, ".agents/vendor/extra.md", "x\n");
+    out = run(); assert.equal(out.status, 1); assert.match(out.stdout, /vendor\/extra\.md: in \.agents\/vendor\/ but not in the lock/);
+    rmSync(join(iso, ".agents/vendor/extra.md"));
+    put(iso, ".agents/local/playbooks/feature.md", "---\nwhen: x\nextends: feature\n---\n- **After** slot: @verify call busy-office" + ":review.\n");
+    out = run(); assert.equal(out.status, 1); assert.match(out.stdout, /raw plugin link/);
+    put(iso, ".agents/local/playbooks/feature.md", "---\nwhen: x\nextends: feature\n---\n- **After** slot: @deploy ship.\n");
+    out = run(); assert.equal(out.status, 1); assert.match(out.stdout, /slot @deploy is not a known slot/);
+    put(iso, ".agents/local/playbooks/feature.md", "---\nwhen: x\nextends: feature\n---\n- **After** slot: @verify run the contract tests.\n");
+    out = run(); assert.equal(out.status, 0, out.stdout);
+  } finally { rmSync(iso, { recursive: true, force: true }); }
+}));
+
+test("the standalone playbook rules agree with check-playbooks.mjs on the same files", () => withRepo((r) => {
+  const bundled = join(PLUGIN, "skills/busy-office-mode/playbooks");
+  const files = {
+    "ok.md": "---\nwhen: x\nextends: feature\n---\n- **After** slot: @verify a\n- **Before** \"Open a worktree and a branch for the batch\" b\n",
+    "bad.md": "---\nextends: feature, nope\n---\n- **After** slot: @deploy a\n- **In** \"no such words\" b\n- **Replace** step 3\n",
+    "noext.md": "---\nwhen: x\n---\n- **After** \"Open a worktree\" c\n",
+    "land.md": "---\nwhen: x\nextends: bug-fix\n---\n- **Replace** slot: @land d\n",
+  };
+  for (const [n, body] of Object.entries(files)) put(r, `.agents/local/playbooks/${n}`, body);
+  const a = checkLocalPlaybooks(r, bundled, ".agents/local/playbooks");
+  const b = checkPlaybooks(r, bundled, ".agents/local/playbooks");
+  assert.ok(a.length >= 6, a.join("\n"));
+  assert.deepEqual(a, b);
 }));

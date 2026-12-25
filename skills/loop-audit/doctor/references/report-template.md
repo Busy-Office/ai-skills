@@ -36,7 +36,7 @@ flowchart LR
 | roles: picker · clarifier · doer · verifier · planner | | one cell each, or *none* |
 | challenge and bar | | or *none* |
 | caps and levels | | or *none* |
-| Jev | | or *not used* · called from the driver or a hook, or only from a skill? |
+| Second opinion | | or *not used* · called from the driver or a hook, or only from a skill? |
 
 ## Score
 

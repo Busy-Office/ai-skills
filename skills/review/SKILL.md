@@ -50,10 +50,11 @@ The work is judged against its goal, the user's decisions and these principles:
    review. Note the writer's model family, and which sealed tests exist without opening them.
    **Done when:** each input is in hand.
 2. **Choose the reviewers.** One fresh reviewer by default. Money, contracts, concurrency, security
-   or a wide change: as many as `principles-verify#fresh-reviewer` asks for a risky change. When the `jev`
-   skill is installed and allowed, a `jev` verdict (`jev rules-check`, `jev judge completion`) can
-   join; send it a diff summary and the key files, since it keeps only part of an attachment. At
-   least one reviewer is on a family other than the writer's (**Boundaries**).
+   or a wide change: as many as `principles-verify#fresh-reviewer` asks for a risky change. When a
+   second opinion is installed and allowed (`decision#second-opinion`), its rules-check and
+   completion verdicts can join; send it a diff summary and the key files, since an adapter may keep
+   only part of an attachment. At least one reviewer is on a family other than the writer's
+   (**Boundaries**).
    **Done when:** each reviewer has a model named.
 3. **Choose the lenses.** The **Comments** lens is mandatory on every code diff, and the **Design**
    lens whenever a functional design covers the changed area. The rest are optional: a reviewer

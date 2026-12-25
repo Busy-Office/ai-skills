@@ -2,7 +2,7 @@
 
 A JSON Lines file at `~/.claude/decision-log.jsonl` (or the user's own config folder, if it lives
 elsewhere). It is private and local: never commit it, publish it, attach it to a report or send it
-to any outside service, a second-opinion tool such as `jev` included.
+to any outside service, a second-opinion adapter (`decision#second-opinion`) included.
 
 Working sessions append to it, following the rules the "How I work" section installs.
 `automate-me` only reads it, through `scripts/decisions.mjs`. `scripts/backfill.mjs` prints

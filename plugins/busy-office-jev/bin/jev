@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Launcher for the jev skill's CLI. On the Bash tool's PATH while the
-// busy-office plugin is enabled; `jev link` puts it in ~/.local/bin too.
+// busy-office-jev plugin is enabled; `jev link` puts it in ~/.local/bin too.
 // __dirname is the real path even when run through a symlink.
 const major = Number(process.versions.node.split(".")[0]);
 if (major < 22) {

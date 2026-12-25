@@ -13,7 +13,7 @@ One round:
 - **Grill.** Split the question into the smaller questions it rests on (the `grill` playbook, with
   you answering). Most turn out to be facts: verify them.
 - **Find support.** For what is left, open a source and quote it (`principles-control#standard-first`), or
-  the repository's own decision records. A cheap second opinion (`jev`, if installed) or a stronger
+  the repository's own decision records. A cheap second opinion (`second-opinion`, if installed) or a stronger
   model checks your reading.
 - **Verify again and decide.** Justified now, with the prediction or the second opinion agreeing
   → confirm. A second opinion that disagrees or is unsure is not a reason to ask: it names what

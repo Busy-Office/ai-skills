@@ -70,9 +70,9 @@ The ladder (architecture, type, check, test, prose) and why it beats a rule in p
     check that is rolled back gets a `reverted` line with why.
     **Done when:** every due recheck is closed or reopened.
 
-For an optional second opinion before closing a class, `jev` can judge it (for example
-`jev judge completion` with the failing and passing output attached), if it is installed and
-allowed for the repository.
+For an optional second opinion before closing a class, an installed adapter can judge it (its
+`completion` judgment, with the failing and passing output attached), if it is allowed for the
+repository (`decision#second-opinion`).
 
 **Reply:** `references/report-template.md`, exactly: each class with its evidence, the level and
 why no higher one worked, the failing and passing proof, and the rule-table rows changed.

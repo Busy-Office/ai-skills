@@ -9,7 +9,7 @@ disable-model-invocation: true
 **Use it** at a decision point: before you report a task as done, when choosing the model or agent
 for a task, when judging whether evidence is enough or an answer follows from its sources, after an
 attempt fails, before a release, and before a tool call with real consequences. It needs the `jev`
-command, which the busy-office plugin installs.
+command, which the busy-office-jev plugin installs.
 
 `jev` sends one decision to jev-ai.pro, a fast model that answers typed questions with
 probabilities, and turns the answers into **PASS / REVIEW / FAIL** with an action. Jev recommends;
@@ -123,7 +123,7 @@ Give the user the message exactly as printed; it says how to fix the problem. Th
 
 | `error.code` | meaning |
 |---|---|
-| `no_key` | no key yet: the user runs `/plugin configure busy-office`, enters a jev-ai.pro key and starts a new session |
+| `no_key` | no key yet: the user runs `/plugin configure busy-office-jev`, enters a jev-ai.pro key and starts a new session |
 | `project_not_allowed` / `root_mismatch` | this repository may not send: the user runs `jev allow` in a Terminal in the repository, or `jev allow --all` for all of them; a repository the user denied stays denied |
 | `web_not_allowed` | the user runs `jev allow --web` (or `jev allow --all --web`) |
 | `daily_cap` | the project's calls for today are used up |

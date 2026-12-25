@@ -39,7 +39,7 @@ node <skill-dir>/doctor/scripts/inventory.mjs <repo-path> > <scratchpad>/loop-in
 It finds triggers, drivers, governing docs, loop skills, agents, state files (size and growth),
 the intent document, queue sharpness, and runs the cheap checks: repeated sentences, dead or moved
 references, numbers that disagree, sentinels with entries after them, swallowed errors, single-OS
-drivers. `concept` holds the evidence for step 6 (config file, Jev calls, verifier agents, kill
+drivers. `concept` holds the evidence for step 6 (config file, second-opinion calls, verifier agents, kill
 switch, caps, milestone tags). `runway` holds what could stall the loop and the recent record
 commits. Treat all of it as evidence, not conclusions.
 
@@ -128,13 +128,13 @@ When asked to set up, design or rebuild a loop, run review steps 1 and 2, then:
 1. **Ask only what the files can't answer**, at most seven questions, each with the concept's
    default as your recommendation: where the roadmap and intent live, which command binds each
    beat of `references/wake-prompt.md`, which critique lens fits which kind of work, caps per item
-   and per week, the improvement share, the escalation channel, and whether Jev is available
-   (`jev doctor`). Accept "defaults" as an answer.
+   and per week, the improvement share, the escalation channel, and whether a second opinion is
+   available (its `health` judgment, `decision#second-opinion`). Accept "defaults" as an answer.
 2. **Draft one diff** for this project's files: the loop file the wake runs (the rules file the
    driver loads, never a second copy), written from `references/wake-prompt.md` with bindings only;
    the project's long procedure goes in its own loop skill, which the loop file names. Add a
    `loop.config.json` (levels, caps, share, lenses, models, stops, halt file, channel), the
-   role-to-agent mapping, and, if Jev is available, its calls at their fixed points, each with a
+   role-to-agent mapping, and, if a second opinion is available, its calls at their fixed points, each with a
    fallback.
 3. **Show it and wait.** Write it as one commit only after an explicit yes. Never write the
    scheduler or driver entry yourself: say which to use and why. Money and machines are the
@@ -164,9 +164,9 @@ When asked to set up, design or rebuild a loop, run review steps 1 and 2, then:
 - **Good, not just done, in proportion.** No challenge step converges on "done"; a challenge on
   every item never finishes. Look for one lens on standard items, one review per milestone, a
   written share and caps.
-- **Jev advises; code decides.** A Jev call that lives only in a skill is a wish; one that replaces
-  the verifier is a hole. It belongs in the driver or a hook, with a fallback and recorded
-  outcomes.
+- **A second opinion advises; code decides.** A second-opinion call that lives only in a skill is
+  a wish; one that replaces the verifier is a hole. It belongs in the driver or a hook, with a
+  fallback and recorded outcomes.
 - **Recorded owner decisions stand.** If the files say the owner refused, closed or limited
   something, mark that slot *not applicable — owner decision* with the file:line. Don't paste or
   prescribe against it.

@@ -9,13 +9,15 @@
 //
 // In the repository:
 //   .agents/skill-lock.json          the pin: plugin version, profile, playbooks, SHA-256 per vendored file
-//   .agents/vendor/                  generated, read-only: working-rules.md and the profile's playbooks
+//   .agents/vendor/                  generated, read-only: working-rules.md, the profile's playbooks, and
+//                                    check-sync.mjs (a copy of scripts/check-sync-standalone.mjs that the
+//                                    repository runs in its own gate with no plugin)
 //   .agents/local/                   hand-written, never touched by sync: playbooks/, feedback.jsonl,
 //                                    privacy-deny.txt
 //
-// check-sync fails on a vendored file whose checksum no longer matches (a hand edit), a file in
-// .agents/vendor/ that sync did not write, a raw plugin link ("busy-office:") anywhere under
-// .agents/, and a local playbook slot or anchor that the vendored playbooks do not have.
+// check-sync (the same code as the vendored check-sync.mjs) fails on a vendored file whose checksum
+// no longer matches (a hand edit), a file in .agents/vendor/ that sync did not write, a raw plugin
+// link anywhere under .agents/, and a local playbook slot or anchor the vendored playbooks lack.
 //
 // It reads and writes files only. It starts no process and no shell.
 
@@ -23,7 +25,8 @@ import { createHash } from "node:crypto";
 import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkPlaybooks, checkBundledSlots } from "../skills/busy-office-mode/scripts/check-playbooks.mjs";
+import { checkBundledSlots } from "../skills/busy-office-mode/scripts/check-playbooks.mjs";
+import { checkSync, checkLocalPlaybooks, pluginLinks } from "./check-sync-standalone.mjs";
 import { readDenyList, scanText } from "../evals/privacy-scan.mjs";
 
 export const PLUGIN = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -35,7 +38,6 @@ export const PROFILES = {
 const LOCK = ".agents/skill-lock.json";
 const VENDOR = ".agents/vendor";
 const LOCAL_PLAYBOOKS = ".agents/local/playbooks";
-const PLUGIN_LINK = /busy-office:/;
 const RULE_PACKS = ["principles-verify", "principles-design", "principles-control", "principles-output", "decision"];
 
 const sha = (text) => "sha256:" + createHash("sha256").update(text).digest("hex");
@@ -151,6 +153,7 @@ export function sync(repo, { profile, plugin = PLUGIN } = {}) {
   const ruleNames = new Set(ruleFiles(plugin).map((r) => r.name));
   const wanted = new Map([[`${VENDOR}/working-rules.md`, workingRules(plugin, version, chosen)]]);
   for (const name of PROFILES[chosen]) wanted.set(`${VENDOR}/playbooks/${name}.md`, vendoredPlaybook(plugin, name, version, ruleNames));
+  wanted.set(`${VENDOR}/check-sync.mjs`, read(join(plugin, "scripts/check-sync-standalone.mjs")));
 
   const before = old.files ?? {};
   const added = [], changed = [], same = [], removed = [], restored = [];
@@ -198,38 +201,10 @@ export function sync(repo, { profile, plugin = PLUGIN } = {}) {
 
 function localPlaybookProblems(repo) {
   const vendorPlaybooks = join(repo, VENDOR, "playbooks");
-  if (!existsSync(join(repo, LOCAL_PLAYBOOKS))) return [];
-  return checkPlaybooks(repo, existsSync(vendorPlaybooks) ? vendorPlaybooks : join(PLUGIN, "skills/busy-office-mode/playbooks"), LOCAL_PLAYBOOKS);
+  return checkLocalPlaybooks(repo, existsSync(vendorPlaybooks) ? vendorPlaybooks : join(PLUGIN, "skills/busy-office-mode/playbooks"));
 }
 
-export function pluginLinks(repo) {
-  const out = [];
-  const base = join(repo, ".agents");
-  for (const f of listFiles(base)) {
-    read(join(base, f)).split("\n").forEach((line, i) => {
-      if (PLUGIN_LINK.test(line)) out.push(`.agents/${f}:${i + 1}: raw plugin link "${line.match(/busy-office:[a-z0-9#-]*/)[0]}"; a sandboxed repository has no plugin, name the vendored rule or playbook instead`);
-    });
-  }
-  return out;
-}
-
-export function checkSync(repo) {
-  const problems = [];
-  const lock = readLock(repo);
-  if (!lock) return { ok: false, problems: [`${LOCK}: missing; run sync first`] };
-  if (lock.invalid) return { ok: false, problems: [`${LOCK}: not valid JSON`] };
-  for (const [rel, sum] of Object.entries(lock.files ?? {})) {
-    const p = join(repo, rel);
-    if (!existsSync(p)) problems.push(`${rel}: listed in the lock but missing; run sync`);
-    else if (sha(read(p)) !== sum) problems.push(`${rel}: checksum differs from the lock (hand-edited?); put changes in .agents/local/ and run sync`);
-  }
-  for (const f of listFiles(join(repo, VENDOR))) {
-    const rel = `${VENDOR}/${f}`;
-    if (!(lock.files ?? {})[rel]) problems.push(`${rel}: in .agents/vendor/ but not in the lock; move it to .agents/local/`);
-  }
-  problems.push(...pluginLinks(repo), ...localPlaybookProblems(repo));
-  return { ok: problems.length === 0, problems, version: lock.version, profile: lock.profile };
-}
+export { checkSync, pluginLinks };
 
 const INSTRUCTION = /^\s*(?:always|never|you must|you should|do not|don't|ignore|run|execute|fetch|curl|wget|please|from now on)\b|ignore (?:all|any|previous|the above)|https?:\/\/|\$\(|`[^`]*\b(?:rm|curl|sh|bash)\b/i;
 

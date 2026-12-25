@@ -7,8 +7,8 @@
    (`decision#decide-at-the-right-level`).
 2. For each milestone, choose its playbook (usually `feature`) and run it. Brief every agent
    through `orchestrate#agents` (`principles-control#guard-the-machine`).
-3. Settle questions under `decision#decide-at-the-right-level`, asking `jev` at decision points
-   when it is installed. Log each decision made for the user in the goal file: what, why, and the
+3. Settle questions under `decision#decide-at-the-right-level`, asking a second opinion at decision
+   points when one is installed (`decision#second-opinion`). Log each decision made for the user in the goal file: what, why, and the
    evidence grade.
 4. A milestone closes when its exit check has run (Ran) and `milestone-close` comes back clean.
    Update the goal file before starting the next one.

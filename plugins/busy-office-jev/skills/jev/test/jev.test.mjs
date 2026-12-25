@@ -446,7 +446,7 @@ test("no key and a loose key file are refusals", async () => {
   const sb = sandbox({ key: null });
   let r = await run(sb, ["judge", "completion", "--state", "-"], { fetch: jev(completionPass), stdin: completionState });
   assert.equal(r.json.error.code, "no_key");
-  assert.match(r.json.error.message, /\/plugin configure busy-office/);
+  assert.match(r.json.error.message, /\/plugin configure busy-office-jev/);
   const sb2 = sandbox();
   chmodSync(join(sb2.cfg, "secrets.env"), 0o644);
   r = await run(sb2, ["judge", "completion", "--state", "-"], { fetch: jev(completionPass), stdin: completionState });
@@ -633,7 +633,7 @@ test("hook: one line when there is no key anywhere; never prints a key", () => {
   const sb = sandbox({ key: null });
   let said = "";
   assert.equal(sync(sb.env, (s) => { said += s; }), "not_set_up");
-  assert.match(said, /\/plugin configure busy-office/);
+  assert.match(said, /\/plugin configure busy-office-jev/);
   const sb2 = sandbox();
   said = "";
   assert.equal(sync(sb2.env, (s) => { said += s; }), "file_only");

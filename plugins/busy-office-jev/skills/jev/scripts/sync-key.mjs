@@ -1,6 +1,6 @@
 // SessionStart hook for the jev skill. Commands run through the Bash tool
 // never see plugin config, so this hook — which does — applies the three
-// settings the user chose at install (or with /plugin configure busy-office):
+// settings the user chose at install (or with /plugin configure busy-office-jev):
 //
 //   api_key          copied to ~/.config/jev/secrets.env, where jev reads it
 //   add_to_path      keeps ~/.local/bin/jev pointing at this plugin version,
@@ -76,7 +76,7 @@ export function sync(env, out = (s) => process.stdout.write(s)) {
     return "same";
   }
   if (!existsSync(file)) {
-    out("jev (busy-office plugin) isn't set up: to use it, run /plugin configure busy-office and enter a jev-ai.pro API key, then start a new session (or run `jev setup` in a Terminal window). Never paste the key into chat.\n");
+    out("jev (busy-office-jev plugin) isn't set up: to use it, run /plugin configure busy-office-jev and enter a jev-ai.pro API key, then start a new session (or run `jev setup` in a Terminal window). Never paste the key into chat.\n");
     return "not_set_up";
   }
   return "file_only";

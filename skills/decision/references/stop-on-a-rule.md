@@ -22,7 +22,7 @@ run `date` again, and stop at the **first** of:
 | **cannot verify** | a check cannot run at all: a missing tool, a service down, a crashed run (`principles-control#guard-the-machine`) | ask the user |
 
 If no stop holds, go again with a different approach, not just different wording. A cheap second
-opinion before **done** (`jev`, if installed) advises; the stop rules decide.
+opinion before **done** (`second-opinion`, if installed) advises; the stop rules decide.
 
 **The round record.** Three lines per round, kept with the work (commit body, batch notes or reply).
 The last record is the report. For several batches, one row each (decision, the stop that held,

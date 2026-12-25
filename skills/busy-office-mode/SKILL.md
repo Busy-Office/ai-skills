@@ -57,7 +57,7 @@ With no todo tool, use a numbered list in the reply. A step you decide to skip s
 | 3b Principles | `principles-verify`, `principles-design`, `principles-control`, `principles-output`: the shared rules, one short file each (below) |
 | 4 Reflect | `retro` (above) · `correct`: make a repeated mistake impossible · `calibrate-skills`: one verdict per skill across a library · `automate-me`: run by the user; a "How I work" section for their global instructions |
 | 5 Decision | `decision`: who decides what, how a disagreement is settled, `decisions.tsv` and lean decision records, which scope wins, and when rounds stop |
-| Optional | `loop-audit`, on request: a loop's design (`loop-audit#doctor`), its cost (`loop-audit#economist`), its map (`loop-audit#atlas`); hand-offs in [references/loop-family.md](references/loop-family.md) · `jev`, if installed: a cheap typed second opinion at a decision point |
+| Optional | `loop-audit`, on request: a loop's design (`loop-audit#doctor`), its cost (`loop-audit#economist`), its map (`loop-audit#atlas`); hand-offs in [references/loop-family.md](references/loop-family.md) · a second opinion, if one is installed: a cheap typed verdict at a decision point (`decision#second-opinion`; the companion plugin busy-office-jev provides one) |
 
 ## Principles
 

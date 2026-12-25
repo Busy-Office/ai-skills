@@ -69,15 +69,15 @@ test("no script starts a shell", () => {
       });
     }
   };
-  for (const dir of ["skills", "evals", "bin", "hooks", "scripts"]) if (existsSync(join(SKILLS, "..", dir))) walk(join(SKILLS, "..", dir));
+  for (const dir of ["skills", "evals", "bin", "hooks", "scripts", "plugins"]) if (existsSync(join(SKILLS, "..", dir))) walk(join(SKILLS, "..", dir));
   assert.deepEqual(bad, []);
 });
 
 // The Global/Local sync and the privacy scan read and write files only: no child process at all,
 // and a repository's file names, ledger text and deny list never run a command.
 const ROOT = join(SKILLS, "..");
-test("sync and privacy-scan never import child_process", () => {
-  for (const f of ["scripts/sync.mjs", "evals/privacy-scan.mjs"]) {
+test("sync, the standalone checker and privacy-scan never import child_process", () => {
+  for (const f of ["scripts/sync.mjs", "scripts/check-sync-standalone.mjs", "evals/privacy-scan.mjs"]) {
     assert.doesNotMatch(readFileSync(join(ROOT, f), "utf8"), /child_process|\bspawn\b|\bexec(?:File)?(?:Sync)?\(/, f);
   }
 });
@@ -92,10 +92,14 @@ test("sync, check-sync, promote and privacy-scan: names and text are data", () =
     const node = (...args) => spawnSync("node", args, { cwd: dir, encoding: "utf8", timeout: 60000 });
     const sync = join(ROOT, "scripts/sync.mjs");
     for (const args of [[sync, "sync", dir, "--profile", "factory"], [sync, "check-sync", dir], [sync, "promote", dir, "L-1"],
+      [join(dir, ".agents/vendor/check-sync.mjs")],
       [join(ROOT, "evals/privacy-scan.mjs"), dir, "--deny-file", join(dir, ".agents/local/privacy-deny.txt")]]) {
       const run = node(...args);
       assert.ok(run.status === 0 || run.status === 1, `${args[1]} crashed: ${run.stderr}`);
     }
     assert.equal(existsSync(join(dir, "MARK")), false, "a command in the repository's text ran");
+    const vendored = readFileSync(join(dir, ".agents/vendor/check-sync.mjs"), "utf8");
+    assert.doesNotMatch(vendored, /child_process|\bspawn\b|\bexec(?:File)?(?:Sync)?\(/, "the generated check-sync.mjs starts no process");
+    assert.ok([...vendored.matchAll(/^import .* from "([^"]+)";$/gm)].every((m) => m[1].startsWith("node:")), "built-in modules only");
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

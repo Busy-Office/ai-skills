@@ -20,8 +20,12 @@ GitHub `Busy-Office/ai-skills`). A change here reaches every project that instal
   `.agents/playbooks/plugin-release.md`.
 - Five layers: entry (`busy-office-mode`, `understand`, `blast-radius`, `review`, `retro`),
   playbooks, tool skills plus four principle packs, reflect (`retro`, `correct`,
-  `calibrate-skills`, `automate-me`), and `decision` across all of them. Optional: `loop-audit`,
-  `jev`.
+  `calibrate-skills`, `automate-me`), and `decision` across all of them. Optional: `loop-audit`
+  (opt-in, inside this plugin) and a second opinion through the adapter contract
+  (`decision#second-opinion`).
+- The marketplace ships two plugins. `busy-office` (this root) never depends on the second:
+  `busy-office-jev` (`plugins/busy-office-jev/`, its own manifest, hook, settings and `bin/jev`)
+  is an optional adapter. Nothing in `skills/` names its commands; its skill maps them to the contract.
 - A rule two skills need lives once, as a file in a principle pack's `references/` (about 25 lines:
   Apply when, the rule, why, the sign you skipped it), listed in the pack's `SKILL.md`. Other
   skills name it in one line as `<pack>#<rule>` and keep only what is particular to them.
@@ -47,7 +51,7 @@ single-skill symlink in the README is for people who do not install the plugin.)
 
 ## Checks
 
-    node --test skills/jev/test/     # the jev suite; needs no key or network
+    node --test plugins/busy-office-jev/skills/jev/test/   # the companion's jev suite; needs no key or network
     node --test skills/busy-office-mode/scripts/   # the project-playbook check
     node --test skills/functional-design/scripts/  # the rule-to-test check
     node --test evals/shell-safety.test.mjs  # a repository's names and settings never run a command
@@ -56,7 +60,7 @@ single-skill symlink in the README is for people who do not install the plugin.)
     node evals/visibility-check.mjs --self-test  # the visibility check fails when it should
     node --test scripts/sync.test.mjs    # sync, check-sync and promote on throwaway repositories
     node evals/privacy-scan.mjs --self-test  # the privacy scan catches paths, secrets, deny-listed names
-    node evals/privacy-scan.mjs --skip-tests skills evals scripts hooks bin .agents .claude-plugin README.md AGENTS.md NOTICE.md  # nothing private ships
+    node evals/privacy-scan.mjs --skip-tests .   # nothing private ships, companion included
 
 Run them one at a time (`principles-control#guard-the-machine`).
 
@@ -65,8 +69,9 @@ Run them one at a time (`principles-control#guard-the-machine`).
 The repo-local playbook `.agents/playbooks/plugin-release.md` is the general shape; these are this
 repository's steps.
 
-1. Work on a branch. Bump `version` in `.claude-plugin/plugin.json` and in both places in
-   `.claude-plugin/marketplace.json`; the three must match. Add the version's entry to
+1. Work on a branch. Bump `version` in `.claude-plugin/plugin.json`,
+   `plugins/busy-office-jev/.claude-plugin/plugin.json` and in all three places in
+   `.claude-plugin/marketplace.json`; the five must match. Add the version's entry to
    `CHANGELOG.md`.
 2. Run the checks above.
 3. Commit as `<version>: <what changed>`, rebased onto `main`. The rebase moved the tip → run
@@ -83,5 +88,6 @@ repository's steps.
        claude plugin marketplace update busy-office-ai-skills
        claude plugin update busy-office@busy-office-ai-skills
 
-7. Run `jev` once. The plugin's startup hook re-points `~/.local/bin/jev` at the new version;
-   `jev link` re-creates it if it did not.
+7. With the companion installed, run `jev` once. Its startup hook re-points `~/.local/bin/jev` at
+   the new version; `jev link` re-creates it if it did not. The companion's version in
+   companion's version moves with the core version (step 1).

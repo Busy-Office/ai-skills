@@ -60,7 +60,7 @@ export class JevError extends Error {
 const refuse = (code, message) => new JevError("refused", code, message);
 const unverified = (code, message) => new JevError("unverified", code, message);
 
-const CONFIGURE = "/plugin configure busy-office";
+const CONFIGURE = "/plugin configure busy-office-jev";
 
 // The command a user can paste into a Terminal: plain `jev` once `jev link` has
 // put it in ~/.local/bin, otherwise the launcher's full path. The plugin only
