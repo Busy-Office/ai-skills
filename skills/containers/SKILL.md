@@ -1,6 +1,7 @@
 ---
 name: containers
 description: "Use when you start, stop or clean up a development or test container (a database, a cache, a service), or a script hard-codes docker. Uses the runtime CONTAINER_CLI names, else the first installed one that answers, checks disk first, removes only what it started. Not for production deploys or Kubernetes."
+disable-model-invocation: true
 ---
 
 # Containers

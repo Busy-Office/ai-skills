@@ -1,6 +1,7 @@
 ---
 name: loop-economist
 description: "Use when someone asks what their loop or agents cost in tokens, whether a loop is worth running, why it keeps redoing work, whether past runs used the right model, or what sessions load first. Reads transcripts and git. Not for loop design (loop-doctor) or picking a model now (deploy-agents)."
+disable-model-invocation: true
 ---
 
 # Loop Economist

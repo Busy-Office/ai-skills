@@ -1,6 +1,7 @@
 ---
 name: progress-dashboard
 description: "Load when someone asks how a git project is going: \"where are we\", \"what's blocked\", \"what's waiting on me\", \"what's left\", a status update or a refreshed status page. Builds one page from the project's records. Not for lessons learned (retro), loop cost or loop design reviews."
+disable-model-invocation: true
 ---
 
 # Progress dashboard

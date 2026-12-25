@@ -1,6 +1,7 @@
 ---
 name: principle-make-operations-idempotent
 description: "Apply when designing a command, handler, job, migration or loop step that may be retried, replayed or interrupted: running it twice, or resuming it halfway, must end in the same state as one clean run. Not for read-only queries."
+disable-model-invocation: true
 ---
 
 # Make operations idempotent

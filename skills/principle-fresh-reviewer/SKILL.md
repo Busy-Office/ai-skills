@@ -1,6 +1,7 @@
 ---
 name: principle-fresh-reviewer
 description: "Apply when work is about to be reviewed, verified or judged: the judge is not the builder. Use another model or a fresh context, handed the work and the goal, not the builder's verdict. Not for running the review itself (use review)."
+disable-model-invocation: true
 ---
 
 # Fresh reviewer

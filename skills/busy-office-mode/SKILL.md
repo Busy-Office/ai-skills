@@ -13,8 +13,8 @@ naming one job ("why is X", "how does Y work", "review this") goes straight to t
 1. **How is it run?** Interactive unless told otherwise. `goal-run` when the user is away and the
    goal has milestones. `loop-tick` for one unattended, scheduled run.
 2. **What kind of work is it?** One of `feature`, `bug-fix`, `perf-issue`, `refactor`,
-   `investigation`, `prototype`, `grill`, `plugin-release`, `authoring-a-skill`, or a project
-   playbook whose `when:` line matches the request. Add every project playbook that extends the one
+   `investigation`, `prototype`, `grill`, `authoring-a-skill`, or a project playbook whose
+   `when:` line matches the request (a plugin's release steps live there). Add every project playbook that extends the one
    you chose. Two fit → take the one whose deliverable the user asked for. Multi-step work that none
    fits → `figure-it-out`.
 3. **What closes it?** `landing`, `milestone-close`, `pause-safely` or `session-pickup`. Do not
@@ -24,6 +24,11 @@ naming one job ("why is X", "how does Y work", "review this") goes straight to t
 The bundled playbooks are `playbooks/<name>.md` next to this file. A repository keeps its own in
 `.agents/playbooks/`; read [references/project-playbooks.md](references/project-playbooks.md)
 before applying one.
+
+Only this skill and the shortcuts `how`, `why`, `blast-radius`, `review` and `retro` load on their
+own. Every other skill and principle named here is marked run-by-hand (disable-model-invocation):
+read it from `../<name>/SKILL.md` next to this skill's folder, or the user types
+`/busy-office:<name>`.
 
 Open todos whose first items are the playbooks' steps, in order, each naming the skill it calls.
 With no todo tool, use a numbered list in the reply. A step you decide to skip stays on the list as

@@ -1,6 +1,7 @@
 ---
 name: principle-stop-on-a-rule
 description: "Apply when work runs in rounds or retries (fix-and-review, a goal run, \"keep going until it passes\"): write the gate and budget first, record each round in three lines, stop at done, plateau, budget, scope growth or an unrunnable check. Not for a finding that keeps returning (principle-attack-the-premise)."
+disable-model-invocation: true
 ---
 
 # Stop on a rule

@@ -1,6 +1,7 @@
 ---
 name: solo-flow
 description: "Use when setting up or auditing git branches, worktrees and releases for a repository where one agent or loop is the only writer: choosing GitFlow, GitHub Flow or trunk-based, writing git rules into AGENTS.md, or after branch drift or a missed back-merge. Not for teams reviewing each other's pull requests."
+disable-model-invocation: true
 ---
 
 # Solo flow

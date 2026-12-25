@@ -24,7 +24,8 @@
 6. **Run the repository's checks**, one at a time: frontmatter, links and named skills resolve,
    its consistency or lint scripts.
 7. **Review.** `busy-office:review` on the diff against the goal.
-8. **Ship.** A plugin releases through `plugin-release`; anything else lands through `landing`.
+8. **Ship.** A plugin releases through the repository's own release playbook, if it has one (e.g. in
+   `.agents/playbooks/`); anything else lands through `landing`.
 
 **Reply:** what the skill does and what triggers it, its layer, the trigger tests (should load /
 should not, Ran), the behavior check (Ran), the checks run, and how it ships.

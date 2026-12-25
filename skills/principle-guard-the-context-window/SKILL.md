@@ -1,6 +1,7 @@
 ---
 name: principle-guard-the-context-window
 description: "Apply when a task means reading a lot (a search across many files, long logs, transcripts, a big diff) or the session runs long: bulk reading goes to a subagent or script; keep the summary. Not for reading one known short file."
+disable-model-invocation: true
 ---
 
 # Guard the context window

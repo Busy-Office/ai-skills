@@ -1,6 +1,7 @@
 ---
 name: principle-write-nothing-unasked
 description: "Apply when reviewing or auditing someone else's project or loop (\"look at my repo\", \"audit my loop\"): write nothing into it, run none of its code unless asked, read bounded, and leave a receipt. Not for changing a project the user asked you to change (busy-office-mode)."
+disable-model-invocation: true
 ---
 
 # Write nothing unasked

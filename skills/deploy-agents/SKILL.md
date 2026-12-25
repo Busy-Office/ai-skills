@@ -1,6 +1,7 @@
 ---
 name: deploy-agents
 description: "Use before spawning a builder, reviewer, fixer or search agent, choosing the model or agent for a job, writing a brief, checking a batch plan, or fanning out workers. Sets model and effort per job and the brief every agent gets. Not for Workflow scripts or graph design (graph-engineer)."
+disable-model-invocation: true
 ---
 
 # Deploy agents

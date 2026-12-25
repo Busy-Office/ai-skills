@@ -1,6 +1,7 @@
 ---
 name: calibrate-skills
 description: "Use to review a whole skill library: \"calibrate the skills\", \"which skills are unused\", \"do these skills overlap\", before releasing the library, or after five accepted retro edits. Measures usage, description length, trigger collisions and duplicate rules, then proposes one verdict per skill. Not for writing or fixing one skill."
+disable-model-invocation: true
 ---
 
 # Calibrate skills

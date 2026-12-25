@@ -1,6 +1,7 @@
 ---
 name: requeue
 description: "Use when someone asks what to work on next, wants a backlog or roadmap re-ranked, says priorities feel wrong, or a loop keeps picking up work it cannot finish. Ranks the queue against written intent, splits lanes, sharpens the top. Not for writing the intent (sharpen-intent)."
+disable-model-invocation: true
 ---
 
 # Requeue

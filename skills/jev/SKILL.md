@@ -1,6 +1,7 @@
 ---
 name: jev
 description: "Use for a quick typed second opinion before acting: before claiming done, on a framed choice, trusting research or an answer's sources, retrying a failure, releasing, or running a risky command. Runs the jev command (jev-ai.pro); you decide. Not for writing text or briefing agents (deploy-agents)."
+disable-model-invocation: true
 ---
 
 # jev

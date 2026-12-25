@@ -1,6 +1,7 @@
 ---
 name: sharpen-intent
 description: "Use when someone wants a project's intent, purpose, vision, objectives or key focus sharpened or reviewed, says the goals are vague, or a loop needs a north star. Scores the purpose document, checks the backlog traces to it, drafts a rewrite. Not for reordering the backlog (use requeue)."
+disable-model-invocation: true
 ---
 
 # Sharpen intent

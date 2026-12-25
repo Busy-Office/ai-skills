@@ -1,6 +1,7 @@
 ---
 name: graph-engineer
 description: "Use to design, parallelize, speed up, cheapen or review a multi-agent workflow, Workflow script, or agent that does A then B then C: parallel() or pipeline(), verifier placement, stopping a discovery loop. Owns and lints Workflow scripts. Not for scheduled loops (loop-doctor) or briefing and sizing single agents (deploy-agents)."
+disable-model-invocation: true
 ---
 
 # Graph engineer

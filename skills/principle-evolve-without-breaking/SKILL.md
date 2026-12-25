@@ -1,6 +1,7 @@
 ---
 name: principle-evolve-without-breaking
 description: "Apply when renaming, retyping or removing stored data, a contract or an API field, bumping a version, or when a newer layer touches what an older one declared: classify it safe, expand-contract or destructive; add, never remove or retype in place; versions tell the truth. Not for retry safety (principle-make-operations-idempotent)."
+disable-model-invocation: true
 ---
 
 # Evolve without breaking

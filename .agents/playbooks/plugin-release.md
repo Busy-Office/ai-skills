@@ -1,3 +1,7 @@
+---
+when: Releasing a new version of this plugin: version bump, changelog, checks, tag and push.
+---
+
 ### Plugin release
 
 **A release reaches everyone who installed the plugin. Check, ask, then ship.**

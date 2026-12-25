@@ -1,6 +1,7 @@
 ---
 name: loop-doctor
 description: "Use when someone asks how their scheduled autonomous loop works (cron, /loop, a routine, a driver script), wants it reviewed, scored, made safer or set up, or says it is stuck, drifting, doing busywork or won't stop. Not for run costs (loop-economist) or the agents inside one run (graph-engineer)."
+disable-model-invocation: true
 ---
 
 # Loop Doctor

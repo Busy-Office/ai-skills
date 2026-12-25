@@ -1,6 +1,7 @@
 ---
 name: principle-standard-first
 description: "Apply before writing a domain rule, or asking the user one, that an outside authority may settle (rounding, retention, corrections, formats; a law, a standard, how established products behave): open sources by authority, quote them, label each point settled, default or open. Not for technical choices."
+disable-model-invocation: true
 ---
 
 # Standard first

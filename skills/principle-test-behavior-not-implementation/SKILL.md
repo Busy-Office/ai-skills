@@ -1,6 +1,7 @@
 ---
 name: principle-test-behavior-not-implementation
 description: "Apply when writing, changing or keeping a test or check: assert what the code's users can observe, take expected values from the specification, and watch the test fail when that behavior breaks. Not for choosing what to build."
+disable-model-invocation: true
 ---
 
 # Test behavior, not implementation

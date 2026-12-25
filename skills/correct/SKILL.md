@@ -1,6 +1,7 @@
 ---
 name: correct
 description: "Use for /correct, \"agents keep doing X\", \"I already told you\", or a repeated mistake that retro hands over. Changes the repository so agents cannot repeat it; each new check fails on a real past instance. Not for finding lessons in a session (retro), loop design (loop-doctor) or preferences (automate-me)."
+disable-model-invocation: true
 ---
 
 # Correct

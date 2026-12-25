@@ -1,6 +1,7 @@
 ---
 name: write-docs
 description: "Use when writing or editing docs, a README, a changelog, a decision record or a spec, or drawing or refreshing an architecture, schema or flow diagram: one truth per fact, decision then reason, records superseded not deleted, diagrams drawn from repository facts. Not for skills (authoring-a-skill playbook) or visual styling."
+disable-model-invocation: true
 ---
 
 # Write docs

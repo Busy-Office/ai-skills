@@ -1,6 +1,7 @@
 ---
 name: loop-atlas
 description: "Use when someone wants to see, map or diagram their agent loop or pipeline end to end, or wants an overview of their AI crew: each agent, what it is good at, when to summon it. Draws one animated page. Not for judging the loop (loop-doctor) or its cost (loop-economist)."
+disable-model-invocation: true
 ---
 
 # Loop atlas

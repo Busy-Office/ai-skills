@@ -1,6 +1,7 @@
 ---
 name: principle-prove-it-works
 description: "Apply before saying done, passing on what a subagent reported, or recommending on a fact: grade each claim Ran, Read or Inferred, and re-run or reopen it before citing it. Not for plain answers."
+disable-model-invocation: true
 ---
 
 # Prove it works

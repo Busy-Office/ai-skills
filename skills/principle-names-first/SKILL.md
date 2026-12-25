@@ -1,6 +1,7 @@
 ---
 name: principle-names-first
 description: "Apply when writing anything a person will read (a reply, summary, question, page or approval request): say what a thing is in plain words first, then its code, id or path. Not for machine files, configs or command lines."
+disable-model-invocation: true
 ---
 
 # Names first

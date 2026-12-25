@@ -11,7 +11,7 @@ a task that spans files, a design choice, or a bug of unknown cause
   → busy-office-mode      asks three questions and opens a playbook's steps as todos
   → how is it run?        interactive · goal-run · loop-tick
   → what kind of work?    feature · bug-fix · perf-issue · refactor · investigation · prototype
-                          grill · plugin-release · authoring-a-skill
+                          grill · authoring-a-skill
                           figure-it-out · a repository's own playbook (its `when:` matches)
   → what closes it?       landing · milestone-close · pause-safely · session-pickup
   → tool skills           each does one job, by layer (table below)
@@ -43,8 +43,9 @@ namespaced as `busy-office:<skill>`, so nothing collides with other skills of th
 /plugin install busy-office@busy-office-ai-skills
 ```
 
-Claude loads a skill from its description, so you rarely name one. To be explicit, type it:
-`/busy-office:progress-dashboard`.
+Only `busy-office-mode` and its shortcuts (`how`, `why`, `blast-radius`, `review`, `retro`) load
+from their descriptions; they name every other skill, which Claude then reads. To run one
+yourself, type it: `/busy-office:progress-dashboard`.
 
 **Update.** The marketplace listing is cached; refresh it first:
 

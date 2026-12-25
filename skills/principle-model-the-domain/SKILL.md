@@ -1,6 +1,7 @@
 ---
 name: principle-model-the-domain
 description: "Apply when writing stateful logic, adding one more if/else case or flag, or checking a value's shape in several places: name the data's states and rules first, then encode them in one structure instead of scattered conditionals. Not for small code that will not grow, or for naming terms."
+disable-model-invocation: true
 ---
 
 # Model the domain

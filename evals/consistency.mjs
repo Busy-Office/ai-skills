@@ -24,12 +24,18 @@
 //
 // Third check: every skills/<x>/evals/gauntlet/ has BAR.md, ROUNDS.md,
 // evals/evals.json and an instrument (a bar-check spec or its own CRITIC.md).
+//
+// Fourth check: this repository's own playbooks (.agents/playbooks/, e.g. its
+// plugin-release steps) pass the mode's check-playbooks: each has `when:`, and
+// any `extends:` quotes steps the bundled playbooks still contain. Bundled
+// playbooks never name a repo-local one: a user's install does not ship it.
 
 import { readFileSync, readdirSync, existsSync, lstatSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname, basename, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SPECS } from "./bar-check.mjs";
+import { checkPlaybooks } from "../skills/busy-office-mode/scripts/check-playbooks.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SKILLS = join(HERE, "..", "skills");
@@ -189,4 +195,12 @@ const unwired = gauntlets.flatMap((g) => [
   ...(SPECS[g] || has(g, "evals", "gauntlet", "CRITIC.md") ? [] : [`${g}: no spec in evals/bar-check.mjs and no CRITIC.md naming its instrument`]),
 ]);
 console.log(unwired.length ? `✗ ${unwired.length} gauntlet gaps\n${unwired.map((u) => `    · ${u}`).join("\n")}` : `✓ every gauntlet is wired — ${gauntlets.length} with a bar, rounds, evals and an instrument`);
-process.exit(failed || dangling.length || unwired.length ? 1 : 0);
+// Fourth check: the repository's own playbooks are well-formed and are not
+// bundled names a user's install would also need.
+const localPlaybooks = tracked.filter((p) => p.length === 3 && p[0] === ".agents" && p[1] === "playbooks" && p[2].endsWith(".md")).map((p) => p[2].slice(0, -3));
+const localProblems = [
+  ...checkPlaybooks(ROOT),
+  ...localPlaybooks.filter((n) => playbookNames.has(n)).map((n) => `.agents/playbooks/${n}.md: also a bundled playbook, so it silently replaces it here (use extends:)`),
+];
+console.log(localProblems.length ? `✗ ${localProblems.length} repo-local playbook problems\n${localProblems.map((u) => `    · ${u}`).join("\n")}` : `✓ every repo-local playbook is well-formed: ${localPlaybooks.length} in .agents/playbooks/`);
+process.exit(failed || dangling.length || unwired.length || localProblems.length ? 1 : 0);

@@ -1,6 +1,7 @@
 ---
 name: principle-guard-the-machine
 description: "Apply before spawning agents, fanning out a workflow script, running a full suite or long command, or writing an agent's shell commands: at most 3 agents unless the user opts into more, one full suite at a time, short local commands that cannot hang. Not for picking a model (deploy-agents)."
+disable-model-invocation: true
 ---
 
 # Guard the machine

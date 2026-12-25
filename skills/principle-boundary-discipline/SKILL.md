@@ -1,6 +1,7 @@
 ---
 name: principle-boundary-discipline
 description: "Apply when writing validation, parsing, error handling, a framework adapter or a call into another module, or adding a null check or catch: validate once where data enters, trust internal types, keep business logic pure, handle errors where something can act. Not for designing the types themselves (principle-model-the-domain)."
+disable-model-invocation: true
 ---
 
 # Boundary discipline

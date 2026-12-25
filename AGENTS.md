@@ -15,13 +15,15 @@ GitHub `Busy-Office/ai-skills`). A change here reaches every project that instal
 - `busy-office-mode` routes a task to a playbook in `skills/busy-office-mode/playbooks/` (plain
   files: a stance line, numbered steps naming skills, a **Reply:** line). Playbooks stay
   project-neutral; a repository's own step is written "the repository's own step, if it has one
-  (e.g. …)".
+  (e.g. …)". This repository's own release playbook is `.agents/playbooks/plugin-release.md`.
 - A rule two skills need lives once, in a `principle-*` skill (about 25 lines: Apply when, the rule,
   why, the sign you skipped it). Other skills name it in one line and keep only what is particular
   to them.
 - The loop family's hand-offs live in one map, `skills/busy-office-mode/references/loop-family.md`.
-- Frontmatter is `name` and `description` only (plus `disable-model-invocation` for a skill the user
-  runs by hand).
+- Frontmatter is `name` and `description`, plus `disable-model-invocation: true` on every skill
+  except the entry skill and its shortcuts (`busy-office-mode`, `how`, `why`, `blast-radius`,
+  `review`, `retro`). Those six descriptions are all that loads at startup and stay within 2,000
+  characters; `evals/visibility-check.mjs` enforces both.
 
 ## Trying a change
 
@@ -40,12 +42,15 @@ single-skill symlink in the README is for people who do not install the plugin.)
     node --test skills/functional-design/scripts/  # the rule-to-test check
     node --test evals/shell-safety.test.mjs  # a repository's names and settings never run a command
     node evals/consistency.mjs       # the collectors agree; every named skill exists (its header says where it looks)
+    node evals/visibility-check.mjs  # only the six entry skills load at startup, within 2,000 description chars
+    node evals/visibility-check.mjs --self-test  # the visibility check fails when it should
 
 Run them one at a time (`principle-guard-the-machine`).
 
 ## Releasing
 
-The `plugin-release` playbook is the general shape; these are this repository's steps.
+The repo-local playbook `.agents/playbooks/plugin-release.md` is the general shape; these are this
+repository's steps.
 
 1. Work on a branch. Bump `version` in `.claude-plugin/plugin.json` and in both places in
    `.claude-plugin/marketplace.json`; the three must match. Add the version's entry to

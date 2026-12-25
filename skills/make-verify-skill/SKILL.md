@@ -1,6 +1,7 @@
 ---
 name: make-verify-skill
 description: "Use for \"make a verify skill\", \"check this for real\", when nothing proves a change in the app, or a verify skill broke without an app bug. Writes a project skill that runs the real app and reads the result. Not for diff review (review) or the proof rule (principle-prove-it-works)."
+disable-model-invocation: true
 ---
 
 # Make a verify skill
