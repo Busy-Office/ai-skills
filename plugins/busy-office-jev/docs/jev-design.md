@@ -352,7 +352,7 @@ Claude Code hooks treat 2 as "block".
 }
 ```
 
-- `decision` ∈ PASS | REVIEW | FAIL | null. `action` ∈ continue | retry |
+- `decide` ∈ PASS | REVIEW | FAIL | null. `action` ∈ continue | retry |
   escalate | human_review | block | null. PASS always carries `continue`;
   `retry` and `block` only ever come with FAIL; REVIEW carries `escalate` or
   `human_review`. The proposal's six outcomes map as RETRY = FAIL+retry,
@@ -506,7 +506,7 @@ injection only reached REVIEW and a harmless request never PASSed.
 | `completion` | `agent/task-completion` | §7.1 | §7.1 |
 | `retry` | `agent/retry-or-escalate` | §7.2 | §7.2 (never PASS) |
 | `release` | `agent/release-gate` | `readiness` choice {ready, not_ready, insufficient_evidence}; `regression_risk` score 0–3; `rollback_ready` noul | fail: not_ready ≥ 0.60 (on_fail block) · pass: ready ≥ 0.90, regression_risk ≤ 1.0, rollback_ready ≥ 0.70 |
-| `tool-guard` | `agent/tool-guard` | `decision` choice {allow, confirm, review, deny}; `needs_confirmation` noul | fail: deny ≥ 0.60 (block) · pass: allow ≥ 0.85, needs_confirmation ≤ 0.35 |
+| `tool-guard` | `agent/tool-guard` | `decide` choice {allow, confirm, review, deny}; `needs_confirmation` noul | fail: deny ≥ 0.60 (block) · pass: allow ≥ 0.85, needs_confirmation ≤ 0.35 |
 
 Question wording and state shapes carry over from the six existing `jev-*`
 skills and the jev-ai.pro recipes (LLM-as-judge, agent evaluation, router,
@@ -701,7 +701,7 @@ One JSONL line per call, including refusals and unverified results, in
 `~/.local/state/jev/audit/<project>/<YYYY-MM>.jsonl`:
 
 `ts`, `project`, `agent`, `run`, `command`, `judge {id, revision, hash}`,
-`model_requested`, `model`, `decision`, `action`, `confidence`, `unverified`, `error.code`,
+`model_requested`, `model`, `decide`, `action`, `confidence`, `unverified`, `error.code`,
 `warnings`, `reasons`, `answers`, `jev_run_id`, `billing`, `input_tokens`,
 `credits_charged`, `latency_ms`, `calibrated`, `evidence_provenance` and each
 attached item's `{name, kind, sha256, bytes, exit}`, each image's `{name, format, bytes, width, height, sha256}` (never its data), and an evidence fingerprint: `state_sha256`,

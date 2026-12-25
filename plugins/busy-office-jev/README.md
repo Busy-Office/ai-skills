@@ -3,7 +3,7 @@
 An optional companion to the [`busy-office`](../../README.md) plugin: the `jev` skill and command,
 a fast typed second opinion (PASS / REVIEW / FAIL) from jev-ai.pro at a decision point. It answers
 the second-opinion judgments that busy-office skills may ask for
-([the contract](../../skills/decision/references/second-opinion.md)). busy-office works fully
+([the contract](../../skills/decide/references/second-opinion.md)). busy-office works fully
 without it. MIT licensed ([LICENSE](LICENSE)).
 
 ## Install

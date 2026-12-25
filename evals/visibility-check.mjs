@@ -21,7 +21,7 @@ import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 
-export const ENTRY = ["busy-office-mode", "understand", "blast-radius", "review", "retro"];
+export const ENTRY = ["start", "explain", "check-impact", "review", "reflect"];
 export const BUDGET = 2000;
 
 const HERE = dirname(fileURLToPath(import.meta.url));

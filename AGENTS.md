@@ -12,28 +12,30 @@ GitHub `Busy-Office/ai-skills`). A change here reaches every project that instal
 
 ## How the skills fit
 
-- `busy-office-mode` routes a task to a playbook in `skills/busy-office-mode/playbooks/` (plain
+- `start` routes a task to a playbook in `skills/start/playbooks/` (plain
   files: a stance line, numbered steps naming skills, a **Reply:** line). Playbooks stay
   project-neutral; a repository's own step is written "the repository's own step, if it has one
   (e.g. …)". A step a repository may override carries a named slot (`@pre-build`, `@verify`,
   `@review-extra`, `@pre-land`, `@land`). This repository's own release playbook is
   `.agents/playbooks/plugin-release.md`.
-- Five layers: entry (`busy-office-mode`, `understand`, `blast-radius`, `review`, `retro`),
-  playbooks, tool skills plus four principle packs, reflect (`retro`, `correct`,
-  `tidy-skills`, `user-prefs`), and `decision` across all of them. Optional: `loop-audit`
-  (opt-in, inside this plugin) and a second opinion through the adapter contract
-  (`decision#second-opinion`).
+- Naming: every skill is an imperative verb, or a verb and its object, in the words a user would
+  say (`start`, `explain`, `check-impact`, `write-spec`, `manage-git`). Mode names are plain words
+  too (`prioritize#next`, `delegate#brief`). `rules` is the one exception: a reference pack, never
+  a command.
+- Five layers: entry (`start`, `explain`, `check-impact`, `review`, `reflect`), playbooks, tool
+  skills plus the `rules` pack, reflect (`reflect`, `prevent-repeats`, `tidy-skills`,
+  `learn-prefs`), and `decide` across all of them. Optional: a second opinion through the adapter
+  contract (`decide#second-opinion`).
 - The marketplace ships two plugins. `busy-office` (this root) never depends on the second:
   `busy-office-jev` (`plugins/busy-office-jev/`, its own manifest, hook, settings and `bin/jev`)
   is an optional adapter. Nothing in `skills/` names its commands; its skill maps them to the contract.
-- A rule two skills need lives once, as a file in a principle pack's `references/` (about 25 lines:
-  Apply when, the rule, why, the sign you skipped it), listed in the pack's `SKILL.md`. Other
-  skills name it in one line as `<pack>#<rule>` and keep only what is particular to them.
+- A rule two skills need lives once, as a file in `skills/rules/references/` (about 25 lines:
+  Apply when, the rule, why, the sign you skipped it), listed in `skills/rules/SKILL.md`. Other
+  skills name it in one line as `rules#<rule>` and keep only what is particular to them.
 - A skill with modes keeps each in its own folder, `skills/<skill>/<mode>/MODE.md`, with that mode's
   scripts, references, evals and fixtures beside it; its `SKILL.md` is a short table of modes.
   Anything named `<skill>#<part>` resolves to a `references/<part>.md`, a `<part>/MODE.md` or a
   `## <part>` section, and `evals/consistency.mjs` checks that it does.
-- The loop family's hand-offs live in one map, `skills/busy-office-mode/references/loop-family.md`.
 - Frontmatter is `name` and `description`, plus `disable-model-invocation: true` on every skill
   except the five entry skills. Those five descriptions are all that loads at startup and stay
   within 2,000 characters; `evals/visibility-check.mjs` enforces both. `MODE.md` and rule files
@@ -52,8 +54,8 @@ single-skill symlink in the README is for people who do not install the plugin.)
 ## Checks
 
     node --test plugins/busy-office-jev/skills/jev/test/   # the companion's jev suite; needs no key or network
-    node --test skills/busy-office-mode/scripts/   # the project-playbook check
-    node --test skills/functional-design/scripts/  # the rule-to-test check
+    node --test skills/start/scripts/   # the project-playbook check
+    node --test skills/write-spec/scripts/  # the rule-to-test check
     node --test evals/shell-safety.test.mjs  # a repository's names and settings never run a command
     node evals/consistency.mjs       # the collectors agree; every named skill exists (its header says where it looks)
     node evals/visibility-check.mjs  # only the five entry skills load at startup, within 2,000 description chars
@@ -62,7 +64,7 @@ single-skill symlink in the README is for people who do not install the plugin.)
     node evals/privacy-scan.mjs --self-test  # the privacy scan catches paths, secrets, deny-listed names
     node evals/privacy-scan.mjs --skip-tests .   # nothing private ships, companion included
 
-Run them one at a time (`principles-control#guard-the-machine`).
+Run them one at a time (`rules#guard-the-machine`).
 
 ## Releasing
 
@@ -77,7 +79,7 @@ repository's steps.
 3. Commit as `<version>: <what changed>`, rebased onto `main`. The rebase moved the tip → run
    the checks again on it.
 4. Ask the owner one yes/no naming the version and the tip: a release publishes to everyone who has
-   the plugin. Not asked (owner, 2026-12-20) when `user-prefs` predicts yes at 0.8 or more and the
+   the plugin. Not asked (owner, 2026-12-20) when `learn-prefs` predicts yes at 0.8 or more and the
    release is a fix, a measurement, a document or an addition the next release can undo; report the
    prediction and why. Always asked: removing or breaking what users rely on, widening what a tool
    may do or send, keys, licenses, pricing, a new direction.

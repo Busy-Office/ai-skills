@@ -1,0 +1,29 @@
+# Encode lessons in structure
+
+**Apply when** a mistake recurs, the user corrects the same thing twice, or you are writing an
+instruction a second time.
+
+**The rule.** A mistake made twice becomes structure, at the highest rung that works:
+
+1. **Architecture:** one owner per piece of state, one supported way. Delete the old way an agent
+   would copy. A generated file is owned by its source: edit the source and regenerate.
+2. **A type** that cannot hold bad state.
+3. **A check** in the gate, with an error that names the fix.
+4. **A test** of the behavior.
+5. **Prose**, last, only for a judgment call no machine can make.
+
+- **Rules go to the reviewer, not the implementer.** A judgment rule becomes a review lens, not
+  text every implementer must read first.
+- **Instruction files shrink.** A lesson that becomes structure takes its line out of `AGENTS.md`,
+  `CLAUDE.md` or the skill that held it.
+- **Prove the new check bites** (`rules#test-behavior-not-implementation`).
+- **A lint rule is a tripwire.** Adding or tightening one is yours; loosening one is the user's
+  call. How to write one: `prevent-repeats`.
+
+`prevent-repeats` runs the full procedure on a repository.
+
+**Why.** A line in an instruction file enforces nothing. Nothing fails when an agent skips it, and
+the next agent sees only the files it opened.
+
+**The sign you skipped it.** A rules file that grows a line per incident; "remember to …" in a
+brief; the same review finding in two batches.

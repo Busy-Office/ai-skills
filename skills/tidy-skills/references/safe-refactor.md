@@ -1,7 +1,7 @@
 # Safe refactor
 
 Detail for `tidy-skills`. The checklist for applying one verdict the user approved: a merge, split,
-rename, dissolve or delete. One verdict per batch, on a work branch (`branch-and-land`).
+rename, dissolve or delete. One verdict per batch, on a work branch (`manage-git`).
 
 1. **Baseline first.** On the untouched branch, run the library's checks one at a time and keep the
    exact output: its tests, the consistency check, the visibility check, every script's
@@ -20,7 +20,7 @@ rename, dissolve or delete. One verdict per batch, on a work branch (`branch-and
    new path in the notice file. **Done when:** the notice names the new path.
 5. **Re-run the baseline** and compare line by line: the same tests pass, the same self-tests pass,
    startup description characters stay within budget, and no trigger moved unexpectedly. A changed
-   count is explained, never waved through (`principles-verify#explain-the-number`). **Done when:**
+   count is explained, never waved through (`rules#explain-the-number`). **Done when:**
    every difference has its reason.
 6. **Fresh cross-family review** of the diff against the approved verdict (`review`, a reviewer on
    another model family): nothing dropped, nothing widened, every reference resolves.

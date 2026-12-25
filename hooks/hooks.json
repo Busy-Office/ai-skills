@@ -1,5 +1,5 @@
 {
-  "description": "busy-office: print when to enter busy-office-mode.",
+  "description": "busy-office: print when to enter start.",
   "hooks": {
     "SessionStart": [
       {

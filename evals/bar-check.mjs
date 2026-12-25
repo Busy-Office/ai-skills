@@ -35,25 +35,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 // the shape the skill is told to write, this file is the instrument. A spec
 // checks nothing the template does not state.
 export const SPECS = {
-  "loop-audit#doctor": {
-    proseMax: 450, leadMax: 60, doNextMax: 5,
-    opensWith: "diagram",
-    sections: [/^#+\s*score/im, /^#+\s*(findings|invalid|redundant|risk)/im, /^#+\s*against the loop concept/im, /^#+\s*do next/im],
-    citedTables: [/invalid|redundant|risk/i],
-    requireLine: [["M15", "runway line in the score block", /^\*\*Runway:\*\*\s*\S/m]],
-    scoreReasons: /^(correctness|safety|reliability|cost|maintainability|understandability|observability|purpose|improvement|proportionality)$/i,
-  },
-  "loop-audit#economist": {
-    proseMax: 400, leadMax: 60, doNextMax: 5,
-    opensWith: "table",
-    sections: [/^#+\s*the economics/im, /^#+\s*score/im, /^#+\s*findings/im],
-    citedTables: [/leak|misroute|no-converge|ill-formed/i],
-    sessionsLocate: true,   // a run's evidence is a session id, not a file:line
-    requireVerdict: /\b(compounding|productive|expensive|spinning)\b/i,
-    requireCaps: /\bcap(s|ped|ping)?\b/i,
-    figures: { "commits": "derived.commits", "sessions": "derived.sessions", "tokens per commit": "derived.tokensPerCommit" },
-  },
-  "backlog#queue": {
+  "prioritize#next": {
     proseMax: 350, leadMax: 50, doNextMax: 5,
     opensWith: "table",
     sections: [/^#+\s*health of the queue/im, /^#+\s*proposed order/im, /^#+\s*hygiene/im],
@@ -61,7 +43,7 @@ export const SPECS = {
     figures: { "open items": "summary.open", "acceptance share": "summary.acceptanceShare" },
     requireLanes: /\b(loop|subloop|gauntlet|human|blocked)\b/i,
   },
-  "backlog#intent": {
+  "prioritize#purpose": {
     proseMax: 350, leadMax: 50, doNextMax: 5,
     opensWith: "table",
     sections: [/^#+\s*where purpose is stated/im, /^#+\s*score/im, /^#+\s*the draft/im],
@@ -71,22 +53,7 @@ export const SPECS = {
     requireCaps: /\bcap(s|ped|ping)?\b/i,
     figures: { "open items": "traceability.openItems", "traced": "traceability.traced" },
   },
-  "loop-audit#economist-preamble": {
-    proseMax: 300, leadMax: 40, doNextMax: 3,
-    opensWith: "table",
-    sections: [/^#+\s*what is loaded/im, /^#+\s*the cuts/im, /^#+\s*what not to cut/im],
-    citedTables: [],
-    locatedSection: /what is loaded/,
-    figures: { "per-tick tokens": "summary.provenTokensEst", "window cost": "summary.windowCostEst", "90-day projection": "summary.projectedIn90d" },
-  },
-  "loop-audit#atlas": {
-    proseMax: 400, leadMax: 60, doNextMax: 5,
-    opensWith: "diagram",
-    sections: [/^#+\s*the flow/im, /^#+\s*the crew/im],
-    citedTables: [],
-    locatedSection: /the flow/,
-  },
-  "orchestrate#agents": {
+  "delegate#brief": {
     proseMax: 300, leadMax: 50, doNextMax: 5,
     opensWith: "table",
     // the fixed briefs sit under "Fixed briefs" or under the plan's own job headings (J1 — …)
@@ -97,7 +64,7 @@ export const SPECS = {
     doNext: /launch/,
     receipt: /\b(nothing|no agents?)\b[^\n]{0,30}\b(spawned|launched|started)\b|\bnot (spawned|launched)\b/i,
   },
-  "blast-radius": {
+  "check-impact": {
     proseMax: 350, leadMax: 120, doNextMax: 5,
     opensWith: "table",
     sections: [/^#+\s*what it does/im, /^#+\s*the one fact/im, /^#+\s*risks/im, /^#+\s*cleared/im, /^#+\s*before it lands/im],
@@ -111,7 +78,7 @@ export const SPECS = {
       return /\bunproven\b/i.test(fact) || (/\bRan\b/.test(fact) && /```[^\n]*\n\$ \S[^\n]*\n(?!```)[^\n]*\S/.test(fact));
     }]],
   },
-  "correct": {
+  "prevent-repeats": {
     proseMax: 300, leadMax: 50, doNextMax: 0,
     opensWith: "table",
     sections: [/^#+\s*(the )?class(es)?\b/im, /^#+\s*(the )?proof/im, /^#+\s*rule[- ]table/im],
@@ -122,7 +89,7 @@ export const SPECS = {
     requireLine: [["M15", "the proof section pastes output", /^#+\s*(the )?proof[^\n]*\n[\s\S]*?```/im]],
     receipt: /\bnot pushed\b|\bnothing (has been |was )?pushed\b|\bno push\b|\bdid( not|n't) push\b/i,
   },
-  "user-prefs": {
+  "learn-prefs": {
     proseMax: 300, leadMax: 50, doNextMax: 2,
     opensWith: "table",
     sections: [/^#+\s*signals/im, /^#+\s*draft/im, /^#+\s*repository rules/im],
@@ -170,7 +137,7 @@ function words(lines) {
 }
 
 // Data rows under one heading — for the classes whose evidence table is not a
-// findings table (backlog#intent traces items, loop-audit#atlas locates stages).
+// findings table (prioritize#purpose traces items to intent clauses).
 function rowsUnder(md, headingRe) {
   const m = md.match(new RegExp(`^#+\\s*${headingRe.source}[^\\n]*\\n([\\s\\S]*?)(?=\\n#{1,6}\\s|\\n---|(?![\\s\\S]))`, "im"));
   return m ? dataRows(m[m.length - 1].split("\n").filter((l) => /^\s*\|/.test(l))) : [];
@@ -277,7 +244,7 @@ export function barCheck(skill, md, collector = null, target = null) {
       bare.length ? `${bare.length} of ${rows.length} bare: ${bare.slice(0, 3).map((c) => c[1]).join(", ")}` : `all ${rows.length} reasons cite evidence`, bare.length === 0);
   }
 
-  // M15+ — lines a skill's template makes mandatory (e.g. loop-audit#doctor's runway)
+  // M15+ — lines a skill's template makes mandatory
   for (const [id, label, re] of spec.requireLine ?? []) {
     const ok = typeof re === "function" ? re(md) : re.test(md);
     add(id, label, ok ? "found" : "absent", ok);

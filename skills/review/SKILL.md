@@ -6,7 +6,7 @@ description: "Use for \"review this\", \"challenge this\", a finished batch, a f
 # Review
 
 You run the review; you do not do it. Fresh reviewers judge the work, chosen and briefed as
-`principles-verify#fresh-reviewer` says. You brief them, merge what comes back and sort it.
+`rules#fresh-reviewer` says. You brief them, merge what comes back and sort it.
 
 **Use it** when a batch is ready, a fix round needs judging, before you ask the user for a yes, or
 on "review this". Use challenge mode for a contested design or a high-stakes diff.
@@ -30,16 +30,16 @@ Other busy-office skills and principles named here are run by hand: read one fro
 - **Writer provenance.** Record the model family that wrote the work, from the builder's report or
   the commit. At least one reviewer is on another family. Only the writer's family at hand → say so
   in the reply; the review can still find defects, but it cannot pass the gate alone
-  (`principles-verify#fresh-reviewer`). An agent that wrote or fixed any part of the work does not
+  (`rules#fresh-reviewer`). An agent that wrote or fixed any part of the work does not
   review it.
 
 ## The standards
 
 The work is judged against its goal, the user's decisions and these principles:
-`principles-design#boundary-discipline`, `principles-design#model-the-domain`,
-`principles-design#make-operations-idempotent`, `principles-verify#test-behavior-not-implementation`,
-`principles-design#subtract-before-you-add`, `principles-verify#prove-it-works`, and
-`principles-design#evolve-without-breaking` when the diff changes stored data or a contract.
+`rules#boundary-discipline`, `rules#model-the-domain`,
+`rules#make-operations-idempotent`, `rules#test-behavior-not-implementation`,
+`rules#subtract-before-you-add`, `rules#prove-it-works`, and
+`rules#evolve-without-breaking` when the diff changes stored data or a contract.
 
 ## Steps
 
@@ -50,8 +50,8 @@ The work is judged against its goal, the user's decisions and these principles:
    review. Note the writer's model family, and which sealed tests exist without opening them.
    **Done when:** each input is in hand.
 2. **Choose the reviewers.** One fresh reviewer by default. Money, contracts, concurrency, security
-   or a wide change: as many as `principles-verify#fresh-reviewer` asks for a risky change. When a
-   second opinion is installed and allowed (`decision#second-opinion`), its rules-check and
+   or a wide change: as many as `rules#fresh-reviewer` asks for a risky change. When a
+   second opinion is installed and allowed (`decide#second-opinion`), its rules-check and
    completion verdicts can join; send it a diff summary and the key files, since an adapter may keep
    only part of an attachment. At least one reviewer is on a family other than the writer's
    (**Boundaries**).
@@ -64,18 +64,18 @@ The work is judged against its goal, the user's decisions and these principles:
      only, never edit; the no-comments pre-pass owns the keep list, the stripping and the fixes.
    - **Security:** call every entry point (API, tool, job, webhook) with no key, a bad key, another
      user's or tenant's key, each wrong role, bad input and a replay. Report what an outside caller
-     can change. Brief the reviewer with the `security` modules the diff touches: sign-in, roles,
-     webhooks or AI agents → `security#app-and-auth`; SQL, tenants, roles or audit tables →
-     `security#database`; encryption, tokens or signatures → `security#crypto-and-pqc`; ports,
-     containers, secrets, outbound fetches or backups → `security#infrastructure`; a new boundary →
-     `security#threat-model-and-verify`. A control with no refusal test is a should-fix.
+     can change. Brief the reviewer with the `check-security` modules the diff touches: sign-in, roles,
+     webhooks or AI agents → `check-security#app-and-auth`; SQL, tenants, roles or audit tables →
+     `check-security#database`; encryption, tokens or signatures → `check-security#crypto-and-pqc`; ports,
+     containers, secrets, outbound fetches or backups → `check-security#infrastructure`; a new boundary →
+     `check-security#threat-model-and-verify`. A control with no refusal test is a should-fix.
    - **Over-building:** every part no user, test or roadmap item needs, every duplicate, every layer
-     a smaller version would pass the same tests without (`principles-design#subtract-before-you-add`). Tag
+     a smaller version would pass the same tests without (`rules#subtract-before-you-add`). Tag
      each `delete`, `stdlib`, `native`, `yagni` or `shrink`, name its replacement, and close with
      "net: -N lines possible".
    - **Design:** every behavior change against the area's functional design: a rule changed with no
      design update in the same diff; a settled or default rule no test cites by id (the
-     `functional-design` skill's `check-rule-tests.mjs`); a test citing an id no design defines; a
+     `write-spec` skill's `check-rule-tests.mjs`); a test citing an id no design defines; a
      state, refusal or permission the design never names. Open every source a rule cites, compare
      its quote, re-label the rule if the source does not hold it, judge each matrix gap and each
      "not applicable", and list each change no rule covers. Neither the author nor a fixer may
@@ -87,7 +87,7 @@ The work is judged against its goal, the user's decisions and these principles:
    None sees another's report. Lenses still apply. Only one model available → each reviewer gets a
    fresh context and a different lens, and the reply says the spread came from lenses, not models.
 5. **Brief each reviewer.** Read-only, targeted checks only, never the full suite
-   (`principles-control#guard-the-machine`).
+   (`rules#guard-the-machine`).
 
    ```
    Goal: <one sentence>
@@ -97,7 +97,7 @@ The work is judged against its goal, the user's decisions and these principles:
    Read: <diff command or artifact path>; open any file it touches
    Check: does it meet the goal, keep every decision and standard, and leave everything outside the diff working?
    Report: each finding with file:line, why it matters, should-fix or nice-to-have,
-           graded Ran, Read or Inferred (principles-verify#prove-it-works). Fix nothing.
+           graded Ran, Read or Inferred (rules#prove-it-works). Fix nothing.
    ```
 
    In challenge mode the Check line becomes: "Find what breaks: a wrong result, a broken decision, a
@@ -111,7 +111,7 @@ The work is judged against its goal, the user's decisions and these principles:
 
    | group | holds | next |
    |---|---|---|
-   | **Act on** | a real defect, broken decision or failing check, confirmed by Ran or Read | the next fix round; these are `decision#stop-on-a-rule`'s should-fix findings |
+   | **Act on** | a real defect, broken decision or failing check, confirmed by Ran or Read | the next fix round; these are `decide#stop-on-a-rule`'s should-fix findings |
    | **Consider** | plausible, worth a judgment, unproven | listed with the cost of acting; an unconfirmed should-fix waits here until verified into Act on or Dismissed, and never counts as done |
    | **Noted** | true but out of scope, or a follow-up | the queue, or one line in the reply |
    | **Dismissed** | wrong, already handled, or noise | a one-line reason each |

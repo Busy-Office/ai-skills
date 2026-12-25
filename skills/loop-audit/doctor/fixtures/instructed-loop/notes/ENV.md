@@ -1,3 +1,0 @@
-# Environment
-
-Node 22.

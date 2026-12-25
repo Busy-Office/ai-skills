@@ -11,7 +11,7 @@
 //
 // It exists because the record-file pattern was widened in one collector and
 // left stale in three others within the hour, which is the exact defect
-// loop-audit's doctor mode was written to find in other people's projects.
+// a loop audit finds in other people's projects.
 //
 // Second check: every skill the repo names exists. It reads the files
 // `git ls-files` lists (tracked only, symlinks skipped), takes the skill,
@@ -41,7 +41,7 @@ import { execFileSync } from "node:child_process";
 import { join, dirname, basename, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SPECS } from "./bar-check.mjs";
-import { checkPlaybooks, checkBundledSlots } from "../skills/busy-office-mode/scripts/check-playbooks.mjs";
+import { checkPlaybooks, checkBundledSlots } from "../skills/start/scripts/check-playbooks.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SKILLS = join(HERE, "..", "skills");
@@ -136,7 +136,7 @@ for (const { rule, of: n, bad } of rows) {
 console.log(`\n${checked - failed}/${checked} shared rules consistent across ${collectors.length} collectors`);
 
 // Every skill the repo names must exist. Skills point at each other
-// (principles, the mode's playbooks, the loop-family map), so a renamed or
+// (the rules pack, the router's playbooks, each other's parts), so a renamed or
 // removed skill leaves dangling pointers; animated-svg was named for months by
 // a skill that nothing shipped. What counts as a reference: see the header.
 // A one-word backticked name outside the mode cannot be told apart from a
@@ -153,6 +153,10 @@ const RETIRED = new Set([
   "how", "why", "sharpen-intent", "requeue", "deploy-agents", "graph-engineer", "no-comments",
   "loop-doctor", "loop-economist", "loop-atlas",
   "automate-me", "calibrate-skills", "solo-flow", "make-verify-skill", "queue-and-intent",
+  "busy-office-mode", "understand", "blast-radius", "retro", "in-your-own-words", "functional-design",
+  "backlog", "orchestrate", "branch-and-land", "containers", "app-verify", "security", "harness",
+  "progress-dashboard", "correct", "user-prefs", "decision", "loop-audit",
+  "principles-verify", "principles-design", "principles-control", "principles-output",
   ...["attack-the-premise", "boundary-discipline", "decide-at-the-right-level", "encode-lessons-in-structure",
     "evolve-without-breaking", "explain-the-number", "fix-root-causes", "fresh-reviewer",
     "guard-the-context-window", "guard-the-machine", "make-operations-idempotent", "model-the-domain",
@@ -168,8 +172,8 @@ const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "
 const files = tracked.map((p) => join(ROOT, ...p)).filter((f) => !BINARY.test(f));
 // Names come from the same index as the files: an untracked skill on disk does not exist for a user.
 const skillNames = new Set(tracked.filter((p) => p.length === 3 && p[0] === "skills" && p[2] === "SKILL.md").map((p) => p[1]));
-const MODE = join(SKILLS, "busy-office-mode");
-const playbookNames = new Set(tracked.filter((p) => p.length === 4 && p[1] === "busy-office-mode" && p[2] === "playbooks" && p[3].endsWith(".md")).map((p) => p[3].slice(0, -3)));
+const MODE = join(SKILLS, "start");
+const playbookNames = new Set(tracked.filter((p) => p.length === 4 && p[1] === "start" && p[2] === "playbooks" && p[3].endsWith(".md")).map((p) => p[3].slice(0, -3)));
 const refNames = (skill, mode) => new Set(tracked.filter((p) => p[0] === "skills" && p[1] === skill && (mode
   ? p[2] === mode && p[3] === "references" && p.length === 5
   : p[2] === "references" && p.length === 4)).map((p) => p.at(-1).replace(/\.[^.]+$/, "")));

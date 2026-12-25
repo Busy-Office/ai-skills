@@ -4,7 +4,7 @@ Nothing in this plugin requires it. Every skill works with no second brain at
 all, and none of them will nag you for one. This is for the case where you have
 run these skills a few times and noticed the same gap:
 
-> `loop-audit#economist` ends its review with *"re-run on the next window and compare
+> A cost review (`audit-harness#cost`) ends with *"re-run on the next window and compare
 > tokens per commit"* — and there is nowhere the previous review lives.
 
 The artifacts these skills produce are a **time series**. A run review, a weight
@@ -71,7 +71,7 @@ ADRs and decision notes, intent documents, research output, design rationale.
 
 **Keep out** what must be current: the queue, the loop's status file, anything
 the loop writes each tick. A notebook is a snapshot — a stale backlog answered
-confidently is worse than no answer, and `backlog#queue` reads the real file anyway.
+confidently is worse than no answer, and `prioritize#next` reads the real file anyway.
 
 **The rule of thumb:** if re-reading it next month would still be right, it
 belongs here. If it changes every tick, it does not.

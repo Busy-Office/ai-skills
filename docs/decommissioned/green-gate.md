@@ -4,8 +4,8 @@ A skill that designed a project's verification gate: three tiers by what a
 change touches, budgets that degrade rather than hang, and a ledger that made
 the gate cheaper over time by demoting checks that caught nothing.
 
-**Kept:** the load-bearing 20% now lives in `orchestrate#graph`'s
-[`references/verification.md`](../../skills/orchestrate/graph/references/verification.md),
+**Kept:** the load-bearing 20% now lives in `delegate#workflow`'s
+[`references/verification.md`](../../skills/delegate/workflow/references/verification.md),
 under *A verifier as a commit gate* — the blocking rule, the two-tier split, selection as a
 fraction, degradation on breach, pinned one-way doors, and mirroring existing
 CI.

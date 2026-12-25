@@ -6,7 +6,7 @@ One row per round, appended, never rewritten. Artifact cells are repo-relative
 so a reader can open what was graded. Budget: three rounds; if not PASS by
 round 3, stop and report the gap rather than lower the bar.
 
-Grading an intent review and draft against [`BAR.md`](../../../skills/backlog/intent/evals/gauntlet/BAR.md), class **I — intent review**, with the shared
+Grading an intent review and draft against [`BAR.md`](../../../skills/prioritize/purpose/evals/gauntlet/BAR.md), class **I — intent review**, with the shared
 critic at [`evals/CRITIC.md`](../../CRITIC.md) and the instrument
 at `evals/bar-check.mjs`.
 

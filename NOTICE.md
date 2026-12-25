@@ -6,9 +6,9 @@ are adapted from MIT-licensed upstream work. Their copyright and permission noti
 
 | skill in this plugin | upstream | copyright | license |
 |---|---|---|---|
-| `skills/user-prefs/` (named `skills/automate-me/` before 0.40.0) | `automate-me` from pstack ([cursor/plugins](https://github.com/cursor/plugins)), as ported to Claude Code by [pstack-claude](https://github.com/michael-denyer/pstack-claude) v0.9.90 | © 2026 Lauren Tan (pstack); © 2026 Michael Denyer (the port's changes) | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
-| `skills/correct/` | `correct` from the same source | © 2026 Lauren Tan; © 2026 Michael Denyer | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
-| `skills/blast-radius/` | `blast-radius` from the same source | © 2026 Lauren Tan; © 2026 Michael Denyer | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
+| `skills/learn-prefs/` (named `skills/automate-me/` before 0.40.0) | `automate-me` from pstack ([cursor/plugins](https://github.com/cursor/plugins)), as ported to Claude Code by [pstack-claude](https://github.com/michael-denyer/pstack-claude) v0.9.90 | © 2026 Lauren Tan (pstack); © 2026 Michael Denyer (the port's changes) | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
+| `skills/prevent-repeats/` (named `skills/correct/` before 0.40.0) | `correct` from the same source | © 2026 Lauren Tan; © 2026 Michael Denyer | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
+| `skills/check-impact/` (named `skills/blast-radius/` before 0.40.0) | `blast-radius` from the same source | © 2026 Lauren Tan; © 2026 Michael Denyer | MIT, [LICENSES/pstack-MIT.txt](LICENSES/pstack-MIT.txt) |
 
 The three skills were rewritten for this plugin rather than copied: dependencies on other pstack
 skills and pstack tooling were removed, and Claude Code subagents and this plugin's own `jev` skill
@@ -39,17 +39,23 @@ after `interrogate`; and the `deploy-agents` fan-out rules, after `swarm`. The t
 playbooks and principles were written for this plugin; `pause-safely` follows pstack's steps most
 closely. The mode's rule that a skipped step stays listed as `skip: <reason>` follows `poteto-mode` too.
 
-Layout since 0.40.0: the principle skills are rule files in `skills/principles-*/references/` and
-`skills/decision/references/`; `how` and `why` are the two modes of `skills/understand/`; the
-`no-comments` text is `skills/review/references/no-comments.md` and its keep list
-`skills/review/references/stripper.md`; the `deploy-agents` text is `skills/orchestrate/agents/`.
-The credits above follow that text to its new place. The plugin's own `jev` skill named above now
-ships as the optional companion plugin in `plugins/busy-office-jev/`.
-In 0.40.0 five skills were renamed for what they do, credits unchanged: `automate-me` is now
-`skills/user-prefs/` (upstream pstack's `automate-me`, MIT, as credited above), `make-verify-skill` is
-`skills/app-verify/` (adapted from pstack's `create-verification-skill` and
-`maintain-verification-skill`), `calibrate-skills` is `skills/tidy-skills/`, `solo-flow` is
-`skills/branch-and-land/`; `queue-and-intent` is `skills/backlog/`.
+Layout since 0.40.0, every skill named as a verb or a verb and its object; the credits above follow
+each text to its new place:
+
+| credited above as | now |
+|---|---|
+| `skills/busy-office-mode/` and its `scripts/check-playbooks.mjs` | `skills/start/`, `skills/start/scripts/check-playbooks.mjs` |
+| the `principle-*` skills | rule files in `skills/rules/references/` (deciding rules in `skills/decide/references/`) |
+| the `how` and `why` skills | the two modes of `skills/explain/` |
+| `skills/no-comments/` and its keep list | `skills/review/references/no-comments.md` and `stripper.md` |
+| the `deploy-agents` fan-out rules | `skills/delegate/brief/` |
+| `automate-me` | `skills/learn-prefs/` |
+| `correct` | `skills/prevent-repeats/` |
+| `blast-radius` | `skills/check-impact/` |
+| `skills/make-verify-skill/` | `skills/verify-app/` |
+| the `review` challenge mode | `skills/review/` (unchanged) |
+| `skills/retro/` (idea credit below) | `skills/reflect/` |
+| this plugin's own `jev` skill | the optional companion plugin in `plugins/busy-office-jev/` |
 
 ## Ideas credited, no text copied (0.23.0)
 

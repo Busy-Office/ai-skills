@@ -8,7 +8,7 @@ import { cpSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { sync, checkSync, promote, PROFILES, PLUGIN } from "./sync.mjs";
 import { checkLocalPlaybooks } from "./check-sync-standalone.mjs";
-import { checkPlaybooks } from "../skills/busy-office-mode/scripts/check-playbooks.mjs";
+import { checkPlaybooks } from "../skills/start/scripts/check-playbooks.mjs";
 
 const repo = () => mkdtempSync(join(tmpdir(), "sync-"));
 const put = (root, rel, text) => { mkdirSync(join(root, rel, ".."), { recursive: true }); writeFileSync(join(root, rel), text); };
@@ -155,7 +155,7 @@ test("node .agents/vendor/check-sync.mjs runs standalone in a copy with no plugi
 }));
 
 test("the standalone playbook rules agree with check-playbooks.mjs on the same files", () => withRepo((r) => {
-  const bundled = join(PLUGIN, "skills/busy-office-mode/playbooks");
+  const bundled = join(PLUGIN, "skills/start/playbooks");
   const files = {
     "ok.md": "---\nwhen: x\nextends: feature\n---\n- **After** slot: @verify a\n- **Before** \"Open a worktree and a branch for the batch\" b\n",
     "bad.md": "---\nextends: feature, nope\n---\n- **After** slot: @deploy a\n- **In** \"no such words\" b\n- **Replace** step 3\n",
