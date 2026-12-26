@@ -36,6 +36,9 @@ GitHub `Busy-Office/ai-skills`). A change here reaches every project that instal
   scripts, references, evals and fixtures beside it; its `SKILL.md` is a short table of modes.
   Anything named `<skill>#<part>` resolves to a `references/<part>.md`, a `<part>/MODE.md` or a
   `## <part>` section, and `evals/consistency.mjs` checks that it does.
+- Business knowledge never lives here or in a skill's text: it sits in separate knowledge repositories
+  that `manage-knowledge` reads as data. `skills/manage-knowledge/scripts/validate.mjs` is the master copy
+  of the card validator; a knowledge repository carries an identical copy for its own gate.
 - Frontmatter is `name` and `description`, plus `disable-model-invocation: true` on every skill
   except the five entry skills. Those five descriptions are all that loads at startup and stay
   within 2,000 characters; `evals/visibility-check.mjs` enforces both. `MODE.md` and rule files
@@ -56,6 +59,7 @@ single-skill symlink in the README is for people who do not install the plugin.)
     node --test plugins/busy-office-jev/skills/jev/test/   # the companion's jev suite; needs no key or network
     node --test skills/start/scripts/   # the project-playbook check
     node --test skills/write-spec/scripts/  # the rule-to-test check
+    node --test skills/manage-knowledge/scripts/  # knowledge lookup, mounts, and the card validator
     node --test evals/shell-safety.test.mjs  # a repository's names and settings never run a command
     node evals/consistency.mjs       # the collectors agree; every named skill exists (its header says where it looks)
     node evals/visibility-check.mjs  # only the five entry skills load at startup, within 2,000 description chars

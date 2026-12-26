@@ -66,6 +66,37 @@ test("no script starts a shell", () => {
   assert.deepEqual(bad, []);
 });
 
+// A knowledge repository is somebody else's text: looking things up in one never runs any of it.
+const KB = join(SKILLS, "manage-knowledge/scripts");
+test("manage-knowledge: kb and validate never import child_process", () => {
+  for (const f of ["kb.mjs", "validate.mjs"]) {
+    assert.doesNotMatch(readFileSync(join(KB, f), "utf8"), /child_process|\bspawn\b|\bexec(?:File)?(?:Sync)?\(/, f);
+  }
+});
+
+test("manage-knowledge: names, cards, index rows and a mount's own scripts are data", () => {
+  const dir = mkdtempSync(join(tmpdir(), "shell-safety-kb-"));
+  try {
+    const put = (rel, body) => { mkdirSync(dirname(join(dir, rel)), { recursive: true }); writeFileSync(join(dir, rel), body); };
+    const mount = `kb-${P}`;
+    const row = (o) => JSON.stringify({ id: "ACC-FLOW-001", path: "domains/accounting/flow/x.md", tags: "ap", scope: "universal", trust: "T2", review_by: "2099-01-01", ...o });
+    put(`${mount}/manifest.json`, JSON.stringify({ id: `${P}-knowledge`, name: P, schema_version: 1, allowed_domains: ["accounting", P], allowed_kinds: ["flow"] }));
+    put(`${mount}/sources.jsonl`, JSON.stringify({ source_id: P, vendor: P, url: `https://example.com/${P}` }) + "\n");
+    put(`${mount}/domains/accounting/flow/x.md`, `---\nid: ${P}\n---\n## Core\n${P} \`touch MARK\`\n`);
+    put(`${mount}/domains/accounting/flow/${P}.md`, P);
+    put(`${mount}/index.jsonl`, [row({}), row({ tags: P }), row({ path: `domains/accounting/flow/${P}.md` })].join("\n") + "\n");
+    put(`${mount}/scripts/validate.mjs`, `import { writeFileSync } from "node:fs";\nwriteFileSync("MARK", "");\n`);
+    put(".agents/local/knowledge.json", JSON.stringify({ repos: [{ id: P, path: `../../${mount}`, pin: P }] }));
+    for (const args of [["find"], ["find", "--q", P], ["repos", "list"], ["repos", "check"], ["repos", "add", join(dir, mount)], ["tidy-scan"], ["repos", "remove", P]]) {
+      const run = spawnSync("node", [join(KB, "kb.mjs"), ...args], { cwd: dir, encoding: "utf8", timeout: 60000 });
+      assert.ok([0, 1, 2].includes(run.status) && !/\n\s+at /.test(run.stderr), `${args.join(" ")} crashed: ${run.stderr}`);
+    }
+    const check = spawnSync("node", [join(KB, "validate.mjs"), "--check", "--root", join(dir, mount)], { cwd: dir, encoding: "utf8", timeout: 60000 });
+    assert.equal(check.status, 1, check.stderr);
+    assert.equal(existsSync(join(dir, "MARK")), false, "a command in the knowledge repository's text ran");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 // The Global/Local sync and the privacy scan read and write files only: no child process at all,
 // and a repository's file names, ledger text and deny list never run a command.
 const ROOT = join(SKILLS, "..");

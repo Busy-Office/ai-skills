@@ -49,8 +49,10 @@ These `## ` headings, in order; drop any the batch does not touch:
 ## Steps
 
 1. **Read** the area's design, its code and the request. **Done when:** you know what the batch changes.
-2. **Settle what sources can settle** (`rules#standard-first`). **Done when:** only real choices are
-   left open.
+2. **Settle what sources can settle** (`rules#standard-first`). Knowledge repositories mounted
+   (`.agents/local/knowledge.json`) → ask `manage-knowledge#find` before searching the web. A T1 or T2
+   card can settle a rule: cite the card id and its primary source. T3, T4 or expired → open the
+   primary sources first. **Done when:** only real choices are left open.
 3. **Write the page** for the batch, plain words before ids (`rules#names-first`). **Done when:**
    every rule has an id, a label and a source.
 4. **Ask once.** The user approves the scope and the open points in one ask; settle

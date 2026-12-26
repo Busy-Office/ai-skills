@@ -120,6 +120,7 @@ node .agents/vendor/check-sync.mjs                     # inside the repository, 
 | | [verify-app](skills/verify-app/SKILL.md) | Writes and keeps a project skill that starts the real app, drives it and reads the result |
 | | [check-tooling](skills/check-tooling/SKILL.md) | Designs or audits the agent harness: agent-friendly commands, two-tier gate budgets, isolation, real-app verify, rules that hold, planted bugs every gate must catch, and what runs cost (tokens per commit, startup weight) |
 | | [check-security](skills/check-security/SKILL.md) | A one-page threat model, then each control proved by a refusal test or probe: auth and AI agents, database and tenants, crypto and post-quantum readiness, infrastructure |
+| | [manage-knowledge](skills/manage-knowledge/SKILL.md) | `find`: business and ERP knowledge cards from mounted repositories, each with a trust level that drops when it expires · `repos`: mount, pin, check, remove · `capture`: write a card from opened sources, reviewed by another model family · `tidy`: audit old, oversized and overlapping cards |
 | Reflect | [fix-for-good](skills/fix-for-good/SKILL.md) | Turns a mistake agents repeat into a check, proven to fail on a real past instance |
 | | [tidy-skills](skills/tidy-skills/SKILL.md) | Reviews a skill library as a whole (usage, trigger collisions, duplicate rules) and gives one verdict per skill |
 | | [how-i-work](skills/how-i-work/SKILL.md) | You run it: drafts a "How I work" section for your global `CLAUDE.md` from how you decide |
@@ -146,6 +147,9 @@ to the scratchpad or a private claude.ai page. Some skills go further, and say s
   `run-agents#workflow` (a Workflow script, run only if you say so), `fix-for-good` (code, checks and
   tests; it never pushes), and `review#no-comments` (deletes comments on the work branch and fixes the
   code they excused; the step before a review, never part of it).
+- **`manage-knowledge`** writes one file in your repository, `.agents/local/knowledge.json`, when you mount
+  or remove a knowledge repository. Lookups are read-only; only its curator mode writes cards, in the
+  knowledge repository.
 - **`show-status`** runs a manifest's `refresh` command only after you agree to it.
 - **`check-impact`** writes a small proof script in the scratchpad and runs it against your code.
 - **A second-opinion adapter** such as `busy-office-jev` sends what you allow to an outside service.
