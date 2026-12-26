@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.42.0 — 2026-12-26
+
+One UI contract per project, and a script that finds where the screens drift from it.
+
+### Added
+- **`design-ui`** (run by hand): sets up a project's UI contract, builds screens on it and checks them.
+  It works with any framework or CSS approach and brings none of its own.
+  - The contract is one file in the project, `.agents/local/ui-contract.json`: the stack, token files, one
+    font, one icon pack, the shared UI layer, density, and the longest transition allowed.
+  - `skills/design-ui/references/erp-ui-rules.md` holds the rules for business screens: three tiers of
+    tokens, what belongs in the UI layer and what in a screen, tables, money and dates, keyboard and
+    WCAG 2.2 AA, motion, and patterns that look generated.
+  - `ui-check.mjs` reports `file:line` for raw colours outside the token files, icons from another pack,
+    transitions that move the layout or run too long, a missing reduced-motion rule, clickable `div`s,
+    images without `alt`, unlabelled inputs, inline colours and pixels, and gradient text.
+  - It reads source text only, uses no packages and starts no process. A missing or outdated contract, or
+    nothing to scan, exits 2 and is never a pass. Running the app stays with `verify-app`.
+
+### Changed
+- `start` routes to `design-ui`. Startup descriptions are unchanged, at 1,473 of 2,000 characters.
+- `write-spec` covers changed screens as well as new ones: the page says what each of the four states
+  shows (loading, empty, error, ready) and leaves the look to `design-ui`.
+- `review` has a **UI consistency** lens for diffs that touch UI files: the check above, the four states,
+  reuse of the shared UI layer, and desktop and narrow screenshots from `verify-app`.
+
+Nothing was renamed or removed. Without a UI contract, every other skill works as before.
+
 ## 0.41.0 — 2026-12-26
 
 Business knowledge with a trust level, and a rule for how many builders run at once.

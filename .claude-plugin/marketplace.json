@@ -7,14 +7,14 @@
   },
   "metadata": {
     "description": "Reusable Claude Code skills from Busy Office. Install the busy-office plugin to get every skill, namespaced as busy-office:<skill>; add the optional busy-office-jev companion for jev second opinions.",
-    "version": "0.41.0"
+    "version": "0.42.0"
   },
   "plugins": [
     {
       "name": "busy-office",
       "source": "./",
-      "description": "Busy Office skills for Claude Code, for any project. Every command is named in plain words for the job it does. Entry, loaded on their own: start routes a task by how it is run (interactive, goal run, loop tick, factory slice), what kind of work it is and what closes it, and opens its playbook as todos; explain, check-impact, review and lessons-learned answer one job directly. Playbooks carry named slots a repository can override. Run by hand: in-your-own-words, write-spec, write-docs, prioritize (purpose, next), run-agents (brief, workflow, bakeoff, parallel-sizing), manage-git, run-containers, verify-app, check-security, check-tooling, show-status, manage-knowledge (find, repos, capture, tidy); lessons-learned also with fix-for-good, tidy-skills, how-i-work; decide (who decides, how disagreements settle, decisions.tsv, when rounds stop); and rules, the shared rules every skill names. Optional: a second opinion through any adapter, such as the companion plugin busy-office-jev.",
-      "version": "0.41.0",
+      "description": "Busy Office skills for Claude Code, for any project. Every command is named in plain words for the job it does. Entry, loaded on their own: start routes a task by how it is run (interactive, goal run, loop tick, factory slice), what kind of work it is and what closes it, and opens its playbook as todos; explain, check-impact, review and lessons-learned answer one job directly. Playbooks carry named slots a repository can override. Run by hand: in-your-own-words, write-spec, write-docs, prioritize (purpose, next), run-agents (brief, workflow, bakeoff, parallel-sizing), manage-git, run-containers, verify-app, design-ui, check-security, check-tooling, show-status, manage-knowledge (find, repos, capture, tidy); lessons-learned also with fix-for-good, tidy-skills, how-i-work; decide (who decides, how disagreements settle, decisions.tsv, when rounds stop); and rules, the shared rules every skill names. Optional: a second opinion through any adapter, such as the companion plugin busy-office-jev.",
+      "version": "0.42.0",
       "author": {
         "name": "Busy Office",
         "url": "https://github.com/Busy-Office"
@@ -27,7 +27,7 @@
       "name": "busy-office-jev",
       "source": "./plugins/busy-office-jev",
       "description": "Optional companion to busy-office: the jev skill and command, a fast typed second opinion (PASS / REVIEW / FAIL) from jev-ai.pro at a decision point. It answers busy-office's second-opinion judgments; busy-office works fully without it. Skipped while the API key is empty.",
-      "version": "0.41.0",
+      "version": "0.42.0",
       "author": {
         "name": "Busy Office",
         "url": "https://github.com/Busy-Office"
