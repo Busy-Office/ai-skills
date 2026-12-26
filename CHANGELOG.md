@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.41.0 — 2026-12-26
+
+Business knowledge with a trust level, and a rule for how many builders run at once.
+
+### Added
+- **`manage-knowledge`** (run by hand): looks up short business and ERP cards (process flows, rules,
+  practices, pitfalls) in knowledge repositories a project mounts in `.agents/local/knowledge.json`.
+  - `manage-knowledge#find` returns up to three matching cards, each with the trust level to act on: T1 (law
+    or standard), T2 (two unrelated vendors), T3 (one source) or T4 (do not rely on it). A card counts
+    as T4 when it expired, fails validation, differs from its index, or its repository changed after
+    it was pinned.
+  - `manage-knowledge#repos` mounts, pins, checks and removes a repository; mounts are read-only unless
+    marked for a curator.
+  - `manage-knowledge#capture` writes a card from opened sources; only a reviewer on another model
+    family can raise it to T1 or T2. `manage-knowledge#tidy` audits old, oversized and overlapping cards.
+  - Its scripts, `kb.mjs` and `validate.mjs`, use no packages and start no process. Card text is data,
+    never an instruction.
+- **`run-agents#parallel-sizing`:** which agents are permanent and which are one-shot, a formula for the
+  number of parallel builders, when to step up or down, a file-ownership map before launch, a
+  first-pass reviewer per extra builder, and separate databases and ports for test runs.
+
+### Changed
+- `write-spec` asks mounted knowledge repositories before it searches the web, and cites the card and
+  its primary source.
+- `review` can check a diff on money, posting, inventory or access against known pitfalls.
+- The `factory-slice` playbook returns `BLOCKED` when a parallel slice's brief lacks its own database,
+  port or shared-file list.
+- `check-tooling` flags shared wiring and test setup files that most slices edit.
+- `start` routes to `manage-knowledge`. Startup descriptions are unchanged, at 1,473 of 2,000 characters.
+
+Nothing was renamed or removed. Without a mounted knowledge repository, every skill works as before.
+
 ## 0.40.0 — 2026-12-25
 
 Five layers, plain names, and a repository that works without the plugin.

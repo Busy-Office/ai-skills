@@ -1,6 +1,6 @@
 {
   "name": "busy-office-jev",
-  "version": "0.40.0",
+  "version": "0.41.0",
   "description": "Optional companion to busy-office: the jev skill and command, a fast typed second opinion (PASS / REVIEW / FAIL) from jev-ai.pro at a decision point. It answers busy-office's second-opinion judgments; busy-office works fully without it. Skipped while the API key is empty.",
   "author": {
     "name": "Busy Office",
