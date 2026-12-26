@@ -118,6 +118,7 @@ node .agents/vendor/check-sync.mjs                     # inside the repository, 
 | | [write-docs](skills/write-docs/SKILL.md) | Docs, decision records and diagrams: one truth per fact, records superseded not deleted, every drawn box cites its source |
 | | [show-status](skills/show-status/SKILL.md) | One page on where a project stands and what waits on people, from the records it already keeps |
 | | [verify-app](skills/verify-app/SKILL.md) | Writes and keeps a project skill that starts the real app, drives it and reads the result |
+| | [design-ui](skills/design-ui/SKILL.md) | One UI contract per project (tokens, one font, one icon pack, a shared UI layer), screens built on it with all four states, and a script that finds drift; any framework or CSS approach |
 | | [check-tooling](skills/check-tooling/SKILL.md) | Designs or audits the agent harness: agent-friendly commands, two-tier gate budgets, isolation, real-app verify, rules that hold, planted bugs every gate must catch, and what runs cost (tokens per commit, startup weight) |
 | | [check-security](skills/check-security/SKILL.md) | A one-page threat model, then each control proved by a refusal test or probe: auth and AI agents, database and tenants, crypto and post-quantum readiness, infrastructure |
 | | [manage-knowledge](skills/manage-knowledge/SKILL.md) | `find`: business and ERP knowledge cards from mounted repositories, each with a trust level that drops when it expires · `repos`: mount, pin, check, remove · `capture`: write a card from opened sources, reviewed by another model family · `tidy`: audit old, oversized and overlapping cards |
@@ -150,6 +151,8 @@ to the scratchpad or a private claude.ai page. Some skills go further, and say s
 - **`manage-knowledge`** writes one file in your repository, `.agents/local/knowledge.json`, when you mount
   or remove a knowledge repository. Lookups are read-only; only its curator mode writes cards, in the
   knowledge repository.
+- **`design-ui`** writes `.agents/local/ui-contract.json`, token files and shared UI components in your
+  repository when you ask for setup or a screen. Its check only reads.
 - **`show-status`** runs a manifest's `refresh` command only after you agree to it.
 - **`check-impact`** writes a small proof script in the scratchpad and runs it against your code.
 - **A second-opinion adapter** such as `busy-office-jev` sends what you allow to an outside service.

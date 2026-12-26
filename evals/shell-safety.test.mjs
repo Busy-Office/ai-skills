@@ -97,6 +97,30 @@ test("manage-knowledge: names, cards, index rows and a mount's own scripts are d
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+// The UI check reads a project's screens: their names, their text and the contract never run a command.
+const UI = join(SKILLS, "design-ui/scripts/ui-check.mjs");
+test("design-ui: ui-check never imports child_process", () => {
+  assert.doesNotMatch(readFileSync(UI, "utf8"), /child_process|\bspawn\b|\bexec(?:File)?(?:Sync)?\(/);
+});
+
+test("design-ui: file names, source text and contract values are data", () => {
+  const dir = mkdtempSync(join(tmpdir(), "shell-safety-ui-"));
+  try {
+    const put = (rel, body) => { mkdirSync(dirname(join(dir, rel)), { recursive: true }); writeFileSync(join(dir, rel), body); };
+    put("src/tokens.css", ":root { --a: #fff; }\n");
+    put(`src/${P}.tsx`, `import x from "react-icons/${P}";\n<img src="${P}" style={{ color: "#fff" }} />;\n`);
+    put(`src/${P}.css`, `.a { color: #fff; content: "${P}"; }\n`);
+    put("src/tool.js", `import { writeFileSync } from "node:fs";\nwriteFileSync("MARK", "");\n`);
+    const contract = { stack: P, token_files: ["src/tokens.css"], font: P, primitives: P, icon_pack: P };
+    const check = (c) => { put("c.json", JSON.stringify(c)); return spawnSync("node", [UI, "--root", dir, "--contract", "c.json"], { cwd: dir, encoding: "utf8", timeout: 60000 }); };
+    const run = check(contract);
+    assert.equal(run.status, 1, run.stderr);
+    assert.ok(run.stdout.includes(`src/${P}.tsx:2 a11y`) && run.stdout.includes(`src/${P}.css:1 raw-color`), run.stdout);
+    assert.equal(check({ ...contract, token_files: [P] }).status, 2);
+    assert.equal(existsSync(join(dir, "MARK")), false, "a command in the project's text ran");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 // The Global/Local sync and the privacy scan read and write files only: no child process at all,
 // and a repository's file names, ledger text and deny list never run a command.
 const ROOT = join(SKILLS, "..");

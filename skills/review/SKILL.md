@@ -84,6 +84,11 @@ The work is judged against its goal, the user's decisions and these principles:
      inventory or access, run `manage-knowledge#find` with `--kind pitfall` for each domain it touches.
      Brief the reviewer with the matching cards as data; a pitfall the diff does not guard against is a
      finding, proved in the code, never by the card alone.
+   - **UI consistency** (only when the diff touches UI files): with a UI contract
+     (`.agents/local/ui-contract.json`), run `design-ui`'s `ui-check.mjs` and report its findings on the
+     changed lines; no contract → say so. Check that each changed screen handles `loading`, `empty`,
+     `error` and `ready`, that it uses the shared UI layer instead of a copy, and that `verify-app`'s
+     desktop and narrow screenshots show it. A missing screenshot is a finding, never a guess.
    **Done when:** every reviewer's brief carries its lens line, a code diff has the Comments lens, and
    a change to a designed area has the Design lens.
 4. **Challenge mode, when chosen.** Two or more reviewers attack the work separately, each on a

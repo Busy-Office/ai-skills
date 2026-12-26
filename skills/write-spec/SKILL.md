@@ -38,7 +38,8 @@ These `## ` headings, in order; drop any the batch does not touch:
 8. **Integrations and events:** what goes out and comes in, and when.
 9. **Refusals:** each one, its code, and the rule it enforces.
 10. **Non-functional:** volumes, response times, audit, retention, where they matter.
-11. **Screens:** only if the batch adds one.
+11. **Screens:** only if the batch adds or changes one: its job, and what `loading`, `empty`, `error` and
+    `ready` show. How it looks and is built is `design-ui`'s job, not this page's.
 12. **Acceptance:** a scenario matrix, one row per rule. Columns: the cases that apply to the
     area's rules, for example the normal case, the limits, undo and redo in any order, past and
     future dates, two users at once, each role; plus the repository's own columns. Every cell
