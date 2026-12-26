@@ -14,6 +14,7 @@ disable-model-invocation: true
 | `brief` | before spawning a builder, reviewer, fixer or search agent, choosing the model or agent for a job, writing a brief, checking a batch plan, or fanning out workers | [brief/MODE.md](brief/MODE.md) |
 | `workflow` | designing, parallelizing, speeding up, cheapening or reviewing a multi-agent workflow, a Workflow script, or an agent that does A then B then C; verifier placement; stopping a discovery loop | [workflow/MODE.md](workflow/MODE.md) |
 | `bakeoff` | a costly, wide-open pick (a schema, an interface, a migration): builders on different model families race on one brief, blind judges pick, the winner may take a graft | [references/bakeoff.md](references/bakeoff.md) |
+| `parallel-sizing` | how many builders at once, who is permanent or one-shot, which files no parallel worker may touch | [references/parallel-sizing.md](references/parallel-sizing.md) |
 
 Several fit → `brief` for who and how, `workflow` for the shape, `bakeoff` only when a wrong pick costs
 more than the extra builds. Each mode's scripts, references, evals and fixtures sit in its folder:

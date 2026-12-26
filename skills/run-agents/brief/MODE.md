@@ -46,7 +46,8 @@ Many workers on one job, one answer back.
 
 1. **Frame first.** Write the done condition and what comes back. Choose coverage (each worker
    owns one slice; the slices cover the whole) or a race (identical briefs). For a race, fix the
-   winner rule now: first pass, rank all, or best of.
+   winner rule now: first pass, rank all, or best of. For builders, also settle the file-ownership
+   map and the builder count (`run-agents#parallel-sizing`).
 2. **Launch** within `rules#guard-the-machine` (waves: `run-agents#workflow`'s
    `references/topologies.md`). Each worker writes only to its own output (worktree, file or
    folder). Each brief stands alone: its slice or arm, how to check, what to report. A worker that

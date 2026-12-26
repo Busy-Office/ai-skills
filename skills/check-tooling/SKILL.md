@@ -29,8 +29,10 @@ its rules. Design it so the right move is the easy one, and prove every gate cat
    against their budget.
 4. **Isolation.** Parallel workers get their own worktree, database, port and temp folder
    (`run-containers`' per-worker twin, `rules#separate-before-serializing`); runs are
-   staffed and capped through `run-agents`. **Done when:** two workers run side by side without
-   touching each other's state (Ran).
+   staffed and capped through `run-agents`. Flag each shared wiring or shared test setup file that
+   most recent slices edited: it blocks parallel builders until split per module
+   (`run-agents#parallel-sizing`). **Done when:** two workers run side by side without
+   touching each other's state (Ran), and each such file is listed with its split.
 5. **Proof on the real app.** A verify skill starts the app, drives it and reads the result, with a
    daily drift check (`verify-app`). **Done when:** its known-good run passes and its known-broken
    run fails.

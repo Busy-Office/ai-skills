@@ -7,7 +7,9 @@ cannot settle from the brief, the repository or `decide` is a `BLOCKED` result, 
 
 1. **Read the brief.** It has all six fields of `run-agents#brief`: Goal, Where, Do not touch,
    Decisions (verbatim), Test, Report. A field missing or vague → return `BLOCKED` naming the field;
-   never fill it with a guess.
+   never fill it with a guess. One of several parallel slices → Where also gives your own database
+   name and port, and Do not touch lists the shared files (`run-agents#parallel-sizing`); either
+   missing is `BLOCKED`.
 2. **Isolate.** Work only in the worktree and branch the brief names, with your own database name,
    port and temp folder (`run-containers`' per-worker twin, `rules#separate-before-serializing`).
    Touch nothing in Do not touch.
